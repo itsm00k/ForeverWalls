@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 17</title>
+<title>ForeverWalls · Beta 19</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -187,7 +187,7 @@ body.light-preview #toggle-ui{visibility:hidden}
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 17<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 19<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="motion"><h2>Flight controls</h2></section>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="views"><h2>Camera</h2>
@@ -54069,7 +54069,14 @@ function buildCascade(p,r,mat,edge){
    drum(p,mat,x,H+h/2,z,rx,h,rz,false);volume(r,x,z,rx,rz,0,h,true,'disc');
    drum(p,edge,x,H+h+.10,z,rx+.06,.20,rz+.06,false);drum(p,cascadeMat,x,H+h+.23,z,rx-.3,.06,rz-.3,false);
    if(tier===0)waterSoundPositions.push({room:r,x:x+(r.cx||0)-side*4,y:h+1,z,fall:true});
-   if(tier<2){let fallX=x-side*(rx-1.1),fallZ=z+rz*.65;let g=grid(12,18,(u,v)=>[fallX+side*.22*sin(u*PI),H+h+v*3,fallZ+(u-.5)*2.8+.20*sin(v*12),null,u,v]);mesh(p,g,cascadeMat,0,0,0,false)}
+   if(tier<2){
+    // Follow the upper bowl's rim in plan. Every stream stays plumb.
+    const a=rx-1.14,b=rz-.95;
+    waterfall(p,h+.23,h+3.26,.36,(u,d)=>{
+     const t=(u-.5)*2.8/b;
+     return [x-side*(a+.21+d)*cos(t),z+(b+.21+d)*sin(t)]
+    })
+   }
    else{terraceGarden(p,r,x,h+.32,z,rx*.74,rz*.65,mat,2);fixedPoint(p,0x6b9fdb,60,12,x,H+h+.8,z)}
   }
   for(let k=0;k<6;k++){let a=k*TAU/6,xx=x+cos(a)*5.9,zz=z+sin(a)*5.7;if(abs(xx)>r.w-.5)continue;tuft(p,xx,H+.35,zz,.95,6);broad(p,xx,H+.35,zz,1.2,5)}
@@ -54290,11 +54297,27 @@ function outsideCurve(r,x,z,y){
 const fallsMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{time:water.uniforms.time},
  vertexShader:'varying vec2 st; void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`varying vec2 st;uniform float time;
- void main(){float u=st.x,v=st.y;float a=sin(237.*u+sin(49.*u)+1.3*sin(10.*v+time*4.));
- float b=sin(83.*u+sin(v*19.+time*6.));float f=.44+.19*a+.15*b+.27*pow(1.-v,6.);
- gl_FragColor=vec4(mix(vec3(.038,.26,.32),vec3(.67,.98,1.),f),.55+.25*f);
- #include <colorspace_fragment>
+ void main(){
+  float u=st.x,v=st.y;
+  float lane=sin(237.*u+sin(49.*u)),stream=sin(83.*u);
+  float flow=sin(13.*v+time*5.+lane*1.7)+.6*sin(31.*v+time*9.+stream*3.);
+  float foot=pow(max(0.,1.-v),9.);
+  float f=clamp(.41+.17*lane+.12*stream+.083*flow+.29*foot,0.,1.);
+  gl_FragColor=vec4(mix(vec3(.038,.26,.32),vec3(.67,.98,1.),f),.31+.19*f+.07*foot);
+  #include <colorspace_fragment>
  }`});
+// A closed footprint swept vertically. The two translucent faces give the
+// curtain depth from either side without occluding the plants behind it.
+function waterfall(p,low,high,thickness,path){
+ const n=32,half=thickness/2;
+ const g=grid(2*n+2,1,(_,v,i)=>{
+  const back=i>n&&i<=2*n+1;
+  const u=i<=n?i/n:back?(2*n+1-i)/n:0;
+  const [x,z]=path(u,back?-half:half);
+  return [x,H+mix(low,high,v),z,null,u,v]
+ });
+ return mesh(p,g,fallsMat,0,0,0,false)
+}
 // Two seed-specific hedge labyrinths with open entrances and a reflecting court.
 function mazeGarden(p,r,mat,edge){
  r.landscape=true;r.hand=r.detailSeed%2?1:-1;roundEnds(p,r,mat);
@@ -54456,8 +54479,11 @@ function oasis(p,r,mat,edge){
    const z=r.front-r.len*(.14+.178*k+.025*s),x=s*(r.w-8.6),h=dy*(1+((k+(s>0?1:0))%2));
    drum(p,bank,x,H+h-.55,z,3.1,1.1,4.6,false);volume(r,x,z,3.1,4.6,h-1.1,h,true,'disc');
    waterSoundPositions.push({room:r,x:x+(r.cx||0)-s*3.4,y:h*.44,z,fall:true});
-   mesh(p,grid(24,20,(u,v)=>[x-s*(2.95+1.1*(1-v)**2+.14*sin(PI*u)),H+.24+(h-.24)*v,z+(u-.5)*5.6]),fallsMat,0,0,0,false);
-   for(let b=0;b<18;b++){let q=z+rr(-2.9,2.9);inst(p,'petal',x-s*4,H+.25,q,.84,.19,.51,0,0,0,0xc6ffff);broad(p,x,H+h,q,1.9,6)}
+   waterfall(p,.18,h,.56,(u,d)=>{
+    const dz=(u-.5)*5.6;
+    return [x-s*(3.1*sqrt(1-(dz/4.6)**2)+.26+d),z+dz]
+   });
+   for(let b=0;b<18;b++){let q=z+rr(-2.9,2.9);inst(p,'petal',x-s*(3.36-.075*(q-z)**2),H+.25,q,.52,.14,.48,0,0,0,0xc6ffff);broad(p,x,H+h,q,1.9,6)}
   }
   for(let i=0;i<190;i++){
    let z=mix(r.front,r.back,rr(.11,.89)),x=(i%2?1:-1)*rr(3,r.w*.47),d=rr(.35,1.36);
@@ -54774,10 +54800,13 @@ function betaCourt(p,r,mat,edge){
   // Water curtains begin at the lip of the first terrace and fall to the river.
   for(const side of [-1,1]){
    const zz=at(side>0?.22:.81),lip=side>0?10.25:8.9;
-   mesh(p,grid(24,16,(u,v)=>{
-    const z=zz+5*(u-.5);
-    return [bypass(r,z)+side*mix(4.72,lip,v*v),H+mix(.196-depth,2.35,v),z]
-   }),fallsMat,0,0,0,false);
+   const spill=(u,a,y)=>{const z=zz+5*(u-.5);return [bypass(r,z)+side*a,H+y,z]};
+   mesh(p,grid(32,1,(u,v)=>spill(u,mix(4.72,lip+.03,v),2.24),side<0),facing,0,0,0,false);
+   mesh(p,grid(32,1,(u,v)=>spill(u,mix(4.72,lip+.03,v),2.35),side>0),cascadeMat,0,0,0,false);
+   mesh(p,grid(32,1,(u,v)=>spill(u,4.72,mix(2.24,2.35,v))),cascadeMat,0,0,0,false);
+   waterfall(p,.18-depth,2.35,.62,(u,d)=>{
+    const z=zz+5*(u-.5);return [bypass(r,z)+side*(4.41+d),z]
+   });
    waterSoundPositions.push({room:r,x:r.cx+bypass(r,zz)+side*4.72,y:.8,z:zz,fall:true});
    fixedPoint(p,r.fill,98,19,bypass(r,zz)+side*4,H-depth+3,zz)
   }
@@ -54900,7 +54929,7 @@ function buildCourt(p,r,mat,edge){
   drum(p,ceramic,0,H+top,z,width+.22,.82,1.72);
   drum(p,light,0,H+top-.42,z,width+.1,.09,1.65);
   for(const s of [-1,1])drum(p,mat,s*(width-.18),H+top/2,z-.56,.33,top,.33);
-  mesh(p,grid(40,16,(u,v)=>[(2*u-1)*width,H+mix(bottom,top-.4,v),z+1.23-.83*v+.07*sin(u*TAU*3)]),fallsMat,0,0,0,false);
+  waterfall(p,bottom,top-.4,.52,(u,d)=>[(2*u-1)*width*.94,z+.49+d]);
   volume(r,0,z,width+.42,2.38,0,top+.46);
   waterSoundPositions.push({room:r,x:r.cx,y:1,z,fall:true});fixedPoint(p,r.fill,117,19,0,H+3,z+3)
  }
@@ -55772,8 +55801,14 @@ function echoGarden(r,index){
 }
 chambers.forEach(echoGarden);
 // Sculpted pines with tapered, winding trunks and separate horizontal foliage pads.
-const pineWood=lam(0xbda493,{map:bark.map}),pineLeaf=std(0x77ac64,.91,{map:sprigMap,emissive:0x163420,emissiveIntensity:.58,flatShading:true});
+// Dense leaf pads need an opaque base between the sprigs.
+const padMap=texture((c,n)=>{
+ c.fillStyle='#416332';c.fillRect(0,0,n,n);
+ for(let i=0;i<20;i++)c.drawImage(sprigMap.image,(i*113)%360-120,(i*79)%360-120,152,152)
+},256);
+const pineWood=lam(0xbda493,{map:bark.map}),pineLeaf=std(0x77ac64,.91,{map:padMap,emissive:0x163420,emissiveIntensity:.58,flatShading:true});
 const pineBough=new T.CylinderGeometry(.042,.128,1,8),cloudGeo=new T.IcosahedronGeometry(1,1);
+for(const m of [materials.bush,materials.crownbush,materials.hedge]){m.map=padMap;m.color.setHex(0x8aaf79)}
 const trunkPath=new T.CatmullRomCurve3([[0,0,0],[-.38,.72,.14],[.36,1.51,.08],[.58,2.13,-.08],[-.04,2.87,0],[.34,3.56,.13]].map(a=>new V(...a)));
 const pineStem=grid(12,32,(u,v)=>{
  const a=u*TAU,c=trunkPath.getPoint(v),d=trunkPath.getTangent(v),rad=(.035+.24*(1-v)**1.6+.21*exp(-17*v))*(1+.1*sin(5*a+v*5));
@@ -57646,13 +57681,6 @@ let fieldEnabled=true;
 const baseCompile=T.Material.prototype.onBeforeCompile;
 T.Material.prototype.onBeforeCompile=function(shader,gl){
  baseCompile.call(this,shader,gl);gradeOutput(shader);
- if(this.userData.plantSurface){
-  // Preserve hue near lamps. Limit after local exposure, before tone mapping.
-  shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`
-  float peakPlant=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));
-  gl_FragColor.rgb/=1.0+max(0.0,peakPlant-0.16)*${this.userData.plantSurface};
-  #include <tonemapping_fragment>`)
- }
  if(shader.vertexShader&&(this===saffron||this.isMeshPhongMaterial&&this.alphaTest>.3)){
   shader.uniforms.softTime=driftClock;
   const motion=this===saffron?
@@ -57690,10 +57718,33 @@ for(const m of [bark,pineWood]){
  m.emissiveIntensity=0;
  greens.trees.push({m,tint:m.color.clone(),fill:0})
 }
-for(const {m} of [...greens.grass,...greens.trees,{m:mulch}]){
- m.userData.plantSurface=(m===bark||m===pineWood||m===mulch)?'3.8':'1.65';
- m.customProgramCacheKey=()=> 'vegetation-'+m.userData.plantSurface
+// Keep the plant pass on the material itself, even if the lighting field is disabled.
+function protectPlant(m,wood){
+ const kind=wood?'wood':m===mulch?'soil':'leaf';
+ m.customProgramCacheKey=()=> 'botanical-'+kind+'-'+Number(fieldEnabled);
+ m.onBeforeCompile=function(shader,gl){
+  T.Material.prototype.onBeforeCompile.call(this,shader,gl);
+  const surface=wood?`
+    vec2 barkUV=vMapUv*vec2(34.,5.);
+    float grain=barkUV.x+.28*sin(barkUV.y*2.+sin(barkUV.x))+.12*sin(3.7*barkUV.y);
+    float furrow=pow(.5+.5*cos(grain*6.283185),4.)*exp(-2.*fwidth(grain));
+    vec3 botanicalTint=vec3(.19,.094,.046)*(1.-.56*furrow);
+  `:kind==='soil'?'vec3 botanicalTint=vec3(.22,.135,.085);':`
+    vec2 leafUV=vMapUv*vec2(28.,36.);
+    float veins=sin(leafUV.y+1.4*abs(leafUV.x-14.))*sin(leafUV.x*.73);
+    vec3 botanicalTint=vec3(.16,.44,.125)*(1.+.17*veins*exp(-fwidth(leafUV.y)));
+  `;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',surface+`
+    // Retain albedo under saturated lights and bound highlights before ACES.
+    vec3 pigment=min(diffuseColor.rgb,botanicalTint);
+    float peakPlant=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+    vec3 litPlant=outgoingLight/(1.+max(0.,peakPlant-.12)*${wood?'5.8':'2.5'});
+    vec3 ceilingPlant=botanicalTint*(.38+.62*clamp(pigment.g/botanicalTint.g,0.,1.));
+    outgoingLight=min(litPlant,ceilingPlant)+.055*pigment;
+    #include <opaque_fragment>`);
+ }
 }
+for(const {m} of [...greens.grass,...greens.trees,{m:mulch}])protectPlant(m,m===bark||m===pineWood);
 // The film pass samples the finished display once. Mirrors stay linear,
 // and headset views skip this pass to preserve stereo clarity and frame rate.
 const filmKeys=['grain','halation','softness','bleed','fringe','vignette','warmth'];
@@ -57900,7 +57951,7 @@ function indexAssets(section,root,skipSections=false){
     for(const slot of ['map','normalMap','roughnessMap','alphaMap','emissiveMap','bumpMap']){
      const tex=m[slot];if(tex?.isCanvasTexture)maps.add(tex)
     }
-    const key=[m.isShaderMaterial?m.fragmentShader:m.type,!!o.isInstancedMesh,!!o.instanceColor,!!m.map,!!m.envMap,m.side,m.transparent,m.vertexColors,!!m.alphaTest,!!m.clearcoat,!!m.iridescence,!!o.geometry.morphAttributes.position,!!o.geometry.attributes.tangent,o.isPoints,o.isLine].join(':');
+    const key=[m.isShaderMaterial?m.fragmentShader:m.type,m.customProgramCacheKey(),!!m.emissiveMap,!!m.bumpMap,!!o.isInstancedMesh,!!o.instanceColor,!!m.map,!!m.envMap,m.side,m.transparent,m.vertexColors,!!m.alphaTest,!!m.clearcoat,!!m.iridescence,!!o.geometry.morphAttributes.position,!!o.geometry.attributes.tangent,o.isPoints,o.isLine].join(':');
     if(!programs.has(key))programs.set(key,o)
    }
   }
