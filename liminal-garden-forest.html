@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 20</title>
+<title>ForeverWalls · Beta 41</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -170,18 +170,34 @@ body.in-court{--bar-y:calc(35px + env(safe-area-inset-top))}
 #hud.movie.cinema-ride #film-bar{left:calc(var(--edge-l) + 103px);width:94px;right:auto}
 #hud.movie.cinema-ride #film-exit{display:none}
 #hud.movie.cinema-ride #film-pause{width:100%;justify-content:center;font-size:12px;padding:0 2px}
-#toggle-ui,#quick-camera{position:fixed;z-index:8;top:calc(var(--bar-y) + 50px);width:44px;height:44px;padding:0;justify-content:center;transition:opacity .25s}
-@media(max-height:440px) and (orientation:landscape){#toggle-ui,#quick-camera{top:calc(var(--bar-y) + 43px);height:37px}}
+#toggle-ui,#quick-camera,#quick-tilt{position:fixed;z-index:8;top:calc(var(--bar-y) + 50px);width:44px;height:44px;padding:0;justify-content:center;transition:opacity .25s}
+@media(max-height:440px) and (orientation:landscape){#toggle-ui,#quick-camera,#quick-tilt{top:calc(var(--bar-y) + 43px);height:37px}}
 #toggle-ui{right:var(--edge-r)}
+#quick-tilt{right:calc(var(--edge-r) + 100px);border-radius:14px;pointer-events:auto}
+#quick-tilt[hidden]{display:none}
+#quick-tilt[aria-pressed=true]{background:#edbd76;color:#16252c;border-color:#ffe2ab}
+@media(max-width:610px),(orientation:portrait){#quick-tilt{right:calc(var(--edge-r) + 96px)}}
 @media(max-width:610px),(orientation:portrait){#quick-camera{right:calc(var(--edge-r) + 48px)}}
 #toggle-ui .closed-eye,.ui-hidden #toggle-ui .open-eye{display:none}
 .ui-hidden #toggle-ui .closed-eye{display:inline}
 .ui-hidden #hud{background:none}
-.ui-hidden #hud > :not(#court-title,#quick-camera){display:none!important}
+.ui-hidden #hud > :not(#walk-cue,#court-title,#quick-camera,#quick-tilt,#counsel,#invite,#eye-caption,#orb-line,#film-text){display:none!important}
 #court-title{transition:opacity .25s}
-.ui-hidden :is(#court-title,#opts,#full-view,#toggle-ui,#quick-camera){opacity:.46}
+.ui-hidden :is(#court-title,#opts,#full-view,#toggle-ui,#quick-camera,#quick-tilt){opacity:.46}
 .ui-hidden :is(#opts,#full-view,#toggle-ui):focus-visible{opacity:1}
 body.light-preview #toggle-ui{visibility:hidden}
+#invite #accept[hidden],#counsel #agree[hidden]{display:none!important}
+#options #lighting .reset-defaults{justify-self:end;display:flex;align-items:center;gap:7px;min-height:40px;color:#ffdb9f;border:1px solid #efbd7c60;background:#203942;border-radius:12px}
+#lighting .reset-defaults::before{content:"↺";font-size:19px;line-height:1}
+#options #lighting .reset-defaults:hover{background:#324b50}
+#lighting label[for="vintage-film"]{border-top:1px solid #efbd7c48;padding-top:15px;margin-top:6px}
+#walk-cue{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 17px;background:#102229f5;border:1px solid #ffbf78;border-radius:16px;color:#fff4df;text-align:center;pointer-events:none;font:500 clamp(14px,3vw,18px)/1.4 sans-serif;width:max-content;max-width:88vw;white-space:pre-line}
+#walk-cue::first-line{color:#ffc47a;font-weight:bold}
+#walk-cue:not([hidden])~footer{visibility:hidden}
+@media(pointer:coarse){#walk-cue{max-width:calc(100vw - 280px - env(safe-area-inset-left) - env(safe-area-inset-right))}}
+@media(pointer:coarse) and (max-width:640px){#walk-cue{max-width:92vw;bottom:calc(140px + env(safe-area-inset-bottom))}}
+@media(pointer:coarse) and (max-width:640px) and (max-height:465px){#walk-cue{bottom:calc(116px + env(safe-area-inset-bottom));padding:6px 12px}}
+#hud.captured #reticle{display:block}
 </style>
 </head>
 <body>
@@ -189,7 +205,7 @@ body.light-preview #toggle-ui{visibility:hidden}
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 20<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 41<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="motion"><h2>Flight controls</h2></section>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="views"><h2>Camera</h2>
@@ -200,13 +216,13 @@ body.light-preview #toggle-ui{visibility:hidden}
 <label class="setting" for="lens">Flight camera<select id="lens">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label></section>
 
-<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting</h2><small id="light-location"></small><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="25" max="200" step="5" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="25" max="200" step="5" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="50" max="200" step="5" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="25" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="25" max="200" step="5" value="100"><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="vintage-film">Vintage Film<input id="vintage-film" type="checkbox" role="switch"></label><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">18%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="100" step="1" value="18"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">42%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="100" step="1" value="42"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">28%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="100" step="1" value="28"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">21%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="100" step="1" value="21"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">16%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="100" step="1" value="16"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">35%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="100" step="1" value="35"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">40%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="100" step="1" value="40"></section><section id="devices"><h2>Sound &amp; headset</h2></section><section id="pad-help"><h2>Xbox &amp; PlayStation</h2><span id="pad-status">Press a button to connect</span>
+<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting</h2><small id="light-location"></small><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for lighting">Reset to defaults</button><label class="setting" for="vintage-film">Vintage Film<input id="vintage-film" type="checkbox" role="switch"></label><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></section><section id="devices"><h2>Sound &amp; headset</h2></section><section id="pad-help"><h2>Xbox &amp; PlayStation</h2><span id="pad-status">Press a button to connect</span>
 <div>Left stick · Move &nbsp; / &nbsp; Right stick · Look<br>A / ✕ · Reply or jump<br>RT / R2 · Cast light, then point after the orb is taken<br>RB / R1 · Rise &nbsp; / &nbsp; LB / L1 · Descend<br>X / □ · Auto / Manual or pause cinematic<br>B / ○ · Toggle flight<br>Y / △ · Cycle flight cameras<br>L3 · Path / Free &nbsp; / &nbsp; R3 · Recenter<br>Menu / Options · Open or close settings<br>D-pad · Navigate and adjust &nbsp; / &nbsp; A / ✕ · Select</div></section></dialog>
-<div id="hud"><label id="quick-camera" hidden title="Flight camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h2"/></svg><select id="quick-lens" aria-label="Flight camera">
+<div id="hud"><div id="walk-cue" role="status" hidden></div><button id="quick-tilt" hidden aria-label="Tilt control" aria-pressed="false" aria-controls="tilt-control"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(27 12 12)"><rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M11 17.8h2"/></g><path d="M2 10a10 10 0 0 1 6-7M4.6 2.6 8 3 7 6.3M22 14a10 10 0 0 1-6 7m3.4.4L16 21l1-3.3"/></svg></button><label id="quick-camera" hidden title="Flight camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h2"/></svg><select id="quick-lens" aria-label="Flight camera">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><small><strong>GHOULITH</strong></small><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit">Exit</button></div><div id="film-text" hidden><span></span></div>
 <header><div id="name"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 30V15a12 12 0 0 1 24 0v15ZM7 30V15a8 8 0 0 1 16 0v15M15 29v-8m-5 0q5 0 5 5-5 0-5-5Zm10-4q-5 0-5 5 5 0 5-5Z"/><circle cx="15" cy="13" r="2"/></svg><div>ForeverWalls<small id="location">Forest sanctuary</small></div></div><div id="top-actions"><input type="checkbox" role="switch" id="film-start"><button id="new-world" title="Generate or revisit a world">✧ World</button><button id="sound" aria-pressed="false" title="Toggle gentle ambient sound">♫ Sound</button><button id="fly" aria-pressed="false" title="Toggle flight (F). VR: right stick up/down, right upper face button toggles flight; right lower face button switches Path / Free; left lower face button switches Auto / Manual.">✦ Fly</button><button id="vr" disabled><svg width="18" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/></svg><span>Checking VR</span></button></div></header>
 <div id="reticle" aria-hidden="true"></div><div id="speed-panel"><label for="flight-speed">Flight speed <output id="speed-value" for="flight-speed">16 m/s</output></label><input type="range" id="flight-speed" min="3" max="65" step="1" value="16" aria-label="Flight speed in meters per second"><small id="actual-speed">0.0 m/s actual</small><div id="guide-actions"><button id="guide-toggle" aria-pressed="true" title="G · Path / Free">Path</button><button id="cruise-toggle" aria-pressed="false" disabled title="Manual / Auto / Cinematic">Manual</button></div><small id="guide-note">Indoors: follow the route freely looking around.</small></div><div id="notice">Growing the garden…</div>
-<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree">I cannot, they are the remnants of a blessing</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><small><strong>GHOULITH</strong></small><p id="question">Where is your home?</p><button id="accept">Meadow Run</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span><span><b>R</b> Return</span></div></footer>
+<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree">I cannot, they are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><small><strong>GHOULITH</strong></small><p id="question">Where is your home?</p><button id="accept">Meadow Run</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span><span><b>R</b> Return</span></div></footer>
 <div class="touch" id="stick"><div id="nub"></div></div><div id="flight-touch"><button id="rise">↑ Up</button><button id="sink">↓ Down</button><button id="beam-touch" title="Cast magical white light">✧ Light</button></div><button id="beam-standalone" class="touch" title="Cast magical white light">✧ Light</button>
 </div>
 <dialog id="world-dialog">
@@ -53327,6 +53343,7 @@ const fill=new T.PointLight(0xffd7b7,112,24,2);scene.add(fill);fill.position.set
 // Sculpt the mouth seam, eyelids and nose directly into two curved shells.
 // Both closed and open shapes share exactly the same vertices.
 const large=group(sculpt,0,2.3,-20),small=group(out,9.1,1.75,18.8);small.rotation.y=-.58;
+let lowerFace;
 const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  const w=little?3.25:11.3,h=little?8.7:14.2,d=little?2.35:6.5,mw=little?.405:.322,mouth=little?.271:.202,eye=little?.632:.492,eyeX=little?.375:.31,eyeW=little?.197:.118;
  const faceY=y=>y*h+(little?0:2.74*smooth(y,.38,1));const hue=new C(little?0xff8ba7:0xff987f),lip=new C(little?0xff4613:0xe96460),seam=new C(0x3a070c);
@@ -53355,7 +53372,17 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  return [p[0],faceY(y),z,col.multiplyScalar(shade)]}
  function morph(nx,ny,calc,mat,flip,cast=true){const build=t=>grid(nx,ny,(u,v)=>calc(u,v,t),flip);const g=build(0),o=build(1);for(let attr of ['position','normal'])g.morphAttributes[attr]=[o.attributes[attr]];let obj=mesh(parent,g,mat,0,0,0,cast);(little?smallJawParts:jawParts).push(obj);return obj}
  for(const sign of [-1,1]){
- morph(148,sign>0?86:32,(u,v,t)=>{let x=sin((u-.5)*PI),a=aperture(x,sign,t),y=sign>0?mix(a,1,v*(.47+.53*v)):mix(0,a,v);return surface(x,y,sign,t)},skin,false);
+ const extend=little&&sign<0;
+ const shell=morph(148,extend?136:sign>0?86:32,(u,v,t)=>{
+ if(extend){
+  const row=v*136;
+  v=row<=24?row/32:row<=132?.75+(row-24)*.22/108:.97+(row-132)*.03/4
+ }
+ let x=sin((u-.5)*PI),a=aperture(x,sign,t),y=sign>0?mix(a,1,v*(.47+.53*v)):mix(0,a,v);return surface(x,y,sign,t)},skin,false);
+ if(extend){
+  lowerFace=shell;
+  shell.frustumCulled=false;
+ }
  const inner=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.37});
  morph(72,10,(u,v,t)=>{let x=(2*u-1)*mw,a=aperture(x,sign,t),s=surface(x,a,sign,t),q=sqrt(max(0,1-pow(abs(2*u-1),6))),targetY=little?mouth*h+sign*1.36*q*t:3.05+sign*2.22*q;return [mix(s[0],(2*u-1)*(little?1.36:3.55),v),mix(s[1],targetY,v),mix(s[2],little?.36:.0,v),new C(little?0x6f1414:0xb85258).lerp(new C(little?0x0b0204:0xf4a6ac),v)]},inner,sign>0,false);
  }
@@ -53462,16 +53489,77 @@ for(let [z,rx,rz] of basins){
  mesh(waterGroup,grid(100,4,(u,v)=>{let r=[0,0,.05,.22,.23][Math.round(v*4)],y=[0,.153,.193,.193,0][Math.round(v*4)];return [(rx+r)*cos(u*TAU),y,z+(rz+r)*sin(u*TAU),null,u*12,v]}),cream,0,0,0,false)
 }
 // Every patch combines veined leaf blades, palm fronds and clusters of small leaves.
-function leafMap(palm){
- return texture((c,w,h)=>{c.translate(w/2,h);c.scale(w/2,-h);
- let grad=c.createLinearGradient(0,0,0,1);grad.addColorStop(0,'#335033');grad.addColorStop(.42,'#9bbc75');grad.addColorStop(1,'#cde59d');
- if(palm){for(let i=0;i<24;i++)for(let s of [-1,1]){let a=i/25,y=.025+a*.93,l=(.35+.62*pow(sin(PI*a),.61))*(1-a*.6)*s;let end=y+rr(.105,.19)*(1-a*.65);c.fillStyle=i%3===0?'#8aa667':grad;c.beginPath();c.moveTo(0,y);c.quadraticCurveTo(l*.54,y+.09,l,end);c.quadraticCurveTo(l*.45,y+.012,0,y-.022);c.fill()}}
- else{c.fillStyle=grad;c.beginPath();c.moveTo(0,.0);c.bezierCurveTo(-1.72,.27,-.62,.83,0,1);c.bezierCurveTo(.62,.83,1.72,.27,0,0);c.fill();c.clip();
- for(let i=0;i<21;i++)for(let s of [-1,1]){c.lineWidth=.004;c.strokeStyle='#e5ffc54d';c.beginPath();c.moveTo(0,i/23);c.quadraticCurveTo(s*.54,i/23+.04,s,i/23+.2);c.stroke()}
- c.fillStyle='#052c2838';c.fillRect(0,0,1,1)}
- c.beginPath();c.moveTo(-.024,0);c.lineTo(0,1);c.lineTo(.024,0);c.fillStyle='#d2df98';c.fill()},128,256)
+// Retain compact CPU pixels for the whole run, including WebGL context restores.
+const treeTextures=new Set();
+function treeMap(name,paint,cutout=false){
+ const n=256,data=new Uint8Array(n*n*4);
+ let state=17043;
+ const random=()=> (state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296;
+ paint(data,n,random);
+ const m=new T.DataTexture(data,n,n);
+ m.name=name;m.colorSpace=T.SRGBColorSpace;m.wrapS=m.wrapT=T.RepeatWrapping;
+ m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;
+ m.anisotropy=min(4,renderer.capabilities.getMaxAnisotropy());
+ m.generateMipmaps=!cutout;
+ if(cutout){
+  // Average only visible leaf colors. Retain fine tips through the middle mip levels.
+  let src=data;
+  for(let w=n;w>=1;w>>=1){
+   m.mipmaps.push({data:src,width:w,height:w});if(w===1)break;
+   const dst=new Uint8Array(w*w);
+   for(let y=0;y<w;y+=2)for(let x=0;x<w;x+=2){
+    const i=(y*w+x)*4,j=y*w+x*2;
+    let a=0,r=0,g=0,b=0,peak=0;
+    for(const k of [i,i+4,i+4*w,i+4*w+4]){
+     const t=src[k+3];a+=t;peak=max(peak,t);r+=t*src[k];g+=t*src[k+1];b+=t*src[k+2]
+    }
+    if(a){dst[j]=r/a;dst[j+1]=g/a;dst[j+2]=b/a;dst[j+3]=mix(a*.25,peak,w>=16?.23:0)}
+   }
+   src=dst
+  }
+ }
+ m.needsUpdate=true;treeTextures.add(m);return m
 }
-const sprigMap=texture((c,n)=>{for(let k=0;k<34;k++){let x=rr(25,230),y=rr(40,236),len=rr(16,45),a=rr(-1.2,1.2);c.save();c.translate(x,y);c.rotate(a);c.fillStyle=choose(['#627e4c','#9bba71','#90ae6a','#496739','#89ab68']);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-.6*len,-.23*len,-.22*len,-.83*len,0,-len);c.bezierCurveTo(.22*len,-.83*len,.6*len,-.23*len,0,0);c.fill();c.strokeStyle='#ecffd456';c.beginPath();c.moveTo(0,0);c.lineTo(0,-.83*len);c.stroke();c.restore()}},256);
+const woodPixels=treeMap('Ridged cedar',(d,n,rnd)=>{
+ for(let i=0;i<n*n;i++){
+  const u=(i%n)*TAU/n,v=Math.floor(i/n)*TAU/n;
+  const t=u*16+.63*sin(v+3*u)+.34*sin(2*v-7*u);
+  const k=.93+.13*cos(t)+.09*sin(3*t+sin(v))-.42*pow(.5+.5*sin(t),6)+.26*rnd();
+  d.set([119*k,86*k,60*k,255],4*i)
+ }
+});
+woodPixels.repeat.set(2,2);bark.map=woodPixels;
+function leafMap(palm){
+ if(palm)for(let i=0;i<48;i++)rand();
+ return treeMap(palm?'Palm pinnae':'Veined leaves',(d,n,rnd)=>{
+  for(let i=0;i<n*n;i++){
+   const x=abs((i%n+.5)/n*2-1),y=(Math.floor(i/n)+.5)/n;
+   const t=y-x*(palm?.15:.095),vein=abs(t*22-Math.round(t*22));
+   const width=pow(max(0,sin(PI*t)),.73)*(.97-.23*t);
+   if(x>.019*(1-y*.6)&&(x>width||palm&&vein>.46-.28*x))continue;
+   const k=.66+.31*y+.11*rnd()+(x<.015?.16:vein<.045?.09:0);
+   d.set([158*k,198*k,116*k,255],i*4)
+  }
+ },true)
+}
+function sprigs(solid){
+ return treeMap(solid?'Layered canopy':'Leaf clusters',(d,n,rnd)=>{
+  if(solid)for(let i=0;i<n*n;i++)d.set([55,83,46,255],4*i);
+  for(let j=0;j<(solid?520:42);j++){
+   const cx=rnd()*n,cy=rnd()*n,a=rnd()*TAU,c=cos(a),s=sin(a),l=solid?7+rnd()*11:12+rnd()*14,k=.52+.58*rnd();
+   for(let y=-26;y<=26;y++)for(let x=-26;x<=26;x++){
+    const u=(c*x+s*y)/l,v=(c*y-s*x)/l;
+    if(abs(u)>1||abs(v)>.43*(1-u*u))continue;
+    const i=4*((((cy|0)+y+n)%n)*n+((cx|0)+x+n)%n);
+    const b=k*(abs(v)<.04?1.19:v>0?1:.84);
+    d.set([125*b,168*b,92*b,255],i)
+   }
+  }
+ },!solid)
+}
+// Preserve the garden layout formerly seeded by 34 painted leaf clusters.
+for(let i=0;i<34*5;i++)rand();
+const sprigMap=sprigs(false);
 const blade=(curl,segments)=>grid(2,segments,(u,v)=>[(u-.5)*(1-v*.12),v-curl*v*v,v*v*.57+.065*abs(2*u-1)*sin(PI*v)]);
 const geo={frond:blade(.72,9),broad:blade(.38,5),twig:new T.PlaneGeometry(1,1),boulder:new T.IcosahedronGeometry(1,1),bush:new T.IcosahedronGeometry(1,0),petal: new T.SphereGeometry(1,5,4),trunk:new T.CylinderGeometry(.65,1,1,9)};
 const plantMat=map=>new T.MeshPhongMaterial({map,alphaTest:.42,side:T.DoubleSide,specular:0x829b8d,shininess:28,emissiveMap:map,emissive:0x517356,emissiveIntensity:.54});
@@ -53757,7 +53845,7 @@ const softShade=new T.MeshBasicMaterial({map:softShadeMap,transparent:true,depth
 const contactPlane=new T.PlaneGeometry(1,1);
 function shadowOval(p,x,z,rx,rz){let m=mesh(p,contactPlane,softShade,x,H+.021,z,false);m.scale.set(2*rx,2*rz,1);m.rotation.x=-PI/2}
 function wallTile(color,rx,ry,frameTile=false){let tex=texture((c,w,h)=>{c.fillStyle=frameTile?'#887683':'#e6d9cf';c.fillRect(0,0,w,h);let base=new C(color);for(let i=0;i<8;i++)for(let j=0;j<8;j++){let v=base.clone().multiplyScalar(rr(.86,1.11)),x=i*64,y=j*64;c.fillStyle='#'+v.getHexString();if(frameTile)c.fillRect(x+2,y+2,60,60);else c.fillRect(x+1,y+1,62,62);c.fillStyle='#ffffff43';c.fillRect(x+2,y+2,60,1);c.fillStyle='#261b2340';c.fillRect(x+1,y+62,62,1)}});
- tex.repeat.set(rx,ry);return std(0xffffff,.35,{map:tex,envMap:courtMap,envMapIntensity:.22});
+ tex.repeat.set(rx,ry);const finish=std(0xffffff,.35,{map:tex,envMap:courtMap,envMapIntensity:.22});finish.userData.ceramicTint=color;return finish;
 }
 const bronze=glaze(0x996734,.28),ivory=glaze(0xf8e3cf,.27),darkCeil=std(0x536676,.68),darkGlass=glaze(0x203a56,.23);
 const entryW=7.35,entryH=11.55,entryR=2.45,linkW=7.8,linkH=13.0;const oldW=4.5,oldH=7.45,oldR=1.7;
@@ -54119,7 +54207,10 @@ function routeElevation(z){
   const t=(l.front-z)/(l.front-l.back),s=sin(PI*t);
   return H+3.2+s*s*(l.mode==='lagoon'?-1.86:l.mode==='arcade'?2.26*sin(TAU*t):l.mode==='rose'?-.88:0)
  }
- if(z>=-20)return mix(1.6,4.38,smooth(-z,0,10));let r=roomByZ(z);if(!r?.routeProfile)return H+3.2;let t=clamp((r.front-z)/r.len),p=r.routeProfile;for(let k=1;k<p.length;k++)if(t<=p[k][0])return H+mix(p[k-1][1],p[k][1],smooth(t,p[k-1][0],p[k][0]));return H+p[p.length-1][1]}
+ if(z>=-26){
+  const slope=clamp((stairZ+2.55-z)/(steps*step));
+  return 1.58+mainTop*slope+(H+3.2-mainTop-1.58)*smooth(-z,22.7,26)
+ }let r=roomByZ(z);if(!r?.routeProfile)return H+3.2;let t=clamp((r.front-z)/r.len),p=r.routeProfile;for(let k=1;k<p.length;k++)if(t<=p[k][0])return H+mix(p[k-1][1],p[k][1],smooth(t,p[k-1][0],p[k][0]));return H+p[p.length-1][1]}
 
 // The guide and collision system use the same cross sections as the architecture.
 function bend(l,z){
@@ -54261,7 +54352,7 @@ function vista(p,r,mat,edge){
     if(ry<3.6||!clearSpan(r,cx,zz,rx+1.6,1.1,cy-ry-1.6,r.h-.15))continue;
     (r.gates??=[]).push({x:cx,z:zz,rx:rx+1.6,rz:1.1,ry,tall:ry>rx,style:"ellipse"});
     let a=new T.Shape();a.absellipse(0,0,rx+1.35,ry+1.35,0,TAU,false);let hole=new T.Path();hole.absellipse(0,0,rx,ry,0,TAU,true);a.holes.push(hole);
-    mesh(p,new T.ExtrudeGeometry(a,{depth:1.35,bevelThickness:.16,bevelSize:.13,bevelSegments:3,curveSegments:46}),mat,cx,H+cy,zz-.675,false);
+    const ellipseGate=mesh(p,new T.ExtrudeGeometry(a,{depth:1.35,bevelThickness:.16,bevelSize:.13,bevelSegments:3,curveSegments:46}),mat,cx,H+cy,zz-.675,false);ellipseGate.geometry.userData.portal=true;
     for(let d of [-.82,.82])for(let b of [.16,1.08])pipe(p,b<1?warmGlow:bronze,Array.from({length:65},(_,j)=>[cx+(rx+b)*cos(TAU*j/64),H+cy+(ry+b)*sin(TAU*j/64),zz+d]),b<1?.066:.12);
     for(let dir of [-1,1]){let xx=cx+dir*rx*.62,low=cy+ry*.85;drum(p,bronze,xx,H+(r.h+low)/2,zz,.12,r.h-low,.12);volume(r,xx,zz,.13,.13,low,r.h)}
     r.windows.push({cx,cy,rx,ry,zz});
@@ -55797,17 +55888,14 @@ function echoGarden(r,index){
  }
  if(r.hatch)for(let i=0;i<9;i++)trace(echoForms[3],0,H+r.h+i*1.24,spaceZ,14-i*1.21,14-i*1.21,0,i/9,PI/2);
  for(let [g,list] of rows){
-  let batch=new T.InstancedMesh(g,inlay,list.length);
+  let batch=new T.InstancedMesh(g,inlay,list.length);batch.userData.gateTint=r.color;
   list.forEach(([m,c],i)=>{batch.setMatrixAt(i,m);batch.setColorAt(i,c)});p.add(batch)
  }
 }
 chambers.forEach(echoGarden);
 // Sculpted pines with tapered, winding trunks and separate horizontal foliage pads.
 // Dense leaf pads need an opaque base between the sprigs.
-const padMap=texture((c,n)=>{
- c.fillStyle='#416332';c.fillRect(0,0,n,n);
- for(let i=0;i<20;i++)c.drawImage(sprigMap.image,(i*113)%360-120,(i*79)%360-120,152,152)
-},256);
+const padMap=sprigs(true);
 const pineWood=lam(0xbda493,{map:bark.map}),pineLeaf=std(0x77ac64,.91,{map:padMap,emissive:0x163420,emissiveIntensity:.58,flatShading:true});
 const pineBough=new T.CylinderGeometry(.042,.128,1,8),cloudGeo=new T.IcosahedronGeometry(1,1);
 for(const m of [materials.bush,materials.crownbush,materials.hedge]){m.map=padMap;m.color.setHex(0x8aaf79)}
@@ -55816,7 +55904,21 @@ const pineStem=grid(12,32,(u,v)=>{
  const a=u*TAU,c=trunkPath.getPoint(v),d=trunkPath.getTangent(v),rad=(.035+.24*(1-v)**1.6+.21*exp(-17*v))*(1+.1*sin(5*a+v*5));
  return [c.x+rad*cos(a)*d.y,c.y-rad*cos(a)*d.x,c.z+rad*sin(a)]
 });
+// Keep every batched transform right handed, including the left bank.
+const pineMirror=pineStem.clone().scale(-1,1,1);
+const pineIndices=pineMirror.index.array;
+for(let i=0;i<pineIndices.length;i+=3)[pineIndices[i],pineIndices[i+1]]=[pineIndices[i+1],pineIndices[i]];
 pineWood.side=T.DoubleSide;
+for(const g of [pineStem,pineMirror,pineBough,cloudGeo]){
+ const uv=g.attributes.uv,colors=[];
+ for(let i=0;i<uv.count;i++){
+  const u=uv.getX(i),v=uv.getY(i);
+  const k=g===cloudGeo?.67+.32*v:.81+.16*sin(31*u+2*sin(5*v));
+  colors.push(k,k,k)
+ }
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+}
+pineLeaf.vertexColors=pineWood.vertexColors=true;
 const poolTile=wallTile('#77b9b3',4,1,true),potTile=wallTile('#e29d84',3,.5,true);
 function pineCourt(r){
  if(r.overlook)return;
@@ -55828,7 +55930,7 @@ function pineCourt(r){
   drum(p,potTile,x,H+.43,z,1.68*s,.74,1.17*s);
   drum(p,ivory,x,H+.78,z,1.75*s,.13,1.23*s);
   drum(p,mulch,x,y,z,1.58*s,.11,1.07*s);
-  mesh(p,pineStem,pineWood,x,y,z,false).scale.set(dir*s,s,s);
+  mesh(p,dir<0?pineMirror:pineStem,pineWood,x,y,z,false).scale.setScalar(s);
   r.obstacles.push({x,z,rx:1.73*s,rz:s*1.22,top:.9+3.95*s});
   for(let i=0;i<7;i++){
    let a=i*2.4;
@@ -55846,6 +55948,7 @@ function pineCourt(r){
     let a=k*2.4,l=w*sqrt(k/11),h=.13+.2*(1-k/11);
     dummy.position.set(x+dir*s*(dx+l*cos(a)*.79),y+s*(dy+h),z+s*(dz+l*sin(a)*.63));
     dummy.scale.set(.53*w*s,.21*s,.44*w*s);dummy.rotation.set(.08,a,.06);dummy.updateMatrix();
+    if(k>=5)inst(p,'crowntwig',dummy.position.x,dummy.position.y+.095*s,dummy.position.z,.79*w*s,.53*s,1,-.48,a,.12*sin(a),palette[k%7]);
     clouds.push([dummy.matrix.clone(),new C(k<4?0xeeffae:k%2?0x77b786:0xa3d181)])
    }
   }
@@ -55892,29 +55995,78 @@ for(let i=0;i<3;i++){
  robes.push({actor,feet,body,arms,mouth,pose:0});
 }
 function smallFloor(z){return .94+smallRise*clamp((smallFront-z)/.404+.5,0,10)}
-// A single three-figure procession follows the unrolling tongue and accompanies the player to the hedge.
-const tongueMat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.28,clearcoat:.85,clearcoatRoughness:.16,side:T.DoubleSide,envMap:env,envMapIntensity:.42});
-const tongueGeo=grid(20,64,(u,v)=>[0,0,0,new C(0xcf211f)]),tongue=mesh(small,tongueGeo,tongueMat,0,0,0,false);tongue.frustumCulled=false;tongue.visible=false;
-let smallJaw=0,tongueOpen=0,parade=0,nearSmall=false,lastTongue=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false;
-const tongueStart=2.29,tongueEnd=6.94;
-function tongueY(z){return z<2.97?mix(1.23,smallFloor(2.97)-1.75+.115,smooth(z,tongueStart,2.97)):smallFloor(z)-1.75+.115}
-function shapeTongue(progress){
- if(abs(progress-lastTongue)<.0002)return;lastTongue=progress;tongue.visible=progress>.003;if(!tongue.visible)return;
- const a=tongueGeo.attributes.position,c=tongueGeo.attributes.color,extent=mix(.15,tongueEnd-tongueStart,smooth(progress));let i=0;
- for(let j=0;j<=64;j++)for(let k=0;k<=20;k++){
-   let t=j/64,u=k/20*2-1,z=tongueStart+t*extent;
-   let curled=(1-progress)*smooth(t,.83,1),roll=.18*curled*sin(smooth(t,.83,1)*PI*.88);
-   let width=(.89+.19*sin(t*PI))*sqrt(max(.025,1-pow(max(0,(t-.91)/.09),2)));
-   let y=tongueY(z)+.092*(1-u*u)-.047*gauss(u/.1,0)+roll;
-   z-=.12*curled; a.setXYZ(i,u*width,y,z);
-   let col=new C(0xdf251f).lerp(new C(0x8f1115),.24*gauss(u/.13,0)+.27*pow(abs(u),5)).lerp(new C(0xff7160),.19*gauss((abs(u)-.52)/.22,0));c.setXYZ(i,col.r,col.g,col.b);i++;
+// Stretch a band of the lower facial shell itself. Both sides of the
+// extended lip share its rounded edge, the chin and the mouth seam.
+let smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false;
+const lipStart=2.73,lipEnd=7.22;
+const lipGeo=lowerFace.geometry,lipRest=lipGeo.attributes.position.clone(),lipColor=lipGeo.attributes.color.clone();
+const lipOpen=lipGeo.morphAttributes.position[0];
+// Join the upper and lower rims along the two sides. This keeps the cheeks
+// on the face instead of stretching triangles from the cheeks down the flight.
+const restingIndices=lipGeo.index.array.slice(),extendedIndices=restingIndices.slice();
+for(const side of [-1,1]){
+ const cheek=j=>149*j+74+side*18,rim=j=>149*j+74+side*17;
+ const tris=[];
+ function tri(a,b,c){tris.push(...(side<0?[a,b,c]:[a,c,b]))}
+ for(let j=24;j<132;j++)tri(cheek(j),rim(j<78?24:132),cheek(j+1));
+ tri(cheek(78),rim(24),rim(132));
+ for(let j=24;j<78;j++){
+  tri(rim(j),rim(j+1),rim(156-j));
+  if(j<77)tri(rim(j+1),rim(155-j),rim(156-j))
  }
- a.needsUpdate=c.needsUpdate=true;tongueGeo.computeVertexNormals();
+ for(let j=24;j<132;j++){
+  const at=(j-24)*6;
+  extendedIndices.set(tris.slice(at,at+6),(j*148+(side<0?56:91))*6)
+ }
+}
+function lipHeight(z,x=0){
+ const edge=clamp(abs(x)/1.21);
+ let y=smallTop-1.75+.105;
+ for(let i=0;i<10;i++){
+  const end=smallFront-(9-i)*.404;
+  y-=smallRise*smooth(z,end-.026,end+.175)
+ }
+ return y+.173*(1-smooth(z,lipStart,3.23))+.026*(1-edge*edge)-.079*smooth(z,7.04,lipEnd)
+}
+function stretchLip(progress){
+ // Retain the regular mouth morph until it opens fully.
+ if(progress>0)lowerFace.morphTargetInfluences[0]=0;
+ if(progress===lastReach)return;
+ if((progress>0)!==(lastReach>0)||lastReach<0){
+  lipGeo.index.array.set(progress>0?extendedIndices:restingIndices);
+  lipGeo.index.needsUpdate=true
+ }
+ lastReach=progress;
+ const pos=lipGeo.attributes.position,color=lipGeo.attributes.color;
+ pos.copyArray((progress>0?lipOpen:lipRest).array);color.copyArray(lipColor.array);
+ if(progress>0){
+  const reach=smooth(progress),end=mix(lipStart,lipEnd,reach);
+  const red=new C(0xff4613);
+  for(let k=56;k<=92;k++){
+   const u=(k-74)/17,edge=abs(u),rim=smooth(edge,.88,1.06);
+   const front=end-.11*edge**6*reach;
+   for(let j=25;j<132;j++){
+    const i=j*149+k,t=1-abs(j-78)/54;
+    const z=mix(lipStart,front,t);
+    const blend=smooth(t,0,.062)*smooth(reach,0,.047);
+    const x=u*(1.10+.07*smooth(z,3,5.8));
+    const upper=j>=78;
+    const thick=(.092+.042*(1-smooth(z,2.8,3.5)))*(1-.68*smooth(z,7,lipEnd));
+    const round=sqrt(max(0,1-pow(max(0,(t-.94)/.06),2)))*(1-rim);
+    const y=lipHeight(z,x)-thick*.5+(upper?1:-1)*thick*.5*round;
+    const weight=blend*(edge>1?0:1);
+    pos.setXYZ(i,mix(lipOpen.getX(i),x,weight),mix(lipOpen.getY(i),y,weight),mix(lipOpen.getZ(i),z,weight));
+    const shade=(upper?1:.72)*(1-.16*rim);
+    color.setXYZ(i,mix(lipColor.getX(i),red.r*shade,weight),mix(lipColor.getY(i),red.g*shade,weight),mix(lipColor.getZ(i),red.b*shade,weight))
+   }
+  }
+ }
+ pos.needsUpdate=color.needsUpdate=true;lipGeo.computeVertexNormals()
 }
 function resetSmall(){
- smallJaw=tongueOpen=parade=0;nearSmall=false;lastTongue=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;
+ smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;
  for(let part of smallJawParts)part.morphTargetInfluences[0]=0;
- shapeTongue(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.stride=0;r.actor.rotation.set(0,0,0);r.actor.scale.setScalar(.89);r.pose=0;poseArms(r,0)}
+ stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.stride=0;r.actor.rotation.set(0,0,0);r.actor.scale.setScalar(.89);r.pose=0;poseArms(r,0)}
 }
 const companionGateZ=gateZ+2.45;
 // Keep the three figures on the garden side of the hedge, outside the temple entrance.
@@ -55925,11 +56077,54 @@ function npcClear(x,z){
  return true
 }
 const beckonDuration=1.85;
-let speechStart=0;
+let speechStart=0,waitingForTurn=false,gazeSince=-1;
+function gazeHeld(target){
+ if(!xrActive)return true;
+ const head=xrWorldView(),dir=new V(0,0,-1).applyQuaternion(head.quaternion);
+ const facing=dir.dot(target.clone().sub(head.position).normalize())>cos(PI/6);
+ if(!facing||menuVR){gazeSince=-1;return false}
+ if(gazeSince<0)gazeSince=time;
+ return time-gazeSince>=.22
+}
+const walkCue=document.getElementById('walk-cue');
+function manualGarden(){return !movie&&!xrActive&&!ghMounted}
+function gardenTarget(pool){
+ const target=pool?ghoulith.position:speakerBody.localToWorld(new V(0,1.65,0));
+ const dx=target.x-player.x,dz=target.z-player.z,d=hypot(dx,dz);
+ const turn=Math.atan2(-dx,-dz)-yaw,delta=Math.atan2(sin(turn),cos(turn));
+ const lift=Math.atan2(target.y-player.y-1.68,d)-pitch;
+ const near=d<=(pool?4.35:3.25);
+ const hint=abs(delta)>2.7?'↶ Turn around':abs(delta)>.52?(delta>0?'← Turn left':'Turn right →'):abs(lift)>.54?(lift>0?'↑ Look up':'↓ Look down'):'';
+ return {near,hint,d,ready:near&&!hint}
+}
+function seekingSpeaker(){
+ return manualGarden()&&(stage==='lookBack'||(talkStep===6&&(waitingForTurn||!gardenTarget(false).ready)))
+}
+function updateWalkCue(){
+ const pool=stage==='lookBack',figures=talkStep===6;
+ walkCue.hidden=true;
+ if(!manualGarden()||(!pool&&!figures))return;
+ const q=gardenTarget(pool);
+ if(!pool)counsel.hidden=!q.ready||waitingForTurn;
+ if(q.ready)return;
+ const intro=pool?'Return to the pool to board':waitingForTurn?'“But wait…”':'Reply to continue';
+ const action=q.near?'Look this way':pool?'Walk to the water’s edge':'Walk closer to reply';
+ const text=intro+'\n'+(q.hint?q.hint+' · ':'')+action;
+ if(walkCue.textContent!==text)walkCue.textContent=text;
+ walkCue.hidden=false
+}
+function dialogueAge(){return waitingForTurn?min(.56,time-speechStart):time-speechStart}
 function poseArms(r,pose,point=false,beckon=0){
  for(let {arm,drape,sign} of r.arms){
-  const t=point&&sign<0?0:smooth(pose);
+  const t=point&&sign>0?0:smooth(pose);
   arm.rotation.x=mix(-.20,-1.49,t)-.84*beckon*t;arm.rotation.z=mix(sign*.04,sign*.15,t);
+  if(point&&sign<0){
+   const p=r.actor.position;
+   const aim=new V(-p.x,0,gateZ-p.z).normalize().applyAxisAngle(new V(0,1,0),-r.actor.rotation.y);
+   aim.x=min(-.44,aim.x);aim.y=.055;
+   const goal=new T.Quaternion().setFromUnitVectors(new V(-.045,-.615,.05).normalize(),aim.normalize());
+   arm.rotation.set(-.2,0,-.04);arm.quaternion.slerp(goal,t)
+  }else arm.rotation.y=0;
   drape.visible=t>.06;if(!drape.visible)continue;
   const tip=new V(sign*.045,-.53,.045).applyEuler(arm.rotation),a=drape.geometry.attributes.position;let n=0;
   for(let j=0;j<=14;j++)for(let k=0;k<=10;k++){let u=k/10,v=j/14,fold=.04*sin(u*TAU*3+v*2)*sin(v*PI);
@@ -56013,13 +56208,13 @@ function followGarden(r,i,dt){
  animateRobed(r,dt,moved)
 }
 function process(dt){
- const age=time-speechStart;
- const speaking=talkStep===1?3.25:talkStep===2?1.84:talkStep===6?1.65:0;
- const voice=speaking?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
+ const age=dialogueAge();
+ const speaking=talkStep===4?0:lineTimes[talkStep]||0;
+ const voice=speaking&&(talkStep!==6||age<.55||age>=1)?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
  robes[1].mouth.scale.y=.013+.023*voice;
- if(!talkStep&&stage==='eyes'&&player.z>gateZ&&robes.every(r=>r.escaped)&&robes.every(r=>hypot(player.x-r.actor.position.x,player.z-r.actor.position.z)<8.5)){
+ if(!talkStep&&stage==='eyes'&&processionStarted&&robes.every(r=>r.escaped)){
    setTalk(1);
-   if(!xrActive&&!drag){let c=robes[1].actor.position;yaw=Math.atan2(player.x-c.x,player.z-c.z);pitch=-.11}
+   if(movie&&!xrActive&&!drag){let c=robes[1].actor.position;yaw=Math.atan2(player.x-c.x,player.z-c.z);pitch=-.11}
  }
  if(talking()){counsel.hidden=xrActive;talkVR.visible=xrActive;
  if(xrActive){let view=xrWorldView();view.getWorldQuaternion(talkVR.quaternion);talkVR.position.set(0,-.4,-2.2).applyQuaternion(talkVR.quaternion).add(view.getWorldPosition(new V()))}}
@@ -56028,23 +56223,25 @@ function process(dt){
  const near=abs(u)<(nearSmall?5.5:4.5)&&v>1.95&&v<(nearSmall?13.5:11.7)&&player.y<5.5;
  nearSmall=near;if(near)processionStarted=true;
  if(processionStarted&&!robes.every(r=>r.escaped)){
-  smallJaw=clamp(smallJaw+dt*.68);if(smallJaw>.86)tongueOpen=clamp(tongueOpen+dt*.75);
-  if(tongueOpen>.99)parade=min(20,parade+dt);
+  smallJaw=clamp(smallJaw+dt*.68);if(smallJaw>=1)lipReach=clamp(lipReach+dt*.75);
+  if(lipReach===1)parade=min(20,parade+dt);
  }else if(processionStarted){
-  if(near){smallJaw=clamp(smallJaw+dt*.68);if(smallJaw>.86)tongueOpen=clamp(tongueOpen+dt*.75)}
-  else if(tongueOpen>0)tongueOpen=clamp(tongueOpen-dt*.9);
+  if(near){smallJaw=clamp(smallJaw+dt*.68);if(smallJaw>=1)lipReach=clamp(lipReach+dt*.75)}
+  else if(lipReach>0)lipReach=clamp(lipReach-dt*.9);
   else smallJaw=clamp(smallJaw-dt*.7);
  }
  if(processionStarted&&player.z<gateZ+1.5)gateGathered=true;
  for(let part of smallJawParts)part.morphTargetInfluences[0]=smooth(smallJaw);
- shapeTongue(tongueOpen);
+ stretchLip(lipReach);
  for(let [i,r] of robes.entries()){
    if(r.escaped){
      if(talkStep<2){
        let p=r.actor.position;turnToward(r.actor,player.x-p.x,player.z-p.z,dt);animateRobed(r,dt,false);
        r.pose=mix(r.pose,talkStep===1&&i===1?.75:0,clamp(dt*6));poseArms(r,r.pose);continue
      }
-     if(!gateCeremonyDone||gate<.18)animateRobed(r,dt,false);
+     if(farewellScene()){
+       const p=r.actor.position;turnToward(r.actor,player.x-p.x,player.z-p.z,dt);animateRobed(r,dt,false)
+     }else if(!gateCeremonyDone||gate<.18)animateRobed(r,dt,false);
      else followGarden(r,i,dt);
      if(talkStep===2&&gateCeremonyTime<beckonDuration){
        const t=max(0,gateCeremonyTime),p=r.actor.position;
@@ -56055,14 +56252,14 @@ function process(dt){
      }
      let point=gateCeremonyTime>=beckonDuration&&gateCeremonyTime<beckonDuration+3;
      r.pose=clamp(r.pose+(point?dt*2.25:-dt*2.4));
-     if(point)turnToward(r.actor,-r.actor.position.x,gateZ-r.actor.position.z,dt);
+     if(point)turnToward(r.actor,player.x-r.actor.position.x,player.z-r.actor.position.z,dt);
      poseArms(r,r.pose,point||r.pose>0);continue
    }
    let {actor}=r,elapsed=parade-i*1.7,start=1.73,end=7.55+.12*abs(i-1),travel=(end-start)/.92,progress=clamp(elapsed/travel),z=mix(start,end,progress),walking=elapsed>0&&progress<1;
    let lateral=(i-1)*.92*smooth(z,5.9,7.1),wiggle=walking?.12*sin(elapsed*2.2):0;
-   let surface=z<tongueStart?smallTop-1.75:z<tongueEnd?tongueY(z)+.035:smallFloor(z)-1.75;
+   let surface=z<lipStart?mix(1,lipHeight(lipStart),smooth(z,1.73,lipStart)):z<lipEnd?lipHeight(z,lateral+wiggle):smallFloor(z)-1.75;
    actor.position.set(lateral+wiggle,surface,z);actor.scale.setScalar(.89);actor.rotation.y=0;
-   actor.visible=elapsed>0&&z>2.05&&smallJaw>.85&&tongueOpen>.98;
+   actor.visible=elapsed>0&&z>2.05&&smallJaw>.85&&lipReach>.98;
    animateRobed(r,dt,walking);
    if(progress>=1){actor.visible=true;small.updateMatrixWorld(true);out.attach(actor);actor.position.y=groundHeight(actor.position.z);r.escaped=true}
  }
@@ -56098,7 +56295,7 @@ guideButton.onclick=toggleGuide;cruiseButton.onclick=cycleTravel;
 let messageTimer;
 function toast(){notice.hidden=true}
 function setFlight(value,force=false){
- if(stage==='summon'||closeScene())return;
+ if(templeRide||stage==='summon'||farewellScene())return;
  if(value&&locked()){toast('Shine your light into both eyes of the large temple.');return}
  if(value&&(stage==='ask'||stage==='wait')){board();return}
  if(!force&&(talkStep===4||(!value&&stage==='boarding')))return;
@@ -56115,7 +56312,7 @@ for(let [id,dir] of [['rise',1],['sink',-1]]){const el=document.getElementById(i
 function reset(){absoluteFlight=false;resetRoute();setTalk(0);seedReply=null;doors[0].position.x=doors[1].position.x=0;player.set(0,.94,28);yaw=openingYaw;pitch=openingPitch;vertical=0;gate=jaw=0;spaceEntered=false;indoorFlight=false;resetSmall();resetGhoulith();setFlight(false,true);onGround=true;clearKeys();clearLasers()}
 function clearKeys(){pendingLight=null;autoGlide=false;guideVelocity=0;refreshGuide();for(let k in keys)keys[k]=false;drag=null;touch.x=touch.y=0;touchVertical=0;fireMouse=fireTouch=false}
 addEventListener('blur',clearKeys);
-addEventListener('keydown',e=>{if(settings.open||dlg.open||e.target instanceof HTMLInputElement&&e.target!==speedSlider)return;if(talking()&&e.code!=='KeyR'){if(!e.repeat&&['Digit1','Enter'].includes(e.code)){e.preventDefault();reply()}return}if(e.code==='Enter'&&stage==='ask'&&e.target.tagName!=='BUTTON'){board();return}if(e.code==='KeyE'&&!e.repeat)queueLight();keys[e.code]=true;if(e.code==='KeyR'&&!e.repeat)freshRun(movie);if(e.code==='KeyF'&&!e.repeat)setFlight(!flying);if(e.code==='KeyG'&&!e.repeat)toggleGuide();if(e.code==='KeyT'&&!e.repeat)setCruise(!autoGlide);if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!flying&&onGround&&!renderer.xr.isPresenting){vertical=5.5;onGround=false}});
+addEventListener('keydown',e=>{if(settings.open||dlg.open||e.target instanceof HTMLInputElement&&e.target!==speedSlider)return;if(talking()&&!seekingSpeaker()&&e.code!=='KeyR'){if(!e.repeat&&['Digit1','Enter'].includes(e.code)){e.preventDefault();reply()}return}if(e.code==='Enter'&&stage==='ask'&&e.target.tagName!=='BUTTON'){board();return}if(e.code==='KeyE'&&!e.repeat)queueLight();keys[e.code]=true;if(e.code==='KeyR'&&!e.repeat)freshRun(movie);if(e.code==='KeyF'&&!e.repeat)setFlight(!flying);if(e.code==='KeyG'&&!e.repeat)toggleGuide();if(e.code==='KeyT'&&!e.repeat)setCruise(!autoGlide);if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!flying&&onGround&&!renderer.xr.isPresenting){vertical=5.5;onGround=false}});
 addEventListener('keyup',e=>keys[e.code]=false);
 // Camera distance is independent of both the flight path and headset pose.
 const zoomTouches=new Map();
@@ -56150,15 +56347,39 @@ function pinchFlight(e){
 }
 for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,pinchFlight,true);
 window.addEventListener('blur',()=>{zoomTouches.clear();pinchSpan=0});
-canvas.onpointerdown=e=>{if(e.button===2){e.preventDefault();canvas.setPointerCapture(e.pointerId);fireMouse=true;queueLight(pointerEye(e));return}if(e.button!==0)return;drag={startX:e.clientX,startY:e.clientY,id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)};
+function gardenMouseAllowed(){
+ return manualGarden()&&!flying&&!settings.open&&!dlg.open&&(!watching()||stage==='tear')
+}
+function releaseMouse(){
+ if(document.pointerLockElement===canvas)document.exitPointerLock?.()
+}
+canvas.addEventListener('dblclick',e=>{
+ if(e.button!==0||e.sourceCapabilities?.firesTouchEvents||!gardenMouseAllowed()||!canvas.requestPointerLock)return;
+ try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
+});
+document.addEventListener('pointerlockchange',()=>{drag=null;fireMouse=false;hud.classList.toggle("captured",document.pointerLockElement===canvas)});
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement===canvas&&gardenMouseAllowed())panView(-e.movementX*.0024,-e.movementY*.0024,1.36)
+});
+canvas.onpointerdown=e=>{if(document.pointerLockElement===canvas){if(e.button===0||e.button===2){fireMouse=true;queueLight()}return}if(e.button===2){e.preventDefault();canvas.setPointerCapture(e.pointerId);fireMouse=true;queueLight(pointerEye(e));return}if(e.button!==0)return;drag={startX:e.clientX,startY:e.clientY,id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{if(talkStep===2)return;if(!drag||drag.id!==e.pointerId)return;panView(- (e.clientX-drag.x)*(third()?.005:.0037),-(e.clientY-drag.y)*(third()?.004:.0032),1.36);drag.x=e.clientX;drag.y=e.clientY};
-canvas.onpointerup=canvas.onpointercancel=e=>{if(e.button===2||e.type==='pointercancel')fireMouse=false;if(drag?.id===e.pointerId){if(e.type==='pointerup'&&hypot(e.clientX-drag.startX,e.clientY-drag.startY)<8){const eye=pointerEye(e);if(eye)queueLight(eye)}drag=null}};canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.onpointerup=canvas.onpointercancel=e=>{if(document.pointerLockElement===canvas||e.button===2||e.type==='pointercancel')fireMouse=false;if(drag?.id===e.pointerId){if(e.type==='pointerup'&&hypot(e.clientX-drag.startX,e.clientY-drag.startY)<8){const eye=pointerEye(e);if(eye)queueLight(eye)}drag=null}};canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const stick=document.getElementById('stick'),nub=document.getElementById('nub');
 stick.onpointerdown=e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);stick.onpointermove(e)};
-stick.onpointermove=e=>{if(stickId!==e.pointerId)return;const b=stick.getBoundingClientRect(),x=e.clientX-b.x-56,y=e.clientY-b.y-56,q=max(40,hypot(x,y));touch.x=x/q;touch.y=y/q;nub.style.transform='translate('+40*touch.x+'px,'+40*touch.y+'px)'};
+stick.onpointermove=e=>{if(stickId!==e.pointerId)return;const b=stick.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,r=min(b.width,b.height)*40/112,q=max(r,hypot(x,y));touch.x=x/q;touch.y=y/q;nub.style.transform='translate('+r*touch.x+'px,'+r*touch.y+'px)'};
 stick.onpointerup=stick.onpointercancel=()=>{touch.x=touch.y=0;nub.style.transform='';stickId=null};
 const sx=(x,z)=>(x-9.1)*cos(.58)+(z-18.8)*sin(.58),sz=(x,z)=>-(x-9.1)*sin(.58)+(z-18.8)*cos(.58);
-function floorHeight(x,z,atY=player.y){let r=roomByZ(z);if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01)return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval'){let lx=localX(r,x);if(abs(lx)<4.6)for(let k=1;k<=(r.archCount||5);k++){let d=abs(z-ovalZ(r,k));if(d<1.18)return H+.316*(1-smooth(d,.72,1.18))}}if(z<stairZ)return mainTop*clamp((stairZ-z+.22)/(steps*step));if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z)}
+function stairSurface(z){
+ return mainTop*clamp(Math.floor((stairZ+.038-z)/step)+1,0,steps)/steps
+}
+function floorHeight(x,z,atY=player.y){
+ const floor=surfaceHeight(x,z,atY);
+ if(!ghMounted||!flying||stage!=='ride'||spaceEntered)return floor;
+ // The head and outstretched arms arrive before the rider's origin.
+ if(z>-23&&z<stairZ+3)return max(floor,stairSurface(z-2.65))+1.06;
+ return floor+.92
+}
+function surfaceHeight(x,z,atY){let r=roomByZ(z);if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01)return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval'){let lx=localX(r,x);if(abs(lx)<4.6)for(let k=1;k<=(r.archCount||5);k++){let d=abs(z-ovalZ(r,k));if(d<1.18)return H+.316*(1-smooth(d,.72,1.18))}}if(z<stairZ+.04)return stairSurface(z);if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z)}
 function doorwayCap(x,w=entryW,h=entryH,r=entryR){let a=abs(x),limit=w-.46;if(a>limit)return -99;let q=max(0,(a-(w-r))/r);return H+h-r+r*sqrt(max(0,1-q*q))-2.1}
 function airCap(x,z){
  if(spaceEntered)return spaceRoof+47;if(hatchAt(x,z))return spaceRoof+47;
@@ -56177,14 +56398,20 @@ function airCap(x,z){
   if(abs(z-l.front)<.85)cap=min(cap,l.narrow?doorwayCap(x-l.x1,oldW,oldH,oldR):doorwayCap(x-linkCenter(l,z)));
   if(abs(z-l.back)<.85)cap=min(cap,doorwayCap(x-linkCenter(l,z)));return cap
  }
- if(z< -20)return H+4.1;if(z< -11.25)return H+1.9;return 9.3;
+ if(z< -22.7)return H+4.1;
+ if(z< -9.4)return H+1.94;
+ if(z< -5)return mix(H+1.94,9.3,smooth(z,-9.4,-5));return 9.3;
 }
 function blocked(x,z,y=0,air=false){
  const a=abs(x);
  if(air&&spaceEntered)return abs(x)>53||abs(z-spaceZ)>56||y>spaceRoof+47.01;
  if(z>30.3||z<deepestZ+.65)return true;
  if(air&&y>airCap(x,z)+.045)return true;
- if(z< -11.29&&player.z>=-11.29&&(talkStep!==5||!ghMounted||!flying||jaw<.85))return true;
+ if(z< -22.7&&z> -23.1&&a>1.15)return true;
+ if(z<=-9.4&&z>=-22.7){
+  if(talkStep!==5||!ghMounted||!flying||jaw<.98||a>1.1)return true;
+ }
+ if(air&&z<stairZ+3&&z>=-22.7&&y<floorHeight(x,z)-.001)return true;
  if(z< -34.0){
   let r=roomByZ(z),l=linkByZ(z);if(!r&&!l)return a>3.25;
   if(l){if(l.narrow&&abs(z-l.front)<.85&&abs(x-l.x1)>oldW-.48)return true;if(abs(x-linkCenter(l,z))>linkW-.65)return true;if(l.mode==='rose'&&abs(x-linkCenter(l,z))>5.35&&y<H+1.85)return true;
@@ -56239,7 +56466,7 @@ function flyStep(x,z,step){
  }
  return false
 }
-function walk(x,y,ang,dist){if(watching())return;let l=max(1,hypot(x,y)),dx=(x*cos(ang)+y*sin(ang))*dist/l,dz=(-x*sin(ang)+y*cos(ang))*dist/l;let n=max(1,Math.ceil(hypot(dx,dz)/.1));for(let i=0;i<n;i++){let nx=player.x+dx/n,nz=player.z+dz/n;if(flying?flyStep(nx,player.z,hypot(dx,dz)/n):walkableStep(nx,player.z))player.x=nx;if(flying?flyStep(player.x,nz,hypot(dx,dz)/n):walkableStep(player.x,nz))player.z=nz;if(overSecondPond())break}}
+function walk(x,y,ang,dist){if(watching())return;let l=max(1,hypot(x,y)),dx=(x*cos(ang)+y*sin(ang))*dist/l,dz=(-x*sin(ang)+y*cos(ang))*dist/l;let n=max(1,Math.ceil(hypot(dx,dz)/.1));for(let i=0;i<n;i++){let nx=player.x+dx/n,nz=player.z+dz/n;if(flying?flyStep(nx,player.z,hypot(dx,dz)/n):walkableStep(nx,player.z))player.x=nx;if(flying?flyStep(player.x,nz,hypot(dx,dz)/n):walkableStep(player.x,nz))player.z=nz;}}
 // A route-aware scenic glide. Camera yaw is completely independent from travel direction.
 function routeCenter(z){let l=linkByZ(z),r=roomByZ(z);
  if(!l&&r?.secondPass){
@@ -56249,7 +56476,7 @@ function routeCenter(z){let l=linkByZ(z),r=roomByZ(z);
  return l?linkCenter(l,z):r?(r.cx||0)+bypass(r,z):0}
 function routeHalfWidth(z){
  let l=linkByZ(z),r=roomByZ(z);if(l)return l.narrow&&abs(z-l.front)<1.9?oldW-.95:linkW-1.1;
- if(!r)return 2.15;
+ if(!r)return .65+1.5*max(smooth(z,-9.6,-4),smooth(-z,23.2,29));
  let near=min(abs(z-r.front),abs(z-r.back));let inner=r.kind==='original'?3.0:entryW-1.0;
  return mix(inner,max(inner,r.w-2.35),smooth(near,2.0,11.5))
 }
@@ -56288,6 +56515,7 @@ function guidedMotion(x,y,up,dt){
 // Keep the last manual position until another travel input takes over.
 let absoluteFlight=false;
 function moveDesktop(dt){
+ if(document.pointerLockElement===canvas&&!gardenMouseAllowed())releaseMouse();
  const manual=keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD;
  const up=(keys.Space?1:0)-(keys.ControlLeft||keys.ControlRight||keys.KeyQ?1:0)+touchVertical+padInput.up;
  const x=padInput.x+touch.x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
@@ -56298,7 +56526,7 @@ function moveDesktop(dt){
   if(autoGlide)setCruise(false);
   absoluteFlight=flying;guideWasActive=false;guideVelocity=guideManualTimer=0;
   if(flying&&up)climb(up*dt*min(22,flightSpeed*.48));
-  walk((keys.KeyD?1:0)-(keys.KeyA?1:0),(keys.KeyS?1:0)-(keys.KeyW?1:0),0,dt*(flying?flightSpeed:4.25));
+  walk((keys.KeyD?1:0)-(keys.KeyA?1:0),(keys.KeyS?1:0)-(keys.KeyW?1:0),flying?0:yaw,dt*(flying?flightSpeed:4.25));
  }else if(absoluteFlight){
   if(up&&!watching())climb(up*dt*min(22,flightSpeed*.48))
  }else if(flying)moveFlight(x,z,up,dt,yaw);
@@ -56335,12 +56563,13 @@ function updateDoors(dt){
  }
  gate=clamp(gate+(open&&gateCeremonyDone?.72:-.56)*dt);let ease=smooth(gate);
  doors[0].position.x=-5.12*ease;doors[1].position.x=5.12*ease;
- if((talkStep===4||talkStep===5&&jaw<.99)&&!xrActive&&!drag&&player.z> -10){
+ if(!templeRide&&(talkStep===4||talkStep===5&&jaw<.99)&&!xrActive&&!drag&&player.z> -10){
  let delta=Math.atan2(player.x,player.z+14)-yaw;
  yaw+=Math.atan2(sin(delta),cos(delta))*(1-exp(-dt*2.8));pitch=mix(pitch,.14,1-exp(-dt*2.8))
  }
  const near=(stage==='boarding'&&talkStep===5)||stage==='opening'||(stage==='dive'&&stageTime<1.85)||(stage==='ride'&&talkStep===5&&ghMounted&&flying&&player.z<5&&player.z> -24);
- jaw=clamp(jaw+(near?(talkStep===5?.22:.6):-.5)*dt);for(let part of jawParts)part.morphTargetInfluences[0]=smooth(jaw)
+ jaw=clamp(jaw+(near?(talkStep===5?.22:.6):-.5)*dt);const syllable=talkStep===4?emergeMouth(time-speechStart):0;
+ for(let part of jawParts)part.morphTargetInfluences[0]=max(smooth(jaw),syllable)
 }
 const vr=document.getElementById('vr'),label=vr.querySelector('span');
 let xrActive=false,vrFlightPressed=false;const ctrls=[];
@@ -56384,7 +56613,7 @@ function beginPoint(state){
  if(state.down)return;
  state.down=true;
  if(menuVR){menuHit(state,true);return}
- if(stage==='tear'||stage==='summon')return;
+ if(stage==='lookBack'||stage==='tear'||stage==='summon')return;
  if(talking()){reply();return}
  if(stage==='ask'){board();return}
  state.pending=state.firing=true;state.cooldown=0
@@ -56439,7 +56668,7 @@ function updateVR(dt){
 // Seed UI. A fresh seed creates a completely new deterministic layout on restart.
 const dlg=document.getElementById('world-dialog'),seedInput=document.getElementById('seed-input'),seedError=document.getElementById('seed-error');
 document.getElementById('seed-current').textContent=chambers.length+' connected chambers · current seed '+worldSeed;
-function openSeedDialog(){clearKeys();seedInput.value=String(worldSeed);seedError.textContent='';dlg.showModal();seedInput.focus();seedInput.select()}
+function openSeedDialog(){releaseMouse();clearKeys();seedInput.value=String(worldSeed);seedError.textContent='';dlg.showModal();seedInput.focus();seedInput.select()}
 document.getElementById('new-world').onclick=openSeedDialog;
 document.getElementById('resume-world').onclick=()=>dlg.close();
 dlg.addEventListener('cancel',()=>clearKeys());
@@ -56625,7 +56854,7 @@ function pointerEye(e){
  return aimEye(origin,v.unproject(camera).sub(origin).normalize())
 }
 function queueLight(eye=null){
- if(stage==='summon'||closeScene()||talking()||xrActive||dlg.open)return;
+ if(stage==='summon'||farewellScene()||talking()||xrActive||dlg.open)return;
  if(bare){if(!externalView())pointTap=.19;return}
  let o=camera.getWorldPosition(new V()),d=camera.getWorldDirection(new V());
  pendingLight=eye||aimEye(o,d)||d;
@@ -56633,7 +56862,7 @@ function queueLight(eye=null){
 }
 function updateLasers(dt){
  magicTime+=dt;
- const allowed=stage!=='summon'&&!closeScene()&&!talking()&&!dlg.open;
+ const allowed=stage!=='summon'&&!farewellScene()&&!talking()&&!dlg.open;
  const pointing=allowed&&!xrActive&&(!bare||!externalView())&&!!(pendingLight||pointTap>0||padInput.fire||keys.KeyE||fireMouse||fireTouch);
  const firing=pointing&&!bare;
  pointTap=bare&&externalView()?0:max(0,pointTap-dt);
@@ -56781,18 +57010,46 @@ const counsel=document.getElementById('counsel'),agree=document.getElementById('
 let talkStep=0,seedReply=null;
 function segments(line){return line.split(/\b(Starseed|Ghoulith|The Everhalls|Emerge|Unfold)\b/i)}
 function speak(el,line){el.replaceChildren(...segments(line).map((v,i)=>i%2?Object.assign(document.createElement('strong'),{textContent:v}):v))}
-function rich(c,line,x,y){
+function rich(c,line,x,y,count=line.length){
  c.save();const f=c.font,parts=segments(line),widths=parts.map((v,i)=>{c.font=i%2?'bold '+f:f;return c.measureText(v).width});
  x-=widths.reduce((a,b)=>a+b,0)/2;c.textAlign='left';
- parts.forEach((v,i)=>{c.font=i%2?'bold '+f:f;c.fillText(v,x,y);x+=widths[i]});c.restore()
+ parts.forEach((v,i)=>{c.font=i%2?'bold '+f:f;c.fillText(v.slice(0,max(0,count)),x,y);count-=v.length;x+=widths[i]});c.restore()
 }
-const saying=['','You must relinquish your Starseed to escape The Everhalls','The Ghoulith cannot awaken without your light','','Emerge','','But wait, can we go with you?'];
+const saying=['','You must relinquish your Starseed to escape The Everhalls','The Ghoulith cannot awaken without your light','','Emerge','','But wait… Can we come with you?'];
 const talking=()=>talkStep===1||talkStep===2||talkStep===4||talkStep===6;
-function overSecondPond(){
- if(talkStep!==3||stage!=='ride'||!ghMounted||!flying)return false;
- const [z,rx,rz]=basins[1];
- if(hypot(player.x/rx,(player.z-z)/rz)>1)return false;
- setTalk(4);return true
+let templeRide=null;
+function startTempleRide(){
+ clearKeys();absoluteFlight=false;
+ const eyes=templeEyes[0].center.y;
+ const height=xrActive?clamp(renderer.xr.getCamera().position.y,.7,2.2):1.12;
+ templeRide={age:0,start:player.clone(),top:eyes-height,span:max(3.6,player.distanceTo(new V(0,eyes-height,basins[1][0]))/3.1)};
+ if(movie)cutTo('pond')
+}
+function flyTemple(dt){
+ const ride=templeRide;
+ ride.age+=dt;
+ const pond=basins[1][0];
+ if(talkStep===3){
+  const t=smooth(ride.age/ride.span);
+  player.set(mix(ride.start.x,0,t),mix(ride.start.y,ride.top,t),mix(ride.start.z,pond,t));
+  if(t>=1){setTalk(4);if(movie)cutTo('emerge')}
+ }else if(talkStep===5){
+  // Descend while the lips open, then pass through the cleared center of the throat.
+  const drop=smooth(jaw,.12,1);
+  const pass=jaw>=1?smooth((ride.age-1/.22)/5):0;
+  const z=mix(mix(pond,-4,drop),-27,pass);
+  const y=mix(ride.top,H+1.58,drop)+1.62*smooth(-z,22.7,27);
+  if(!blocked(0,z,y,true))player.set(0,y,z);
+  if(player.z<=-26.99){
+   templeRide=null;guided=true;guideManualTimer=0;guideWasActive=false;clearKeys();setCruise(true);
+   if(movie){flightSpeed=6;cutTo('galleries')}
+  }
+ }
+ if(!xrActive&&!drag){
+  const f=1-exp(-dt*2.7),turn=Math.atan2(player.x,player.z+14)-yaw;
+  yaw+=Math.atan2(sin(turn),cos(turn))*f;
+  pitch=mix(pitch,talkStep===5?-.16*(1-smooth(jaw,.3,1)):0,f)
+ }
 }
 const talkVR=mesh(scene,new T.PlaneGeometry(2.84,.84),askVR.material.clone(),0,0,0,false);talkVR.renderOrder=500;talkVR.visible=false;
 const talkMaps=[1,2,3,4,5,6].map(i=>texture((c,w,h)=>{
@@ -56801,31 +57058,92 @@ const talkMaps=[1,2,3,4,5,6].map(i=>texture((c,w,h)=>{
  rich(c,saying[i].slice(0,at),w/2,113);rich(c,saying[i].slice(at+1),w/2,167);
  c.font='27px sans-serif';if(i===1)c.fillText('Trigger · '+blessing,w/2,233)
 },1024,304));
+const lineTimes={1:3.25,2:2.55,4:1.32,6:2.4},homeTime=1.55;
+const homeLine='Where is your home?',homeReply=document.getElementById('accept');
+function emergeMouth(t){
+ // Initial vowel, closed lips for M, stressed vowel and a soft release.
+ return .105*smooth(t,0,.14)*(1-smooth(t,.19,.36))+
+ .23*smooth(t,.43,.71)*(1-smooth(t,.82,1.07))+
+ .058*smooth(t,1.01,1.12)*(1-smooth(t,1.15,1.32))
+}
+function letters(line,age,duration){
+ if(line===saying[6]){
+  const split='But wait…'.length;
+  if(age<.55)return line.slice(0,Math.floor(split*clamp(age/.55)));
+  if(age<1)return line.slice(0,split);
+  return line.slice(0,split+1+Math.floor((line.length-split-1)*clamp((age-1)/(duration-1))))
+ }
+ return line.slice(0,Math.floor(line.length*clamp(age/duration)))
+}
+const replyPause=.38,replyFade=.42;
+function replyOpacity(elapsed){return smooth(elapsed,replyPause,replyPause+replyFade)}
+function showReply(button,elapsed){
+ const alpha=replyOpacity(elapsed);
+ button.hidden=false;button.disabled=alpha<1;
+ button.style.visibility=alpha?'visible':'hidden';
+ button.style.opacity=String(alpha)
+}
+function typeLine(el,full,age,duration){
+ const shown=letters(full,age,duration);
+ if(el._typed===shown&&el._full===full)return;
+ el._typed=shown;el._full=full;
+ // Lay out the final text and weight from the start. Only visibility changes.
+ if(el._layoutLine!==full){
+  el._layoutLine=full;el._glyphs=[];
+  el.replaceChildren(...segments(full).map((part,i)=>{
+   const run=document.createElement(i%2?'strong':'span');
+   for(const ch of part){
+    const glyph=document.createElement('span');glyph.textContent=ch;
+    run.append(glyph);el._glyphs.push(glyph)
+   }
+   return run
+  }))
+ }
+ el._glyphs.forEach((g,i)=>g.style.visibility=i<shown.length?'inherit':'hidden')
+}
+function advanceDialogue(){
+ if(waitingForTurn&&time-speechStart>=.55&&((movie&&!xrActive)||(xrActive?gazeHeld(speakerBody.localToWorld(new V(0,1.65,0))):gardenTarget(false).ready))){
+  waitingForTurn=false;speechStart=time-.56;clearKeys()
+ }
+ updateWalkCue();
+ if(talking()){
+  const age=dialogueAge();
+  typeLine(document.getElementById('speech'),saying[talkStep],age,lineTimes[talkStep]);
+  if(talkStep===2)agree.hidden=true;else showReply(agree,age-lineTimes[talkStep])
+ }
+ if(stage==='ask'){
+  typeLine(document.getElementById('question'),homeLine,stageTime,homeTime);
+  showReply(homeReply,stageTime-homeTime)
+ }
+ if(stage==='summon'&&stageTime>=3.7)typeLine(linePanel.lastElementChild,orbLine,stageTime-3.7,2.17)
+}
 function setTalk(n){
- speechStart=time;
- agree.hidden=n===2;talkStep=n;counsel.hidden=!talking()||xrActive;talkVR.visible=talking()&&xrActive;
+ speechStart=time;waitingForTurn=n===6&&(xrActive||!movie);gazeSince=-1;
+ agree.hidden=true;talkStep=n;counsel.hidden=!talking()||xrActive;talkVR.visible=talking()&&xrActive;
  if(!talking())return;
  clearKeys();clearLasers();notice.hidden=true;
- speak(document.getElementById('speech'),saying[n]);speak(agree,n===6?'No you cannot.':n===4?'Unfold':n===1?blessing:'Continue');
+ advanceDialogue();speak(agree,n===6?'No you cannot.':n===4?'Unfold':n===1?blessing:'Continue');
  talkVR.material.map=talkMaps[n-1];talkVR.material.needsUpdate=true
 }
 function reply(){
+ if(seekingSpeaker()||waitingForTurn||!talking()||replyOpacity(time-speechStart-lineTimes[talkStep])<1)return;
  if(talkStep===6){setTalk(3);clearKeys();changeStage('tear');return}
  if(talkStep===1){seedReply=blessing;setTalk(2)}
  else if(talkStep===2)return;
- else if(talkStep===4){setTalk(5);guided=true;guideWasActive=false;guideManualTimer=0;clearKeys();refreshGuide()}
+ else if(talkStep===4){setTalk(5);if(templeRide){templeRide.age=0;if(movie)cutTo("unfold")}guided=true;guideWasActive=false;guideManualTimer=0;clearKeys();refreshGuide()}
 }
 agree.onclick=reply;
 
 for(let e of templeEyes){e.halo=sprite(large,4.8);e.halo.position.copy(e.local);e.halo.position.z+=.3;e.halo.material.opacity=.52;e.halo.visible=false}
 function changeStage(s){stage=s;stageTime=0}
 function locked(){return !['ask','wait','boarding','ride'].includes(stage)}
-function watching(){return stage==='summon'||closeScene()||talking()|| ['opening','dive','rise','boarding'].includes(stage)}
+function watching(){if(templeRide)return true;if(seekingSpeaker())return false;return stage==='lookBack'||stage==='summon'||farewellScene()||talking()|| ['opening','dive','rise','boarding'].includes(stage)}
 function flightLabel(){
  flightButton.textContent=locked()?'✦ Locked':flying?'✦ Flying':'✦ Fly';
  
 }
 function resetGhoulith(){
+ templeRide=null;
  setOrbGone(false);
  clearOffering();
  endPortrait();
@@ -56846,7 +57164,7 @@ function aimEye(o,d){
  return null
 }
 const eyeCaption=document.getElementById('eye-caption'),eyeLines=['See my light!','Awaken, Ghoulith!'],eyeQueue=[];
-let eyeTime=0;
+let eyeTime=0,activeEyeLine=0;
 const eyeCards=eyeLines.map(line=>texture((ctx,w,h)=>{
  ctx.fillStyle='#0c202be8';ctx.fillRect(0,0,w,h);ctx.textAlign='center';ctx.fillStyle='#ffcf8f';ctx.font='25px sans-serif';ctx.fillStyle='#fff4df';ctx.font='italic 52px Georgia';rich(ctx,line,w/2,92)
 },640,150));
@@ -56854,7 +57172,17 @@ const eyeVR=mesh(scene,new T.PlaneGeometry(1.46,.342),askVR.material.clone(),0,0
 function eyeSpeech(dt){
  eyeTime-=dt;
  if(eyeTime<=0&&eyeQueue.length){
-  let i=eyeQueue.shift();eyeTime=2.15;speak(eyeCaption.querySelector('span'),eyeLines[i]);eyeVR.material.map=eyeCards[i];eyeVR.material.needsUpdate=true
+  let i=eyeQueue.shift();eyeTime=2.15;activeEyeLine=i;eyeVR.material.map=eyeCards[i];eyeVR.material.needsUpdate=true
+ }
+ if(eyeTime>0){
+  const full=eyeLines[activeEyeLine],shown=letters(full,2.15-eyeTime,1.04);
+  typeLine(eyeCaption.querySelector('span'),full,2.15-eyeTime,1.04);
+  const map=eyeCards[activeEyeLine];
+  if(xrActive&&map.userData.shown!==shown){
+   map.userData.shown=shown;const c=map.image.getContext('2d');
+   c.clearRect(0,0,640,150);c.fillStyle='#0c202be8';c.fillRect(0,0,640,150);
+   c.textAlign='center';c.font='italic 52px Georgia';c.fillStyle='#fff4df';rich(c,full,320,92,shown.length);map.needsUpdate=true
+  }
  }
  eyeCaption.hidden=xrActive||eyeTime<=0;eyeVR.visible=xrActive&&eyeTime>0;
  if(eyeVR.visible){let view=xrWorldView();view.getWorldQuaternion(eyeVR.quaternion);eyeVR.position.set(0,-.63,-2.1).applyQuaternion(eyeVR.quaternion).add(view.getWorldPosition(new V()))}
@@ -56874,15 +57202,16 @@ ball(tear,dropMat,0,0,0,.016,.021,.013);
 mesh(tear,new T.ConeGeometry(.014,.037,16),dropMat,0,.019,0,false);
 ball(tear,basic(0xffffff),-.005,.005,.011,.004,.006,.003);
 const faceLamp=new T.PointLight(0xffdfb3,.52,1.8);speakerBody.add(faceLamp);faceLamp.position.set(-.36,1.98,.72);
-const closeScene=()=>stage==='farewell'||stage==='tear';
-let vrPortrait=null,portraitTarget=null;
+const farewellScene=()=>stage==='farewell'||stage==='tear';
+const closeScene=()=>movie&&farewellScene();
+
 function endPortrait(){
- tear.visible=faceLamp.visible=false;hud.classList.remove('portrait');if(vrPortrait)vrPortrait.visible=false;
+ tear.visible=faceLamp.visible=false;hud.classList.remove('portrait');
 }
 endPortrait();
 function farewell(dt){
  const crying=stage==='tear',t=crying?stageTime:0;
- hud.classList.add('portrait');faceLamp.visible=true;
+ hud.classList.toggle('portrait',movie&&!xrActive);faceLamp.visible=true;
  let u=smooth(t,.6,2.98),fall=max(0,t-2.98);
  const x=-.073-.012*u,y=1.676-.189*u-1.7*fall*fall;
  tear.visible=crying&&t>.16&&t<3.49;
@@ -56890,12 +57219,14 @@ function farewell(dt){
  tear.scale.setScalar(smooth(t,.16,.84)*(1-smooth(t,3.32,3.49)));
  speakerBody.rotation.x=.048*smooth(t,.42,2.9);
  speakerBody.rotation.z=-.038*smooth(t,.6,2.7);
- const a=xrActive?1.6:camera.aspect;
+ if(!xrActive){
+ const a=camera.aspect;
  portrait.aspect=a;portrait.updateProjectionMatrix();
  let push=smooth(t,0,2.7),dist=(1.46-.57*push)*max(1,.85/a);
  portrait.position.copy(speakerBody.localToWorld(new V(-.1+.15*push,1.66,.32+dist)));
  portrait.lookAt(speakerBody.localToWorld(new V(.025*push,1.56+.063*push,.316)));
- filmView(portrait);if(crying&&t>=4.05){endPortrait();setTalk(3);beginBoarding()}
+ filmView(portrait)}
+ if(crying&&t>=4.05){endPortrait();setTalk(3);if(movie&&!xrActive)beginBoarding();else changeStage('lookBack')}
 }
 // In-headset controls and dialogue use stereo scene geometry, independent of DOM overlays.
 function xrCard(width,height,w,h,order){
@@ -56907,15 +57238,44 @@ function xrCard(width,height,w,h,order){
 }
 const vrBubble=xrCard(1,.365,1200,438,605),vrPanel=xrCard(1.34,1.43,960,1024,650);
 let bubbleText='',menuVR=false,menuHeld=false,vrPage=0,vrRows=[],menuDirty=true;
+const speakerCue=xrCard(1.54,.33,1120,240,610);
+function pointToSpeaker(head){
+ const dir=speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().applyQuaternion(head.quaternion.clone().invert());
+ // A small dead band keeps the cue from fluttering near the gaze threshold.
+ if(-dir.z>cos((speakerCue.userData.active?26:30)*PI/180))return;
+ const side=dir.x<0?-1:1;
+ let turn;
+ if(dir.z>.87)turn='Turn around';
+ else if(abs(dir.y)>abs(dir.x)&&dir.z<0)turn=dir.y>0?'Look up':'Look down';
+ else turn=side<0?'Turn left':'Turn right';
+ const instruction=waitingForTurn?'Look this way to continue':'Reply to continue';
+ const label=turn+' · '+instruction;
+ if(speakerCue.userData.label!==label){
+  const map=speakerCue.material.map,c=map.image.getContext('2d');
+  c.clearRect(0,0,1120,240);c.fillStyle='#11252afa';c.strokeStyle='#ffbe72';c.lineWidth=7;
+  c.beginPath();c.roundRect(6,6,1108,228,56);c.fill();c.stroke();
+  c.textAlign='center';c.fillStyle='#ffc47a';c.font='bold 54px sans-serif';
+  const arrow=turn==='Turn left'?'←  ':turn==='Turn right'?'→  ':turn==='Look up'?'↑  ':turn==='Look down'?'↓  ':'↶  ';
+  c.fillText(arrow+turn,560,94);
+  c.fillStyle='#fff6e5';c.font='48px sans-serif';c.fillText(instruction,560,174,1050);
+  map.needsUpdate=true;speakerCue.userData.label=label
+ }
+ speakerCue.position.set(0,-.49,-2.25).applyQuaternion(head.quaternion).add(head.position);
+ speakerCue.quaternion.copy(head.quaternion);speakerCue.visible=true
+}
 function speechBubble(){
+ speakerCue.userData.active=speakerCue.visible;speakerCue.visible=false;
  talkVR.visible=askVR.visible=lineVR.visible=vrBubble.visible=false;
  if(!xrActive||menuVR)return;
  const visitor=stage==='ask'||(stage==='summon'&&stageTime>=3.7&&stageTime<6.58);
  if(!visitor&&!talking())return;
- const text=visitor?(stage==='ask'?'Where is your home?':orbLine):saying[talkStep];
+ const full=visitor?(stage==='ask'?homeLine:orbLine):saying[talkStep];
+ const text=visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-3.7,2.17)):letters(full,dialogueAge(),lineTimes[talkStep]);
  const response=visitor?(stage==='ask'?'Meadow Run':''):talkStep===1?blessing:talkStep===4?'Unfold':talkStep===6?'No you cannot.':'';
- if(bubbleText!==text){
-  bubbleText=text;
+ const alpha=response?replyOpacity(visitor?stageTime-homeTime:dialogueAge()-lineTimes[talkStep]):0;
+ if(bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha){
+  vrBubble.userData.alpha=alpha;
+  bubbleText=full;vrBubble.userData.shown=text;
   const map=vrBubble.material.map,c=map.image.getContext('2d');
   c.clearRect(0,0,1200,438);c.fillStyle='#10232df7';c.strokeStyle='#f7cd92';c.lineWidth=6;
   c.beginPath();c.roundRect(6,6,1188,365,49);c.fill();c.stroke();
@@ -56923,21 +57283,24 @@ function speechBubble(){
   c.textAlign='center';c.fillStyle='#ffd18d';c.font='bold 38px sans-serif';
   if(visitor)c.fillText('GHOULITH',600,75);
   c.fillStyle='#fff4df';c.font='54px Georgia';
-  if(text.length>36){
-   const split=text.lastIndexOf(' ',33);rich(c,text.slice(0,split),600,123);rich(c,text.slice(split+1),600,196)
-  }else rich(c,text,600,visitor?177:155);
-  if(response){
-   c.fillStyle='#ffe1ab';c.font='39px sans-serif';rich(c,'Trigger · '+response,600,307)
+  if(full.length>36){
+   const split=full.lastIndexOf(' ',33);rich(c,full.slice(0,split),600,123,text.length);rich(c,full.slice(split+1),600,196,text.length-split-1)
+  }else rich(c,full,600,visitor?177:155,text.length);
+  if(response&&alpha>0){
+   c.globalAlpha=alpha;
+   c.fillStyle='#ffe1ab';c.font='39px sans-serif';rich(c,'Trigger · '+response,600,307);c.globalAlpha=1
   }
   map.needsUpdate=true
  }
  const head=xrWorldView(),p=vrBubble.position;
- if(closeScene()){
-  p.set(0,1.20,-2.26).applyQuaternion(head.quaternion).add(head.position);
+ if(!visitor&&talkStep===6)pointToSpeaker(head);
+ const greetingOffscreen=!visitor&&(talkStep===1||talkStep===2)&&speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().dot(new V(0,0,-1).applyQuaternion(head.quaternion))<.8;
+ if(waitingForTurn||greetingOffscreen){
+  p.set(0,greetingOffscreen?-.38:.35,-2.26).applyQuaternion(head.quaternion).add(head.position);
   vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.83)
  }else{
   if(visitor)visage.localToWorld(p.set(0,1.57,0));
-  else if(talkStep===4)p.copy(templeEyes[0].center).setX(0).add(new V(0,2.1,0));
+  else if(talkStep===4)p.copy(templeEyes[0].center).setX(0).add(new V(0,-2.2,1));
   else speakerBody.localToWorld(p.set(0,2.14,0));
   const size=clamp(p.distanceTo(head.position)*.87,1.35,26);
   p.y+=size*.181;vrBubble.scale.setScalar(size);vrBubble.lookAt(head.position)
@@ -56959,14 +57322,14 @@ function toggleVRMenu(open){
  const head=xrWorldView();
  vrPanel.position.set(0,-.045,-1.68).applyQuaternion(head.quaternion).add(head.position);
  vrPanel.quaternion.copy(head.quaternion);vrPanel.updateMatrixWorld(true);
- vrBubble.visible=eyeVR.visible=false;
+ speakerCue.visible=vrBubble.visible=eyeVR.visible=false;
 }
 function drawVRMenu(){
  const map=vrPanel.material.map,c=map.image.getContext('2d');
  const action=(label,value,run)=>({label,value,run});
  function slider(label,id,unit='%'){
   const el=document.getElementById(id),lo=+el.min,hi=+el.max;
-  return {label,value:el.value+unit,fraction:(+el.value-lo)/(hi-lo),run:u=>{
+  return {label,value:(unit==='%'?readPercent(el):el.value)+unit,fraction:(+el.value-lo)/(hi-lo),run:u=>{
    const v=lo+Math.round(clamp((u-390)/395)*(hi-lo)/+el.step)*+el.step;
    el.value=String(clamp(v,lo,hi));el.dispatchEvent(new Event('input',{bubbles:true}))
   }}
@@ -56981,6 +57344,7 @@ function drawVRMenu(){
  action('Room name',flag(roomNameSwitch.checked),()=>{roomNameSwitch.checked=!roomNameSwitch.checked;roomNameSwitch.onchange()}),
  action('Ambient sound',flag(soundOn),()=>soundButton.click()),
  action('Invert stick turning',flag(viewSign.x<0),()=>{const input=document.getElementById('invert-x');input.checked=!input.checked;input.onchange()})];
+ if(vrPage)vrRows.push(action('Reset to defaults','↺',resetLighting));
  vrRows.push(action('Resume','Y',()=>toggleVRMenu(false)));
  c.clearRect(0,0,960,1024);c.fillStyle='#0c222bf5';c.beginPath();c.roundRect(0,0,960,1024,48);c.fill();
  c.fillStyle='#ffdfa5';c.textAlign='left';c.font='54px Georgia';c.fillText(vrPage?'Lighting':'Options',48,74);
@@ -57044,18 +57408,10 @@ function vrOptionsFrame(){
 }
 
 function renderGarden(){
+ for(const m of plantSurfaces.values())m.uniforms.mistDensity.value=scene.fog.density;
  speechBubble();
  dressWizard();syncHandView();syncActorLights();updatePoolReflections();
- if(!closeScene()){renderer.render(scene,camera);return}
- if(!xrActive){renderer.render(scene,portrait);return}
- if(!portraitTarget){
-  portraitTarget=new T.WebGLRenderTarget(960,600);
-  vrPortrait=mesh(scene,new T.PlaneGeometry(2.15,1.344),new T.MeshBasicMaterial({map:portraitTarget.texture,depthTest:false,depthWrite:false,toneMapped:false}),0,0,0,false);vrPortrait.renderOrder=490
- }
- const old=renderer.getRenderTarget();vrPortrait.visible=false;talkVR.visible=vrBubble.visible=false;
- renderer.xr.enabled=false;renderer.setRenderTarget(portraitTarget);renderer.render(scene,portrait);renderer.setRenderTarget(old);renderer.xr.enabled=true;
- const view=xrWorldView();view.getWorldQuaternion(vrPortrait.quaternion);vrPortrait.position.set(0,.23,-2.26).applyQuaternion(vrPortrait.quaternion).add(view.getWorldPosition(new V()));vrPortrait.visible=true;speechBubble();
- renderer.render(scene,camera)
+ renderer.render(scene,!xrActive&&closeScene()?portrait:camera)
 }
 
 const orbLine="Well then, you won't need this then.";
@@ -57188,7 +57544,7 @@ for(const side of [-1,1]){
 }
 let stride=0,walkAmount=0;
 function gardenPose(){
- walkingBody.visible=!ghMounted&&!closeScene()&&stage!=='boarding'&&!spaceEntered&&player.z> -18;
+ walkingBody.visible=!ghMounted&&(xrActive||!closeScene())&&stage!=='boarding'&&!spaceEntered&&player.z> -18;
  if(!walkingBody.visible){walkAmount=0;lastStep.copy(player);return}
  let heading=yaw+(movie?panX:0),height=1.68;
  walkingBody.position.copy(player);
@@ -57270,7 +57626,7 @@ function takeOrb(t){
 }
 
 function board(){
- if(stage!=='ask'&&stage!=='wait')return;
+ if(stage!=='ask'&&stage!=='wait'||stage==='ask'&&replyOpacity(stageTime-homeTime)<1)return;
  invite.hidden=true;askVR.visible=false;clearKeys();clearLasers();orbStart.set(0,0,0);visitorStart.copy(ghoulith.position);changeStage('summon');hud.classList.add('exchange')
 }
 const skipFlight=document.getElementById('skip-flight');
@@ -57310,7 +57666,13 @@ function encounter(dt){
   if(t>=6.9){clearOffering();changeStage('farewell');setTalk(6);farewell(0)}
   return
  }
- if(closeScene()){farewell(dt);return}
+ if(stage==='lookBack'){
+  if((movie&&!xrActive)||(xrActive?gazeHeld(visage.localToWorld(new V(0,.18,0))):gardenTarget(true).ready)){
+   clearKeys();beginBoarding();if(movie)cutTo('boarding')
+  }
+  return
+ }
+ if(farewellScene()){farewell(dt);return}
  if(stage==='opening'&&jaw>.965){changeStage('dive');t=0}
  if(stage==='dive'){
   let duration=diveZ>5?4.6:3.65,u=clamp(t/duration),v=emergenceLean();ghoulith.visible=true;
@@ -57331,7 +57693,7 @@ function encounter(dt){
   player.y=mix(floorHeight(player.x,player.z),end.y-.08,u);
   if(!xrActive&&trackDive){yaw+=Math.atan2(sin(-yaw),cos(yaw))*(1-exp(-dt*4));pitch=mix(pitch,.12,1-exp(-dt*4))}
   ghHeading=yaw;
-  if(u===1){changeStage('ride');if(talkStep===5){if(!movie)setCruise(true)}else toast('Fly over the pool nearest the temple.')}
+  if(u===1){changeStage('ride');if(talkStep===5){if(!movie)setCruise(true)}else startTempleRide()}
  }
  splash(stage==='dive'?t-(diveZ>5?4.6:3.65)*.905:stage==='rise'?(t<1.55?t+.27:t-1.55):-1)
 }
@@ -57393,13 +57755,13 @@ function animateGhoulith(dt){
 }
 function updateGhoulith(dt){
  eyeSpeech(dt);
- encounter(dt);overSecondPond();
+ encounter(dt);advanceDialogue();
  if(!ghMounted||!flying||stage!=='ride')ghBank=0;
  if(ghMounted&&stage==='ride'){
    if(flying){
      ghoulith.visible=true;
      let dx=player.x-ghPreviousPlayer.x,dz=player.z-ghPreviousPlayer.z,target=ghHeading;
-     if(hypot(dx,dz)>.018)target=Math.atan2(-dx,-dz);else if(!guideActive())target=xrActive?headsetHeading():yaw;
+     if(templeRide)target=0;else if(hypot(dx,dz)>.018)target=Math.atan2(-dx,-dz);else if(!guideActive())target=xrActive?headsetHeading():yaw;
      let diff=Math.atan2(sin(target-ghHeading),cos(target-ghHeading));const turn=clamp(diff,-dt*3.5,dt*3.5);ghHeading+=turn;
      const bankTarget=clamp(.24*turn/max(.001,dt),-.36,.36)*smooth(hypot(dx,dz)/max(.001,dt),.4,4);
      ghBank=mix(ghBank,bankTarget,1-exp(-dt*4.8));
@@ -57414,7 +57776,7 @@ const filmStart=document.getElementById('film-start'),filmPause=document.getElem
 let movie=false,paused=false,shot='',shotAge=0,savedSpeed=16,savedGuide=true;
 function cutTo(name){shot=name;shotAge=0;filmText.hidden=true}
 function subtitle(line){
- if(filmText.lastElementChild.textContent!==line){speak(filmText.lastElementChild,line)}
+ typeLine(filmText.lastElementChild,line,shotAge,.89)
  filmText.hidden=false
 }
 function currentShot(){
@@ -57459,6 +57821,7 @@ function cycleTravel(){
  refreshGuide();updateGlideButton()
 }
 function beginMovie(){
+ releaseMouse();
  if(xrActive||movie)return;
  savedSpeed=flightSpeed;savedGuide=guided;
  movie=true;paused=false;guided=true;guideManualTimer=0;guideWasActive=false;
@@ -57468,6 +57831,7 @@ function beginMovie(){
  if(stage==='ride'&&!flying)setFlight(true);
  filmStart.checked=true;hud.classList.add('movie');filmPause.textContent='Ⅱ Pause';cutTo(currentShot());
  if(shot==='tear')shotAge=stageTime;
+ if(shot==='seed'){const p=robes[1].actor.position;yaw=Math.atan2(player.x-p.x,player.z-p.z);pitch=-.11}
  if(shot==='water')trackDive=true;
  clearTimeout(messageTimer);notice.hidden=true;filmPause.blur();synchronizeFilmCamera();updateGlideButton();syncFlightMenu()
 }
@@ -57562,12 +57926,17 @@ function direct(dt){
   const speed=cinemaSpeed(z);
   flightSpeed=mix(flightSpeed,speed,1-exp(-dt*2.2));autoGlide=true;
   moveFlight(0,0,0,dt,yaw);
+  // Keep the rider rig centered even during exterior shots so cuts inherit no pan.
+  if(autoCamera&&!xrActive){
+   yaw=sightline(player.z);pitch=0;
+  }else{
   let ahead=link?8:13,zz=player.z-ahead,pan=r&&r!==finalRoom&&r.kind!=='original'?sin(t*.78)*2.6:0;
   const aerial=betaStyles.includes(r?.kind)&&r.overlook?smooth((r.front-z)/r.len,.19,.39)*(1-smooth((r.front-z)/r.len,.62,.79))*.54:r?.drop?smooth((r.front-z)/r.len,0,.07)*(1-smooth((r.front-z)/r.len,.18,.33)):r?.overlook?smooth((r.front-z)/r.len,.14,.35)*(1-smooth((r.front-z)/r.len,.66,.84)):0;
   look(routeCenter(zz)+pan,routeElevation(zz)+1.65+sin(t*.58)*1.15-aerial*10,zz,3.6);
+  }
   if(player.z<=spaceZ+.61){guideVelocity=0;autoGlide=false;cutTo('dome')}
  }else if(shot==='dome'){
-  pitch=mix(pitch,1.43,1-exp(-dt*.98));yaw+=.14*dt;
+  pitch=mix(pitch,1.43,1-exp(-dt*.98));if(!autoCamera)yaw+=.14*dt;
   if(!hatchAt(player.x,player.z))travel(0,spaceZ,5);else if(t>2.3)climb(dt*min(7,(t-2.3)*3));
   if(spaceEntered)cutTo('orbit')
  }else if(shot==='orbit'){
@@ -57671,7 +58040,8 @@ vec3 gardenBounce(vec3 pos){
 }
 `;
 // Apply once on display output. Leave the linear mirror and portrait passes alone.
-const viewGrade={value:new T.Vector2(1,1)};
+const saturationBase=.70;
+const viewGrade={value:new T.Vector2(saturationBase,1)};
 function gradeOutput(shader){
  const output='#include <colorspace_fragment>',fog='#include <fog_fragment>';
  if(shader.outputColorSpace!==T.SRGBColorSpace||!shader.fragmentShader.includes(output))return;
@@ -57726,33 +58096,148 @@ for(const m of [bark,pineWood]){
  m.emissiveIntensity=0;
  greens.trees.push({m,tint:m.color.clone(),fill:0})
 }
-// Keep the plant pass on the material itself, even if the lighting field is disabled.
-function protectPlant(m,wood){
- const kind=wood?'wood':m===mulch?'soil':'leaf';
- m.customProgramCacheKey=()=> 'botanical-'+kind+'-'+Number(fieldEnabled);
- m.onBeforeCompile=function(shader,gl){
-  T.Material.prototype.onBeforeCompile.call(this,shader,gl);
-  const surface=wood?`
-    vec2 barkUV=vMapUv*vec2(34.,5.);
-    float grain=barkUV.x+.28*sin(barkUV.y*2.+sin(barkUV.x))+.12*sin(3.7*barkUV.y);
-    float furrow=pow(.5+.5*cos(grain*6.283185),4.)*exp(-2.*fwidth(grain));
-    vec3 botanicalTint=vec3(.19,.094,.046)*(1.-.56*furrow);
-  `:kind==='soil'?'vec3 botanicalTint=vec3(.22,.135,.085);':`
-    vec2 leafUV=vMapUv*vec2(28.,36.);
-    float veins=sin(leafUV.y+1.4*abs(leafUV.x-14.))*sin(leafUV.x*.73);
-    vec3 botanicalTint=vec3(.16,.44,.125)*(1.+.17*veins*exp(-fwidth(leafUV.y)));
-  `;
-  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',surface+`
-    // Retain albedo under saturated lights and bound highlights before ACES.
-    vec3 pigment=min(diffuseColor.rgb,botanicalTint);
-    float peakPlant=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
-    vec3 litPlant=outgoingLight/(1.+max(0.,peakPlant-.12)*${wood?'5.8':'2.5'});
-    vec3 ceilingPlant=botanicalTint*(.38+.62*clamp(pigment.g/botanicalTint.g,0.,1.));
-    outgoingLight=min(litPlant,ceilingPlant)+.055*pigment;
-    #include <opaque_fragment>`);
- }
+// Use a single matte lighting model for all plant families. World-space
+// lighting comes from the same baked field used by the adjacent architecture.
+const plantSurfaces=new Map();
+function botanicalMaterial(source,zone){
+ const wood=source===bark||source===pineWood,cut=source.alphaTest>0;
+ const m=new T.ShaderMaterial({
+  name:wood?'Cedar':source===pineLeaf?'Bonsai canopy':cut?'Leaves':'Shrub',
+  side:source.side,vertexColors:source.vertexColors,toneMapped:false,
+  uniforms:{...fieldUniforms,botMap:{value:source.map},botGain:{value:1},softTime:driftClock,
+    mist:{value:scene.fog.color},mistDensity:{value:scene.fog.density}},
+  vertexShader:`
+   uniform float softTime;
+   varying vec2 leafUV;
+   varying vec3 viewPoint,leafTint;
+   varying float shade;
+   void main(){
+    vec3 pos=position;
+    vec3 n=normal;
+    leafUV=uv;leafTint=vec3(1.);
+    #ifdef USE_COLOR
+     leafTint*=color;
+    #endif
+    #ifdef USE_INSTANCING_COLOR
+     leafTint*=instanceColor;
+    #endif
+    #ifdef USE_INSTANCING
+     ${cut?'pos.x+=.026*sin(softTime*.74+instanceMatrix[3].x*.54+instanceMatrix[3].z*.33)*uv.y;':''}
+     pos=(instanceMatrix*vec4(pos,1.)).xyz;
+     mat3 basis=mat3(instanceMatrix);
+     n=basis*(n/max(vec3(.000001),vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]))));
+    #endif
+    vec3 wn=mat3(modelMatrix)*n;
+    wn*=inversesqrt(max(dot(wn,wn),.000001));
+    shade=.66+.34*dot(wn,vec3(-.51,.81,.28));
+    vec4 mv=modelViewMatrix*vec4(pos,1.);
+    viewPoint=mv.xyz;gl_Position=projectionMatrix*mv;
+   }`,
+  fragmentShader:`
+   uniform sampler2D botMap;
+   uniform float botGain,mistDensity;
+   uniform vec3 mist;
+   varying vec2 leafUV;
+   varying vec3 viewPoint,leafTint;
+   varying float shade;
+   ${fieldShader}
+   void main(){
+    vec4 texel=texture2D(botMap,leafUV*${wood?'2.0':'1.0'});
+    ${cut?'if(texel.a<.42)discard;':''}
+    vec3 bounce=clamp(gardenBounce(viewPoint),vec3(0.),vec3(3.));
+    vec3 ambient=vec3(.64,.73,.81)+.34*bounce;
+    float detail=clamp(dot(texel.rgb,vec3(.23,.69,.08))*${wood?'5.6':'2.9'},.12,1.25);
+    vec3 tint=mix(vec3(.54),vec3(1.),sqrt(clamp(leafTint,0.,1.)));
+    vec3 pigment=${wood?'vec3(.148,.065,.029)':cut?'vec3(.093,.247,.071)':'vec3(.066,.176,.047)'};
+    vec3 radiance=pigment*detail*tint*ambient*shade*botGain*gardenExposure;
+    vec3 limit=${wood?'vec3(.24,.126,.064)':'vec3(.145,.395,.118)'};
+    vec3 rgb=radiance/(1.+radiance/limit);
+    float depth=mistDensity*viewPoint.z;
+    gl_FragColor=vec4(mix(mist,rgb,exp(-depth*depth)),1.);
+    #include <colorspace_fragment>
+   }`
+ });
+ m.map=source.map;
+ m.userData.zone=zone;
+ plantSurfaces.set(source,m)
 }
-for(const {m} of [...greens.grass,...greens.trees,{m:mulch}])protectPlant(m,m===bark||m===pineWood);
+for(const zone of ['grass','trees'])for(const {m} of greens[zone])botanicalMaterial(m,zone);
+// Build the glaze and grout in the same pass. The chamber tint remains
+// available independently of the canvas texture and optional instance tint.
+const gateShapes=new Set([archGeo,narrowArch,originalFrame,ovalFrameGeo,pedestalGate,tileTrim,...echoForms]);
+const gateMaterials=new WeakMap();
+function gateSurface(source,owner,roomColor){
+ const key=roomColor==null?source:owner;
+ if(gateMaterials.has(key))return gateMaterials.get(key);
+ const tint=new C(roomColor??source.userData.ceramicTint??0xe993ac);
+ const m=new T.ShaderMaterial({
+  name:'Glazed portal',side:T.DoubleSide,toneMapped:false,
+  uniforms:{...fieldUniforms,ceramic:{value:tint},mist:{value:scene.fog.color},
+    tileCount:{value:source===inlay?8:8*(source.map?.repeat.x||.38)}},
+  vertexShader:`
+   uniform vec3 ceramic;
+   uniform float tileCount;
+   varying vec3 glaze,viewPoint,viewNormal;
+   varying vec2 tileUV;
+   void main(){
+    vec4 p=vec4(position,1.);
+    vec3 n=normal;
+    glaze=ceramic;
+    #ifdef USE_INSTANCING_COLOR
+     glaze=mix(ceramic,clamp(instanceColor,0.,1.),.54);
+    #endif
+    #ifdef USE_INSTANCING
+     p=instanceMatrix*p;
+     mat3 basis=mat3(instanceMatrix);
+     n=basis*(n/max(vec3(.000001),vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]))));
+    #endif
+    viewNormal=normalMatrix*n;
+    vec4 mv=modelViewMatrix*p;
+    viewPoint=mv.xyz;tileUV=uv*tileCount;
+    gl_Position=projectionMatrix*mv;
+   }`,
+  fragmentShader:`
+   uniform vec3 mist;
+   varying vec3 glaze,viewPoint,viewNormal;
+   varying vec2 tileUV;
+   ${fieldShader}
+   void main(){
+    vec2 cell=fract(tileUV);
+    vec2 edge=min(cell,1.-cell);
+    float seam=min(edge.x,edge.y);
+    float px=max(.0005,max(fwidth(tileUV.x),fwidth(tileUV.y)));
+    float joint=(1.-smoothstep(.016-px*.5,.025+px*.5,seam))*(1.-smoothstep(.22,.8,px));
+    float lip=(1.-smoothstep(.025,.064+px*.35,seam))*(1.-joint)*(1.-smoothstep(.18,.55,px));
+    vec2 block=floor(tileUV);
+    float variation=1.+.055*sin(dot(block,vec2(15.31,63.76)))*(1.-smoothstep(.4,1.,px));
+    vec3 n=viewNormal*inversesqrt(max(dot(viewNormal,viewNormal),.000001));
+    vec3 eye=normalize(-viewPoint);
+    if(dot(n,eye)<0.)n=-n;
+    vec3 key=mat3(viewMatrix)*vec3(-.39,.78,.49);
+    vec3 fill=clamp(gardenBounce(viewPoint),vec3(0.),vec3(2.));
+    float light=.34+.27*max(0.,dot(n,key))+.09*abs(n.y);
+    float glint=pow(max(0.,dot(reflect(-eye,n),key)),24.);
+    vec3 tileColor=glaze*variation*(light+.29*fill)+vec3(.12*glint+.078*lip);
+    vec3 energy=tileColor*gardenExposure;
+    vec3 rgb=energy/(1.+energy/.86);
+    rgb=mix(rgb,rgb*.25+vec3(.038,.027,.035),joint*.87);
+    float depth=.0105*viewPoint.z;
+    gl_FragColor=vec4(mix(mist,rgb,exp(-depth*depth)),1.);
+    #include <colorspace_fragment>
+   }`
+ });
+ gateMaterials.set(key,m);return m
+}
+function bindSurfaces(root){
+ root.traverse(o=>{
+  if(o.geometry&&(gateShapes.has(o.geometry)||o.geometry.userData.portal)&&o.material.name!=='Glazed portal'){
+   o.material=gateSurface(o.material,o.parent,o.userData.gateTint);
+  }
+  const m=plantSurfaces.get(o.material);
+  if(m)o.material=m
+ })
+}
+bindSurfaces(scene);
 // The film pass samples the finished display once. Mirrors stay linear,
 // and headset views skip this pass to preserve stereo clarity and frame rate.
 const filmKeys=['grain','halation','softness','bleed','fringe','vignette','warmth'];
@@ -57768,15 +58253,46 @@ function filmSwitch(value){
 }
 vintageSwitch.onchange=()=>filmSwitch(vintageSwitch.checked);
 filmSwitch(vintageEnabled);
+// The thumb always travels from 0 to 200. Display and store actual
+// lighting percentages, retaining the former safe minimum on the left.
+function percentFloor(el){
+ return el.id==='gamma-light'?50:['chamber-light','hallway-light','grass-light','trees-light'].includes(el.id)?25:0
+}
+function readPercent(el){
+ const p=+el.value,low=percentFloor(el);
+ return 5*Math.round((p<100?mix(low,100,p/100):p)/5)
+}
+function setPercent(el,n){
+ const low=percentFloor(el);
+ el.value=String(n<100?Math.round(100*(n-low)/(100-low)):n)
+}
+function snapPercent(el){
+ const n=readPercent(el);setPercent(el,n);return n
+}
+const legacyFilmReference={grain:18,halation:42,softness:28,bleed:21,fringe:16,vignette:35,warmth:40};
+const priorFilmReference={grain:30.3,halation:59.4,softness:53.2,bleed:32.85,fringe:49.6,vignette:35,warmth:67};
+const filmCalibration={grain:110,halation:145,softness:100,bleed:120,fringe:145,vignette:140,warmth:100};
+const filmReference=Object.fromEntries(filmKeys.map(k=>[k,Number((filmStrength(filmCalibration[k],priorFilmReference[k])*100).toFixed(6))]));
+function filmStrength(n,base){return (n<=100?base*n/100:mix(base,100,(n-100)/100))/100}
+function filmPosition(v,base){return Math.round(v<=base?100*v/base:100+100*(v-base)/(100-base))}
 for(const k of filmKeys){
  const el=document.getElementById('film-'+k),output=document.getElementById(k+'-amount');
- const key='everhalls-film-'+k;
- try{const saved=localStorage.getItem(key);if(saved!=null&&+saved>=0&&+saved<=100)el.value=saved}catch{}
- const setting=filmAmounts[k]={value:el.valueAsNumber*.01};
+ const oldKey='everhalls-film-'+k,key=oldKey+'-v32',base=filmReference[k];
+ let prior=null;
+ try{
+  const saved=localStorage.getItem(key),v30=saved===null?localStorage.getItem(oldKey+"-v30"):null,old=v30??localStorage.getItem(oldKey);
+  if(saved!==null&&+saved>=0&&+saved<=100)prior=+saved;
+  else if(old!==null&&+old>=0&&+old<=100){
+   prior=(v30===null&&Math.abs(+old-legacyFilmReference[k])<.00001)||Math.abs(+old-priorFilmReference[k])<.00001||Math.abs(+old-base)<.00001?base:+old;
+   localStorage.setItem(key,String(prior))
+  }
+ }catch{}
+ if(prior!==null)el.value=String(filmPosition(prior,base));
+ const setting=filmAmounts[k]={value:(prior??base)/100};
  output.value=el.value+'%';el.setAttribute('aria-valuetext',output.value);
  el.oninput=()=>{
-  setting.value=el.valueAsNumber*.01;output.value=el.value+'%';el.setAttribute('aria-valuetext',output.value);
-  try{localStorage.setItem(key,el.value)}catch{}
+  setting.value=filmStrength(+el.value,base);output.value=el.value+'%';el.setAttribute('aria-valuetext',output.value);
+  try{localStorage.setItem(key,String(setting.value*100))}catch{}
   lightingDirty=true
  }
 }
@@ -57836,35 +58352,54 @@ function renderPrint(){
 }
 
 const lightingBase=1.35;
+const lightCalibration={chamber:85,hallway:85,grass:85,trees:85,water:165};
+function lightingGain(zone,pct){return pct/100*(lightCalibration[zone]/100*lightingBase)}
+function migrateLight(zone,pct){
+ if(pct===100||pct===lightCalibration[zone])return 100;
+ return clamp(5*Math.round(pct*20/lightCalibration[zone]),zone==='water'?0:25,200)
+}
 const brightness={chamber:1,hallway:1,grass:1,trees:1,water:1};
+function migrateSaturation(old){
+ if(old===100||old===70)return 100;
+ return clamp(5*Math.round(old/(5*saturationBase)),0,200)
+}
 for(const zone of ['saturation','gamma']){
- const slider=document.getElementById(zone+'-light'),output=document.getElementById(zone+'-percent'),key='garden-view-'+zone;
+ const slider=document.getElementById(zone+'-light'),output=document.getElementById(zone+'-percent'),key='garden-view-'+zone+(zone==='saturation'?'-v27':'');
  try{
-  const saved=localStorage.getItem(key);
-  if(saved!==null&&+saved>=+slider.min&&+saved<=+slider.max)slider.value=saved
+  let saved=localStorage.getItem(key);
+  if(zone==='saturation'&&saved===null){
+   const old=localStorage.getItem('garden-view-saturation');
+   if(old!==null&&+old>=0&&+old<=200){
+    saved=String(migrateSaturation(+old));setPercent(slider,+saved);localStorage.setItem(key,saved)
+   }
+  }
+  if(saved!==null&&+saved>=percentFloor(slider)&&+saved<=+slider.max)setPercent(slider,+saved)
  }catch{}
  function previewGrade(){
-  const n=slider.valueAsNumber;
-  if(zone==='saturation')viewGrade.value.x=n/100;
+  const n=snapPercent(slider);
+  if(zone==='saturation')viewGrade.value.x=saturationBase*(n/100);
   else viewGrade.value.y=100/n;
   output.value=n+'%';slider.setAttribute('aria-valuetext',output.value);
   lightingDirty=true
  }
- slider.oninput=()=>{previewGrade();try{localStorage.setItem(key,slider.value)}catch{}};
+ slider.oninput=()=>{previewGrade();try{localStorage.setItem(key,String(readPercent(slider)))}catch{}};
  previewGrade()
 }
 for(const zone of Object.keys(brightness)){
- const slider=document.getElementById(zone+'-light'),percent=document.getElementById(zone+'-percent'),legacy='garden-brightness-'+zone,key=legacy+'-v67';
+ const slider=document.getElementById(zone+'-light'),percent=document.getElementById(zone+'-percent'),legacy='garden-brightness-'+zone,key=legacy+'-v30';
  try{
-  const raw=localStorage.getItem(key),old=raw===null?localStorage.getItem(legacy):null,low=zone==='water'?0:25;
-  if(raw!=null&&+raw>=low&&+raw<=200)slider.value=raw;
-  else if(old!=null&&+old>=low&&+old<=200){
-   const migrated=+old===100?100:Math.max(low,5*Math.round(+old/(5*lightingBase)));
-   slider.value=String(migrated);localStorage.setItem(key,slider.value)
+  const raw=localStorage.getItem(key),low=percentFloor(slider);
+  if(raw!==null&&+raw>=low&&+raw<=200)setPercent(slider,+raw);
+  else{
+   const previous=localStorage.getItem(legacy+'-v67'),old=previous??localStorage.getItem(legacy);
+   if(old!==null&&+old>=low&&+old<=200){
+    const pct=previous!==null||+old===100?+old:Math.max(low,5*Math.round(+old/(5*lightingBase)));
+    setPercent(slider,migrateLight(zone,pct));localStorage.setItem(key,String(readPercent(slider)))
+   }
   }
  }catch{}
  function apply(){
-  const gain=brightness[zone]=slider.valueAsNumber/100*lightingBase;
+  const gain=brightness[zone]=lightingGain(zone,snapPercent(slider));
   if(zone==='grass'){
    const colors=ground.geometry.attributes.color;
    for(let i=0;i<colors.count;i++){
@@ -57874,14 +58409,15 @@ for(const zone of Object.keys(brightness)){
    colors.needsUpdate=true
   }
   if(greens[zone])for(const {m,tint,fill,shine} of greens[zone]){
+   plantSurfaces.get(m).uniforms.botGain.value=gain;
    m.color.copy(tint).multiplyScalar(gain);m.emissiveIntensity=fill*gain;
    if(shine)m.specular.copy(shine).multiplyScalar(Math.min(1,gain/lightingBase))
   }
   if(zone==='water')for(const m of [water,indoorWaterMat])m.uniforms.reflectionGain.value=gain;
-  percent.value=slider.value+'%';slider.setAttribute('aria-valuetext',percent.value);
+  percent.value=readPercent(slider)+'%';slider.setAttribute('aria-valuetext',percent.value);
   lastLightZ=Infinity;lightingDirty=true
  }
- slider.oninput=()=>{apply();try{localStorage.setItem(key,slider.value)}catch{}};
+ slider.oninput=()=>{apply();try{localStorage.setItem(key,String(readPercent(slider)))}catch{}};
  apply()
 }
 function streamLights(){
@@ -57920,6 +58456,7 @@ function streamLights(){
 // Batch repeated static draws in short sections so objects behind the camera can still be culled.
 const dynamicParents=new Set(crystals.map(c=>c.obj)),individual=new Set([...indoorFloors,...indoorWater]);
 function batchSection(s){
+ bindSurfaces(s.group);
  const root=s.group,inv=root.matrixWorld.clone().invert(),buckets=new Map(),empty=[];
  function collect(o){
   if(dynamicParents.has(o))return;
@@ -57957,10 +58494,10 @@ function indexAssets(section,root,skipSections=false){
    buffers.set(o.isInstancedMesh?o:o.geometry,o);
    for(const m of Array.isArray(o.material)?o.material:[o.material]){
     for(const slot of ['map','normalMap','roughnessMap','alphaMap','emissiveMap','bumpMap']){
-     const tex=m[slot];if(tex?.isCanvasTexture)maps.add(tex)
+     const tex=m[slot];if(tex?.isCanvasTexture||treeTextures.has(tex))maps.add(tex)
     }
     const key=[m.isShaderMaterial?m.fragmentShader:m.type,m.customProgramCacheKey(),!!m.emissiveMap,!!m.bumpMap,!!o.isInstancedMesh,!!o.instanceColor,!!m.map,!!m.envMap,m.side,m.transparent,m.vertexColors,!!m.alphaTest,!!m.clearcoat,!!m.iridescence,!!o.geometry.morphAttributes.position,!!o.geometry.attributes.tangent,o.isPoints,o.isLine].join(':');
-    if(!programs.has(key))programs.set(key,o)
+    if(!programs.has(key)&&!m.userData.zone)programs.set(key,o)
    }
   }
   for(const child of o.children)visit(child)
@@ -58122,7 +58659,7 @@ let tiltTimer,tiltReady=false,tiltAngle,tiltTime=0;
 const phoneQ=new T.Quaternion(),oldPhone=new T.Quaternion(),changeQ=new T.Quaternion(),phoneEuler=new T.Euler(),screenQ=new T.Quaternion(),screenAxis=new V(0,0,1);
 function zeroPhone(){tiltReady=false}
 function stopTilt(msg=''){
- clearTimeout(tiltTimer);removeEventListener('deviceorientation',phoneMove);removeEventListener('devicemotion',phoneRate);tiltSource='';lastOrientation=-Infinity;lastGyro=0;zeroPhone();tiltSwitch.checked=false;tiltStatus.textContent=msg;updateGlideButton()
+ clearTimeout(tiltTimer);removeEventListener('deviceorientation',phoneMove);removeEventListener('devicemotion',phoneRate);tiltSource='';lastOrientation=-Infinity;lastGyro=0;zeroPhone();tiltSwitch.checked=false;syncTiltButton();tiltStatus.textContent=msg;updateGlideButton()
 }
 let tiltSource='',lastOrientation=-Infinity,lastGyro=0;
 const gyroPose=new T.Quaternion(),gyroStep=new T.Quaternion();
@@ -58155,11 +58692,21 @@ function applyPhone(source){
  }
  oldPhone.copy(phoneQ);tiltAngle=angle;tiltTime=now;tiltReady=true
 }
+const quickTilt=document.getElementById('quick-tilt');
+function syncTiltButton(){
+ quickTilt.disabled=tiltSwitch.disabled;
+ quickTilt.setAttribute('aria-pressed',String(tiltSwitch.checked))
+}
+quickTilt.onclick=()=>{
+ if(tiltSwitch.disabled||!flightCameraReady())return;
+ tiltSwitch.checked=!tiltSwitch.checked;
+ tiltSwitch.onchange();quickTilt.blur()
+};
 tiltSwitch.onchange=async()=>{
  if(!tiltSwitch.checked)return stopTilt();
  const Sensor=window.DeviceOrientationEvent||window.DeviceMotionEvent;
 
- tiltSwitch.disabled=true;
+ tiltSwitch.disabled=true;syncTiltButton();
  try{
   if(typeof Sensor?.requestPermission==='function'&&await Sensor.requestPermission()!=='granted')return stopTilt('Allow motion access to use tilt.');
   const help=!window.isSecureContext?'Chrome needs a secure page for motion. Open the game over HTTPS instead of a downloaded file.':window.top!==window?'Open the game directly in Chrome outside the embedded preview.':'No sensor data yet. Allow Motion sensors in Chrome’s Site settings, then reload.';
@@ -58168,7 +58715,7 @@ tiltSwitch.onchange=async()=>{
   tiltTimer=setTimeout(()=>{tiltStatus.textContent=help},3500);
   updateGlideButton()
  }catch{stopTilt('Motion access blocked. Check browser permissions.')}
- finally{tiltSwitch.disabled=false}
+ finally{tiltSwitch.disabled=false;syncTiltButton()}
 };
 recenter.onclick=()=>{
  zeroPhone();centerFilm();
@@ -58182,7 +58729,7 @@ function updateGlideButton(){
  const riding=ghMounted&&stage==='ride'&&flying&&!spaceEntered&&!xrActive;
  const cinemaRide=movie&&riding&&talkStep===5&&player.z<4.6;
  hud.classList.toggle('cinema-ride',cinemaRide);
- quickCamera.hidden=!flightCameraReady();
+ quickTilt.hidden=quickCamera.hidden=!flightCameraReady();
  glideNow.hidden=!riding||(movie&&!cinemaRide);
  recenter.hidden=movie||xrActive||(glideNow.hidden&&!tiltSwitch.checked);
  glideNow.disabled=talkStep!==5||player.z>=4.6;
@@ -58354,7 +58901,7 @@ function pollPad(dt){
  if(hit(11))recenter.onclick();
  if(hit(3)&&flightCameraReady())cycleLens();
  if(hit(0)){
-  if(talking()){reply();return}
+  if(talking()&&!seekingSpeaker()){reply();return}
   if(stage==='ask'){board();return}
   if(!movie&&!watching()&&!flying&&onGround){vertical=5.5;onGround=false}
  }
@@ -58396,6 +58943,21 @@ function finishPreview(){
  }
  previewPointer=previewRange=null
 }
+function resetRanges(ids){
+ finishPreview();
+ for(const id of ids){
+  const input=document.getElementById(id);
+  input.value=input.defaultValue;
+  // Use each slider's normal application and storage path without opening the drag preview.
+  input.oninput()
+ }
+ menuDirty=true;viewDirty=true
+}
+function resetLighting(){
+ resetRanges([...Object.keys(brightness),'saturation','gamma'].map(k=>k+'-light'))
+}
+document.getElementById('reset-lighting').onclick=resetLighting;
+document.getElementById('reset-vintage').onclick=()=>resetRanges(filmKeys.map(k=>'film-'+k));
 function showPreview(input,id=null){
  if(previewRange!==input){
   finishPreview();
@@ -58440,6 +59002,7 @@ filmControl.insertAdjacentHTML('beforeend','<p id="film-help">Travel automatical
 filmStart.setAttribute('aria-describedby','film-help');
 document.querySelectorAll('[title]').forEach(el=>el.removeAttribute('title'));
 opts.onclick=()=>{
+ releaseMouse();
  for(let k of Object.keys(keys))keys[k]=false;
  drag=filmDrag=null;touch.x=touch.y=touchVertical=0;fireMouse=fireTouch=false;
  syncFlightMenu();
@@ -58449,7 +59012,16 @@ settings.addEventListener('click',e=>{
  if(e.target===settings||e.target.closest('#done,#new-world,#skip-flight,#vr,#fly,#center-view'))settings.close()
 },true);
 settings.addEventListener('close',()=>{opts.blur();viewDirty=true});
-window.addEventListener('keydown',e=>{if(settings.open)e.stopImmediatePropagation()},true);
+window.addEventListener('keydown',e=>{
+ if(!settings.open)return;
+ e.stopImmediatePropagation();
+ const input=e.target;
+ if(input.type!=='range'||!input.id.endsWith('-light'))return;
+ const delta={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];
+ if(!delta)return;
+ e.preventDefault();setPercent(input,clamp(readPercent(input)+delta,percentFloor(input),200));
+ input.dispatchEvent(new Event('input',{bubbles:true}))
+},true);
 
 // Route numbers count chambers entered, excluding the connecting galleries.
 // The same doorway is used in both directions, even on a shuffled leg.
@@ -58490,10 +59062,10 @@ function visitAssets(group,fn){
  })
 }
 visitAssets(scene,o=>sharedAssets.add(o));
-for(const m of [shaftMat,moteMat,...Object.values(materials),...Object.values(interiorPlantMats),softShade,opalWash,pineWood,pineLeaf,inlay,ivory,bronze,indoorWaterMat,fallsMat]){
+for(const m of [...plantSurfaces.values(),shaftMat,moteMat,...Object.values(materials),...Object.values(interiorPlantMats),softShade,opalWash,pineWood,pineLeaf,inlay,ivory,bronze,indoorWaterMat,fallsMat]){
  sharedAssets.add(m);if(m.map)sharedAssets.add(m.map)
 }
-for(const g of [pedestalGate,shaftGeo,...Object.values(geo),...echoForms,tileTrim,pineStem,cloudGeo,pineBough,narrowArch])sharedAssets.add(g);
+for(const g of [pedestalGate,shaftGeo,...Object.values(geo),...echoForms,tileTrim,pineStem,pineMirror,cloudGeo,pineBough,narrowArch])sharedAssets.add(g);
 function detachRoom(r){
  const root=r.group,under=o=>{while(o){if(o===root)return true;o=o.parent}return false};
  const lists=[];
@@ -58656,7 +59228,15 @@ function trimLights(n){
  while(slots.length>n)slots.pop().removeFromParent();
  lastLightZ=Infinity;streamLights();renderer.shadowMap.needsUpdate=true
 }
+function uploadTreeMaps(){
+ for(const t of treeTextures){
+  if(!t.image.data?.length)throw Error('Missing tree texture '+t.name);
+  renderer.initTexture(t)
+ }
+}
+canvas.addEventListener('webglcontextrestored',uploadTreeMaps);
 function verifyWorld(){
+ uploadTreeMaps();
  const groups=[small,large,ghoulith,...doors,...robes.map(r=>r.actor),...sections.map(s=>s.group)];
  if(robes.length!==3||doors.length!==2||rooms.length!==chambers.length-1)throw Error('Incomplete scene layout');
  for(const root of groups){
@@ -58700,7 +59280,7 @@ function animate(){
  let elapsed=clock.getDelta(),dt=min(elapsed,.16);pollPad(dt);if(lightingDirty){lightingDirty=false;streamLights();viewDirty=true;if(settings.open)checkedDraw()}if(settings.open&&!firstDraw)return;if(movie&&paused&&!firstDraw){if(!viewDirty)return;viewDirty=false;positionView();flightView(0);if(closeScene())farewell(0);checkedDraw();return;}time+=dt;frame++;priorPosition.copy(player);
  if(!xrActive&&frame>4&&frame<120&&elapsed>.08&&++slow===10){pixelRatio=min(pixelRatio,.74);renderer.setPixelRatio(pixelRatio)}
  if(xrActive&&vrOptionsFrame()){time-=dt;return}updateDoors(dt);process(dt);animateDecorations(time);
- if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
+ if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
  advanceRoute();prepareLeg();
  if(stage==='ride'&&player.z<-20.7&&!indoorFlight){indoorFlight=true;if(!flying){setFlight(true);toast('Path · Arrows follow route · T for Auto')}}else if(player.z>-19.4)indoorFlight=false;
  const floor=floorHeight(player.x,player.z);if(flying){player.y=max(floor,player.y);vertical=0}else if(onGround||xrActive){player.y=floor;vertical=0}else{vertical-=14.7*dt;player.y+=vertical*dt;if(player.y<=floor){onGround=true;vertical=0;player.y=floor}}
