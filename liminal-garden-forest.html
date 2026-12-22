@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 179</title>
+<title>ForeverWalls · Beta 180</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -361,12 +361,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 179</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 180</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 179<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 180<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
@@ -63720,7 +63720,7 @@ function mountMusic(host,holder,leave){
    slider.oninput=()=>{p[id]=+slider.value;show();save()}
   }
  }
- $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters with a strong downbeat when flight controls are handed over inside the temple. The opening groove stays steady before building gradually during uninterrupted flight; it persists through loading, and fades after hovering. Pausing in the game menu silences the drums.</p>');
+ $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters with a strong downbeat when flight controls are handed over inside the temple. A dusty electronic groove carries flight and Crescendo. The acoustic kit joins in Crescendo; elaborate fills, drum solos and rapid EDM percussion are reserved for Galactic. The beat persists through loading and fades after hovering. Pausing in the game menu silences the drums.</p>');
  $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save()};
  let c,g,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly';
  let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
@@ -64064,7 +64064,7 @@ function liveScore(c,out,preview=null){
  }
  // The same synthesized rhythm is used by the studio and by the buffered
  // gameplay percussion. A 128-step cycle preserves the alternating fills.
- function drumVoices(ctx,dest,random){
+ function drumVoices(ctx,dest,random,dusty=true){
   function envelope(t,v,attack,release,tail=0){
    const g=ctx.createGain();g.gain.setValueAtTime(0,t);
    g.gain.linearRampToValueAtTime(v,t+attack);
@@ -64080,30 +64080,16 @@ function liveScore(c,out,preview=null){
    },
    rustle(t,sn,v){
     const r=sn?.21:.082,s=ctx.createBufferSource(),q=ctx.createBiquadFilter(),g=envelope(t,v,.002,r);
-    s.buffer=noise;q.type=sn?'bandpass':'highpass';q.frequency.value=sn?1840:6900;s.connect(q);q.connect(g);
+    s.buffer=noise;q.type=sn?'bandpass':'highpass';q.frequency.value=sn?(dusty?1720:1840):dusty?4400:6900;s.connect(q);q.connect(g);
     let pan=null;if(sn)g.connect(dest);else{pan=ctx.createStereoPanner();pan.pan.value=v<.01?-.32:.23;g.connect(pan);pan.connect(dest)}
     s.start(t,random()*.5,r+.03);s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan?.disconnect()}
    },
    hat(t,v,open=false,side=1){
     const r=open?.18:.054,s=ctx.createBufferSource(),q=ctx.createBiquadFilter(),g=envelope(t,v,.002,r),pan=ctx.createStereoPanner();
-    s.buffer=noise;q.type='highpass';q.frequency.value=open?5400:7300;
+    s.buffer=noise;q.type='highpass';q.frequency.value=dusty?(open?3300:4400):(open?5400:7300);
     pan.pan.value=side*(open?.38:.24);s.connect(q);q.connect(g);g.connect(pan);pan.connect(dest);
     s.start(t,random()*.7,r+.02);s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan.disconnect()}
    }
-  }
- }
- function classicGrooveAt(index,t,beat,params,voices,random){
-  const j=index%32,bar=Math.floor(index/32),k=j%8,measure=Math.floor(j/8),half=beat/8,sync=params.sync/100;
-  const {hit,rustle}=voices,fill=measure===3&&bar%2===1&&sync>.2;
-  const offbeat=measure===2?sync>[.82,.54,.7,.91][family]:sync>[.18,.32,.82,.52][(measure+family)%4];
-  if(k===0||k===(offbeat?5:4)||(measure===1&&k===3&&random()<sync*.74))hit(t,151,k===0?.134:.092,.32);
-  if(k===2||k===6){hit(t+.004,488,.043,.128);rustle(t+.004,true,k===2?.083:.073)}
-  if(k===3&&measure%2===0&&sync>.35)rustle(t+half,true,.021);
-  if(fill&&k===7){
-   hit(t,535,.038,.112);hit(t+half,384,.051,.14);rustle(t+half,true,.048)
-  }else{
-   if(params.density>0&&(k%2||random()<params.density/85))rustle(t,false,[.016,.023,.011,.019,.015,.022,.01,.017][k]*(.89+.2*random()));
-   if(random()<params.density/95&&(k===1||k===5||(k===7&&measure%2)))rustle(t+half+.004,false,.009)
   }
  }
  // All six grooves share the score's 4/4 pulse and tempo. Seeded pairs
@@ -64125,65 +64111,92 @@ function liveScore(c,out,preview=null){
   const choices=groovePartners[main];
   return choices[Math.floor(random()*choices.length)]
  }
+ // A warm, forward-moving groove throughout the temple. The accented
+ // backbeat is always in four-four; styles vary the kick and hat phrasing
+ // without running thirty-second-note rolls over the lead.
  function grooveAt(index,t,beat,params,voices,random){
-  const style=grooveStyleAt(index,params);
-  if(!style){classicGrooveAt(index,t,beat,params,voices,random);return}
-  const profile=grooveProfiles[style],j=index%16,measure=Math.floor(index/16)%2;
-  const sync=params.sync/100,density=params.density/100,half=beat/8;
-  const {hit,rustle,hat}=voices,human=()=>.89+.22*random();
+  const style=grooveStyleAt(index,params),j=index%16,measure=Math.floor(index/16)%2;
+  const profile=grooveProfiles[style]||{kick:[[0,4,8,12],[0,3,8,12]],extra:[[10],[14]],ghost:[[7],[15]],hat:'broken'};
+  const sync=params.sync/100,density=params.density/100;
+  const {hit,rustle,hat}=voices,human=()=>.90+.20*random();
+  const extras=profile.extra[measure],phrase=drumRandom(Math.floor(index/16)+0xb63f);
+  const extra=extras[Math.floor(phrase()*extras.length)];
   const down=j===0||j===8,main=profile.kick[measure].includes(j);
-  const extra=profile.extra[measure].includes(j)&&random()<sync*.87;
-  if(main||extra)hit(t,down?155:145,(down?.145:main?.111:.079)*human(),down?.34:.27);
-  if(profile.snare[measure].includes(j)){
-   const accent=j===4||j===12||j===2||j===10;
-   hit(t+.003,480+random()*26,(accent?.049:.037)*human(),.125);
-   rustle(t+.003,true,(accent?.087:.064)*human());
-  }else if(profile.ghost[measure].includes(j)&&random()<sync*.8){
-   hit(t,445,.021*human(),.10);rustle(t+.004,true,.031*human())
+  if(main||j===extra&&random()<sync*.70)
+   hit(t,down?145:127,(down?.185:main?.146:.096)*human(),down?.34:.26);
+  if(j===4||j===12){
+   hit(t+.006,430+random()*24,.055*human(),.14);
+   rustle(t+.006,true,.093*human())
+  }else if(j===15&&profile.ghost[measure].includes(j)&&random()<sync*.34){
+   // A single quiet ghost note, not a fill or drill roll.
+   hit(t,405,.018*human(),.11);rustle(t+.004,true,.018*human())
   }
   if(density>0){
-   if(profile.hat==='triplet'){
-    // Triplet shimmer over a straight kick, emphasizing momentum without
-    // changing the actual tempo of the song.
-    if(j%4===0){
-     hat(t,.018*human()*density,false,-1);
-     if(random()<.48+.5*density)hat(t+beat/3,.019*human()*density,false,1);
-     if(random()<.58+.4*density)hat(t+2*beat/3,.023*human()*density,true,-1)
-    }
-   }else{
-    const open=profile.hat==='open'?j%4===2:profile.hat==='cross'?j%3===2:j%8===7;
-    if(j%2===0||random()<density*.96)hat(t,(open?.024:j%4===0?.017:.013)*density*human(),open,j%2?1:-1);
-    const fast=profile.hat==='fast'||profile.hat==='broken'&&j%4===3||profile.hat==='cross'&&j%3===1;
-    if(fast&&random()<density*(.40+.55*sync))hat(t+half,.012*density*human(),false,j%2?-1:1)
-   }
-  }
-  // Each groove has a compact turnaround, varying the same great sense
-  // of speed without pulling attention away from the main melodic theme.
-  if(measure===1&&j>=14&&sync>.38){
-   if(j===14)hit(t+half,320,.038*human(),.11);
-   if(j===15){hit(t,380,.044*human(),.12);hit(t+half,278,.036*human(),.13);rustle(t+half,true,.038*human())}
+   const open=j%4===2&&(profile.hat==='open'||profile.hat==='cross'||profile.hat==='triplet'&&j===10);
+   if(j%2===0)hat(t+.006,(open?.023:j%4===2?.021:.0155)*density*human(),open,j%4===2?-1:1);
+   if((j===3||j===11)&&profile.hat!=='open'&&random()<density*.30*sync)
+    hat(t,.0095*density*human(),false,-1)
   }
  }
- // The introduction has the same tempo and seeded pulse, but a sparse,
- // warm half-time backbeat and restrained hats. No rapid rolls or fills.
+ // Immediately after the handoff: an assertive, dusty backbeat in the
+ // same tempo and key. The restrained *articulation*, not a missing kick
+ // or half-time snare, makes the early rhythm feel intimate.
+ const introductoryKicks=[[0,4,8,12],[0,4,8,11,14],[0,6,8,12],[0,4,7,8,12],[0,3,8,12],[0,4,8,10,12]];
  function subduedGrooveAt(index,t,beat,params,voices,random){
   const j=index%16,measure=Math.floor(index/16),style=grooveStyleAt(index,params);
-  const groove=drumRandom(0x9fa2+Math.floor(measure/2)),variant=Math.floor(groove()*3);
+  const groove=drumRandom(0x9fa2+Math.floor(measure/2));
+  const variant=(style+Math.floor(groove()*3))%introductoryKicks.length;
   const human=()=>.94+.12*random(),density=Math.min(1,params.density/85);
-  const kicks=variant===0?[0,6,12]:variant===1?[0,8]:[0,7,12];
-  if(kicks.includes(j))voices.hit(t,j===0?126:111,(j===0?.158:.101)*human(),.34);
-  if(j===8||variant===1&&measure%2&&j===12){
-   voices.hit(t+beat*.018,390,.035*human(),.14);
-   voices.rustle(t+beat*.018,true,.064*human())
+  const kicks=introductoryKicks[variant];
+  if(kicks.includes(j)&&(j%4===0||random()<.58+.42*params.sync/100))
+   voices.hit(t,j===0||j===8?134:116,(j===0||j===8?.177:.134)*human(),.32);
+  if(j===4||j===12){
+   voices.hit(t+beat*.014,410,.046*human(),.14);
+   voices.rustle(t+beat*.014,true,.081*human())
   }
-  if(density&&j%4===2)voices.hat(t+beat*.014,.0115*density*human(),false,j%8===2?-1:1);
-  if(density&&style%2===1&&j===12&&groove()<.46)voices.hat(t,.0065*density,false,1);
+  if(density&&j%2===0)voices.hat(t+beat*.010,(j%4===2?.020:.014)*density*human(),j===14&&variant===2,j%4===2?-1:1);
+ }
+ // The former fast hat/ratchet patterns become explicit Galactic-only
+ // ornaments. They never interrupt a featured acoustic drum solo or the
+ // quiet reflective passage; each seed chooses breathing room and bursts.
+ function galacticDrillEvents(step,state){
+  if(!state.extreme||state.roll||state.breakdown||!p.drums||!p.drumDrive)return [];
+  const profile=galacticProfile(state),drive=p.drumDrive/100;
+  if(profile.electronic<.48)return [];
+  const k=state.k,style=grooveStyleAt(step,p),random=drumRandom(step+0xb9d3),phrase=drumRandom(state.measure+0x5421);
+  const active=phrase()<drive*(state.climax?.92:.65),events=[];
+  if(!active)return events;
+  const chance=(style===1||style===3?.89:.63)*drive;
+  if(k%4===3&&random()<chance&&p.density){
+   const count=state.climax&&random()<drive*.54?3:2;
+   for(let i=1;i<=count;i++)events.push({kind:'hat',at:i*.22/(count+1),v:(.015-.002*i)*p.density/85,side:i%2?1:-1});
+   if(style===3&&state.climax&&k===15)events.push({kind:'hat',at:.235,v:.015*p.density/85,side:-1})
+  }
+  if(k>=14&&state.measure%2===1&&random()<drive*(state.climax?.80:.48)){
+   events.push({kind:'snare',at:.105,v:.039,f:390+random()*130});
+   if(k===15&&random()<drive*.76)events.push({kind:'snare',at:.185,v:.033,f:300+random()*85})
+  }
+  return events
+ }
+ function galacticDrills(t,step,state){
+  const events=galacticDrillEvents(step,state);
+  if(!events.length)return;
+  const voices=drumVoices(c,drillBus,drumRandom(step+0x8151),false);
+  for(const e of events){
+   const when=t+beat*e.at;
+   if(e.kind==='hat')voices.hat(when,e.v,false,e.side);
+   else{voices.hit(when,e.f,e.v,.10);voices.rustle(when+.003,true,e.v*.74)}
+  }
  }
  function drumRandom(index){
   let seed=(trackSeed^Math.imul(index+1,0x9e3779b1))>>>0;
   return ()=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296
  }
- const grooveLength=128,grooveBus=amp(1,drums),entryBus=amp(1,drums);
+ // Light tape-like soft saturation adds body without a noisy vinyl bed.
+ const drumTape=link(c.createWaveShaper(),drums),tapeCurve=new Float32Array(1025);
+ for(let i=0;i<tapeCurve.length;i++){const x=2*i/(tapeCurve.length-1)-1;tapeCurve[i]=Math.tanh(x*2.1)/2.1}
+ drumTape.curve=tapeCurve;
+ const grooveLength=128,grooveBus=amp(1,drumTape),entryBus=amp(1,filter('lowpass',5300,drums)),drillBus=amp(1,drums);
  // A one-shot electronic kick and light cymbal mark the first flight beat.
  // The pre-rendered groove remains phase-locked with the existing melody;
  // its attack is briefly ducked so that two coincident kicks cannot stack.
@@ -64207,11 +64220,12 @@ function liveScore(c,out,preview=null){
   grooveGain.setValueAtTime(0,entryAt+.035);
   grooveGain.linearRampToValueAtTime(1,entryAt+.105);
   const random=drumRandom(0x8d91+gridStep),voices=drumVoices(c,entryBus,random);
-  voices.hit(entryAt,148,.235,.36);
+  voices.hit(entryAt,148,.252,.36);
   voices.hat(entryAt,.017,true,1);
   voices.rustle(entryAt+.009,true,.028);
  }
- const earlyMix=amp(1,filter('lowpass',4200,grooveBus)),fullMix=amp(0,grooveBus);
+ const earlyTone=filter('lowpass',4900,grooveBus),fullTone=filter('lowpass',5250,grooveBus);
+ const earlyMix=amp(1,earlyTone),fullMix=amp(0,fullTone);
  const earlyFallback=amp(1,earlyMix),fullFallback=amp(1,fullMix);
  const earlyBuffered=amp(0,earlyMix),fullBuffered=amp(0,fullMix);
  let drumBuffers=null,drumLoops=[],drumAt=0,drumStep=0,loopStarted=false;
@@ -64784,7 +64798,7 @@ function liveScore(c,out,preview=null){
  function cosmicRhythm(step){
   const age=step-crescendoStart,k=step%16,measure=Math.floor(step/16),extreme=suiteMode==='extreme';
   const ed=extreme?Math.max(0,Math.min(1,(p.extremeDrive??86)/100)):0;
-  const introFill=age>=32&&age<48;
+  const introFill=extreme&&age>=32&&age<48;
   const firstMeasure=Math.ceil((crescendoStart+48)/32)*2;
   const relative=measure-firstMeasure;
   let solo=false,soloStart=-1,soloLength=0,major=false,minor=false,drumSolo=false,drumAge=0,drumLength=0,breakdown=false;
@@ -64803,7 +64817,7 @@ function liveScore(c,out,preview=null){
    if(extreme)rebuildStyle=Math.floor(drumRandom(cycle+0x9bd2)()*3);
    const sections=extreme?
     [['peak',a],['drum',2],['lead',6],['peak',b],['drum',4],['theme',6],['lead',4],['ease',4],['break',reflectionLength],['rebuild',8],['peak',8],['drum',2],['lead',6-reflectionLength]]:
-    [['lead',a],['drum',2],...(breakMid?[['theme',4]]:[]),['lead',b],['drum',4],...(!breakMid?[['theme',4]]:[])];
+    [['lead',a],['theme',2],...(breakMid?[['theme',4]]:[]),['lead',b],['theme',4],...(!breakMid?[['theme',4]]:[])];
    let offset=0;
    for(const [section,len] of sections){
     if(within>=offset+len){offset+=len;continue}
@@ -64817,9 +64831,9 @@ function liveScore(c,out,preview=null){
     }else if(section==='break'){breakdown=true;if(extreme)energy=.60}
     else{
      drumLength=len===4?2:1;
-     drumSolo=p.drumDrive>0&&p.drums>0&&local>=len-drumLength;
+     drumSolo=extreme&&p.drumDrive>0&&p.drums>0&&local>=len-drumLength;
      if(drumSolo)drumAge=(local-(len-drumLength))*16+k;
-     else{major=local%2===1&&k>=8;minor=local%2===0&&k>=12}
+     else if(extreme){major=local%2===1&&k>=8;minor=local%2===0&&k>=12}
      if(extreme)energy=1+.29*arc
     }
     break
@@ -65349,6 +65363,10 @@ function liveScore(c,out,preview=null){
    if(state.extreme&&state.ed>.25&&i>=span-4&&random()<state.ed)
     shell(t+beat*3/16,f*.82,strength*.56,.48-i*.65/span,false)
   }
+  if(!state.extreme&&state.kind==='lead'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0&&k>=14&&drumRandom(measure+0x239b)()<.38*p.drumDrive/100){
+   shell(t,k===14?119:92,.025*build*human(),k===14?-.21:.18)
+  }
+  galacticDrills(t,step,state);
   if(state.extreme&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
    // A rising orchestral tom figure carries the last bar into the return.
    const accent=[8,12,14,15].indexOf(k);
@@ -65387,7 +65405,7 @@ function liveScore(c,out,preview=null){
   // A richer arrangement needs less master gain, not an extra boost.
   const padP=.00052;
   const ridingP=powerOf(m)*(.00093*powerOf(lead)+.00112*powerOf(bass)+.00040*powerOf(arp));
-  const electroP=.00070*powerOf(drum*level*(1-.28*r))*(.73+.27*drumBlend);
+  const electroP=.00084*powerOf(drum*level*(1.25-.15*e)*(1-(.17+.11*e)*r))*(.94+.06*drumBlend);
   const kitP=.00490*powerOf(drum*level*r)*(.84+.20*drumSize());
   const atmosphereP=.00140*powerOf(r)*(.53*powerOf(arp*orbit)+.27*powerOf(rad)+.20*powerOf(space));
   const cosmicMelodyP=.00036*powerOf(m*r)*(.5*powerOf(lead)+.5*powerOf(bass));
@@ -65493,7 +65511,9 @@ function liveScore(c,out,preview=null){
   // smoothly blend in over the ordinary running groove and respect hover.
   matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll:!!mixState?.roll,menuPaused,energy,reflection:profile.reflection,transition:profile.transition,drumBlend});
   const quiet=extremeActive?profile.electronic:quietBreak?.15:1;
-  const drumTarget=menuPaused?0:level*p.drums/80*quiet*(1.06-.06*drumBlend)*(1-.28*fullness)*(extremeActive?Math.min(1.1,energy):1);
+  earlyTone.frequency.setTargetAtTime(extremeActive?7100:4900,now,.45);
+  fullTone.frequency.setTargetAtTime(extremeActive?9200:5250,now,.45);
+  const drumTarget=menuPaused?0:level*p.drums/80*quiet*(extremeActive?1.10:1.25)*(1-(extremeActive?.28:.17)*fullness)*(extremeActive?Math.min(1.1,energy):1);
   // Enter at strength, not through the hover envelope. The first handoff
   // schedules a genuine percussive transient in the next subdivision
   // (at most one sixteenth note away), with a short click-free gain ramp.
