@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 183</title>
+<title>ForeverWalls · Beta 184</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -361,12 +361,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 183</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 184</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 183<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 184<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
@@ -62213,7 +62213,7 @@ function pcDone(now,pc){
  if(end-sampleTime<800)return;
  if(statSwitch.checked){
   const info=Math.round(tickCount*1000/(end-sampleTime))+' FPS · '+canvas.width+'×'+canvas.height+(pc?' · GPU waits '+misses:'')+'\nPeak gap '+Math.round(peak)+' ms · '+worst+'\nUpdate '+Math.round(updateMax)+' ms · Draw '+Math.round(drawMax)+' ms · Preload '+Math.round(warmMax)+' ms\n'+mainCalls+' draws · '+Math.round(mainTriangles/1000)+'k triangles · '+portalOmitted+' portal-culled\nResolution '+Math.round(resolutionScale*100)+'% of preset';
-  const audio=score?.diagnostics?.(),audioLine=audioCtx?'\nAudio '+audioCtx.state+(audio?' · '+audio.groups+' note groups · Scheduler '+audio.scheduler.toFixed(1)+' ms'+(audio.muted?' · Music muted':''):''):'\nAudio not initialized';
+  const audio=score?.diagnostics?.(),audioLine=audioCtx?'\nAudio '+audioCtx.state+(audio?' · '+audio.groups+' note groups · Scheduler '+audio.scheduler.toFixed(1)+' ms · '+audio.queueAhead.toFixed(2)+'s queued · '+audio.missedGridSteps+' missed steps · '+audio.stellarReady+' prepared voices'+(audio.muted?' · Music muted':''):''):'\nAudio not initialized';
   meter.textContent=report.textContent=info+audioLine
  }
  sampleTime=end;tickCount=misses=updateMax=drawMax=warmMax=0
@@ -64945,12 +64945,112 @@ function liveScore(c,out,preview=null,gameOptions=null){
  threadBus.connect(amp(.31,echo));threadBus.connect(amp(.28,wash));
  shimmerBus.connect(amp(.54,echo));shimmerBus.connect(amp(.36,wash));
  ensembleBus.connect(amp(.53,wash));ensembleBus.connect(amp(.17,echo));
- const threadWaves=[
-  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.89,.26,.18,.092,.039,.018)),
-  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.94,.18,.10,.10,.045,.032)),
-  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.94,.24,.15,.04,.028,.013)),
-  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.80,.39,.25,.18,.095,.057))
+ const threadHarmonics=[
+  [0,.89,.26,.18,.092,.039,.018],[0,.94,.18,.10,.10,.045,.032],
+  [0,.94,.24,.15,.04,.028,.013],[0,.80,.39,.25,.18,.095,.057]
  ];
+ const threadWaves=threadHarmonics.map(h=>c.createPeriodicWave(new Float32Array(7),Float32Array.from(h)));
+ // Cache individual recurring oscillator/filter voices, not musical phrases.
+ // The score, velocity, stereo placement, effects and note timings remain live.
+ // Each song owns its cache; studio sliders always use the live voice recipe.
+ const stellarCache=new Map(),stellarPending=new Map();
+ const stellarOffline=!preview&&(globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext);
+ let stellarBytes=0,stellarHits=0,stellarMisses=0,stellarWarming=false,stellarPrimed=false,stellarFailed=false,stellarNext=0,missedGridSteps=0;
+ const stellarBudget=16*1024*1024;
+ const stellarNominal=(kind,n)=>kind===-1?.037*(n>88?.72:1):[.050,.040,.054,.043][kind];
+ function stellarSpec(kind,n,len){
+  const b=beat,bite=p.bite,key=[kind,n,len.toFixed(6),b.toFixed(6),kind===-1?bite:0].join('/');
+  return {kind,n,len,b,bite,key}
+ }
+ function enqueueStellar(kind,n,len){
+  if(!stellarOffline||stellarFailed)return null;
+  const spec=stellarSpec(kind,n,len);
+  if(!stellarCache.has(spec.key)&&!stellarPending.has(spec.key))stellarPending.set(spec.key,spec);
+  return spec
+ }
+ function playStellar(kind,n,len,t,v,x,dest){
+  const spec=enqueueStellar(kind,n,len);if(!spec)return false;
+  const buffer=stellarCache.get(spec.key);
+  if(!buffer){stellarMisses++;return false}
+  stellarHits++;
+  // LRU eviction; short repeated voices survive even on longer endless runs.
+  stellarCache.delete(spec.key);stellarCache.set(spec.key,buffer);
+  const src=watchSource(link(c.createBufferSource(),amp(stellarNominal(kind,n)*v,pan(x,dest))));
+  src.buffer=buffer;src.start(t);return true
+ }
+ function primeStellar(){
+  if(stellarPrimed||!stellarOffline||stellarFailed)return;
+  stellarPrimed=true;
+  const harmony=[...new Set(route)].map(i=>chords[i]);
+  // Start with the two most frequent sixteenth-note layers.
+  const keys=group=>[...new Set(harmony.flatMap(group))];
+  for(const units of [.21,.108,.10])for(const n of keys(ch=>ch.notes.map(n=>soloRegister(n,62,77))))enqueueStellar(0,n,units*beat);
+  for(const units of [.11,.22/3])for(const n of keys(ch=>[...ch.arp.slice(1),...ch.high.slice(0,5)].map(n=>soloRegister(n,74,91))))enqueueStellar(1,n,units*beat);
+  for(const units of [.25/2*.93,.25/3*.93,.25*.93,.105,.25/4*.93])for(const n of keys(ch=>[...ch.arp,...ch.high]))enqueueStellar(-1,n,units*beat);
+  for(const units of [.37,.20])for(const n of keys(ch=>ch.bass.map(n=>soloRegister(n,47,59))))enqueueStellar(2,n,units*beat);
+  for(const units of [2.8,1.05])for(const n of keys(ch=>ch.pad.slice(1).map(n=>soloRegister(n+12,62,81))))enqueueStellar(3,n,units*beat)
+ }
+ function stellarShape(spec){
+  const {kind,n,len,b}=spec;
+  if(kind===-1)return {attack:Math.min(.008,len*.2),hold:len*.76-Math.min(.008,len*.2),tail:b*.19,life:len*.76+b*.19+.01};
+  const tail=Math.min(b*(kind===3?.72:kind===1?.29:.22),kind===3?.64:.19),attack=Math.min(kind===3?.055:kind===2?.014:.008,len*.25);
+  return {attack,hold:Math.max(0,len-attack),tail,life:len+tail+.014}
+ }
+ function warmStellar(now){
+  if(!stellarOffline||stellarFailed||stellarWarming||scoreMuted||dead||c.state!=='running'||now<stellarNext||!stellarPending.size)return;
+  stellarWarming=true;stellarNext=now+.22;
+  const work=async deadline=>{
+   if(dead||scoreMuted||c.state!=='running'||deadline&&deadline.timeRemaining()<2){stellarWarming=false;return}
+   try{
+    // One small asynchronous offline render at a time, never a burst of
+    // separate contexts competing with the real-time audio output.
+    const sr=c.sampleRate,batch=[];let frames=0;
+    for(const spec of stellarPending.values()){
+     const shape=stellarShape(spec),size=Math.ceil(shape.life*sr)+128;
+     batch.push({...spec,...shape,offset:frames,size});frames+=size;
+     if(batch.length>=10||frames>=sr*5)break
+    }
+    if(!batch.length)return;
+    const off=new stellarOffline(1,frames,sr),waves=threadHarmonics.map(h=>off.createPeriodicWave(new Float32Array(7),Float32Array.from(h)));
+    for(const spec of batch){
+     const {kind,n,len,bite,attack,hold,tail,life,offset}=spec,t=offset/sr,f=hz(n),nominal=stellarNominal(kind,n);
+     const e=off.createGain(),o=off.createOscillator();e.connect(off.destination);
+     e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+attack);
+     e.gain.setValueAtTime(1,t+attack+hold);e.gain.exponentialRampToValueAtTime(.00001/nominal,t+attack+hold+tail);
+     e.gain.setValueAtTime(0,t+life);
+     o.frequency.value=f;
+     if(kind===-1){
+      o.type='sine';o.connect(e);
+      const m=off.createGain(),mod=off.createOscillator();m.gain.value=f*(.29+.35*bite/100);
+      m.gain.setTargetAtTime(0,t,Math.max(.024,len*.58));m.connect(o.frequency);
+      mod.type='sine';mod.frequency.value=f*(family%2?2.003:1.501);mod.connect(m);mod.start(t);mod.stop(t+life)
+     }else{
+      const cutoff=Math.min(10000,f*[2.8,3.9,3.1,2.65][kind]+[580,1120,230,600][kind]),q=off.createBiquadFilter();
+      q.type='lowpass';q.Q.value=kind===2?.73:kind===3?.65:1.05;
+      q.frequency.setValueAtTime(cutoff*(kind===3?.73:1.13),t);
+      q.frequency.setTargetAtTime(cutoff*(kind===3?1.09:.64),t+len*.20,Math.max(.024,len*.40));
+      o.setPeriodicWave(waves[kind]);o.connect(q);q.connect(e)
+     }
+     o.start(t);o.stop(t+life)
+    }
+    const rendered=await off.startRendering();
+    if(dead||c.state==='closed')return;
+    const data=rendered.getChannelData(0);
+    for(const {key,offset,size} of batch){
+     stellarPending.delete(key);
+     const buffer=c.createBuffer(1,size,sr);buffer.copyToChannel(data.subarray(offset,offset+size),0);
+     while(stellarBytes+size*4>stellarBudget&&stellarCache.size){
+      const first=stellarCache.keys().next().value;stellarBytes-=stellarCache.get(first).length*4;stellarCache.delete(first)
+     }
+     stellarCache.set(key,buffer);stellarBytes+=size*4
+    }
+   }catch(err){stellarFailed=true;stellarPending.clear();console.warn('Galactic voice cache unavailable; using live synthesis.',err)}
+   finally{stellarWarming=false}
+  };
+  // Allow the browser to prioritize rendering and real-time scheduling.
+  if(globalThis.requestIdleCallback)requestIdleCallback(work);
+  else setTimeout(()=>work(null),40)
+ }
  const textureDensity=()=>Math.max(0,Math.min(1,(p.extremeDensity??94)/100));
  // A pair of tempo-synced, filtered stereo delays changes the apparent
  // direction of each little run. Feedback remains below unity.
@@ -64962,6 +65062,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  orbitalR.connect(filter('lowpass',3100,amp(.34,orbitalL)));
  const orbitInput=amp(1,vortexBus);orbitInput.connect(amp(.58,orbitalL));
  function vortexNote(t,n,index,weight,span){
+  if(playStellar(-1,n,span,t,weight,.77*Math.sin(index*1.53),orbitInput))return;
   const f=hz(n),a=Math.min(.008,span*.2),life=span*.76+beat*.19+.01;
   const g=env(pan(.77*Math.sin(index*1.53),orbitInput),t,.037*weight*(n>88?.72:1),a,span*.76-a,beat*.19);
   const o=osc('sine',f,g,t,t+life);
@@ -65608,6 +65709,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  function textureNote(t,n,len,v,kind,x){
   const dest=[threadBus,shimmerBus,counterBassBus,ensembleBus][kind],f=hz(n);
+  if(playStellar(kind,n,len,t,v,x,dest))return;
   const tail=Math.min(beat*(kind===3?.72:kind===1?.29:.22),kind===3?.64:.19),attack=Math.min(kind===3?.055:kind===2?.014:.008,len*.25);
   const panNode=pan(x,dest),g=env(panNode,t,v*[.050,.040,.054,.043][kind],attack,Math.max(0,len-attack),tail),cutoff=Math.min(10000,f*[2.8,3.9,3.1,2.65][kind]+[580,1120,230,600][kind]);
   const q=filter('lowpass',cutoff,g);q.Q.value=kind===2?.73:kind===3?.65:1.05;
@@ -65816,6 +65918,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
    inside=true;lastFlight=now;drumAt=at;drumStep=step
   }
   const finalDome=templeEntered&&mounted&&!preview&&scoreFinalChamber();
+  // Warm during the temple journey, after the independent drum loops are ready.
+  if(!preview&&templeEntered&&mounted&&!scoreMuted&&(drumBuffers||now-start>5)){
+   primeStellar();warmStellar(now)
+  }
   const forceCrescendo=templeEntered&&mounted&&(preview?previewMode==='crescendo':finalDome);
   const airborne=templeEntered&&(extremeWanted||mounted&&(preview?labMoving:scoreFlight()));
   const moving=mounted&&airborne&&(preview?labMoving:scoreHover()<.20&&scoreVelocity()>.035);
@@ -65912,7 +66018,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const clock=c.currentTime;
    if(at>=clock+safety)return;
    if(inside&&!preview){
-    const missed=Math.ceil((clock+safety-at)/(beat/4));step+=missed;at+=missed*beat/4
+    const missed=Math.ceil((clock+safety-at)/(beat/4));missedGridSteps+=missed;step+=missed;at+=missed*beat/4
    }else at=clock+safety
   }
   recoverTimeline();
@@ -65929,7 +66035,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // The 3D renderer can block timers while building geometry and shaders.
   // Queue over a second of synthesis (and keep the drum loops independent).
   // The studio remains responsive to live editing.
-  const horizon=preview?(preview.background?.()?3.2:.22):1.25;
+  // Space can tolerate a much deeper queue because its arrangement never
+  // switches back to flight. Ramp it in across ticks instead of allocating
+  // several seconds of dense music at the instant of arrival.
+  const horizon=preview?(preview.background?.()?3.2:.22):extremeWanted?Math.min(3.2,Math.max(1.25,at-now)+.20):1.25;
   const deadline=c.currentTime+horizon;
   while(at<deadline){
    recoverTimeline();
@@ -65987,12 +66096,12 @@ function liveScore(c,out,preview=null,gameOptions=null){
    for(const graph of [...activeGraphs])finishGraph(graph,c.currentTime,false);
    for(const node of fixedNodes)safeDisconnect(node);
    fixedNodes.clear();fixedSources.clear();activeNotes.clear();soloNotes.clear();drumLoops=[];drumBuffers=null;loopStarted=false;
-   pools.gain.length=pools.pan.length=0
+   pools.gain.length=pools.pan.length=0;stellarCache.clear();stellarPending.clear();stellarBytes=0
   };
   if(c.state==='closed'||c.state==='suspended')dispose();else setTimeout(dispose,520)
  };
  stop.handoff=()=>schedule();stop.mute=changeMute;
- stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,activeNotes:activeNotes.size,soloNotes:soloNotes.size});
+ stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes});
  if(preview){
   stop.pump=()=>schedule();
   stop.mode=mode=>{
