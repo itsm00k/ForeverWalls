@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 184</title>
+<title>ForeverWalls · Beta 185</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -361,12 +361,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 184</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 185</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 184<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 185<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
@@ -64293,8 +64293,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
  sweep.gain.value=color.depth();
  const activeNotes=new Set();
  function sing(t,n,len,velocity=1){
-  const release=Math.min(.84,len*.61),f=hz(n),end=t+len+release+.01;
-  const g=env(voice,t,.083*velocity,.037,len-.037,release);
+  const release=Math.min(.84,len*.61),f=hz(n),end=t+len+release+.01,attack=Math.min(.037,len*.28);
+  const g=env(voice,t,.083*velocity,attack,len-attack,release);
   const throat=filter('lowpass',f*2.15,g);
   throat.Q.value=color.q();
   const cutoff=throat.frequency,base=(f*1.65+355)*color.tone;
@@ -64304,9 +64304,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   cutoff.setTargetAtTime(base*.78,t+len,.19);
   sweep.connect(throat.detune);activeNotes.add(throat);
   currentGraph.cleanup.push(()=>{activeNotes.delete(throat);safeDisconnect(sweep,throat.detune)});
-  osc('triangle',f,amp(.58,throat),t,end);
-  osc('sawtooth',f,amp(.44,throat),t,end);
-  osc('sine',2*f,amp(.13,throat),t,end);
+  const sources=[osc('triangle',f,amp(.58,throat),t,end),osc('sawtooth',f,amp(.44,throat),t,end),osc('sine',2*f,amp(.13,throat),t,end)];
+  return {graph:currentGraph,solo:false,n,t,noteEnd:t+len,end,peak:.083*velocity,attack,release,base,gain:g.gain,cutoff,sources,ratios:[1,1,2]}
  }
  // Round, clear cosmic lead with a breath-like filter contour and a
  // lightly picked harmonic attack. The fundamental stays phase-stable:
@@ -64336,13 +64335,75 @@ function liveScore(c,out,preview=null,gameOptions=null){
   cut.setTargetAtTime(base*.79,t+len,.12);
   soloSweep.connect(throat.detune);soloNotes.add(throat);
   currentGraph.cleanup.push(()=>{soloNotes.delete(throat);safeDisconnect(soloSweep,throat.detune)});
-  soloOsc(soloCoreWave,f,throat,t,end);
+  const core=soloOsc(soloCoreWave,f,throat,t,end);
   // A small bright attack suggests picking/tonguing, without leaving
   // sharp upper partials sustained for the whole melodic line.
   const sheen=amp(.24,throat),shine=sheen.gain;
   shine.setValueAtTime(.17+.21*p.bite/100+(sparkling?.13:0)+.065*expression*accent,t);
   shine.exponentialRampToValueAtTime(.044+.075*p.bite/100,t+Math.min(.094,len*.76));
-  soloOsc(soloSheenWave,f,sheen,t,end);
+  const harmonic=soloOsc(soloSheenWave,f,sheen,t,end);
+  return {graph:currentGraph,solo:true,n,t,noteEnd:t+len,end,peak:.108*v*(sparkling?.84:1),attack,release,base,gain:g.gain,cutoff:cut,shine,sources:[core,harmonic],ratios:[1,1]}
+ }
+ // True monophonic legato: the next note retunes the existing oscillators
+ // instead of layering another pick transient and long release on top.
+ // Only tiny transitions between real scale/approach notes; the LFO
+ // remains on the filter rather than turning the melody into pitch bends.
+ let leadSlur=null,leadSlurs=0,leadAttacks=0,leadSteps=0;
+ function phraseLead(t,n,len,v,expression,solo){
+  if(scoreMuted||retiring||!p.lead){leadSlur=null;return}
+  const prev=leadSlur,interval=prev?Math.abs(n-prev.n):99,gap=prev?t-prev.noteEnd:Infinity;
+  const connect=prev&&!prev.graph.released&&prev.solo===solo&&prev.end>c.currentTime+.008&&
+   t>prev.t+prev.attack+.004&&gap<=Math.min(.25,beat*(interval<=2?.345:.245))&&gap>=-beat*.4&&interval>0&&interval<=5;
+  if(!connect){
+   // A repeated pitch or wide leap can have a fresh tongue attack,
+   // but don't let the preceding note's long release blur that attack.
+   if(prev&&!prev.graph.released&&prev.end>t&&t>prev.t+prev.attack){
+    const at=Math.max(c.currentTime+.002,Math.min(t,prev.noteEnd)),g=prev.gain;
+    if(at<t+.025){
+     if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(at);
+     else{g.cancelScheduledValues(at);g.setValueAtTime(prev.peak,at)}
+     g.setTargetAtTime(.00001,Math.max(at,t-.010),.025)
+    }
+   }
+   leadSlur=(solo?soloSing(t,n,len,v,expression):sing(t,n,len,v))||null;
+   if(leadSlur)leadAttacks++;
+   return
+  }
+  leadSlurs++;if(interval<=2)leadSteps++;
+  const f=hz(n),sparkling=n>=83,peak=solo?.108*v*(sparkling?.84:1):.083*v;
+  const attack=Math.min(.025,Math.max(.010,len*.15)),release=solo?Math.min(.29+.075*expression,len*.47):Math.min(.84,len*.61);
+  const noteEnd=t+len,end=noteEnd+release+.014;
+  const g=prev.gain,holdAt=Math.max(c.currentTime+.002,Math.min(t,prev.noteEnd));
+  // Undo the previous release before it opens a hole in the line.
+  if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(holdAt);
+  else{g.cancelScheduledValues(holdAt);g.setValueAtTime(prev.peak,holdAt)}
+  g.linearRampToValueAtTime(prev.peak,t);
+  // A soft accent, not an attack from silence. Sustained endpoints lift.
+  g.linearRampToValueAtTime(peak*(len>.36?1.03:.96),t+attack);
+  g.linearRampToValueAtTime(peak,Math.min(noteEnd,t+attack+.045));
+  g.setValueAtTime(peak,noteEnd);
+  g.exponentialRampToValueAtTime(.00001,noteEnd+release);
+  const slide=Math.min(.013,len*.14,interval<=2?.009:.013);
+  for(let i=0;i<prev.sources.length;i++){
+   const o=prev.sources[i],ratio=prev.ratios[i];
+   o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(hz(prev.n)*ratio,t);
+   o.frequency.exponentialRampToValueAtTime(f*ratio,t+slide);o.stop(end)
+  }
+  const base=solo?Math.min(8200,(f*2.35+410)*color.tone):(f*1.65+355)*color.tone,cut=prev.cutoff;
+  if(cut.cancelAndHoldAtTime)cut.cancelAndHoldAtTime(t);else{cut.cancelScheduledValues(t);cut.setValueAtTime(prev.base,t)}
+  // Shape each slurred note with a little breath and filter movement.
+  // The harmonic sheen stays rounded rather than re-striking every note.
+  cut.setTargetAtTime(Math.min(9600,base*(1+(len>.36?.20:.07))+(solo?160:260)*p.bite/100),t,.022);
+  cut.setTargetAtTime(base*(len>.36?1.04:.97)+p.bite*3,t+Math.min(.065,len*.50),.085);
+  if(len>.36)cut.setTargetAtTime(base*(1.10+.19*expression),t+len*.48,.14);
+  cut.setTargetAtTime(base*.80,noteEnd,.16);
+  if(prev.shine){
+   const shine=prev.shine;
+   if(shine.cancelAndHoldAtTime)shine.cancelAndHoldAtTime(t);else shine.cancelScheduledValues(t);
+   shine.setTargetAtTime(.075+.08*p.bite/100+(sparkling?.08:0)+(len>.36?.035:0),t,.018);
+   shine.setTargetAtTime(.044+.075*p.bite/100,t+Math.min(.065,len*.45),.05)
+  }
+  Object.assign(prev,{n,t,noteEnd,end,peak,attack,release,base})
  }
  // The same synthesized rhythm is used by the studio and by the buffered
  // gameplay percussion. A 128-step cycle preserves the alternating fills.
@@ -64796,12 +64857,14 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(cosmic?.breakdown){
    // A quiet, sustained answer floats over the garden-like bass and pads.
    const chord=chordAt(bar);
+   leadSlur=null;
    if(j===0)sing(t,chord.notes[1],2.6*beat,.43);
    if(j===20&&bar%2===1)sing(t,chord.notes[0],1.7*beat,.36);
    return
   }
   const pickups=pickupPlan(bar);
   if(!cosmic?.roll)playLeadWithPickups(t,j,bar,cosmic,pickups);
+  else leadSlur=null;
   if(!cosmic?.roll&&!cosmic?.solo)highRun(t,j,bar,alt);
   const bassRun=pickups.bass.find(run=>j>=run.start&&j<run.end);
   if(cosmic?.extreme&&cosmic?.roll){
@@ -65299,8 +65362,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   return note
  }
  const soloTurns=[
-  [-2,-1,0,2,1,0], [0,1,2,3,1,0], [1,0,-1,1,2,0],
-  [0,2,1,3,2,1], [2,1,0,-1,1,0], [-1,1,0,2,3,1]
+  [-3,-2,-1,1,0,-1], [0,1,2,3,2,1], [1,0,-1,-2,-1,0],
+  [0,2,1,2,1,0], [2,1,0,-1,0,1], [-1,0,1,2,1,0]
  ];
  function soloFlourish(state,part,parts){
   const {soloStart}=state,drive=Math.max(0,Math.min(1,p.soloDrive/100));
@@ -65348,9 +65411,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
   return [[n,0,length,accent?1.02:length>=.5?.91:.78]]
  }
  const extremeContours=[
-  [-6,-5,-4,-3,-2,-3,-2,-1],[-5,-3,-4,-2,-1,1,0,-1],
-  [5,4,2,3,1,0,-2,-1],[-4,-2,-3,-1,0,2,1,-1],
-  [-5,-4,-2,-3,-1,1,2,1],[-4,-3,-1,0,-2,-1,1,2]
+  [-6,-5,-4,-3,-2,-3,-2,-1],[-5,-4,-3,-2,-1,-2,-1,1],
+  [5,4,3,2,3,2,1,-1],[-4,-3,-2,-3,-1,0,1,-1],
+  [-5,-4,-2,-3,-2,-1,0,1],[-4,-3,-2,-1,0,2,1,-1]
  ];
  let extremeBlocks=new Map();
  function extremeLeadBlock(bar,state){
@@ -65491,15 +65554,114 @@ function liveScore(c,out,preview=null,gameOptions=null){
   for(const run of runs)if(j<run.start)length=Math.min(length,Math.max(.12,(run.start-j)/4-.035));
   return length
  }
- function leadPickupShape(target,length,random){
-  const shapes=length===2?[[-2,-1],[-3,-1],[-1,1]]:
-   length===3?[[-3,-2,-1],[-4,-2,-1],[-2,-3,-1],[2,1,-1]]:
-   [[-4,-3,-2,-1],[-5,-3,-2,-1],[-4,-2,-3,-1],[3,2,1,-1]];
-  const shape=shapes[Math.floor(random()*shapes.length)];
-  // Near the bottom of the register, approach from above instead of
-  // wrapping the melody an octave. High sparkles belong to the solos.
-  const direction=target<=63?-1:1;
-  return shape.map(d=>Math.max(60,Math.min(79,scaleStep(target,d*direction))))
+ function leadPickupShape(target,length,random,previous=null){
+  // Approach the actual destination as a short melodic gesture, not a
+  // fixed arpeggio shape. Prefer the side nearest the previous phrase.
+  const chromatic=random()<.32,choices=[];
+  for(const dir of [-1,1]){
+   const notes=[chromatic?target+dir:scaleStep(target,dir)];
+   while(notes.length<length)notes.unshift(scaleStep(notes[0],dir));
+   if(notes.some(n=>n<60||n>79))continue;
+   const distance=previous==null?0:Math.abs(previous-notes[0]);
+   choices.push({notes,score:distance+random()*3+(dir===1?.4:0)})
+  }
+  if(choices.length)return choices.sort((a,b)=>a.score-b.score)[0].notes;
+  const dir=target<69?1:-1;
+  return Array.from({length},(_,i)=>target+dir*(length-i))
+ }
+ // Turn the motif and existing solo runs into a single ordered lead line.
+ // Add short departures and arrivals sparingly, leaving the real rests,
+ // held landmarks and featured drum passages in place.
+ function articulateLead(bar,base,states,runs){
+  const random=drumRandom(bar+0x66bd),notes=[];
+  const style=q=>!!states[Math.min(32,q)]?.solo;
+  const okay=(a,b)=>{
+   for(let q=Math.max(0,Math.floor(a*4+.0001));q<=Math.min(32,Math.floor(b*4+.0001));q++){
+    if(!pickupAllowed(states[q],q%32)||style(q)!==style(Math.floor(a*4+.0001)))return false
+   }
+   return true
+  };
+  for(let q=0;q<=32;q++){
+   const run=q<32?runs.find(r=>q>=r.start&&q<r.end):null;
+   if(run){
+    const i=q-run.start;
+    notes.push({q,pos:q/4,n:run.notes[i],len:.23,v:.57+.21*i/Math.max(1,run.end-run.start-1),passing:true});continue
+   }
+   for(const [n,offset,length,v] of base[q]){
+    const len=q<32?pickupLength(q,length+offset,runs)-offset:length;
+    notes.push({q,pos:q/4+offset,n,len:Math.max(.09,len),v:runs.some(r=>q===r.end)?Math.min(1.05,v+.08):v,passing:false})
+   }
+  }
+  notes.sort((a,b)=>a.pos-b.pos);
+  // Fast notes that resolve into a held melodic landmark should step into
+  // it rather than jump or repeat. Small chromatic touches on weak notes
+  // resolve immediately; the anchor itself is never altered.
+  for(let i=1;i<notes.length;i++){
+   const a=notes[i-1],b=notes[i],prev=notes[i-2];
+   if(a.q>=32||a.passing||a.len>.29||b.len<.38||b.pos-a.pos>.34||!okay(a.pos,b.pos)||b.n>=87)continue;
+   const interval=Math.abs(a.n-b.n);
+   if(interval===1||interval===2)continue;
+   const direction=a.n===b.n?(prev&&prev.n>b.n?1:-1):Math.sign(a.n-b.n);
+   const n=random()<.31?b.n+direction:scaleStep(b.n,direction);
+   if(n>=60&&n<=Math.max(79,b.n)&&(!prev||Math.abs(n-prev.n)<=Math.abs(a.n-prev.n)+2))a.n=n
+  }
+  const extras=[];
+  let addedApproaches=0,addedDepartures=0;
+  for(let i=1;i<notes.length;i++){
+   const a=notes[i-1],b=notes[i],gap=b.pos-a.pos;
+   if(a.q>=32||a.passing||b.passing||a.len<.40||gap<.63||!okay(a.pos,b.pos))continue;
+   const solo=style(a.q),drive=Math.max(0,Math.min(1,(solo?p.soloDrive:p.activity)/100))*galacticLeadDrive(states[a.q]);
+   if(!drive)continue;
+   // Borrow the last eighth or sixteenth of a phrase to travel toward
+   // its next landing. Preserve ample space in longer musical breaths.
+   if(addedApproaches<(solo?2:1)&&b.len>=.42&&b.n<83&&gap<=2.1&&random()<drive*(solo?.83:.70)){
+    const count=gap>=.94&&random()<.55?2:1,start=b.pos-count*.25;
+    if(start< a.pos+.35||start>a.pos+a.len+.42||start<0||start>=8||!okay(start,b.pos))continue;
+    const chosen=leadPickupShape(b.n,count,random,a.n);
+    if(Math.abs(chosen[0]-a.n)>5)continue;
+    a.len=Math.min(a.len,start-a.pos);
+    for(let k=0;k<count;k++){
+     const pos=start+k*.25,q=Math.floor(pos*4+.0001);
+     extras.push({q,pos,n:chosen[k],len:.238,v:Math.min(.85,b.v*(.70+.12*k)),passing:true})
+    }
+    addedApproaches++;continue
+   }
+   if(!addedDepartures&&gap>=1.1&&a.len>=.70&&b.pos-a.pos-a.len>=.25&&random()<drive*.64){
+    // A step away from a held note ends the thought without filling
+    // the whole rest; it leads melodically in the direction of the reply.
+    const pos=Math.floor((a.pos+a.len)*8+.0001)/8-.125;
+    if(pos<=a.pos+.45||pos>=8||b.pos-pos<.55||!okay(a.pos,pos+.22))continue;
+    const dir=b.n===a.n?(random()<.5?-1:1):Math.sign(b.n-a.n),n=scaleStep(a.n,dir);
+    if(n<60||n>79)continue;
+    a.len=pos-a.pos;extras.push({q:Math.floor(pos*4+.0001),pos,n,len:.22,v:a.v*.67,passing:true});addedDepartures++
+   }
+  }
+  // At a phrase ending followed by a deliberate rest or drum break,
+  // use a brief adjacent soft release within the existing held duration.
+  // Never put a lead note into the break itself.
+  const tail=notes.filter(n=>n.q<32).at(-1);
+  if(!addedDepartures&&tail&&!tail.passing&&tail.len>=.63){
+   const next=notes.find(n=>n.q===32);
+   const drive=Math.min(1,(style(tail.q)?p.soloDrive:p.activity)/100)*galacticLeadDrive(states[tail.q]);
+   const pos=Math.min(7.875,Math.floor((tail.pos+tail.len)*8+.0001)/8-.25);
+   if((!next||next.pos-pos>=.56)&&pos>=tail.pos+.42&&okay(tail.pos,pos+.20)&&random()<drive*.65){
+    const dir=tail.n>=76?-1:next&&next.n<tail.n?-1:random()<.55?-1:1,n=scaleStep(tail.n,dir);
+    if(n>=60&&n<=79){
+     tail.len=pos-tail.pos;extras.push({q:Math.floor(pos*4+.0001),pos,n,len:.20,v:tail.v*.65,passing:true})
+    }
+   }
+  }
+  const line=[...notes,...extras].sort((a,b)=>a.pos-b.pos);
+  const out=Array.from({length:32},()=>[]);
+  for(let i=0;i<line.length;i++){
+   const a=line[i],b=line[i+1];
+   if(a.q>=32)continue;
+   // Keep the voice monophonic even when a pickup replaces part of a
+   // long note. Small deliberate spaces are handled by phraseLead.
+   if(b)a.len=Math.min(a.len,Math.max(.065,b.pos-a.pos-.009));
+   out[a.q].push([a.n,a.pos-a.q/4,a.len,a.v])
+  }
+  return out
  }
  let pickupMemo=null,pickupKey='';
  function pickupPlan(bar){
@@ -65538,7 +65700,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   candidates.sort((a,b)=>b.rank-a.rank);
   const pickLead=candidates[0];
   if(pickLead&&lr()<pickLead.drive*(bar%8===restBar?.98:.84)){
-   lead.push({...pickLead,notes:leadPickupShape(pickLead.target,pickLead.end-pickLead.start,lr)})
+   const previous=base.slice(0,pickLead.start).flat().at(-1)?.[0]??null;
+   lead.push({...pickLead,notes:leadPickupShape(pickLead.target,pickLead.end-pickLead.start,lr,previous)})
   }
   // Bass runups settle on the octave-equivalent tonic of the chord
   // that follows. Usually ascend by diatonic steps; occasional wider
@@ -65562,18 +65725,12 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const motion=Math.max(0,Math.min(1,p.motion/100));
   if(bassCandidates.length&&br()<motion*bassCandidates[0].motion*.97)bass.push(bassCandidates[0]);
   if(bassCandidates.length>1&&bass.length&&br()<motion*bassCandidates[1].motion*.23)bass.push(bassCandidates[1]);
-  pickupKey=key;return pickupMemo={lead,bass}
+  pickupKey=key;return pickupMemo={lead,bass,articulation:articulateLead(bar,base,states,lead)}
  }
  function playLeadWithPickups(t,j,bar,state,pickups){
-  const voice=state?.solo?soloSing:sing,expression=state?.extreme&&state?.solo?state.ed*(state.climax?1:state.kind==='rise'?.78:.46):0;
-  const run=pickups.lead.find(run=>j>=run.start&&j<run.end);
-  if(run){
-   const i=j-run.start,len=run.end-run.start;
-   voice(t,run.notes[i],beat*.19,(.57+.21*i/Math.max(1,len-1))*(1+.10*expression),expression);return
-  }
-  for(const [n,offset,length,v] of baseLeadAt(bar,j,flightPhrase,state)){
-   const shortened=pickupLength(j,length+offset,pickups.lead)-offset;
-   voice(t+offset*beat,n,Math.max(.09,shortened)*beat,(pickups.lead.some(run=>j===run.end)?Math.min(1.05,v+.08):v)*(1+.12*expression*(length>=.5?1:.25)),expression)
+  const expression=state?.extreme&&state?.solo?state.ed*(state.climax?1:state.kind==='rise'?.78:.46):0;
+  for(const [n,offset,length,v] of pickups.articulation[j]){
+   phraseLead(t+offset*beat,n,length*beat,v*(1+.12*expression*(length>=.5?1:.25)),expression,!!state?.solo)
   }
  }
  const drumSoloShapes=[
@@ -66101,7 +66258,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(c.state==='closed'||c.state==='suspended')dispose();else setTimeout(dispose,520)
  };
  stop.handoff=()=>schedule();stop.mute=changeMute;
- stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes});
+ stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps});
  if(preview){
   stop.pump=()=>schedule();
   stop.mode=mode=>{
