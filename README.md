@@ -1,6 +1,8 @@
 The Ghoulith cannot awaken without your light
 
-First Person, Mobile (Portrait or Landscape), Quest VR 3, Gamepad (not tested)
+First Person, Mobile (Portrait or Landscape), Quest VR 3, Gamepad (not tested). 
+
+Working tilt view controls. Expansive lighting and FX optons within the menus.
 
 Download html file and open with Chrome or use a previewer below
 
