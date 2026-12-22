@@ -15,4 +15,4 @@ Room generation debug screen
 
 [https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#builder](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#builder)
 
-Creative credit goes to GLUMLOT for his series The Fold and especially part 36, The Everhalls [https://www.youtube.com/shorts/vTfAm8KtAxA](https://www.youtube.com/shorts/vTfAm8KtAxA)
+Creative credit goes to GLUMLOT for his series The Fold, especially part 36, The Everhalls [https://www.youtube.com/shorts/vTfAm8KtAxA](https://www.youtube.com/shorts/vTfAm8KtAxA)
