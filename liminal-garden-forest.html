@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 178</title>
+<title>ForeverWalls · Beta 179</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -361,12 +361,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 178</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 179</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 178<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 179<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
@@ -62019,8 +62019,14 @@ function pcDone(now){
  sampleTime=end;tickCount=misses=updateMax=drawMax=warmMax=0
 }
 function updateTempleMusicCue(){
- if(spaceEntered||ghMounted&&stage==='ride'&&player.z<=-20.7)templeMusic=true;
- else if(player.z>=-19.4)templeMusic=false
+ const previous=templeMusic;
+ if(spaceEntered||ghMounted&&stage==='ride'&&!templeRide&&player.z<=-26.99)templeMusic=true;
+ else if(player.z>=-19.4)templeMusic=false;
+ if(templeMusic&&!previous){
+  // The rider's first beat belongs to the instant flight control is
+  // handed over, even if the very next frame is a heavy 3D load.
+  flightHover=0;score?.handoff?.()
+ }
 }
 function animate(){
  if(testingMusic)return;checkEnding();
@@ -62042,9 +62048,6 @@ function animate(){
  if(xrActive&&vrOptionsFrame()){time-=dt;return}updateDoors(dt);process(dt);animateDecorations(time);
  updateBoost(dt);if(finale.locked){if(xrActive)updateVR(dt)}else if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
  if(!finale.locked){advanceRoute();prepareLeg()}
- // The rider has cleared the temple's mouth. This is the common
- // percussion cue for scripted entry, skip-to-flight and manual travel.
- updateTempleMusicCue();
  if(stage==='ride'&&player.z<-20.7&&!indoorFlight){indoorFlight=true;if(!flying){setFlight(true);toast('Path · Arrows follow route · T for Auto')}}else if(player.z>-19.4)indoorFlight=false;
  const floor=floorHeight(player.x,player.z);if(flying){player.y=max(floor,player.y);vertical=0}else if(onGround||xrActive){player.y=floor;vertical=0}else{vertical-=14.7*dt;player.y+=vertical*dt;if(player.y<=floor){onGround=true;vertical=0;player.y=floor}}
  if(flying&&!finale.locked&&dt>0){
@@ -62052,6 +62055,8 @@ function animate(){
   flightHover=moving?0:Math.min(120,flightHover+dt);
   flightScoreSpeed+=(speed-flightScoreSpeed)*(1-Math.exp(-dt*4))
  }else{flightHover=0;flightScoreSpeed=0}
+ // Use the completed movement and handoff state of this very frame.
+ updateTempleMusicCue();
  if(frame%8===0)refreshGuide();if(frame%8===0)actualSpeed.textContent=(flying&&dt>0?(player.distanceTo(priorPosition)/dt).toFixed(1):'0.0')+' m/s actual';positionView();updateGhoulith(dt);flightView(dt);
  if(windBus){
   const speed=soundOn&&flying&&!finale.locked&&dt>0?player.distanceTo(priorPosition)/dt:0;
@@ -63715,7 +63720,7 @@ function mountMusic(host,holder,leave){
    slider.oninput=()=>{p[id]=+slider.value;show();save()}
   }
  }
- $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters only inside the temple. The beat builds during uninterrupted flight, persists through loading, and fades after hovering. Pausing in the game menu silences the drums.</p>');
+ $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters with a strong downbeat when flight controls are handed over inside the temple. The opening groove stays steady before building gradually during uninterrupted flight; it persists through loading, and fades after hovering. Pausing in the game menu silences the drums.</p>');
  $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save()};
  let c,g,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly';
  let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
@@ -64166,19 +64171,46 @@ function liveScore(c,out,preview=null){
   const groove=drumRandom(0x9fa2+Math.floor(measure/2)),variant=Math.floor(groove()*3);
   const human=()=>.94+.12*random(),density=Math.min(1,params.density/85);
   const kicks=variant===0?[0,6,12]:variant===1?[0,8]:[0,7,12];
-  if(kicks.includes(j))voices.hit(t,j===0?114:105,(j===0?.122:.074)*human(),.34);
+  if(kicks.includes(j))voices.hit(t,j===0?126:111,(j===0?.158:.101)*human(),.34);
   if(j===8||variant===1&&measure%2&&j===12){
-   voices.hit(t+beat*.018,390,.026*human(),.14);
-   voices.rustle(t+beat*.018,true,.047*human())
+   voices.hit(t+beat*.018,390,.035*human(),.14);
+   voices.rustle(t+beat*.018,true,.064*human())
   }
-  if(density&&j%4===2)voices.hat(t+beat*.014,.0105*density*human(),false,j%8===2?-1:1);
+  if(density&&j%4===2)voices.hat(t+beat*.014,.0115*density*human(),false,j%8===2?-1:1);
   if(density&&style%2===1&&j===12&&groove()<.46)voices.hat(t,.0065*density,false,1);
  }
  function drumRandom(index){
   let seed=(trackSeed^Math.imul(index+1,0x9e3779b1))>>>0;
   return ()=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296
  }
- const grooveLength=128,grooveBus=amp(1,drums);
+ const grooveLength=128,grooveBus=amp(1,drums),entryBus=amp(1,drums);
+ // A one-shot electronic kick and light cymbal mark the first flight beat.
+ // The pre-rendered groove remains phase-locked with the existing melody;
+ // its attack is briefly ducked so that two coincident kicks cannot stack.
+ let entryAt=-Infinity,entryArmed=false,entryPlayed=false,wasInTemple=false;
+ function flightDownbeat(now,target){
+  const span=beat/4,leadTime=.028;
+  // Find the first score-grid subdivision that is safe for the audio thread.
+  const offset=Math.ceil((now+leadTime-at)/span),gridStep=step+offset;
+  const t=at+offset*span+(gridStep%2?p.swing*.00125*beat:0);
+  entryAt=Math.max(now+leadTime,t);entryPlayed=true;
+  const onset=Math.max(now,entryAt-.012);
+  const gain=drums.gain;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(gain.value,now);
+  gain.setValueAtTime(gain.value,onset);
+  gain.linearRampToValueAtTime(target,entryAt);
+  const grooveGain=grooveBus.gain;
+  grooveGain.cancelScheduledValues(now);
+  grooveGain.setValueAtTime(grooveGain.value,now);
+  grooveGain.linearRampToValueAtTime(0,entryAt);
+  grooveGain.setValueAtTime(0,entryAt+.035);
+  grooveGain.linearRampToValueAtTime(1,entryAt+.105);
+  const random=drumRandom(0x8d91+gridStep),voices=drumVoices(c,entryBus,random);
+  voices.hit(entryAt,148,.235,.36);
+  voices.hat(entryAt,.017,true,1);
+  voices.rustle(entryAt+.009,true,.028);
+ }
  const earlyMix=amp(1,filter('lowpass',4200,grooveBus)),fullMix=amp(0,grooveBus);
  const earlyFallback=amp(1,earlyMix),fullFallback=amp(1,fullMix);
  const earlyBuffered=amp(0,earlyMix),fullBuffered=amp(0,fullMix);
@@ -65355,7 +65387,7 @@ function liveScore(c,out,preview=null){
   // A richer arrangement needs less master gain, not an extra boost.
   const padP=.00052;
   const ridingP=powerOf(m)*(.00093*powerOf(lead)+.00112*powerOf(bass)+.00040*powerOf(arp));
-  const electroP=.00070*powerOf(drum*level*(1-.28*r))*(.42+.58*drumBlend);
+  const electroP=.00070*powerOf(drum*level*(1-.28*r))*(.73+.27*drumBlend);
   const kitP=.00490*powerOf(drum*level*r)*(.84+.20*drumSize());
   const atmosphereP=.00140*powerOf(r)*(.53*powerOf(arp*orbit)+.27*powerOf(rad)+.20*powerOf(space));
   const cosmicMelodyP=.00036*powerOf(m*r)*(.5*powerOf(lead)+.5*powerOf(bass));
@@ -65422,7 +65454,7 @@ function liveScore(c,out,preview=null){
    if(moving&&!auditioningFull){
     flightStreak+=dt;earnedFlightAge=Math.max(earnedFlightAge,flightStreak)
    }else if(!mounted||stillTime>momentumHold)flightStreak=0;
-   const intro=Math.max(7,buildTime*.44),ramp=Math.max(15,buildTime*1.12);
+   const intro=Math.max(9,buildTime*.60),ramp=Math.max(19,buildTime*1.45);
    const maturity=Math.max(0,Math.min(1,(earnedFlightAge-intro)/ramp));
    const eased=maturity*maturity*(3-2*maturity);
    grooveMaturity=Math.max(grooveMaturity,eased);
@@ -65461,7 +65493,19 @@ function liveScore(c,out,preview=null){
   // smoothly blend in over the ordinary running groove and respect hover.
   matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll:!!mixState?.roll,menuPaused,energy,reflection:profile.reflection,transition:profile.transition,drumBlend});
   const quiet=extremeActive?profile.electronic:quietBreak?.15:1;
-  drums.gain.setTargetAtTime(menuPaused?0:level*p.drums/80*quiet*(.80+.20*drumBlend)*(1-.28*fullness)*(extremeActive?Math.min(1.1,energy):1),now,menuPaused?.16:(!templeEntered||!mounted)?.18:level===1?.085:.028);
+  const drumTarget=menuPaused?0:level*p.drums/80*quiet*(1.06-.06*drumBlend)*(1-.28*fullness)*(extremeActive?Math.min(1.1,energy):1);
+  // Enter at strength, not through the hover envelope. The first handoff
+  // schedules a genuine percussive transient in the next subdivision
+  // (at most one sixteenth note away), with a short click-free gain ramp.
+  if(templeEntered&&!wasInTemple){entryArmed=!extremeWanted&&!forceCrescendo;entryPlayed=false}
+  if(!templeEntered){entryArmed=false;entryPlayed=false}
+  wasInTemple=templeEntered;
+  if(entryArmed&&!entryPlayed&&mounted&&!menuPaused&&drumTarget>0){
+   entryArmed=false;flightDownbeat(now,drumTarget)
+  }else if(now>=entryAt||!templeEntered||menuPaused||!mounted){
+   if(now<entryAt){drums.gain.cancelScheduledValues(now);entryAt=-Infinity}
+   drums.gain.setTargetAtTime(drumTarget,now,menuPaused?.16:(!templeEntered||!mounted)?.18:level===1?.085:.028)
+  }
   const kitLevel=menuPaused||!cosmic?0:level*p.drums/80*fullness*drumDynamics;
   kit.gain.setTargetAtTime(kitLevel,now,.20);
   snareSend.gain.setTargetAtTime(kitLevel*(.43+.56*Math.max(0,Math.min(1,(p.kitLoose??78)/100))),now,.20);
@@ -65542,6 +65586,7 @@ function liveScore(c,out,preview=null){
   for(const loop of drumLoops)try{loop.stop(now+.35)}catch{}
   for(const mod of [lfo,trem,sway])try{mod.stop(now+.35)}catch{}
   setTimeout(()=>{scoreSum.disconnect();levelHP.disconnect();levelShelf.disconnect();levelSplit.disconnect();bus.disconnect();mixGuard.disconnect()},700)};
+ stop.handoff=()=>schedule();
  if(preview){
   stop.pump=()=>schedule();
   stop.mode=mode=>{
