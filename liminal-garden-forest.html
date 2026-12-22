@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 158</title>
+<title>ForeverWalls · Beta 163</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -359,16 +359,16 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><span id="launch-status">ForeverWalls Beta 158 · Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><span id="launch-status">ForeverWalls Beta 163 · Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 158<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 163<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
-<label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="24"><output>24%</output></label><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><button type="button" id="new-song">New Song</button><small>Current music seed</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details><button id="enter-song">Enter music seed</button><form id="music-form" hidden><input id="music-entry" aria-label="Music seed" placeholder="Four words or a numeric seed" autocomplete="off"><div style="display:flex;gap:8px"><button type="button" id="songCopy">Copy</button><button type="button" id="songPaste">Paste</button></div><button type="submit">Play seed</button></form><small id="song-status" role="status" hidden></small></section>
+<label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="24"><output>24%</output></label><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><button type="button" id="new-song">New Song</button><small>Current music seed</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details><button id="enter-song">Enter music seed</button><form id="music-form" hidden><input id="music-entry" aria-label="Music seed" placeholder="Seed or m00k.me link" autocomplete="off"><div style="display:flex;gap:8px"><button type="button" id="songCopy">Copy</button><button type="button" id="songPaste">Paste</button></div><button type="submit">Play seed</button></form><small id="song-status" role="status" hidden></small></section>
 <section id="motion"><h2>Flight controls</h2></section>
 <section id="views"><h2>Camera</h2>
 <div id="desktop-controls"><label class="setting">Desktop rendering<select id="pc-mode"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><label class="setting">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small>Light skips Vintage FX and live water mirrors.</small><small id="pc-report"></small></div><label class="setting" for="room-name">Room name<input type="checkbox" role="switch" id="room-name" checked></label>
@@ -394,7 +394,7 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 </div>
 <dialog id="world-dialog">
  <h2>Choose a world</h2><p>Every seed opens a different sequence of nostalgic gardens. The forest and final cosmic dome remain familiar landmarks.</p>
- <label for="seed-input">Temple seed · four words or a number</label><input id="seed-input" placeholder="Four words or a numeric seed" spellcheck="false" autocomplete="off">
+ <label for="seed-input">Temple seed · four words or a number</label><input id="seed-input" placeholder="Seed or m00k.me link" spellcheck="false" autocomplete="off">
  <div class="seed-note" id="seed-current"></div><div id="seed-error" role="status"></div>
  <div class="dialog-row"><button id="replay-seed">Explore seed</button><button class="primary" id="generate-world">New world</button></div>
  <div class="dialog-row"><button type="button" id="worldCopy">Copy</button><button type="button" id="worldPaste">Paste</button></div><div class="dialog-row"><button id="resume-world">Keep exploring</button></div>
@@ -57902,7 +57902,7 @@ dlg.addEventListener('cancel',()=>clearKeys());
 dlg.addEventListener('close',()=>{clearKeys();document.getElementById('new-world').blur()});
 let restarting=false;
 function loadSeed(n,cinema=false,explicit=true){
- if(!Number.isInteger(n)||n<1||n>4294967295){seedError.textContent='Enter four words or a number from 1 to 4294967295.';return}
+ if(!Number.isInteger(n)||n<1||n>4294967295){seedError.textContent='Enter four words, a valid seed number, or a m00k.me builder link.';return}
  if(restarting)return;
  restarting=true;
  const next={skip:finale.locked&&choices[2].checked,seed:n,explicit,cinema:!!cinema&&!xrActive,endless:endless.checked,sources:ctrls.map(s=>s.source),sound:soundOn};
@@ -57947,9 +57947,9 @@ async function restartEngine(next){
  return enterWorld(next)
 }
 document.getElementById('generate-world').onclick=()=>freshRun();
-document.getElementById('replay-seed').onclick=()=>loadSeed(parsePhrase(seedInput.value));
-seedInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadSeed(parsePhrase(seedInput.value))}});
-seedClipboard(document.getElementById('worldCopy'),document.getElementById('worldPaste'),seedInput,()=>worldSeed,seedError);
+document.getElementById('replay-seed').onclick=()=>loadSeed(parsePhrase(seedInput.value,'builder'));
+seedInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadSeed(parsePhrase(seedInput.value,'builder'))}});
+seedClipboard(document.getElementById('worldCopy'),document.getElementById('worldPaste'),seedInput,()=>worldSeed,seedError,'builder');
 
 // Optional original ambient sound: airy mall ambience, a soft major chord and filtered fountain noise.
 let audioCtx=null,audioMaster=null,soundOn=true;
@@ -58086,14 +58086,14 @@ elBy('audio-back').onclick=()=>soundPage(false);
 elBy("options").addEventListener('cancel',e=>{if(elBy("options").classList.contains('sound-page')){e.preventDefault();soundPage(false)}});
 elBy("options").addEventListener('close',()=>soundPage(false));
 const musicInput=elBy('music-entry');
-seedClipboard(elBy('songCopy'),elBy('songPaste'),musicInput,()=>songSeed,elBy('song-status'));
+seedClipboard(elBy('songCopy'),elBy('songPaste'),musicInput,()=>songSeed,elBy('song-status'),'music');
 elBy('enter-song').onclick=()=>{
  elBy('music-form').hidden=false;musicInput.value=seedWords(songSeed);musicInput.focus();musicInput.select()
 };
 elBy('music-form').onsubmit=e=>{
  e.preventDefault();
- const n=parsePhrase(musicInput.value);
- if(!n){elBy('song-status').hidden=false;elBy('song-status').textContent='Enter four words or a number from 1 to 4294967295.';return}
+ const n=parsePhrase(musicInput.value,'music');
+ if(!n){elBy('song-status').hidden=false;elBy('song-status').textContent='Enter four words, a valid seed number, or a m00k.me music link.';return}
  chooseSong(n);elBy('music-form').hidden=true
 };
 elBy('new-song').onclick=()=>{const n=nextSongSeed(songSeed);chooseSong(n,songMix(n))};
@@ -61524,7 +61524,7 @@ const settings=document.getElementById('options'),opts=document.getElementById('
 scoreFlight=()=>flying&&!finale.locked;scoreHover=()=>flightHover;scoreMounted=()=>ghMounted&&flying&&stage==='ride';
 // Actual menus and cinematic pause silence percussion. Rendering stalls and
 // zero motion while airborne are independent of these states.
-scorePaused=()=>menuVR||movie&&paused||!!document.querySelector('dialog[open]');
+scorePaused=()=>menuVR&&!finale.locked||movie&&paused||!!document.querySelector('dialog[open]');
 const lightingOpen=document.getElementById('lighting-open'),lightingBack=document.getElementById('lighting-back');
 let menuScroll=0;
 const controlsOpen=document.getElementById('controls-open'),controlsBack=document.getElementById('controls-back');
@@ -62386,6 +62386,9 @@ function chamberStudio(standalone){
  input[type=range]{width:100%;height:23px;margin:0;touch-action:pan-y}
  select{flex:1}input[type=color]{width:44px;height:30px;padding:0;border:0;background:none}
  .row>*{flex:1}.row button{flex:none}
+ #builderSeed{width:100%;font:16px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:text}
+ #builderSeedForm{padding:10px 0 3px}
+ #builderSeedStatus{display:block;min-height:14px;margin-top:4px;line-height:1.35}
  .switch{border-block:1px solid var(--line);padding:8px 0;font-weight:600}
  #blend{appearance:none;position:relative;width:42px;height:24px;border-radius:20px;background:#526369;margin:0;cursor:pointer}
  #blend:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#eef8f5;border-radius:50%;transition:transform .15s}
@@ -62422,7 +62425,7 @@ function chamberStudio(standalone){
  <nav><button class="primary" id="play">Fly</button><button id="reverse">Reverse</button><button id="room">Chamber</button><button id="jumpHall">Hallway</button><button id="hide">Hide</button></nav>
  <input type="range" id="seek" aria-label="Position on loop" min="0" max="10000" value="0"></div>
  <aside><header><h1>Chamber studio</h1><button id="shareRoom" title="Copy temple seed link">Share</button><button id="exit">${standalone?'World':'Back to run'}</button></header>
- <section><div class="row" style="margin-top:10px"><button id="takeFlight" class="primary">Manual flight</button><label style="justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:40px;margin:0"><input style="margin:0;flex:none" type="checkbox" id="riders"><span>Wizard &amp; Ghoulith</span></label></div><div id="pace"></div><h2>Game chamber</h2><small>First theme sets the architecture. Optional weights mix features throughout the room.</small><label class="switch">Blending <small id="count"></small><input id="blend" type="checkbox" role="switch"></label><div id="layers"></div>
+ <section><form id="builderSeedForm"><label for="builderSeed" style="margin:0 0 5px">Temple seed</label><input type="text" id="builderSeed" value="${seedWords(worldSeed)}" placeholder="Seed or m00k.me link" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button type="button" id="builderSeedCopy">Copy</button><button type="button" id="builderSeedPaste">Paste</button><button type="submit" style="margin-left:auto">${standalone?'Load seed':'Open seed'}</button></div><small id="builderSeedStatus" role="status">${standalone?'':'Opens a separate builder preview.'}</small></form><div class="row" style="margin-top:10px"><button id="takeFlight" class="primary">Manual flight</button><label style="justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:40px;margin:0"><input style="margin:0;flex:none" type="checkbox" id="riders"><span>Wizard &amp; Ghoulith</span></label></div><div id="pace"></div><h2>Game chamber</h2><small>First theme sets the architecture. Optional weights mix features throughout the room.</small><label class="switch">Blending <small id="count"></small><input id="blend" type="checkbox" role="switch"></label><div id="layers"></div>
  <div id="shape"></div><details id="roomLights" open><summary>Room lighting</summary><div id="colors"></div></details>
  <details id="roomPalette"><summary>Temple palettes &amp; swatches</summary><div id="tileColors"></div></details>
  <details open><summary>Connecting hallway</summary><div id="passage"></div></details>
@@ -62434,6 +62437,23 @@ function chamberStudio(standalone){
  <footer><button id="compare">Game original</button><button id="shuffle">Shuffle</button><button id="reset">Reset</button><button id="export">Export</button><small>Temple · <span style="font-family:monospace">${seedWords(worldSeed)}</span></small></footer></aside></main>`;
  const $=id=>ui.getElementById(id),main=ui.querySelector('main'),look=$('look');
  shareSeed($('shareRoom'),'builder',()=>worldSeed);
+ seedClipboard($('builderSeedCopy'),$('builderSeedPaste'),$('builderSeed'),()=>worldSeed,$('builderSeedStatus'),'builder');
+ $('builderSeedForm').onsubmit=e=>{
+  e.preventDefault();const n=parsePhrase($('builderSeed').value,'builder'),message=$('builderSeedStatus');
+  if(!n){message.textContent='Enter four words, a valid seed number, or a m00k.me builder link.';return}
+  if(n===worldSeed){$('builderSeed').value=seedWords(n);message.textContent='This seed is already loaded.';return}
+  saveDraft();
+  const url=new URL(location.href);
+  url.hash='builder-'+seedWords(n).toLowerCase();
+  if(standalone){message.textContent='Loading temple seed…';location.hash=url.hash}
+  else{
+   // A different temple seed requires a different world recipe. Leave
+   // the current run untouched and open the matching standalone builder.
+   const tab=window.open(url.href,'_blank');
+   if(tab){try{tab.opener=null}catch{}message.textContent='Opened separate builder preview.'}
+   else{message.textContent='New tab blocked. Copy this link to open the builder separately.';$('builderSeed').value=url.href;$('builderSeed').focus();$('builderSeed').select()}
+  }
+ };
  const types={cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court'};
  const sourceFor=a=>a.landmark||a.china||(a.tiledMaze?'tile':a.design?({cascade:'waterveil',oculus:'halo'}[a.design.focus]||a.design.focus):a.kind);
  const sources=new Map();
@@ -63335,8 +63355,64 @@ function guardRange(input){
  track.onpointerup=track.onpointercancel=()=>{start=null};
  track.onclick=e=>e.preventDefault()
 }
-function seedClipboard(copy,paste,input,current,status){
+// Accept the user's share domain, including bare/schemeless links. Parse
+// only the trailing seed locally; never navigate to the pasted address.
+function looksLikeSeedURL(input){
+ return /^(?:[a-z][a-z0-9+.-]*:|\/\/|(?:[a-z0-9-]+\.)*m00k\.me(?:[/:?#]|$))/i.test(input.trim())
+}
+function extractSeedLink(input,expected=null){
+ const raw=input.trim();
+ if(!looksLikeSeedURL(raw))return null;
+ let url;
+ try{url=new URL(/^\/\//.test(raw)?'https:'+raw:/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw)}catch{return null}
+ const host=url.hostname.toLowerCase().replace(/\.$/,'');
+ if(!['http:','https:'].includes(url.protocol)||!(host==='m00k.me'||host.endsWith('.m00k.me')))return null;
+ let tail;
+ try{
+  tail=decodeURIComponent(url.hash||url.search||url.pathname).replace(/\+/g,' ').trim();
+  if(!url.hash&&!url.search)tail=tail.replace(/\/+$/,'')
+ }catch{return null}
+ // Known share routes must actually contain four words after the route
+ // name, so a truncated "#music-blue-green-red" cannot become a seed.
+ const route=tail.match(/^#(music|builder)[\s-]+(.*)$/i);
+ const four=/^[\p{L}\p{M}]+(?:[\s-]+[\p{L}\p{M}]+){3}$/u;
+ if(route){
+  if(expected&&route[1].toLowerCase()!==expected)return null;
+  return four.test(route[2])?route[2].split(/[\s-]+/).join('-'):null
+ }
+ const m=tail.match(/(?:^|[\/#?&=:\s-])([\p{L}\p{M}]+(?:[\s-]+[\p{L}\p{M}]+){3})$/u);
+ if(!m)return null;
+ // Find the type in the URL's route/path/query, never in the four-word
+ // seed itself (or in the hostname). Reject conflicting or missing types.
+ let prefix;
+ try{
+  const decoded=decodeURIComponent(url.pathname+url.search+url.hash).replace(/\+/g,' ').trim().replace(/\/+$/,'');
+  prefix=decoded.slice(0,-m[1].length)
+ }catch{return null}
+ const kinds=['music','builder'].filter(k=>new RegExp('(?:^|[^a-z0-9])'+k+'(?:$|[^a-z0-9])','i').test(prefix));
+ if(kinds.length!==1||expected&&kinds[0]!==expected)return null;
+ return m[1].split(/[\s-]+/).join('-')
+}
+function seedClipboard(copy,paste,input,current,status,expected){
  function tell(msg){status.hidden=false;status.textContent=msg}
+ function invalidLink(){tell('Use a m00k.me '+expected+' link ending in a four-word seed.')}
+ function insertSeedLink(value){
+  const phrase=extractSeedLink(value,expected);
+  if(!phrase)return false;
+  input.value=phrase;tell('Seed extracted from link. Confirm to apply.');return true
+ }
+ // System/keyboard paste, including mobile browsers that cannot grant
+ // permission for the dedicated clipboard button.
+ input.addEventListener('paste',e=>{
+  const value=e.clipboardData?.getData('text/plain');
+  if(value&&looksLikeSeedURL(value)){
+   e.preventDefault();
+   if(!insertSeedLink(value))invalidLink()
+  }
+ });
+ input.addEventListener('input',e=>{
+  if(e.inputType==='insertFromPaste'&&looksLikeSeedURL(input.value)&&!insertSeedLink(input.value))invalidLink()
+ });
  copy.onclick=async()=>{
   const phrase=seedWords(current());
   try{await navigator.clipboard.writeText(phrase);tell('Current seed copied.')}
@@ -63345,13 +63421,20 @@ function seedClipboard(copy,paste,input,current,status){
  paste.onclick=async()=>{
   try{
    const value=(await navigator.clipboard.readText()).trim();
-   if(!parsePhrase(value)){tell('Clipboard needs four words or a valid seed number.');return}
-   input.value=value;input.focus();tell('Seed pasted. Confirm to apply.')
+   if(!parsePhrase(value,expected)){
+    if(looksLikeSeedURL(value))invalidLink();
+    else tell('Clipboard needs four words, a valid seed number, or a m00k.me '+expected+' link.');
+    return
+   }
+   if(!insertSeedLink(value)){input.value=value;tell('Seed pasted. Confirm to apply.')}
+   input.focus()
   }catch{input.focus();input.select();tell('Use your device’s Paste command in the seed field.')}
  }
 }
-function parsePhrase(input){
- const s=input.normalize('NFKC').trim().toLowerCase();
+function parsePhrase(input,expected=null){
+ const raw=input.normalize('NFKC').trim(),linked=extractSeedLink(raw,expected);
+ if(looksLikeSeedURL(raw)&&!linked)return 0;
+ const s=(linked||raw).toLowerCase();
  if(/^\d{1,10}$/.test(s))return +s>0&&+s<=4294967295?+s:0;
  const words=s.split(/[\s-]+/);
  if(words.length!==4)return 0;
@@ -63509,6 +63592,9 @@ function mountMusic(host,holder,leave){
  #studio button[aria-pressed=true],#studio #play{color:#102320;background:#a9ebcc}
  #studio nav{position:sticky;top:0;z-index:2;background:#102427;padding:14px;border-radius:15px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
  #studio .studio-transport{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0}
+ #studio .studio-background{display:flex;align-items:center;gap:9px;min-height:44px;margin:6px 0 0;color:#e5f6ed;font-weight:600;cursor:pointer;touch-action:manipulation}
+ #studio .studio-background input{margin:0;width:19px;height:19px;accent-color:#94dfbe;flex-shrink:0}
+ #studio #bgStatus{display:block;color:#9fc2b9;font-size:12px;line-height:1.4;margin-left:28px}
  #studio .studio-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
  #studio .studio-modes button{justify-content:center;min-height:44px;padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.6vw,14px)}
  #studio #crescendo{grid-column:1/-1}
@@ -63536,12 +63622,13 @@ function mountMusic(host,holder,leave){
  #ticks i{height:20px;background:#365655;flex:1;border-radius:3px}
  #ticks i.active{background:#ffd499}
  #studio meter{width:100%;height:20px}
- </style><div id="studio"><main><header>FOREVERWALLS　 /　 158 <a href="#" id="returnGame">Back to world</a></header>
- <h1>Music studio</h1><p>Audition the live score. Flying plays the full arrangement; Riding rests the drums while keeping the bass, lead and arpeggios; Standing returns to soft pads and quiet, sustained bass. Crescendo previews the cosmic finale.</p>
+ </style><div id="studio"><main><header>FOREVERWALLS　 /　 163 <a href="#" id="returnGame">Back to world</a></header>
+ <h1>Music studio</h1><p>Audition the live score. Standing plays soft pads and quiet bass; Riding adds lead, bass movement and arpeggios; Flying adds the electronic groove; Crescendo layers a live acoustic kit and evolving fills over the full arrangement.</p>
+ <label class="studio-background"><input type="checkbox" id="backgroundPlay" aria-describedby="bgStatus">Background playback</label><small id="bgStatus" role="status">Keep listening when switching apps (browser support varies).</small>
  <div id="seedbox"><small>Current music seed</small><strong id="seedDisplay"></strong>
- <form id="seedForm"><input type="text" id="seedField" aria-label="Music seed" placeholder="Four words or a number" autocomplete="off"><button type="submit">Play seed</button><div style="display:flex;gap:6px;width:100%"><button type="button" id="labCopy">Copy</button><button type="button" id="labPaste">Paste</button><button type="button" id="shareMusic">Share</button></div></form>
+ <form id="seedForm"><input type="text" id="seedField" aria-label="Music seed" placeholder="Seed or m00k.me link" spellcheck="false" autocomplete="off"><button type="submit">Play seed</button><div style="display:flex;gap:6px;width:100%"><button type="button" id="labCopy">Copy</button><button type="button" id="labPaste">Paste</button><button type="button" id="shareMusic">Share</button></div></form>
  <small role="status" id="seedInfo"></small></div>
- <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button></div><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="fly" aria-pressed="true">Flying</button><button id="still" aria-pressed="false">Riding</button><button id="landed" aria-pressed="false">Standing</button><button id="crescendo" aria-pressed="false" title="Preview or replay the final crescendo and drum fill">Crescendo</button></div></nav>
+ <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button></div><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Sustained cosmic arrangement with acoustic drums">Crescendo</button></div></nav>
  <details class="song-info" id="studio-song-info"><summary>Song Info</summary><dl id="studio-song-facts"></dl></details>
  <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset defaults</button></footer></main></div>`;
  const $=id=>holder?host.getElementById(id):document.getElementById(id);
@@ -63558,20 +63645,146 @@ function mountMusic(host,holder,leave){
  }
  $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>The percussion continues during loading and fades when hovering or landed. Dismounting fades the moving bass, lead and arpeggios, leaving the pads and a quiet sustained bass. Pausing in the game menu silences the drums.</p>');
  $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save()};
- let c,g,studioMode='fly';
- const modes=['fly','still','landed','crescendo'];
+ let c,g,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly';
+ let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
+ let sessionOwned=false,sessionType=null;
+ const backgroundKey='fw.music.background';
+ try{backgroundPlay=localStorage.getItem(backgroundKey)==='1'}catch{}
+ $('backgroundPlay').checked=backgroundPlay;
+ function refreshTransport(){
+  $('play').textContent=wantsMusic?'Pause':c?'Resume':'Play score'
+ }
+ function setOutput(media){
+  if(!c||c.state==='closed')return;
+  // One score graph, one audible output. Fade to the media stream only
+  // once the HTML audio element confirms playback; no doubled score.
+  directOut.gain.setTargetAtTime(media?0:1,c.currentTime,.018);
+  if(mediaOut)mediaOut.gain.setTargetAtTime(media?1:0,c.currentTime,.018);
+  mediaActive=media
+ }
+ function makeMediaOutput(){
+  if(mediaEl)return true;
+  if(mediaRouteFailed||!c?.createMediaStreamDestination)return false;
+  try{
+   mediaDest=c.createMediaStreamDestination();
+   const audio=document.createElement('audio');
+   audio.setAttribute('playsinline','');audio.preload='auto';audio.hidden=true;audio.disableRemotePlayback=true;
+   audio.srcObject=mediaDest.stream;
+   mediaOut=c.createGain();mediaOut.gain.value=0;g.connect(mediaOut);mediaOut.connect(mediaDest);
+   mediaEl=audio;$('studio').append(audio);return true
+  }catch{
+   mediaRouteFailed=true;
+   try{mediaDest?.stream.getTracks().forEach(t=>t.stop())}catch{}
+   return false
+  }
+ }
+ function releaseMediaSession(){
+  if(!sessionOwned)return;
+  sessionOwned=false;
+  try{
+   const m=navigator.mediaSession;
+   if(m){
+    for(const a of ['play','pause','stop'])try{m.setActionHandler(a,null)}catch{}
+    m.playbackState='none';m.metadata=null
+   }
+  }catch{}
+  try{if(navigator.audioSession&&sessionType!==null)navigator.audioSession.type=sessionType}catch{}
+  sessionType=null
+ }
+ function updateMediaSession(){
+  if(!backgroundPlay||!c){releaseMediaSession();return}
+  if(!sessionOwned){
+   sessionOwned=true;
+   try{
+    if(navigator.audioSession){sessionType=navigator.audioSession.type;navigator.audioSession.type='playback'}
+   }catch{}
+   try{
+    const m=navigator.mediaSession;
+    if(m){
+     try{m.setActionHandler('play',()=>resumeScore())}catch{}
+     try{m.setActionHandler('pause',()=>pauseScore())}catch{}
+     try{m.setActionHandler('stop',()=>pauseScore())}catch{}
+    }
+   }catch{}
+  }
+  try{
+   const m=navigator.mediaSession;
+   if(m){
+    if(typeof MediaMetadata==='function')m.metadata=new MediaMetadata({title:seedWords(previewSeed),artist:'ForeverWalls',album:'Music studio'});
+    m.playbackState=wantsMusic?'playing':'paused'
+   }
+  }catch{}
+ }
+ function syncPlayback(){
+  if(disposed||!c)return;
+  const epoch=++playEpoch,run=wantsMusic&&(backgroundPlay||!document.hidden);
+  refreshTransport();updateMediaSession();
+  if(!run){
+   setOutput(false);mediaEl?.pause();
+   c.suspend().catch(()=>{});return
+  }
+  // Call both resume() and play() during the gesture so mobile browser
+  // activation requirements are respected. Either path can play alone.
+  c.resume().then(()=>{if(epoch===playEpoch&&!disposed)score?.pump()}).catch(()=>{});
+  if(backgroundPlay&&makeMediaOutput()){
+   const audio=mediaEl;
+   audio.play().then(()=>{
+    if(epoch!==playEpoch||disposed||!backgroundPlay||!wantsMusic)return;
+    setOutput(true);$('bgStatus').textContent='Background playback enabled · media controls if supported.';
+   }).catch(()=>{
+    if(epoch!==playEpoch||disposed)return;
+    setOutput(false);
+    $('bgStatus').textContent='Using live audio · background support depends on your browser.'
+   })
+  }else{
+   setOutput(false);mediaEl?.pause();
+   if(backgroundPlay)$('bgStatus').textContent='Using live audio · background support depends on your browser.'
+  }
+  score?.pump()
+ }
+ function backgroundChanged(){
+  backgroundPlay=$('backgroundPlay').checked;
+  try{localStorage.setItem(backgroundKey,backgroundPlay?'1':'0')}catch{}
+  $('bgStatus').textContent=backgroundPlay?'Keep listening when switching apps (browser support varies).':'Playback pauses when the page is hidden.';
+  if(!backgroundPlay)releaseMediaSession();
+  syncPlayback()
+ }
+ $('backgroundPlay').onchange=backgroundChanged;
+ if(!backgroundPlay)$('bgStatus').textContent='Enable to keep listening when switching apps.';
+ function visibilityChanged(){
+  if(disposed)return;
+  if(wantsMusic||c)syncPlayback()
+ }
+ document.addEventListener('visibilitychange',visibilityChanged);
+ window.addEventListener('pageshow',visibilityChanged);
+ function closePreviewPlayback(){
+  disposed=true;++playEpoch;
+  document.removeEventListener('visibilitychange',visibilityChanged);
+  window.removeEventListener('pageshow',visibilityChanged);
+  releaseMediaSession();
+  if(mediaEl){mediaEl.pause();mediaEl.srcObject=null;mediaEl.remove()}
+  try{mediaDest?.stream.getTracks().forEach(t=>t.stop())}catch{}
+ }
+ const modes=['landed','still','fly','crescendo'];
  function selectMode(id){
   studioMode=id;labMoving=id==='fly'||id==='crescendo';labRiding=id!=='landed';
-  for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id));
-  $('crescendo').textContent='Crescendo'
+  for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id))
  }
  function makeScore(){
-  if(!c){c=new AudioContext();g=c.createGain();g.gain.value=.4;g.connect(c.destination)}
+  if(!c){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   c=new AC();g=c.createGain();g.gain.value=.4;
+   directOut=c.createGain();g.connect(directOut);directOut.connect(c.destination)
+  }
   if(score)score();
-  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p})
+  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,background:()=>backgroundPlay&&document.hidden})
  }
- async function resumeScore(){
-  await c.resume();$('play').textContent='Pause'
+ function resumeScore(){
+  if(!c)makeScore();
+  wantsMusic=true;syncPlayback()
+ }
+ function pauseScore(){
+  wantsMusic=false;syncPlayback()
  }
  function displaySeed(){
   $('seedDisplay').textContent=seedWords(previewSeed);
@@ -63588,40 +63801,34 @@ function mountMusic(host,holder,leave){
   else Object.assign(p,readSongMix(n));
   previewSeed=n;inputs.forEach(fn=>fn());displaySeed();save();
   if(!holder)rememberMix(n,p);
-  selectMode('fly');makeScore();resumeScore().catch(()=>{})
+  selectMode('fly');makeScore();resumeScore()
  }
  shareSeed($('shareMusic'),'music',()=>previewSeed);
- seedClipboard($('labCopy'),$('labPaste'),$('seedField'),()=>previewSeed,$('seedInfo'));
+ seedClipboard($('labCopy'),$('labPaste'),$('seedField'),()=>previewSeed,$('seedInfo'),'music');
  $('seedForm').onsubmit=e=>{
-  e.preventDefault();const n=parsePhrase($('seedField').value);
-  if(!n){$('seedInfo').textContent='Enter four words or a number from 1 to 4294967295.';return}
+  e.preventDefault();const n=parsePhrase($('seedField').value,'music');
+  if(!n){$('seedInfo').textContent='Enter four words, a valid seed number, or a m00k.me music link.';return}
   switchTrack(n)
  };
  $('newTheme').onclick=()=>switchTrack(nextSongSeed(previewSeed),true);
- $('play').onclick=async()=>{
-  if(!c)makeScore();
-  else if(c.state==='running'){await c.suspend();$('play').textContent='Resume';return}
-  await resumeScore()
+ $('play').onclick=()=>{
+  if(wantsMusic)pauseScore();else resumeScore()
  };
- for(const id of ['fly','still','landed'])$(id).onclick=()=>{
-  const wasFinale=studioMode==='crescendo';
-  selectMode(id);
-  // A new phrase of the same song exits the finale's sustained ending.
-  if(wasFinale&&c)makeScore()
+ for(const id of ['landed','still','fly'])$(id).onclick=()=>{
+  selectMode(id);score?.crescendo(false)
  };
  $('crescendo').onclick=()=>{
-  const replay=studioMode==='crescendo';
   selectMode('crescendo');
-  if(!c||replay)makeScore();
-  score.crescendo();resumeScore().catch(()=>{})
+  if(!c)makeScore();
+  score.crescendo(true);resumeScore()
  };
  $('ticks').innerHTML='<i></i>'.repeat(8);
  labMoving=labRiding=true;const meterTimer=setInterval(()=>{
-  const active=c?.state==='running';
+  if(document.hidden)return;
+  const active=wantsMusic&&c?.state==='running';
   [...$('ticks').children].forEach((el,i)=>el.classList.toggle('active',active&&i===scoreStep%8));
   const phase=studioMode==='crescendo'?score?.crescendoPhase():null;
-  $('crescendo').textContent=phase==='sustain'?'Replay crescendo':'Crescendo';
-  $('env').value=active?drumMeter:0;$('status').textContent=!active?'Preview stopped':phase==='queued'?'Crescendo · waiting for the beat':phase==='rising'?'Crescendo · building':phase==='fill'?'Crescendo · drum fill':phase==='sustain'?'Cosmic sustain · replay or select another state':labMoving?'Flying':!labRiding?'Standing · pads and quiet bass':drumMeter<.001?'Riding · drums resting':drumMeter<.99?'Riding · drums fading':'Riding · holding the beat'
+  $('env').value=active?drumMeter:0;$('status').textContent=!active?'Preview stopped':phase==='queued'?'Crescendo · waiting for the beat':phase==='rising'?'Crescendo · building':phase==='fill'?'Crescendo · acoustic drum fill':phase==='full'?'Crescendo · full arrangement':labMoving?'Flying':!labRiding?'Standing · pads and quiet bass':drumMeter<.001?'Riding · drums resting':drumMeter<.99?'Riding · drums fading':'Riding · holding the beat'
  },60);
  if(holder){
   const back=$('returnGame');
@@ -63632,7 +63839,7 @@ function mountMusic(host,holder,leave){
   $('studio').append(ask);
   function finish(keep){
    if(keep){try{localStorage.setItem(key,JSON.stringify(p))}catch{}}
-   clearInterval(meterTimer);if(score)score();if(c)c.close().catch(()=>{});
+   clearInterval(meterTimer);closePreviewPlayback();if(score)score();if(c)c.close().catch(()=>{});
    if(ask.open)ask.close();
    holder.close();leave(previewSeed,keep,p)
   }
@@ -63794,7 +64001,7 @@ function liveScore(c,out,preview=null){
   }
  }
  function startGroove(now){
-  if(!drumBuffer||loopStarted||ending>=0)return;
+  if(!drumBuffer||loopStarted)return;
   const skip=Math.max(0,Math.ceil((now+.025-at)/(beat/4))),when=at+skip*beat/4;
   const offset=((step+skip)%grooveLength)*drumBuffer.duration/grooveLength;
   drumLoop=c.createBufferSource();drumLoop.buffer=drumBuffer;drumLoop.loop=true;drumLoop.connect(grooveBus);
@@ -63803,7 +64010,7 @@ function liveScore(c,out,preview=null){
   loopStarted=true
  }
  function queueGroove(now){
-  if(preview||!inside||ending>=0||loopStarted)return;
+  if(preview||!inside||loopStarted)return;
   startGroove(now);
   if(loopStarted)return;
   const span=beat/4;
@@ -63920,27 +64127,56 @@ function liveScore(c,out,preview=null){
   const len=anchor&&p.motion<35?6:e[2];
   low(t,e[1],len/4,anchor?.077:(busy?.059:.046)*(e[1]>47?.68:1))
  }
- function ensemble(t,j,bar,alt){
+ // A denser singing bass figure supports the long solo, with independent
+ // syncopation rather than doubling all of the lead's fast subdivisions.
+ function cosmicBassEvent(j,bar,state){
+  const [root,oct,fifth,third]=chordAt(bar).bass;
+  if(!p.motion)return j===0?[root,7.85,.078]:null;
+  const lastChord=state.measure-state.soloStart>=state.soloLength-2;
+  if(lastChord&&j>=28)return j===28?[root,.82,.078]:null;
+  const figures=[
+   [[0,root,3.2],[3,oct,1.5],[5,fifth,2],[8,root,2.5],[11,third,1.2],[13,fifth,1.8],[15,oct,1.1],[16,root,3],[19,fifth,1.5],[21,oct,1.8],[24,root,2.5],[27,third,1.2],[29,fifth,1.25],[30,approach,1.6]],
+   [[0,root,4],[4,fifth,1.7],[6,oct,1.6],[8,root,3],[11,fifth,1.4],[13,third,1.5],[15,oct,1.1],[16,root,2.8],[19,oct,1.5],[21,fifth,2],[24,third,2],[26,oct,1.5],[28,fifth,1.4],[30,approach,1.5]],
+   [[0,root,3.2],[3,fifth,1.7],[6,third,1.6],[8,root,2],[10,oct,1.6],[12,fifth,2],[15,third,1.1],[16,root,3.4],[20,oct,1.6],[22,fifth,1.9],[24,root,2.4],[27,oct,1.4],[29,third,1.1],[30,approach,1.5]],
+   [[0,root,3],[4,oct,1.6],[6,root,1.7],[9,fifth,2],[12,third,1.8],[14,fifth,1.3],[16,root,3],[19,third,1.4],[21,fifth,1.6],[23,oct,1.1],[24,root,2.1],[26,fifth,1.3],[28,oct,1.4],[30,approach,1.65]]
+  ];
+  const random=drumRandom(bar+0x491),figure=figures[Math.floor(random()*figures.length)];
+  const e=figure.find(event=>event[0]===j);
+  if(!e)return null;
+  const anchor=j===0||j===16;
+  if(!anchor&&drumRandom(bar*32+j+0x681)()>Math.min(1,p.motion/58))return null;
+  const duration=anchor&&p.motion<30?1.45:e[2]/4;
+  const strength=anchor?.084:(j%4===0?.063:.051)*(e[1]>47?.76:1);
+  return [e[1],duration,strength]
+ }
+ function cosmicBassLine(t,j,bar,state){
+  const event=cosmicBassEvent(j,bar,state);
+  if(event)low(t,...event)
+ }
+ function ensemble(t,j,bar,alt,cosmic=null){
   if(lastBar!==bar){
    const stepRandom=r;r=(trackSeed^Math.imul(bar+1,0x8d12e4a9))>>>0;compose(bar);r=stepRandom
   }
   const floating=j>=runStart&&j<runEnd&&p.activity>0;
-  playPhrase(t,j,bar,alt,floating);
-  highRun(t,j,bar,alt);
-  bassLine(t,j,bar,alt,floating);
-  if(floating){
+  // In the cosmic arrangement, let the solo answer the theme and give
+  // the drum rolls their own foreground. Sustained notes may ring out.
+  if(cosmic?.solo)cosmicSolo(t,bar,cosmic);
+  else if(!cosmic?.roll)playPhrase(t,j,bar,alt,floating);
+  if(!cosmic?.roll&&!cosmic?.solo)highRun(t,j,bar,alt);
+  if(cosmic?.solo)cosmicBassLine(t,j,bar,cosmic);
+  else bassLine(t,j,bar,alt,floating);
+  if(floating&&!cosmic?.roll){
    const index=j-runStart,span=runEnd-runStart;
    const weight=Math.sin(Math.PI*(index+.5)/span)**.7;
    const scale=chordAt(bar).arp;
    const n=scale[pattern[index%pattern.length]];
-   sparkle(t,n,index,weight*.87);
-   if(index%8===6&&rand()<p.activity/140)sparkle(t+beat/8,n+12,index+2,weight*.42)
+   sparkle(t,n,index,weight*(cosmic?.solo?.48:.87));
+   if(!cosmic?.solo&&index%8===6&&rand()<p.activity/140)sparkle(t+beat/8,n+12,index+2,weight*.42)
   }
  }
- // The final twelve beats follow the running score, then leave a sustained chord.
+ // The cosmic kit layers acoustic percussion over the same running score.
  function shell(t,f,v,x,snare=false){
   const body=pan(x,kit),r=snare?.22:.52;
-  body.connect(amp(.26,wash));
   for(const [ratio,a] of [[1,1],[1.51,.34],[2.14,.17]]){
    const o=osc('sine',f*ratio,env(body,t,v*a,.003,.008,r/ratio),t,t+r+.03);
    o.frequency.setValueAtTime(f*ratio*1.31,t);o.frequency.exponentialRampToValueAtTime(f*ratio,t+.068)
@@ -63951,43 +64187,131 @@ function liveScore(c,out,preview=null){
   const s=c.createBufferSource();s.buffer=noise;s.loop=true;
   s.connect(filter('highpass',f,env(target,t,v,.004,.014,r)));s.start(t,rand()*.6);s.stop(t+r+.04)
  }
- const kit=amp(p.drums/80,dry);
- let ending=-1,previewFinale=false;
- function climax(t,k){
-  if(k===0){
-   // The editor uses the same arrangement without changing live world state.
-   if(!preview){
-    finale.ctx=c;finale.end=t+beat*12;
-    finale.until=performance.now()+1000*(finale.end-c.currentTime)
+ const kit=amp(0,dry);kit.connect(amp(.24,wash));
+ let crescendoStart=-1,previewFinale=false,crescendoStatus=null;
+ // Metal modes and noise give ride and crash their own acoustic character.
+ function cymbal(t,v,crash=false){
+  const target=pan(crash?.42:.3,kit),decay=crash?2.3:.25;
+  hiss(t,target,crash?3400:6200,v,decay);
+  for(const [f,a] of [[1837,.08],[2653,.11],[3719,.06],[5141,.05]]){
+   const g=env(target,t,v*a,.002,.012,decay*.69);
+   osc('triangle',f,g,t,t+decay*.69+.03)
+  }
+ }
+ // A sixteen-measure cosmic section reserves whole phrases for each
+ // instrument. Seeded section lengths give the solo room to develop over
+ // multiple chords, followed by a two- or four-measure percussion response.
+ function cosmicRhythm(step){
+  const age=step-crescendoStart,k=step%16,measure=Math.floor(step/16);
+  const introFill=age>=32&&age<48;
+  const firstMeasure=Math.ceil((crescendoStart+48)/32)*2;
+  const relative=measure-firstMeasure;
+  let solo=false,soloStart=-1,soloLength=0,major=false,minor=false;
+  if(relative>=0){
+   const cycle=Math.floor(relative/16),within=relative%16;
+   const lengths=[[4,6],[6,4],[2,8],[8,2]];
+   const [a,b]=lengths[Math.floor(drumRandom(cycle+0x2a6)()*lengths.length)];
+   const second=a+2;
+   if(within<a){solo=true;soloStart=firstMeasure+cycle*16;soloLength=a}
+   else if(within>=second&&within<second+b){solo=true;soloStart=firstMeasure+cycle*16+second;soloLength=b}
+   else{
+    // Give the drummer dedicated response measures, rather than cutting a
+    // solo off at every other bar. Each response builds to a major roll.
+    major=within%2===1&&k>=8;
+    minor=within%2===0&&k>=12
    }
-   bus.gain.setTargetAtTime(1.07,t,beat*4);
-   pad(t,[52,59,62,67,71]);low(t,40,4,.087);
-   hiss(t,kit,5900,.046,1.5)
   }
-  if(k===16){pad(t,[53,60,64,69,72]);low(t,41,4,.085)}
-  if(k===32)low(t,35,4,.09);
-  if(k%8===0&&k<48){
-   const note=[theme[0],theme[1],72,76,79,83][k/8];
-   sing(t,note,beat*1.88);
-   shell(t,66,.104,0)
+  const fill=major||minor,roll=introFill||fill;
+  return {age,k,measure,introFill,major,minor,fill,roll,solo,soloStart,soloLength}
+ }
+ const soloCalls=[
+  [[0,0,.49],[3,2,.20],[4,1,.20],[5,3,.20,4],[6,5,.20],[7,3,.20,2],[8,4,.49],[11,2,.20],[12,3,.20,1],[13,2,.20]],
+  [[0,0,.45],[2,1,.20],[3,2,.20,4],[4,3,.20],[5,1,.20],[6,4,.20,3],[7,2,.20],[8,5,.55],[11,4,.20],[12,2,.20,1],[13,3,.20]],
+  [[0,2,.41],[2,0,.20],[3,-1,.20],[4,1,.20,2],[5,3,.20],[6,5,.20],[7,4,.20,2],[8,3,.54],[11,4,.20,5],[12,2,.20],[13,1,.20]],
+  [[0,0,.40],[3,1,.20,2],[4,4,.20],[5,3,.20],[6,5,.20,4],[7,3,.20],[8,2,.20],[9,4,.20,3],[10,1,.20],[11,2,.20],[12,4,.39]]
+ ];
+ const soloAnswers=[
+  [[14,1,.20],[15,2,.20,3],[16,4,.50],[19,5,.20],[20,3,.20,2],[21,1,.20],[22,3,.20,4],[23,5,.20],[24,3,.43],[26,2,.21],[27,1,.20]],
+  [[14,1,.20,2],[15,3,.20],[16,4,.20],[17,5,.20,4],[18,3,.44],[20,4,.20],[21,2,.20,1],[22,3,.20],[23,4,.20,5],[24,2,.44],[26,1,.20],[27,2,.20]],
+  [[14,2,.20],[15,3,.20,4],[16,5,.58],[19,4,.20,2],[20,3,.20],[21,1,.20],[22,-1,.20,0],[23,2,.20],[24,4,.42],[26,2,.20],[27,0,.20]],
+  [[14,1,.20],[15,0,.20],[16,2,.20],[17,4,.20,5],[18,3,.43],[20,2,.20,3],[21,4,.20],[22,5,.20,4],[23,2,.20],[24,3,.40],[26,1,.20],[27,2,.20]]
+ ];
+ function cosmicSoloEvents(bar,{k,measure,soloStart,soloLength}){
+  const chord=chordAt(bar),pool=[...new Set([...chord.notes,...chord.notes.slice(1,5).map(n=>n+12)])].sort((a,b)=>a-b);
+  const anchor=Math.max(1,Math.min(pool.length-4,pool.indexOf(theme[bar%8])));
+  const at=(measure-soloStart)*16+k,part=Math.floor(at/32),parts=soloLength/2,q=at%32;
+  const random=drumRandom(soloStart+0x7da),motif=Math.floor(random()*soloCalls.length);
+  const last=part===parts-1;
+  // Repeat the same rhythmic motif through the phrase, lift its answering
+  // contour across intermediate harmonies, then bring it back home.
+  const lift=part===0?0:last?0:part%2===1?1:2;
+  // A rare, brief octave-high answer is a peak in the arc, not the
+  // default solo register. Return to the home register for resolution.
+  const peakPart=parts>2?parts-2:parts-1;
+  const octave=parts>1&&part===peakPart&&q>=14&&q<26&&drumRandom(soloStart+0x3d1)()<.45?12:0;
+  const n=d=>pool[Math.max(0,Math.min(pool.length-1,anchor+d+lift))]+octave;
+  const dynamics=octave?.79:1;
+  const root=pool.filter(pitch=>pitch%12===chord.root).sort((a,b)=>Math.abs(a-pool[anchor])-Math.abs(b-pool[anchor]))[0]??pool[anchor];
+  if(q>=28){
+   if(last){
+    // The held final chord tone resolves the accelerated run. Its direct
+    // release fits before the drum response; reverb remains natural.
+    return q===28?[[root,0,.53,.97]]:[]
+   }
+   // No terminal cadence mid-solo: a pickup leads across the chord change.
+   if(q===28)return [[n(3),0,.43,.86]];
+   if(q===30)return [[n(2),0,.19,.72]];
+   if(q===31)return [[n(1),0,.112,.67],[n(2),.125,.11,.60]];
+   return []
   }
-  if(k<32){
-   if(k%8===4)shell(t,186,.075,.08,true);
-   if(k%2===0)hiss(t,kit,6700,.024,.13);
-   if(k%8===6)shell(t,114,.045,-.3)
-  }else if(k<48){
-   const i=k-32,roll=[191,186,181,188,166,166,143,141,121,120,109,98,91,86,79,74];
-   shell(t,roll[i],.068+i*.003,(i-8)*.069,i<4);
-   if(i===2||i===6||i===10||i>=12)shell(t+beat/8,roll[i]*1.04,.054,.25-i*.04,i<4||i===14)
+  const events=q<14?soloCalls[motif]:soloAnswers[(motif+part)%soloAnswers.length];
+  const event=events.find(e=>e[0]===q);
+  if(!event)return [];
+  const [,degree,duration,second]=event;
+  if(second!==undefined)return [[n(degree),0,.112,.68*dynamics],[n(second),.125,.11,.61*dynamics]];
+  return [[n(degree),0,duration,(duration>.3?.94:.76)*dynamics]]
+ }
+ function cosmicSolo(t,bar,state){
+  for(const [note,offset,length,velocity] of cosmicSoloEvents(bar,state))sing(t+offset*beat,note,length*beat,velocity)
+ }
+ function cosmicLayer(t,step,bar,state){
+  const {age,k,measure,introFill,major,fill,roll,solo}=state;
+  const random=drumRandom(step+0x359),phraseRand=drumRandom(measure+0x6ce);
+  const build=age<32?.67+.33*age/32:1;
+  const human=()=>.89+random()*.22;
+  crescendoStatus=roll?'fill':age<32?'rising':'full';
+  const offset=age===0?0:k;
+  if(age===0||age===48||k===0&&measure%4===0)cymbal(t,.048*build,true);
+  if(k%2===0)cymbal(t,(k%4===0?.021:.014)*build*human());
+  if(k%4===0&&(k===0||k===8||!introFill&&random()<.28)||
+      k===10&&p.sync>45&&random()<.65)
+   shell(t,60+random()*6,.096*build*human(),0);
+  if(!introFill&&!fill){
+   if(k===4||k===12)shell(t,181+random()*12,.078*build*human(),-.12,true);
+   if(k===3||k===11||k===15&&random()<.5)shell(t,180+random()*16,.019*build*human(),-.16,true);
+   if((k===6||k===14)&&random()<.52)shell(t,112+random()*27,.035*build*human(),.25);
+   if(k===7&&random()<.45)cymbal(t+beat/8,.013*build);
+  }else{
+   const i=introFill?age-32:major?k-8:k-12;
+   const span=introFill?16:major?8:4;
+   const shapes=[[194,178,158,132,112,91,79,67],[184,168,129,111,148,104,82,71],[190,181,194,165,136,112,92,76],[120,160,186,159,114,145,98,70]];
+   const shape=shapes[Math.floor(phraseRand()*shapes.length)];
+   const f=shape[Math.min(7,Math.floor(i*8/span))],snare=i<span*.27;
+   const strength=(.047+.042*(i+1)/span)*human();
+   shell(t,f,strength,(1.1*i/span-.55),snare);
+   if(i%4===2||i>=span-2)shell(t+beat/8,f*(.93+random()*.13),strength*.69,.32-i*.55/span,snare)
   }
-  if(k<48)sparkle(t,[64,71,74,79,76,83,79,86][k%8],k,.32+k/76);
-  if(k===48){
-   shell(t,57,.14,0);shell(t,94,.088,.4);
-   hiss(t,kit,3900,.102,3.8);hiss(t,kit,6400,.057,5);
-   pad(t,[48,55,59,64,67]);low(t,36,7,.094);sing(t,76,beat*4);
-   bus.gain.setTargetAtTime(.55,t+.4,1.45)
+  // Chord-aware high answers let the original lead and bass continue to
+  // carry the melody; these brief sweeps add height without replacing them.
+  const chord=chordAt(bar);
+  if(!roll&&!solo&&p.arp&&p.high&&p.activity&&(offset===6||offset===7||offset===14||offset===15)){
+   const chance=drumRandom(measure+0x9ef)();
+   if(chance<.28+.65*p.activity/100){
+    const shape=measure%2?[5,4,3,5,6,4,2,3]:[1,3,2,4,3,5,6,7];
+    const i=(offset%8-6)*2+(offset>=8?4:0);
+    for(let a=0;a<2;a++)sparkle(t+a*beat/8,chord.high[shape[i+a]],step*2+a,.41*Math.sqrt(p.high/70)*build,true)
+   }
   }
-  if(k>48&&(k-48)%32===0)pad(t,(k-48)%64?[48,55,62,64,71]:[48,55,59,64,67])
  }
 
  let at=start+.03,step=0,inside=false,dead=false;
@@ -63997,15 +64321,21 @@ function liveScore(c,out,preview=null){
   if(c.state!=='running')return;
   if((preview||templeMusic)&&!inside){inside=true;lastFlight=c.currentTime;step=0;at=c.currentTime+.025;drumAt=at;drumStep=0}
   const now=c.currentTime;
-  const airborne=inside&&(preview?labMoving:scoreFlight());
+  const crescendoWanted=inside&&(preview?previewFinale:finale.active);
+  if(!crescendoWanted&&crescendoStart>=0){
+   crescendoStart=-1;crescendoStatus=null;bus.gain.setTargetAtTime(.76,now,.34)
+  }
+  const cosmic=crescendoStart>=0;
+  const airborne=inside&&(crescendoWanted||(preview?labMoving:scoreFlight()));
   if(airborne)lastFlight=now;
-  const stillTime=airborne&&!preview?scoreHover():now-lastFlight;
+  const stillTime=crescendoWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
   const menuPaused=!preview&&scorePaused();
   const progress=Math.max(0,Math.min(1,(stillTime-p.hold)/p.fade));
   level=inside?1-progress*progress*(3-2*progress):0;
-  drumMeter=menuPaused?0:preview&&ending>=0?(ending<=48?Math.min(1,p.drums/80):0):level;
-  drums.gain.setTargetAtTime(ending>=0||menuPaused?0:level*p.drums/80,now,menuPaused?.16:level===1?.085:.028);
-  kit.gain.setTargetAtTime(menuPaused?0:p.drums/80,now,.16);
+  drumMeter=menuPaused?0:level*Math.min(1,p.drums/80);
+  // Keep the electronic percussion running underneath the acoustic kit.
+  drums.gain.setTargetAtTime(menuPaused?0:level*p.drums/80*(cosmic?.72:1),now,menuPaused?.16:level===1?.085:.028);
+  kit.gain.setTargetAtTime(menuPaused||!cosmic?0:p.drums/80,now,.16);
   // The melody and astral arpeggios belong to the mounted temple journey.
   // Keep the phrase clock moving and allow the existing echo/reverb tails to ring.
   const mounted=inside&&(preview?labRiding:scoreMounted()||finale.active);
@@ -64019,17 +64349,25 @@ function liveScore(c,out,preview=null){
    for(const [param,v] of [[lfo.frequency,color.rate()],[sweep.gain,color.depth()],[trem.frequency,2/beat],[echo.delayTime,.75*beat],[air.gain,p.room/100],[veil.frequency,455+14*p.light],[depth.gain,p.pulse*.003]])param.setTargetAtTime(v,now,.09);
   }
   if(at<now){
-   if(inside&&!preview&&ending<0){
+   if(inside&&!preview){
     const missed=Math.ceil((now+.015-at)/(beat/4));step+=missed;at+=missed*beat/4
    }else at=now+.015
   }
   queueGroove(now);
-  while(at<c.currentTime+.22){
+  // Mobile browsers often throttle hidden-page timers. Queue several
+  // seconds of real synthesis in advance when background playback is on.
+  const horizon=preview?.background?.()?3.2:.22;
+  while(at<c.currentTime+horizon){
    let t=at+(step%2?p.swing*.00125*beat:0),j=step%32,bar=Math.floor(step/32),alt=bar%2;
-   if((preview?previewFinale:finale.active)&&ending<0&&step%4===0){
-    ending=0;grooveBus.gain.setTargetAtTime(0,at,.012)
+   if(crescendoWanted&&crescendoStart<0&&step%4===0){
+    crescendoStart=step;bus.gain.setTargetAtTime(.96,at,beat*2);
+    kit.gain.setTargetAtTime(menuPaused?0:p.drums/80,now,.075);
+    // Only the game starts its existing twelve-beat movement-lock timer.
+    if(!preview){
+     finale.ctx=c;finale.end=at+beat*12;
+     finale.until=performance.now()+1000*(finale.end-c.currentTime)
+    }
    }
-   if(ending>=0){if(preview)scoreStep=step;climax(at,ending++);step++;at+=beat/4;continue}
    if(!j){
     const notes=inside?chordAt(bar).pad.slice():(alt?[48,55,62,64,71]:[48,55,59,64,67]);
     const inversion=trackSeed%4;if(inversion)notes[inversion]+=12;
@@ -64042,7 +64380,9 @@ function liveScore(c,out,preview=null){
     scoreStep=step;
     if(preview&&level>0&&p.drums>0)drumStepAt(step,t-(step%2?p.swing*.00125*beat:0));
     r=(trackSeed^Math.imul(step+1,0x85ebca6b))>>>0;
-    ensemble(t,j,bar,alt);
+    const cosmicState=crescendoStart>=0?cosmicRhythm(step):null;
+    ensemble(t,j,bar,alt,cosmicState);
+    if(cosmicState)cosmicLayer(t,step,bar,cosmicState)
    }
    step++;at+=beat/4
   }
@@ -64051,8 +64391,9 @@ function liveScore(c,out,preview=null){
  const timer=setInterval(schedule,50);schedule();renderGroove();
  const stop=()=>{dead=true;try{drumLoop?.stop()}catch{}lfo.stop();trem.stop();sway.stop();clearInterval(timer);bus.gain.setTargetAtTime(0,c.currentTime,.08);setTimeout(()=>bus.disconnect(),700)};
  if(preview){
-  stop.crescendo=()=>{previewFinale=true};
-  stop.crescendoPhase=()=>!previewFinale?null:ending<0?'queued':ending<=32?'rising':ending<=48?'fill':'sustain'
+  stop.pump=()=>schedule();
+  stop.crescendo=enabled=>{previewFinale=enabled};
+  stop.crescendoPhase=()=>!previewFinale?null:crescendoStart<0?'queued':crescendoStatus
  }
  return stop
 }
