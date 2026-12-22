@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 163</title>
+<title>ForeverWalls · Beta 176</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -143,6 +143,7 @@ body.light-preview #hud,body.light-preview #opts,body.light-preview #full-view{v
 #launch{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:14px;padding:30px;background:radial-gradient(ellipse at 50% 75%,#233846,#091322 65%);text-align:center;color:#ffe4ba}
 #launch[hidden],#retry-launch[hidden]{display:none}
 #launch strong{font:italic 34px Georgia,serif}
+#launch-version{font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#d2dfda;letter-spacing:.12em;margin-top:-7px}
 #launch-status{color:#d2dfda;line-height:1.5;max-width:30em}
 #hud.hide-point #beam-standalone,#hud.hide-point #beam-touch{display:none!important}
 /* One safe-area inset for the room title and both groups of actions. */
@@ -359,12 +360,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><span id="launch-status">ForeverWalls Beta 163 · Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 176</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 163<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 176<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><button id="audio-test">Music test　›</button>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
@@ -53474,7 +53475,11 @@ function startupStage(label){
 let sharedRenderer=null,engineFrame=null;
 const isGameUI=node=>node.tagName!=='SCRIPT'&&node.tagName!=='CANVAS'&&node.id!=='launch';
 const originalUI=Array.from(document.body.children||[]).filter(isGameUI).map(el=>el.cloneNode(true));
-async function enterWorld(run=null){templeMusic=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;finale={active:false,locked:false};songSeed=nextSongSeed(0);
+async function enterWorld(run=null){templeMusic=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;finale={active:false,locked:false};songSeed=nextSongSeed(0);
+ // New visits draw their beat family and cosmic color from the musical
+ // seed, while leaving the existing pre-crescendo mix settings intact.
+ const newGroove=readSongMix(songSeed);
+ for(const key of ['grooveStyle','grooveMix','radiance'])tuning[key]=newGroove[key];
 const notice=document.getElementById('notice'),cleanups=[],pendingTimers=new Set();
 function listen(target,event,fn,options){
  if(!target?.addEventListener)return;
@@ -57348,7 +57353,7 @@ const flightButton=document.getElementById('fly'),hud=document.getElementById('h
 const speedSlider=document.getElementById('flight-speed'),speedValue=document.getElementById('speed-value'),actualSpeed=document.getElementById('actual-speed');
 let freeHands=0,handToggleMask=0,handKeyMask=0,handPadMask=0,handPointerMask=0,petContext=false,handPointPose=0,handPointTap=0;
 const handOffset=new V(0,0,0),handPanel=document.getElementById('hand-controls'),leftHandButton=document.getElementById('free-left'),rightHandButton=document.getElementById('free-right'),handHint=document.getElementById('hand-hint');
-let flightSpeed=16,flightHover=0;const priorPosition=new V();let guided=true,autoGlide=false,guideVelocity=0,guideAltitude=H+3.5,guideWasActive=false,guideManualTimer=0;const guideButton=document.getElementById("guide-toggle"),cruiseButton=document.getElementById("cruise-toggle"),guideNote=document.getElementById("guide-note");
+let flightSpeed=16,flightHover=0,flightScoreSpeed=0;const priorPosition=new V();let guided=true,autoGlide=false,guideVelocity=0,guideAltitude=H+3.5,guideWasActive=false,guideManualTimer=0;const guideButton=document.getElementById("guide-toggle"),cruiseButton=document.getElementById("cruise-toggle"),guideNote=document.getElementById("guide-note");
 try{let saved=Number(localStorage.getItem('garden-flight-speed'));if(saved===20&&!localStorage.getItem('garden-speed-v66'))saved=16;
  localStorage.setItem('garden-speed-v66','1');if(saved>=3&&saved<=65){flightSpeed=saved;speedSlider.value=String(saved)}}catch(e){}
 const boostSlider=document.getElementById('boost-speed'),boostValue=document.getElementById('boost-value');
@@ -57397,7 +57402,7 @@ function setFlight(value,force=false){
  if(!value&&player.z<-11.2&&player.z>-20.3&&flying){toast('Stay aboard until you clear the mouth.');return}
  if(!value&&spaceEntered&&!force){toast('Keep flying. Descend through the glowing hatch to land.');return}
  if(!value&&flying&&!force&&blocked(player.x,player.z)){toast('Move above clear flooring before landing.');return}
- if(flying!==value)flightHover=0;flying=value;vertical=0;guideVelocity=0;guideWasActive=false;if(!value)autoGlide=false;refreshGuide();onGround=!value&&player.y<=floorHeight(player.x,player.z)+.05;
+ if(flying!==value){flightHover=0;flightScoreSpeed=0;}flying=value;vertical=0;guideVelocity=0;guideWasActive=false;if(!value)autoGlide=false;refreshGuide();onGround=!value&&player.y<=floorHeight(player.x,player.z)+.05;
  flightButton.setAttribute('aria-pressed',String(value));flightLabel();
  hud.classList.toggle('flight',value);document.getElementById('vertical-key').innerHTML=value?'<b>Space ↑</b> <b>Ctrl / Q ↓</b>':'<b>Space</b> Jump';
 }
@@ -58074,8 +58079,11 @@ elBy('audio-test').onclick=()=>{
  const shadow=root.attachShadow({mode:'open'});
  holder.showModal();
  mountMusic(shadow,holder,(chosen,keep,params)=>{
+  const changedGroove=keep&&['tempo','sync','swing','density','grooveStyle','grooveMix'].some(k=>tuning[k]!==params[k]);
   testingMusic=false;holder.remove();if(keep){rememberMix(songSeed,tuning);Object.assign(tuning,params)}
-  if(keep){rememberMix(chosen,params);if(chosen!==songSeed)chooseSong(chosen,params)}
+  // The game pre-renders its percussion loop so loading cannot interrupt
+  // it. Rebuild that loop if a kept editor arrangement changes the beat.
+  if(keep){rememberMix(chosen,params);if(chosen!==songSeed||changedGroove)chooseSong(chosen,params)}
   if(soundOn)unlockAudio();
   clock.getDelta();viewDirty=true;
   if(settings.open)settings.close()
@@ -61135,7 +61143,7 @@ function freeHandReady(){
 }
 // The player's gaze chooses context; never move the camera to choose it.
 function petMode(){
- return ghMounted&&flying&&stage==='ride'&&pitch<(petContext?-.48:-.65)&&abs(Math.atan2(sin(yaw-ghHeading),cos(yaw-ghHeading)))<(petContext?1.0:.78)
+ return ghMounted&&flying&&stage==='ride'&&pitch<(petContext?-.35:-.52)&&abs(Math.atan2(sin(yaw-ghHeading),cos(yaw-ghHeading)))<(petContext?1.0:.78)
 }
 function syncPetContext(){
  const next=!!petMode();
@@ -61521,7 +61529,7 @@ function pollPad(dt){
 }
 
 const settings=document.getElementById('options'),opts=document.getElementById('opts');
-scoreFlight=()=>flying&&!finale.locked;scoreHover=()=>flightHover;scoreMounted=()=>ghMounted&&flying&&stage==='ride';
+scoreFlight=()=>flying&&!finale.locked;scoreHover=()=>flightHover;scoreMounted=()=>ghMounted&&flying&&stage==='ride';scoreVelocity=()=>flightScoreSpeed;scoreFinalChamber=()=>inExit&&!spaceEntered;
 // Actual menus and cinematic pause silence percussion. Rendering stalls and
 // zero motion while airborne are independent of these states.
 scorePaused=()=>menuVR&&!finale.locked||movie&&paused||!!document.querySelector('dialog[open]');
@@ -61990,9 +61998,10 @@ function animate(){
  if(stage==='ride'&&player.z<-20.7&&!indoorFlight){indoorFlight=true;if(!flying){setFlight(true);toast('Path · Arrows follow route · T for Auto')}}else if(player.z>-19.4)indoorFlight=false;
  const floor=floorHeight(player.x,player.z);if(flying){player.y=max(floor,player.y);vertical=0}else if(onGround||xrActive){player.y=floor;vertical=0}else{vertical-=14.7*dt;player.y+=vertical*dt;if(player.y<=floor){onGround=true;vertical=0;player.y=floor}}
  if(flying&&!finale.locked&&dt>0){
-  const moving=player.distanceTo(priorPosition)>Math.max(.001,.12*dt);
-  flightHover=moving?0:Math.min(120,flightHover+dt)
- }else flightHover=0;
+  const speed=player.distanceTo(priorPosition)/dt,moving=speed>Math.max(.001/dt,.12);
+  flightHover=moving?0:Math.min(120,flightHover+dt);
+  flightScoreSpeed+=(speed-flightScoreSpeed)*(1-Math.exp(-dt*4))
+ }else{flightHover=0;flightScoreSpeed=0}
  if(frame%8===0)refreshGuide();if(frame%8===0)actualSpeed.textContent=(flying&&dt>0?(player.distanceTo(priorPosition)/dt).toFixed(1):'0.0')+' m/s actual';positionView();updateGhoulith(dt);flightView(dt);
  if(windBus){
   const speed=soundOn&&flying&&!finale.locked&&dt>0?player.distanceTo(priorPosition)/dt:0;
@@ -63450,7 +63459,8 @@ function nextSongSeed(previous){
  if(previous&&n%4===previous%4)n=n%4294967295+1;
  return n
 }
-const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86]};
+const grooveNames=["Temple drive","Jetstream","Crosswind","Orbit roll","Pulse rush","Slipstream"];
+const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98]};
 function songMix(n){
  let state=n>>>0;
  function draw(){
@@ -63467,7 +63477,7 @@ function readSongMix(n){
  const values=songMix(n);
  try{
   const old=JSON.parse(localStorage.getItem('fw.arrangements')||'[]').find(a=>a[0]===n)?.[1];
-  for(const k of Object.keys(values))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
+  for(const k of Object.keys(values))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:k==='grooveStyle'?5:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
  }catch{}
  return values
 }
@@ -63527,11 +63537,11 @@ function songInfoRows(seed,p){
   ['Harmonic cycle',route.length*2+' measures · '+time],
   ['Chord duration','2 measures / 8 beats'],
   ['Rhythm grid','16th notes · 32nd-note flourishes'],
-  ['Percussion cycle','8 measures'],
+  ['Percussion cycle','8 measures'],['Primary beat',grooveNames[Math.round(p.grooveStyle)]||grooveNames[0]],['Beat variation',p.grooveMix+'%'],
   ['Syncopation control',p.sync+'%'],['Swing control',p.swing+'%'],
   ['Reference tuning','A4 = 446 Hz'],
-  ['Lead timbre','Triangle + sawtooth · resonant low-pass filter'],
-  ['Arrangement','Temple theme · live variations over repeating harmony']
+  ['Lead timbre','Filtered triangle/saw · rounded additive solo'],
+  ['Arrangement','Flying → Crescendo → Galactic · evolving seeded themes']
  ]
 }
 function renderSongInfo(target,seed,params){
@@ -63554,14 +63564,15 @@ const labName=route?.[1].toLowerCase();
 let linkedSeed=0;
 if(route?.[2])try{linkedSeed=parsePhrase(decodeURIComponent(route[2]).replace(/-/g,' '))}catch{}
 const musicLab=labName==='music';
-let scoreFlight=()=>false,scorePaused=()=>false,scoreHover=()=>0,scoreMounted=()=>false,labMoving=true,labRiding=true,drumMeter=0,scoreStep=0;
+let scoreFlight=()=>false,scorePaused=()=>false,scoreHover=()=>0,scoreMounted=()=>false,scoreVelocity=()=>0,scoreFinalChamber=()=>false,labMoving=true,labRiding=true,drumMeter=0,scoreStep=0;
 const tuning=mountMusic(document.body,null,null);
 function mountMusic(host,holder,leave){
  const groups=[
- ['Rhythm',['tempo','Tempo',84,55,140,' BPM'],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80]],
- ['Tone & space',['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42]],
+ ['Rhythm',['tempo','Tempo',84,55,140,' BPM'],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,5,''],['grooveMix','Beat variation',68]],
+ ['Tone & space',['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
  ['Bass & orbit',['bass','Bass level',70],['motion','Bass movement',65],['arp','Astral arpeggios',62],['activity','Flourish frequency',52],['high','High flourishes',70]],
- ['Flight response',['hold','Hold while still',4,0,15,' s'],['fade','Fade duration',3,1,12,' s']]];
+ ['Crescendo & Galactic',['soloDrive','Solo intricacy',88],['orbitDrive','Arpeggio intensity',91],['spaceFx','Psychedelic FX',82],['drumDrive','Drum solo intricacy',89],['radiance','Harmonic radiance',81],['extremeDrive','Galactic dynamics',86],['kitLoose','Acoustic looseness',78],['kitSize','Acoustic kit size',90],['extremeDensity','Galactic ensemble density',94]],
+ ['Flight response',['hold','Hold while still',4,0,15,' s'],['fade','Fade duration',3,1,12,' s'],['buildTime','Crescendo build-up',24,8,60,' s'],['easeTime','Crescendo ease-down',9,3,24,' s']]];
  const key='fw.score.135',p={},inputs=[],defs=groups.flatMap(g=>g.slice(1));
  function load(reset=false){
   let values={};try{if(!reset)values=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -63595,11 +63606,12 @@ function mountMusic(host,holder,leave){
  #studio .studio-background{display:flex;align-items:center;gap:9px;min-height:44px;margin:6px 0 0;color:#e5f6ed;font-weight:600;cursor:pointer;touch-action:manipulation}
  #studio .studio-background input{margin:0;width:19px;height:19px;accent-color:#94dfbe;flex-shrink:0}
  #studio #bgStatus{display:block;color:#9fc2b9;font-size:12px;line-height:1.4;margin-left:28px}
- #studio .studio-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
- #studio .studio-modes button{justify-content:center;min-height:44px;padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.6vw,14px)}
- #studio #crescendo{grid-column:1/-1}
- @media(min-width:560px){#studio .studio-modes{grid-template-columns:repeat(4,minmax(0,1fr))}#studio #crescendo{grid-column:auto}}
+ #studio .studio-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0}
+ #studio .studio-modes button{grid-column:span 2;justify-content:center;min-height:44px;padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.6vw,14px)}
+ #studio #crescendo,#studio #extreme{grid-column:span 3}
+ @media(min-width:680px){#studio .studio-modes{grid-template-columns:repeat(5,minmax(0,1fr))}#studio .studio-modes button,#studio #crescendo,#studio #extreme{grid-column:auto}}
  #studio #crescendo[aria-pressed=true]{background:#ffdaa1;color:#302110}
+ #studio #extreme[aria-pressed=true]{background:#d9ceff;color:#282047}
  #studio section{background:#112429;border:1px solid #305052;border-radius:18px;padding:18px;min-width:0}
  #studio h2{font:400 23px Georgia;color:#ffdaa1;margin:0 0 18px}
  .song-info{border:1px solid #50716e;border-radius:12px;background:#142729;color:#e5f6ed;min-width:0;overflow:hidden;container-type:inline-size}
@@ -63617,18 +63629,19 @@ function mountMusic(host,holder,leave){
  #studio label{display:block;margin:10px 0;font-size:14px}
  #studio output{float:right;color:#aaefcf;font-variant-numeric:tabular-nums}
  #studio input[type=range]{display:block;width:100%;margin:2px 0;height:32px;accent-color:#94dfbe;touch-action:pan-y;cursor:pointer}
+ #studio select{display:block;width:100%;min-height:44px;margin:6px 0 0;padding:8px 10px;font:16px system-ui;background:#182f31;border:1px solid #50716e;border-radius:10px;color:#edf5ed;color-scheme:dark}
  #studio p{line-height:1.6;color:#b2cec8;font-size:14px}
  #studio #ticks{display:flex;gap:4px;width:100%;min-width:0}
  #ticks i{height:20px;background:#365655;flex:1;border-radius:3px}
  #ticks i.active{background:#ffd499}
  #studio meter{width:100%;height:20px}
- </style><div id="studio"><main><header>FOREVERWALLS　 /　 163 <a href="#" id="returnGame">Back to world</a></header>
- <h1>Music studio</h1><p>Audition the live score. Standing plays soft pads and quiet bass; Riding adds lead, bass movement and arpeggios; Flying adds the electronic groove; Crescendo layers a live acoustic kit and evolving fills over the full arrangement.</p>
+ </style><div id="studio"><main><header>FOREVERWALLS　 /　 173 <a href="#" id="returnGame">Back to world</a></header>
+ <h1>Music studio</h1><p>Audition the live score. Flying gradually builds into Crescendo; Riding eases it back down. Select Crescendo to preview the full acoustic and synth arrangement immediately, or Galactic for the cosmic finale.</p>
  <label class="studio-background"><input type="checkbox" id="backgroundPlay" aria-describedby="bgStatus">Background playback</label><small id="bgStatus" role="status">Keep listening when switching apps (browser support varies).</small>
  <div id="seedbox"><small>Current music seed</small><strong id="seedDisplay"></strong>
  <form id="seedForm"><input type="text" id="seedField" aria-label="Music seed" placeholder="Seed or m00k.me link" spellcheck="false" autocomplete="off"><button type="submit">Play seed</button><div style="display:flex;gap:6px;width:100%"><button type="button" id="labCopy">Copy</button><button type="button" id="labPaste">Paste</button><button type="button" id="shareMusic">Share</button></div></form>
  <small role="status" id="seedInfo"></small></div>
- <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button></div><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Sustained cosmic arrangement with acoustic drums">Crescendo</button></div></nav>
+ <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button></div><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div></nav>
  <details class="song-info" id="studio-song-info"><summary>Song Info</summary><dl id="studio-song-facts"></dl></details>
  <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset defaults</button></footer></main></div>`;
  const $=id=>holder?host.getElementById(id):document.getElementById(id);
@@ -63637,6 +63650,15 @@ function mountMusic(host,holder,leave){
  for(const [name,...rows] of groups){
   const card=document.createElement('section');card.innerHTML='<h2>'+name+'</h2>';$('rack').append(card);
   for(const [id,title,v,min=0,max=100,u='%'] of rows){
+   if(id==='grooveStyle'){
+    const l=document.createElement('label'),sel=document.createElement('select');
+    l.textContent=title;sel.id='dial-'+id;sel.setAttribute('aria-label',title);
+    grooveNames.forEach((name,i)=>sel.add(new Option(name,i)));
+    l.append(sel);card.append(l);
+    const show=()=>{sel.value=Math.round(p[id])};inputs.push(show);show();
+    sel.onchange=()=>{p[id]=+sel.value;save()};
+    continue
+   }
    let l=document.createElement('label');l.innerHTML=title+'<output></output><input type="range" id="dial-'+id+'" min="'+min+'" max="'+max+'">';card.append(l);
    let slider=l.lastChild;guardRange(slider);
    const show=()=>{slider.value=p[id];l.firstElementChild.textContent=(id==="rate"?(p[id]/10).toFixed(1):p[id])+u};inputs.push(show);show();
@@ -63765,9 +63787,9 @@ function mountMusic(host,holder,leave){
   if(mediaEl){mediaEl.pause();mediaEl.srcObject=null;mediaEl.remove()}
   try{mediaDest?.stream.getTracks().forEach(t=>t.stop())}catch{}
  }
- const modes=['landed','still','fly','crescendo'];
+ const modes=['landed','still','fly','crescendo','extreme'];
  function selectMode(id){
-  studioMode=id;labMoving=id==='fly'||id==='crescendo';labRiding=id!=='landed';
+  studioMode=id;labMoving=id==='fly'||id==='crescendo'||id==='extreme';labRiding=id!=='landed';score?.mode(id);
   for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id))
  }
  function makeScore(){
@@ -63777,7 +63799,7 @@ function mountMusic(host,holder,leave){
    directOut=c.createGain();g.connect(directOut);directOut.connect(c.destination)
   }
   if(score)score();
-  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,background:()=>backgroundPlay&&document.hidden})
+  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,mode:studioMode,background:()=>backgroundPlay&&document.hidden})
  }
  function resumeScore(){
   if(!c)makeScore();
@@ -63815,20 +63837,25 @@ function mountMusic(host,holder,leave){
   if(wantsMusic)pauseScore();else resumeScore()
  };
  for(const id of ['landed','still','fly'])$(id).onclick=()=>{
-  selectMode(id);score?.crescendo(false)
+  selectMode(id)
  };
- $('crescendo').onclick=()=>{
-  selectMode('crescendo');
-  if(!c)makeScore();
-  score.crescendo(true);resumeScore()
+ for(const id of ['crescendo','extreme'])$(id).onclick=()=>{
+  selectMode(id);resumeScore()
  };
  $('ticks').innerHTML='<i></i>'.repeat(8);
  labMoving=labRiding=true;const meterTimer=setInterval(()=>{
   if(document.hidden)return;
   const active=wantsMusic&&c?.state==='running';
   [...$('ticks').children].forEach((el,i)=>el.classList.toggle('active',active&&i===scoreStep%8));
-  const phase=studioMode==='crescendo'?score?.crescendoPhase():null;
-  $('env').value=active?drumMeter:0;$('status').textContent=!active?'Preview stopped':phase==='queued'?'Crescendo · waiting for the beat':phase==='rising'?'Crescendo · building':phase==='fill'?'Crescendo · acoustic drum fill':phase==='full'?'Crescendo · full arrangement':labMoving?'Flying':!labRiding?'Standing · pads and quiet bass':drumMeter<.001?'Riding · drums resting':drumMeter<.99?'Riding · drums fading':'Riding · holding the beat'
+  const info=score?.arrangementInfo(),phase=info?.phase,pct=Math.round(100*(info?.blend??0));
+  const labels={queued:'waiting for the beat',rising:'building',fill:'acoustic drum fill',drumSolo:'acoustic drum solo',breakdown:'gentle breakdown',easing:'easing into reflection',rebuild:'cinematic rebuild',theme:'melodic theme',rise:'rising passage',peak:'climactic peak',full:'full arrangement'};
+  const ridingLabel=drumMeter<.001?'drums resting':drumMeter<.99?'drums fading':'holding the beat';
+  $('env').value=active?drumMeter:0;
+  $('status').textContent=!active?'Preview stopped':studioMode==='extreme'?'Galactic · '+(labels[phase]||'building'):
+   studioMode==='crescendo'?'Crescendo · '+(labels[phase]||'building'):
+   studioMode==='fly'?(pct>=99?'Flying · Crescendo':pct>0?'Flying · Crescendo blend '+pct+'%':'Flying · base groove'):
+   !labRiding?'Standing · pads and quiet bass':'Riding · '+ridingLabel+(pct>0?' · Crescendo easing down '+pct+'%':'')
+
  },60);
  if(holder){
   const back=$('returnGame');
@@ -63868,7 +63895,25 @@ function liveScore(c,out,preview=null){
  const link=(a,b)=>{a.connect(b);return a};
  function amp(v,b){let g=link(c.createGain(),b);g.gain.value=v;return g}
  function filter(type,f,b){let q=link(c.createBiquadFilter(),b);q.type=type;q.frequency.value=f;return q}
- const bus=amp(0,out),dry=amp(.83,bus),air=amp(.42,bus);
+ const mixGuard=link(c.createDynamicsCompressor(),out);
+ mixGuard.threshold.value=-8;mixGuard.knee.value=8;mixGuard.ratio.value=3.5;mixGuard.attack.value=.006;mixGuard.release.value=.20;
+ const bus=amp(0,mixGuard),scoreSum=amp(1,bus),dry=amp(.83,scoreSum),air=amp(.42,scoreSum);
+ // Sidechain meter only: a stereo, perceptually weighted power estimate
+ // before the music level control and peak guard. The ambient/flight
+ // sounds never enter this meter and never have their gain changed.
+ const levelSplit=c.createChannelSplitter(2),levelShelf=filter('highshelf',1500,levelSplit),levelHP=filter('highpass',55,levelShelf);
+ levelShelf.gain.value=3.5;levelHP.Q.value=.707;scoreSum.connect(levelHP);
+ const levelMeters=[c.createAnalyser(),c.createAnalyser()];
+ const levelSamples=new Float32Array(4096);
+ for(let i=0;i<2;i++){levelMeters[i].fftSize=levelSamples.length;levelSplit.connect(levelMeters[i],i)}
+ function weightedScorePower(){
+  let acc=0;
+  for(const meter of levelMeters){
+   meter.getFloatTimeDomainData(levelSamples);
+   for(let i=0;i<levelSamples.length;i++)acc+=levelSamples[i]*levelSamples[i]
+  }
+  return acc/(2*levelSamples.length)
+ }
  const drums=amp(0,dry),leadBus=amp(0,dry),depth=c.createGain();depth.gain.value=.13;
  const noise=c.createBuffer(1,c.sampleRate,c.sampleRate);
  let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=2*Math.random()-1;
@@ -63926,6 +63971,42 @@ function liveScore(c,out,preview=null){
   osc('sine',2*f,amp(.13,throat),t,end);
   core.onended=()=>{activeNotes.delete(throat);sweep.disconnect(throat.detune)}
  }
+ // Round, clear cosmic lead with a breath-like filter contour and a
+ // lightly picked harmonic attack. The fundamental stays phase-stable:
+ // no detuned/reedy beating or large pitch sweeps.
+ const soloVoice=filter('lowpass',7800,leadBus);
+ const soloCoreWave=c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.94,.125,.082,.013,.018,.003),{disableNormalization:true});
+ const soloSheenWave=c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,0,.56,.24,.092,.048,.021),{disableNormalization:true});
+ const soloSweep=c.createGain();soloSweep.gain.value=color.depth()*.21;lfo.connect(soloSweep);
+ const soloNotes=new Set(),soloQ=()=>.54+Math.min(.53,p.res*.006*resFactor);
+ function soloOsc(wave,f,dest,t,end){
+  const o=link(c.createOscillator(),dest);o.setPeriodicWave(wave);o.frequency.value=f;o.start(t);o.stop(end);return o
+ }
+ function soloSing(t,n,len,v=1,expression=0){
+  const f=hz(n),accent=Math.min(1.2,v),held=len>.29,sparkling=n>=83;
+  const attack=Math.min(held?.026+.014*expression:.016,len*.24),release=Math.min(.29+.075*expression,len*.47),end=t+len+release+.014;
+  const g=env(pan(.075*Math.sin(n*.61+t*1.3),soloVoice),t,.108*v*(sparkling?.84:1),attack,len-attack,release);
+  const throat=filter('lowpass',f*2.7,g),cut=throat.frequency;
+  const base=Math.min(8200,(f*2.35+410)*color.tone);
+  const peak=Math.min(9900,base+(300+p.bite*18*color.attack)*accent*(sparkling?1.25:1)*(1+.32*expression));
+  throat.Q.value=soloQ();cut.setValueAtTime(base*.88,t);
+  cut.exponentialRampToValueAtTime(peak,t+Math.min(.032,len*.44));
+  if(held){
+   // Longer tones open gently, like a breath-supported note, then relax.
+   cut.setTargetAtTime(base+p.bite*5,t+len*.17,.075);
+   cut.setTargetAtTime(base*(1.13+.26*expression),t+len*.48,Math.min(.16,len*.23));
+  }else cut.setTargetAtTime(base,t+len*.52,.042);
+  cut.setTargetAtTime(base*.79,t+len,.12);
+  soloSweep.connect(throat.detune);soloNotes.add(throat);
+  const core=soloOsc(soloCoreWave,f,throat,t,end);
+  // A small bright attack suggests picking/tonguing, without leaving
+  // sharp upper partials sustained for the whole melodic line.
+  const sheen=amp(.24,throat),shine=sheen.gain;
+  shine.setValueAtTime(.17+.21*p.bite/100+(sparkling?.13:0)+.065*expression*accent,t);
+  shine.exponentialRampToValueAtTime(.044+.075*p.bite/100,t+Math.min(.094,len*.76));
+  soloOsc(soloSheenWave,f,sheen,t,end);
+  core.onended=()=>{soloNotes.delete(throat);soloSweep.disconnect(throat.detune)}
+ }
  // The same synthesized rhythm is used by the studio and by the buffered
  // gameplay percussion. A 128-step cycle preserves the alternating fills.
  function drumVoices(ctx,dest,random){
@@ -63947,10 +64028,16 @@ function liveScore(c,out,preview=null){
     s.buffer=noise;q.type=sn?'bandpass':'highpass';q.frequency.value=sn?1840:6900;s.connect(q);q.connect(g);
     if(sn)g.connect(dest);else{const pan=ctx.createStereoPanner();pan.pan.value=v<.01?-.32:.23;g.connect(pan);pan.connect(dest)}
     s.start(t,random()*.5,r+.01)
+   },
+   hat(t,v,open=false,side=1){
+    const r=open?.18:.054,s=ctx.createBufferSource(),q=ctx.createBiquadFilter(),g=envelope(t,v,.002,r),pan=ctx.createStereoPanner();
+    s.buffer=noise;q.type='highpass';q.frequency.value=open?5400:7300;
+    pan.pan.value=side*(open?.38:.24);s.connect(q);q.connect(g);g.connect(pan);pan.connect(dest);
+    s.start(t,random()*.7,r+.01)
    }
   }
  }
- function grooveAt(index,t,beat,params,voices,random){
+ function classicGrooveAt(index,t,beat,params,voices,random){
   const j=index%32,bar=Math.floor(index/32),k=j%8,measure=Math.floor(j/8),half=beat/8,sync=params.sync/100;
   const {hit,rustle}=voices,fill=measure===3&&bar%2===1&&sync>.2;
   const offbeat=measure===2?sync>[.82,.54,.7,.91][family]:sync>[.18,.32,.82,.52][(measure+family)%4];
@@ -63964,6 +64051,64 @@ function liveScore(c,out,preview=null){
    if(random()<params.density/95&&(k===1||k===5||(k===7&&measure%2)))rustle(t+half+.004,false,.009)
   }
  }
+ // All six grooves share the score's 4/4 pulse and tempo. Seeded pairs
+ // alternate at two-measure boundaries without changing the harmony.
+ const grooveProfiles=[
+  null,
+  {kick:[[0,4,8,12],[0,4,7,8,12]],extra:[[3,10,15],[3,10,14]],snare:[[2,6,10,14],[2,6,10,14]],ghost:[[5,13],[3,11,15]],hat:'fast'},
+  {kick:[[0,3,7,8,11],[0,3,6,8,10,15]],extra:[[2,13,15],[5,12]],snare:[[4,12],[4,12]],ghost:[[2,6,10,14],[1,7,11,14]],hat:'broken'},
+  {kick:[[0,4,8,12],[0,4,8,12]],extra:[[3,7,11,15],[2,6,14]],snare:[[2,6,10,14],[4,12]],ghost:[[5,13],[2,6,10,14]],hat:'triplet'},
+  {kick:[[0,4,8,12],[0,4,8,12]],extra:[[6,10,14],[3,7,15]],snare:[[4,12],[2,6,10,14]],ghost:[[2,6,10,14],[5,13]],hat:'open'},
+  {kick:[[0,3,6,8,11,14],[0,4,7,8,12,15]],extra:[[4,10],[2,10,13]],snare:[[4,12],[2,6,10,14]],ghost:[[2,6,10,14],[1,5,9,13]],hat:'cross'}
+ ];
+ const groovePartners=[[1,2,3,4,5],[0,2,4,5],[0,1,3,5],[0,1,2,4],[0,1,3,5],[0,2,3,4]];
+ function grooveStyleAt(index,params){
+  const block=Math.floor((index%grooveLength)/32),main=Math.max(0,Math.min(5,Math.round(params.grooveStyle||0)));
+  if(block%2===0)return main;
+  const random=drumRandom(0x72a1+block);
+  if(random()>=params.grooveMix/100)return main;
+  const choices=groovePartners[main];
+  return choices[Math.floor(random()*choices.length)]
+ }
+ function grooveAt(index,t,beat,params,voices,random){
+  const style=grooveStyleAt(index,params);
+  if(!style){classicGrooveAt(index,t,beat,params,voices,random);return}
+  const profile=grooveProfiles[style],j=index%16,measure=Math.floor(index/16)%2;
+  const sync=params.sync/100,density=params.density/100,half=beat/8;
+  const {hit,rustle,hat}=voices,human=()=>.89+.22*random();
+  const down=j===0||j===8,main=profile.kick[measure].includes(j);
+  const extra=profile.extra[measure].includes(j)&&random()<sync*.87;
+  if(main||extra)hit(t,down?155:145,(down?.145:main?.111:.079)*human(),down?.34:.27);
+  if(profile.snare[measure].includes(j)){
+   const accent=j===4||j===12||j===2||j===10;
+   hit(t+.003,480+random()*26,(accent?.049:.037)*human(),.125);
+   rustle(t+.003,true,(accent?.087:.064)*human());
+  }else if(profile.ghost[measure].includes(j)&&random()<sync*.8){
+   hit(t,445,.021*human(),.10);rustle(t+.004,true,.031*human())
+  }
+  if(density>0){
+   if(profile.hat==='triplet'){
+    // Triplet shimmer over a straight kick, emphasizing momentum without
+    // changing the actual tempo of the song.
+    if(j%4===0){
+     hat(t,.018*human()*density,false,-1);
+     if(random()<.48+.5*density)hat(t+beat/3,.019*human()*density,false,1);
+     if(random()<.58+.4*density)hat(t+2*beat/3,.023*human()*density,true,-1)
+    }
+   }else{
+    const open=profile.hat==='open'?j%4===2:profile.hat==='cross'?j%3===2:j%8===7;
+    if(j%2===0||random()<density*.96)hat(t,(open?.024:j%4===0?.017:.013)*density*human(),open,j%2?1:-1);
+    const fast=profile.hat==='fast'||profile.hat==='broken'&&j%4===3||profile.hat==='cross'&&j%3===1;
+    if(fast&&random()<density*(.40+.55*sync))hat(t+half,.012*density*human(),false,j%2?-1:1)
+   }
+  }
+  // Each groove has a compact turnaround, varying the same great sense
+  // of speed without pulling attention away from the main melodic theme.
+  if(measure===1&&j>=14&&sync>.38){
+   if(j===14)hit(t+half,320,.038*human(),.11);
+   if(j===15){hit(t,380,.044*human(),.12);hit(t+half,278,.036*human(),.13);rustle(t+half,true,.038*human())}
+  }
+ }
  function drumRandom(index){
   let seed=(trackSeed^Math.imul(index+1,0x9e3779b1))>>>0;
   return ()=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296
@@ -63971,6 +64116,7 @@ function liveScore(c,out,preview=null){
  const grooveLength=128,grooveBus=amp(1,drums),fallbackBus=amp(1,grooveBus);
  let drumBuffer=null,drumLoop=null,drumAt=0,drumStep=0,loopStarted=false;
  function drumStepAt(index,t,targetBeat=beat){
+  index=((index%grooveLength)+grooveLength)%grooveLength;
   const random=drumRandom(index);
   grooveAt(index,t+(index%2?p.swing*.00125*targetBeat:0),targetBeat,p,drumVoices(c,fallbackBus,random),random)
  }
@@ -64036,28 +64182,50 @@ function liveScore(c,out,preview=null){
  }
  const timing=theme.map(()=>pick([12,14,17,18,20,22]));
  const orbit=pick([[0,2,3,1,4,2],[3,1,0,2,1],[0,1,2,4,3,2,1,3],[1,3,2,4,0,2,3],[4,2,0,1,3,0,2]]);
- let line,reply,answerAt,runStart,runEnd,pattern,approach,lastBar=-1;
+ let line,reply,answerAt,runStart,runEnd,pattern,approach,lastBar=-1,flightPhrase;
  const restBar=family===1?3:family===3?5:7;
- function compose(bar){
-  lastBar=bar;
-  const i=bar%8,chord=chordAt(bar),pool=chord.notes;
-  line=theme[i];reply=answers[i];answerAt=timing[i];
-  if(bar>=8&&rand()<.48){line=nearby(pool,line);reply=nearby(pool,line)}
-  const following=chordAt(bar+1).bass[0];
-  approach=following+(following<35?2:-2);
+ // Predict the next actual phrase without advancing any audio RNG.
+ // The same deterministic per-bar draw order is used in the live mix.
+ function flightContext(bar){
+  let seed=(trackSeed^Math.imul(bar+1,0x8d12e4a9))>>>0;
+  const draw=()=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296;
+  const choose=a=>a[Math.floor(draw()*a.length)];
+  const near=(pool,n)=>{const options=pool.filter(x=>x!==n&&Math.abs(n-x)<=7);return choose(options.length?options:pool)};
+  const i=bar%8,pool=chordAt(bar).notes;
+  let line=theme[i],reply=answers[i],answerAt=timing[i],runStart=32,runEnd=32,pattern=orbit;
+  if(bar>=8&&draw()<.48){line=near(pool,line);reply=near(pool,line)}
+  const following=chordAt(bar+1).bass[0],approach=following+(following<35?2:-2);
   const open=i===restBar||i===7;
-  runStart=32;runEnd=32;
-  if(p.activity>0&&(i===restBar||i===7||rand()<p.activity/(family===2?125:175))){
-   runStart=open?pick([0,4,8]):pick([6,10,12,16,20]);
-   runEnd=Math.min(32,runStart+(open?28:pick([8,10,14,18])));
-   pattern=rand()<.5?orbit:orbit.slice().reverse()
+  if(p.activity>0&&(open||draw()<p.activity/(family===2?125:175))){
+   runStart=open?choose([0,4,8]):choose([6,10,12,16,20]);
+   runEnd=Math.min(32,runStart+(open?28:choose([8,10,14,18])));
+   pattern=draw()<.5?orbit:orbit.slice().reverse()
   }
+  return {line,reply,answerAt,runStart,runEnd,pattern,approach}
+ }
+ function compose(bar){
+  lastBar=bar;flightPhrase=flightContext(bar);
+  ({line,reply,answerAt,runStart,runEnd,pattern,approach}=flightPhrase)
  }
  function low(t,n,d,v,target=bassBus){
   const tail=Math.min(.26,d*beat*.46),life=d*beat+tail;
   const g=env(target,t,v,target===restBass?.35:.048,d*beat-(target===restBass?.35:.05),tail);
   osc('sine',hz(n),g,t,t+life);
   osc('triangle',hz(n+12),amp(.19,g),t,t+life)
+ }
+ // Galactic's lively bass has a little more audible midrange and a
+ // much quicker articulation, without turning into a buzzy lead voice.
+ function extremeLow(t,n,d,v){
+  const f=hz(n),len=d*beat,attack=Math.min(.024,len*.28),tail=Math.min(.23,len*.40),life=len+tail+.012;
+  const g=env(bassBus,t,v,attack,Math.max(0,len-attack),tail);
+  const core=filter('lowpass',Math.min(1300,f*5.4+225),g);
+  const cutoff=Math.min(1300,f*5.4+225);core.Q.value=.58;
+  core.frequency.setValueAtTime(cutoff*.86,t);
+  core.frequency.exponentialRampToValueAtTime(cutoff*1.26,t+Math.min(.034,len*.32));
+  core.frequency.setTargetAtTime(cutoff*.73,t+len*.52,.065);
+  osc('sine',f,amp(.93,core),t,t+life);
+  osc('triangle',f,amp(.30,core),t,t+life);
+  osc('sine',f*2,amp(.22,core),t,t+life)
  }
  function sparkle(t,n,index,weight,quick=false){
   const g=env(pan(.71*Math.sin(index*1.18),stars),t,.032*weight,quick?.007:.016,.025,beat*(quick?.38:.92));
@@ -64081,16 +64249,15 @@ function liveScore(c,out,preview=null){
  const phrasePools=[[0,1,2,3],[1,4,5,7],[0,3,5,6],[2,4,6,7]];
  const phraseOrder=Array.from({length:8},()=>pick(phrasePools[family]));
  const phraseFor=bar=>phrases[(phraseOrder[bar%8]+Math.floor(bar/8))%phrases.length];
- function playPhrase(t,j,bar,alt,floating){
-  if(bar%8===restBar)return;
-  const pattern=phraseFor(bar);
-  const event=pattern.find(a=>a[0]===j);
-  if(!event||floating&&j!==16)return;
+ function flightLeadEvent(bar,j,ctx){
+  if(bar%8===restBar)return null;
+  const event=phraseFor(bar).find(a=>a[0]===j);
+  if(!event||p.activity>0&&j>=ctx.runStart&&j<ctx.runEnd&&j!==16)return null;
   const scale=[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84,86];
-  const anchor=j>=answerAt?reply:line;
+  const anchor=j>=ctx.answerAt?ctx.reply:ctx.line;
   const pitch=scale[Math.max(0,Math.min(scale.length-1,scale.indexOf(anchor)+event[1]))];
   const accent=j===0||j===16;
-  sing(t,pitch,event[2]*beat/4,accent?1:event[2]<=2?.63:.82)
+  return [pitch,0,event[2]/4,accent?1:event[2]<=2?.63:.82]
  }
  function highRun(t,j,bar,alt){
   if(!p.high||!p.activity||!p.arp)return;
@@ -64106,7 +64273,7 @@ function liveScore(c,out,preview=null){
    sparkle(t+k*beat/8,scale[shape[a]],a,.54*Math.sin(Math.PI*(a+.5)/12)*Math.sqrt(p.high/70),true)
   }
  }
- function bassLine(t,j,bar,alt,floating){
+ function bassLine(t,j,bar,alt,floating,pickups){
   const [root,oct,fifth,third]=chordAt(bar).bass;
   const leadRest=bar%8===restBar;
   const busy=leadRest||floating;
@@ -64125,11 +64292,12 @@ function liveScore(c,out,preview=null){
   const leadHit=phraseFor(bar).some(a=>a[0]===j);
   if(!anchor&&!busy&&rand()>p.motion*(leadHit?.005:.012))return;
   const len=anchor&&p.motion<35?6:e[2];
-  low(t,e[1],len/4,anchor?.077:(busy?.059:.046)*(e[1]>47?.68:1))
+  low(t,e[1],pickupLength(j,len/4,pickups.bass),anchor?.077:(busy?.059:.046)*(e[1]>47?.68:1))
  }
  // A denser singing bass figure supports the long solo, with independent
  // syncopation rather than doubling all of the lead's fast subdivisions.
  function cosmicBassEvent(j,bar,state){
+  if(state.extreme)return extremeBassEvent(j,bar,state);
   const [root,oct,fifth,third]=chordAt(bar).bass;
   if(!p.motion)return j===0?[root,7.85,.078]:null;
   const lastChord=state.measure-state.soloStart>=state.soloLength-2;
@@ -64146,12 +64314,51 @@ function liveScore(c,out,preview=null){
   const anchor=j===0||j===16;
   if(!anchor&&drumRandom(bar*32+j+0x681)()>Math.min(1,p.motion/58))return null;
   const duration=anchor&&p.motion<30?1.45:e[2]/4;
-  const strength=anchor?.084:(j%4===0?.063:.051)*(e[1]>47?.76:1);
+  const strength=anchor?.097:(j%4===0?.071:.058)*(e[1]>47?.76:1);
   return [e[1],duration,strength]
  }
- function cosmicBassLine(t,j,bar,state){
+ // An octave-aware bass response with its own syncopated melody. A
+ // busy lead gets an independent eighth-note pulse; bass runs use
+ // melodic gaps and aim specifically for the next tonic.
+ function extremeBassEvent(j,bar,state){
+  const [root,oct,fifth,third]=chordAt(bar).bass,motion=Math.max(0,Math.min(1,p.motion/100))*galacticProfile(state).noteMotion;
+  const arrival=state.arrival,remaining=arrival?state.arrivalLimit-state.arrivalPos:Infinity;
+  if(!motion)return (j===0||arrival&&state.arrivalPos===0)?[root,Math.min(7.85,remaining/4-.04),.083]:null;
+  const last=!arrival&&state.measure-state.soloStart>=state.soloLength-2;
+  if(last&&j>=28)return j===28?[root,.72,.10]:null;
+  if(arrival&&state.arrivalPos===0)return [root,Math.max(.13,Math.min(j%8===0?.42:.22,remaining/4-.035)),.108];
+  const random=drumRandom(bar+0xda97),half=j<16?0:1,q=j%16;
+  const figures=[
+   [[0,root,2.7],[3,fifth,1.45],[5,oct,1.2],[7,third,.86],[8,root,2.6],[11,fifth,1.2],[13,oct,1.3],[15,third,.82]],
+   [[0,root,2.4],[3,oct,1.3],[5,third,1.2],[7,fifth,.84],[8,root,1.8],[10,oct,1.6],[12,fifth,1.4],[14,third,1.2],[15,oct,.79]],
+   [[0,root,3.5],[4,fifth,1.4],[6,third,1.2],[8,oct,1.75],[10,fifth,1.5],[12,root,1.2],[14,third,1.3],[15,fifth,.82]],
+   [[0,root,2.5],[3,third,1.25],[5,fifth,1.4],[7,oct,.83],[8,root,2.4],[11,fifth,1.25],[13,third,1.25],[15,oct,.82]],
+   [[0,root,2.0],[2,fifth,1.4],[4,oct,1.4],[6,third,1.25],[8,root,3.1],[12,fifth,1.2],[13,third,.8],[14,oct,1.2],[15,fifth,.83]]
+  ];
+  const f0=Math.floor(random()*figures.length),f1=(f0+1+Math.floor(random()*(figures.length-1)))%figures.length;
+  const figure=figures[half?f1:f0],runHalf=last?0:random()<.48?0:1;
+  const useRun=half===runHalf&&random()<Math.min(1,motion*1.46);
+  const target=chordAt(bar+(half?1:0)).bass[0],ascending=random()>.21;
+  let landing=target<35?target+12:target;
+  let walk=[-4,-3,-2,-1].map(d=>scaleStep(landing,ascending?d:-d));
+  if(Math.min(...walk)<28)walk=walk.map(n=>n+12);
+  if(Math.max(...walk)>52)walk=walk.map(n=>n-12);
+  let event=useRun&&q>=12?[q,walk[q-12],.80+.035*(q-12)]:figure.find(a=>a[0]===q);
+  if(!event)return null;
+  const anchor=q===0,down=q===8,gate=anchor?1:down?.6+.4*motion:Math.min(1,motion*1.75);
+  if(!anchor&&drumRandom(bar*32+j+0x726a)()>gate)return null;
+  const next=useRun&&q>=12?q+1:(figure.find(a=>a[0]>q)?.[0]??16);
+  let duration=Math.min(event[2]/4,(next-q)/4-.025);
+  if(useRun&&q<12)duration=Math.min(duration,(12-q)/4-.025);
+  if(arrival)duration=Math.min(duration,remaining/4-.035);
+  if(last)duration=Math.min(duration,(28-j)/4-.025);
+  duration=Math.max(.12,duration);
+  const strength=anchor?.104:down?.090:useRun&&q>=12?.068+.009*(q-12):(q%2===0?.080:.073);
+  return [event[1],duration,strength*(event[1]>47?.90:1)]
+ }
+ function cosmicBassLine(t,j,bar,state,pickups){
   const event=cosmicBassEvent(j,bar,state);
-  if(event)low(t,...event)
+  if(event)(state.extreme?extremeLow:low)(t,event[0],pickupLength(j,event[1],pickups.bass),event[2])
  }
  function ensemble(t,j,bar,alt,cosmic=null){
   if(lastBar!==bar){
@@ -64160,11 +64367,22 @@ function liveScore(c,out,preview=null){
   const floating=j>=runStart&&j<runEnd&&p.activity>0;
   // In the cosmic arrangement, let the solo answer the theme and give
   // the drum rolls their own foreground. Sustained notes may ring out.
-  if(cosmic?.solo)cosmicSolo(t,bar,cosmic);
-  else if(!cosmic?.roll)playPhrase(t,j,bar,alt,floating);
+  if(cosmic?.breakdown){
+   // A quiet, sustained answer floats over the garden-like bass and pads.
+   const chord=chordAt(bar);
+   if(j===0)sing(t,chord.notes[1],2.6*beat,.43);
+   if(j===20&&bar%2===1)sing(t,chord.notes[0],1.7*beat,.36);
+   return
+  }
+  const pickups=pickupPlan(bar);
+  if(!cosmic?.roll)playLeadWithPickups(t,j,bar,cosmic,pickups);
   if(!cosmic?.roll&&!cosmic?.solo)highRun(t,j,bar,alt);
-  if(cosmic?.solo)cosmicBassLine(t,j,bar,cosmic);
-  else bassLine(t,j,bar,alt,floating);
+  const bassRun=pickups.bass.find(run=>j>=run.start&&j<run.end);
+  if(cosmic?.extreme&&cosmic?.roll){
+   if(j%8===0||cosmic.age===32)extremeLow(t,chordAt(bar).bass[0],.65,.073)
+  }else if(bassRun)(cosmic?.extreme&&cosmic.solo?extremeLow:low)(t,bassRun.notes[j-bassRun.start],.207,(cosmic?.extreme&&cosmic.solo?.068:.064)+.006*(j-bassRun.start));
+  else if(cosmic?.solo)cosmicBassLine(t,j,bar,cosmic,pickups);
+  else bassLine(t,j,bar,alt,floating,pickups);
   if(floating&&!cosmic?.roll){
    const index=j-runStart,span=runEnd-runStart;
    const weight=Math.sin(Math.PI*(index+.5)/span)**.7;
@@ -64174,124 +64392,832 @@ function liveScore(c,out,preview=null){
    if(!cosmic?.solo&&index%8===6&&rand()<p.activity/140)sparkle(t+beat/8,n+12,index+2,weight*.42)
   }
  }
- // The cosmic kit layers acoustic percussion over the same running score.
- function shell(t,f,v,x,snare=false){
-  const body=pan(x,kit),r=snare?.22:.52;
-  for(const [ratio,a] of [[1,1],[1.51,.34],[2.14,.17]]){
-   const o=osc('sine',f*ratio,env(body,t,v*a,.003,.008,r/ratio),t,t+r+.03);
-   o.frequency.setValueAtTime(f*ratio*1.31,t);o.frequency.exponentialRampToValueAtTime(f*ratio,t+.068)
+ // Physically inspired drum-head, shell, wire and metal models, rendered
+ // once into buffers at score creation. Everything is synthesized locally;
+ // playback is sequenced live with independent pitch, velocity and timing.
+ const drumSize=()=>Math.max(0,Math.min(1,(p.kitSize??90)/100));
+ function drumModel(kind,f=0,variant=0){
+  const sr=Math.min(28000,c.sampleRate),snare=kind==='snare',kick=kind==='kick',tom=kind==='tom';
+  const head=snare||kick||tom,crash=kind==='crash',ride=kind==='ride',open=kind==='openHat';
+  const duration=kick?.94:snare?.93:tom?1.10:crash?2.85:ride?1.32:open?.88:.25;
+  const buffer=c.createBuffer(1,Math.ceil(sr*duration),sr),data=buffer.getChannelData(0);
+  const random=drumRandom(0x79aa+Math.round(f*47)+variant*913+['kick','snare','tom','crash','ride','openHat','hat'].indexOf(kind)*137);
+  const tau=Math.PI*2,co=hz=>1-Math.exp(-tau*Math.min(hz,sr*.46)/sr);
+  const presenceCoeff=co(3600),l0=co(360),l1=co(1050),l2=co(3150),l3=co(7200);
+  let lp0=0,lp1=0,lp2=0,lp3=0,presence=0,phase=0,peak=.00001;
+  const ratios=kick?[1,1.69,2.27,3.15]:snare?[1,1.49,2.08,2.87,3.31]:[1,1.59,2.14,2.31,2.65,3.16];
+  const amps=kick?[.91,.32,.19,.08]:snare?[.78,.37,.22,.10,.055]:[.87,.32,.21,.15,.10,.07];
+  const decay=kick?[.175,.096,.057,.031]:snare?[.148,.102,.076,.042,.030]:[.235,.149,.103,.074,.061,.039];
+  const modalPhases=ratios.map(()=>random()*tau),modalGains=amps.map(a=>a*(.88+.24*random()));
+  const metalHz=[1739,2347,3169,4177,5167,6871,8069,9743].map(hz=>Math.min(sr*.43,hz*(.97+.06*random())));
+  const metalPhase=metalHz.map(()=>random()*tau);
+  for(let i=0;i<data.length;i++){
+   const t=i/sr,n=random()*2-1;
+   lp0+=l0*(n-lp0);lp1+=l1*(n-lp1);lp2+=l2*(n-lp2);lp3+=l3*(n-lp3);
+   let value=0;
+   if(head){
+    const tension=kick?.085:snare?.018:.043;
+    phase+=tau*f*(1+tension*Math.exp(-t/(kick?.028:.036)))/sr;
+    for(let m=0;m<ratios.length;m++)value+=modalGains[m]*Math.exp(-t/decay[m])*Math.sin(phase*ratios[m]+modalPhases[m]);
+    const impact=(.46*(lp2-lp1)+.24*(lp1-lp0)+.12*(lp3-lp2))*Math.exp(-t/(kick?.023:.014));
+    if(snare){
+     // A deeper resonant head and a smooth, broad wire response.
+     // The head carries the backbeat; high-frequency noise is restrained.
+     presence+=presenceCoeff*((lp3-lp1)-presence);
+     const wire=(.99*(lp2-lp0)+.31*(lp3-lp2)+.78*presence)*(.86+.14*(1-Math.exp(-t/.016)))*Math.exp(-t/.103);
+     const slap=(.86*(lp2-lp0)+.36*(lp3-lp2))*Math.exp(-t/.024);
+     value+=wire+slap+impact*.64+.18*lp0*Math.exp(-t/.115)
+    }else value+=impact*(kick?1.75:1.2)+.21*lp0*Math.exp(-t/(kick?.076:.095));
+   }else{
+    const fall=crash?.60:ride?.31:open?.195:.048;
+    const envelope=Math.exp(-t/fall);
+    const shimmer=(lp3-lp1)*.79+(n-lp2)*.58;
+    value=shimmer*envelope*(.82+.18*Math.sin(tau*(crash?23:41)*t)*Math.exp(-t/.22));
+    for(let m=0;m<metalHz.length;m++){
+     const modalFall=fall*(.76+.045*m);
+     value+=(ride?.105:crash?.057:.045)*Math.sin(tau*metalHz[m]*t+metalPhase[m])*Math.exp(-t/modalFall)
+    }
+    value+=(lp2-lp0)*(ride?.68:.32)*Math.exp(-t/.018)
+   }
+   const attack=Math.min(1,t/(head?.0015:.001)),fade=Math.min(1,(duration-t)/.028);
+   value=Math.tanh(value*(head?1.12:.96))*attack*fade;
+   data[i]=value;peak=Math.max(peak,Math.abs(value))
   }
-  hiss(t,body,snare?1700:830,v*(snare?1.55:.55),snare?.28:.08)
+  const norm=.92/peak;for(let i=0;i<data.length;i++)data[i]*=norm;
+  return {buffer,f,kind}
+ }
+ const drumBank={
+  kick:drumModel('kick',60),snare:[drumModel('snare',171),drumModel('snare',177,1)],
+  tom:[77,95,116,140,162].map((f,i)=>drumModel('tom',f,i)),
+  hat:drumModel('hat'),openHat:drumModel('openHat'),ride:drumModel('ride'),crash:drumModel('crash')
+ };
+ function playKitSample(t,sample,v,x,target,rate=1,short=false){
+  const source=c.createBufferSource();source.buffer=sample.buffer;
+  const panner=pan(x,target),g=amp(v,panner);source.connect(g);source.playbackRate.value=Math.max(.65,Math.min(1.47,rate));
+  source.onended=()=>{source.disconnect();g.disconnect();panner.disconnect()};
+  source.start(t);
+  if(short){
+   g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(.00001,t+.18,.075);
+   source.stop(t+.57)
+  }
+ }
+ function shell(t,f,v,x,snare=false){
+  const size=drumSize(),sample=snare?drumBank.snare[Math.round(f*7)%2]:
+   f<72?drumBank.kick:drumBank.tom.reduce((a,b)=>Math.abs(b.f-f)<Math.abs(a.f-f)?b:a);
+  const pitch=(snare?Math.max(.78,Math.min(1.18,f*.93/sample.f)):(f/sample.f)*(1.035-.105*size));
+  // The dry transient remains distinct from the larger room return.
+  const lift=snare?2.34+.68*size:f<72?2.05+.67*size:1.90+.70*size;
+  playKitSample(t,sample,v*lift,x,snare?snareBody:kit,pitch)
  }
  function hiss(t,target,f,v,r){
   const s=c.createBufferSource();s.buffer=noise;s.loop=true;
   s.connect(filter('highpass',f,env(target,t,v,.004,.014,r)));s.start(t,rand()*.6);s.stop(t+r+.04)
  }
- const kit=amp(0,dry);kit.connect(amp(.24,wash));
- let crescendoStart=-1,previewFinale=false,crescendoStatus=null;
- // Metal modes and noise give ride and crash their own acoustic character.
- function cymbal(t,v,crash=false){
-  const target=pan(crash?.42:.3,kit),decay=crash?2.3:.25;
-  hiss(t,target,crash?3400:6200,v,decay);
-  for(const [f,a] of [[1837,.08],[2653,.11],[3719,.06],[5141,.05]]){
-   const g=env(target,t,v*a,.002,.012,decay*.69);
-   osc('triangle',f,g,t,t+decay*.69+.03)
+ const kit=amp(0,dry);kit.connect(amp(.19,wash));
+ // A wide drum room with discrete early reflections and a diffuse tail.
+ // It receives the post-fade acoustic kit, so hover and menus still work.
+ const drumRoomReturn=amp(.46,dry),drumRoom=link(c.createConvolver(),drumRoomReturn);
+ {
+  const sr=c.sampleRate,roomIR=c.createBuffer(2,Math.ceil(sr*1.66),sr);
+  for(let ch=0;ch<2;ch++){
+   const data=roomIR.getChannelData(ch),random=drumRandom(0x7532+ch*111);
+   let smooth=0;
+   for(let i=0;i<data.length;i++){
+    const time=i/sr;
+    if(time<.031)continue;
+    smooth+=.42*((random()*2-1)-smooth);
+    data[i]=.024*smooth*Math.exp(-(time-.031)*3.1)*Math.min(1,(time-.031)*45)
+   }
+   const taps=ch?[[.021,.44],[.038,.32],[.061,-.26],[.086,.20],[.123,.17]]:[[.015,.47],[.033,-.34],[.052,.28],[.076,.21],[.111,-.16]];
+   for(const [delay,a] of taps){
+    const i=Math.floor(delay*sr);
+    if(i+3<data.length){data[i]+=a*.50;data[i+1]+=a*.32;data[i+2]+=a*.18}
+   }
+  }
+  drumRoom.buffer=roomIR
+ }
+ kit.connect(filter('highpass',112,filter('lowpass',7400,drumRoom)));
+ // Separate snare send keeps the wire tail reverberant without washing
+ // out the kick. The dedicated room also supplies stereo snare ambience.
+ const snareBody=amp(1,filter('lowpass',6200,kit)),snareSend=amp(0,filter('lowpass',4750,hall));
+ snareBody.connect(filter('highpass',245,snareSend));
+ const vortexBus=amp(0,dry),spaceBus=amp(0,dry),radiantBus=amp(0,dry);radiantBus.connect(amp(.48,wash));radiantBus.connect(amp(.22,echo));
+ vortexBus.connect(amp(.31,wash));spaceBus.connect(amp(.68,wash));
+ // Thick Galactic texture (never added to the ordinary flying mix).
+ const threadBus=amp(0,dry),shimmerBus=amp(0,dry),counterBassBus=amp(0,dry),ensembleBus=amp(0,dry);
+ threadBus.connect(amp(.31,echo));threadBus.connect(amp(.28,wash));
+ shimmerBus.connect(amp(.54,echo));shimmerBus.connect(amp(.36,wash));
+ ensembleBus.connect(amp(.53,wash));ensembleBus.connect(amp(.17,echo));
+ const threadWaves=[
+  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.89,.26,.18,.092,.039,.018)),
+  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.94,.18,.10,.10,.045,.032)),
+  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.94,.24,.15,.04,.028,.013)),
+  c.createPeriodicWave(new Float32Array(7),Float32Array.of(0,.80,.39,.25,.18,.095,.057))
+ ];
+ const textureDensity=()=>Math.max(0,Math.min(1,(p.extremeDensity??94)/100));
+ // A pair of tempo-synced, filtered stereo delays changes the apparent
+ // direction of each little run. Feedback remains below unity.
+ const orbitalL=c.createDelay(3),orbitalR=c.createDelay(3);
+ orbitalL.delayTime.value=beat*.375;orbitalR.delayTime.value=beat*.625;
+ orbitalL.connect(pan(-.78,amp(.37,vortexBus)));
+ orbitalR.connect(pan(.78,amp(.37,vortexBus)));
+ orbitalL.connect(filter('lowpass',3650,amp(.38,orbitalR)));
+ orbitalR.connect(filter('lowpass',3100,amp(.34,orbitalL)));
+ const orbitInput=amp(1,vortexBus);orbitInput.connect(amp(.58,orbitalL));
+ function vortexNote(t,n,index,weight,span){
+  const f=hz(n),a=Math.min(.008,span*.2),life=span*.76+beat*.19+.01;
+  const g=env(pan(.77*Math.sin(index*1.53),orbitInput),t,.037*weight*(n>88?.72:1),a,span*.76-a,beat*.19);
+  const o=osc('sine',f,g,t,t+life);
+  const m=amp(f*(.29+.35*p.bite/100),o.frequency);
+  m.gain.setTargetAtTime(0,t,Math.max(.024,span*.58));
+  osc('sine',f*(family%2?2.003:1.501),m,t,t+life);
+ }
+ const orbitShapes=[
+  [0,2,1,4,3,5,2,4,6,3,5,1],[0,3,5,2,6,4,3,1,4,2],
+  [5,3,1,4,2,0,2,4,6,5,3,1,2,0],[1,4,2,5,3,6,4,2,0,3,5,2,4,1],
+  [0,1,3,2,4,6,3,5,2,4,1,3,0,2,5]
+ ];
+ function orbitEvents(step,bar,state){
+  if(!p.arp||!p.orbitDrive||state.roll||state.breakdown)return [];
+  const {measure,k,solo}=state,random=drumRandom(step+0x7562),phrase=drumRandom(Math.floor(measure/2)+0x19ed);
+  const drive=p.orbitDrive/100,arc=.63+.37*Math.sin(Math.PI*(k+.5)/16);
+  const activity=(.46+.54*p.activity/100)*drive;
+  if(random()>activity*(k%4===0?1.27:1.12)*(state.extreme?1+.30*textureDensity():1))return [];
+  const chord=chordAt(bar),pool=[...new Set([...chord.arp,...chord.high.slice(0,3)])].sort((a,b)=>a-b);
+  const pattern=orbitShapes[Math.floor(phrase()*orbitShapes.length)];
+  const high=phrase()<p.high/165,shift=Math.floor(phrase()*pattern.length);
+  const count=random()<drive*.12*arc?4:random()<drive*.49*arc?3:random()<drive*.78?2:1;
+  const span=.25/count;
+  const strength=(solo?.64:.87)*(.65+.35*arc)*(state.extreme?1+.19*textureDensity():1);
+  return Array.from({length:count},(_,i)=>{
+   const index=step*2+i,degree=pattern[(index+shift)%pattern.length]%pool.length;
+   const note=high&&k>=8?chord.high[(degree+1)%chord.high.length]:pool[degree];
+   return [note,i*span,span*.93,strength*(i===0?1:.82),index]
+  })
+ }
+ function cosmicOrbit(t,step,bar,state){
+  for(const [note,offset,span,v,index] of orbitEvents(step,bar,state))vortexNote(t+offset*beat,note,index,v,span*beat);
+  // A quieter lower strand in contrary motion gives the impression of
+  // two arpeggiators flying around one another; no runs over drum solos.
+  if(!p.arp||!p.orbitDrive||!p.radiance||state.roll||state.breakdown)return;
+  const random=drumRandom(step+0x6b74),gate=drumRandom(state.measure+0x81ad)();
+  if(gate>p.radiance/100||random()>.42*p.orbitDrive/100)return;
+  const pool=chordAt(bar).arp,pattern=[4,2,3,1,2,0,3,2,1,3,0,2,1,0,3],index=(step+Math.floor(gate*pattern.length))%pattern.length;
+  const n=pool[pattern[index]%pool.length];
+  vortexNote(t+beat/8,n,step*3+31,.35*p.radiance/100,beat*.105)
+ }
+ // Upper chord voicings keep the original mode and progression but
+ // emphasize luminous suspended/seventh/ninth colors in outer space.
+ function radiantChord(t,bar,state){
+  if(!p.radiance||state.breakdown||state.roll)return;
+  const k=state.k,random=drumRandom(state.measure+0xf2c1);
+  const broad=k===0;
+  if(!broad&&(k!==6&&k!==14||random()>.68))return;
+  const chord=chordAt(bar),notes=[chord.pad[2]+12,chord.pad[3]+12,chord.pad[4]+12];
+  // Select the inversion nearest the mid/high texture rather than
+  // transposing the lead into a higher register.
+  if(random()<.5)notes[0]-=12;
+  const d=beat*(broad?2.1:.62),attack=beat*(broad?.27:.035),release=beat*(broad?1.95:.81);
+  const strength=state.solo?.64:1;
+  for(let i=0;i<notes.length;i++){
+   const f=hz(notes[i]),side=(i%2?1:-1)*(.24+i*.19),dest=pan(side,radiantBus);
+   const g=env(dest,t,.023*strength*(1-i*.075),attack,d-attack,release);
+   const q=filter('lowpass',850+random()*400,g),b=850+8*p.light;
+   q.Q.value=.7+random()*.65;q.frequency.setValueAtTime(b,t);
+   q.frequency.exponentialRampToValueAtTime(b+1150+random()*540,t+Math.min(d,beat*.63));
+   q.frequency.setTargetAtTime(b*.8,t+d,.18);
+   for(const sign of [-1,1])osc(sign<0?'triangle':'sawtooth',f,amp(sign<0?.69:.42,q),t,t+d+release+.01).detune.value=sign*(6+random()*5)
   }
  }
- // A sixteen-measure cosmic section reserves whole phrases for each
- // instrument. Seeded section lengths give the solo room to develop over
- // multiple chords, followed by a two- or four-measure percussion response.
+ function nebulaPad(t,bar){
+  const chord=chordAt(bar),random=drumRandom(bar+0x91cf);
+  const notes=[chord.pad[1]+12,chord.pad[3],chord.pad[4]+12];
+  for(let i=0;i<notes.length;i++){
+   const f=hz(notes[i]),side=(i%2?1:-1)*(.38+i*.14);
+   const panner=pan(side,spaceBus);panner.pan.setValueAtTime(side,t);
+   panner.pan.linearRampToValueAtTime(-side,t+beat*7.2);
+   const envNode=env(panner,t,.020*(.8+.4*random()),beat*1.8,beat*3.2,beat*3.7);
+   const q=filter('bandpass',800+random()*500,envNode);q.Q.value=.9;
+   q.frequency.setValueAtTime(450+random()*250,t);
+   q.frequency.exponentialRampToValueAtTime(1550+10*p.light,t+beat*4.8);
+   q.frequency.exponentialRampToValueAtTime(680,t+beat*8.7);
+   for(const sign of [-1,1])osc(sign>0?'triangle':'sine',f,amp(.63,q),t,t+beat*8.72).detune.value=sign*(8+random()*8)
+  }
+ }
+ function spectralWash(t,step,state){
+  const random=drumRandom(step+0x5278),span=beat*(2.5+random()*3.4),direction=random()<.5?-1:1;
+  const panner=pan(-direction*.79,spaceBus);panner.pan.setValueAtTime(-direction*.79,t);
+  panner.pan.linearRampToValueAtTime(direction*.82,t+span);
+  const q=filter('bandpass',680,panner);q.Q.value=2.4+random()*2.1;
+  const low=380+random()*340,high=2100+random()*1250;
+  q.frequency.setValueAtTime(direction>0?low:high,t);
+  q.frequency.exponentialRampToValueAtTime(direction>0?high:low,t+span*.85);
+  const source=c.createBufferSource();source.buffer=noise;source.loop=true;
+  source.connect(env(q,t,.063,span*.27,span*.39,span*.34));source.start(t,random()*.8);source.stop(t+span+.02)
+ }
+ function astralChime(t,bar,step){
+  const random=drumRandom(step+0xf10a),chord=chordAt(bar),note=chord.high[Math.floor(random()*5)],f=hz(note),dur=beat*(1.8+random()*2.2);
+  const panner=pan(random()<.5?-.65:.65,spaceBus);panner.pan.setValueAtTime(panner.pan.value,t);panner.pan.linearRampToValueAtTime(-panner.pan.value,t+dur);
+  const g=env(panner,t,.036,.035,beat*.09,dur),o=osc('sine',f,g,t,t+dur+beat*.1+.05);
+  const mod=amp(f*.72,o.frequency);mod.gain.exponentialRampToValueAtTime(Math.max(.001,f*.01),t+dur);
+  osc('sine',f*(random()<.5?1.414:2.003),mod,t,t+dur+beat*.1+.05)
+ }
+ // A sporadic resonant, ring-modulated sweep passes across the stereo
+ // field. Its pitch movement is an effect, independent of the solo voice.
+ function warpSignal(t,bar,step){
+  const random=drumRandom(step+0xac23),duration=beat*(2.5+random()*2),side=random()<.5?-1:1;
+  const f=hz(chordAt(bar).arp[1]),dest=pan(side*.82,spaceBus);
+  dest.pan.setValueAtTime(side*.82,t);dest.pan.linearRampToValueAtTime(-side*.82,t+duration);
+  const g=env(dest,t,.031,duration*.12,duration*.43,duration*.45),q=filter('bandpass',520,g);
+  q.Q.value=3.1+random()*2.4;
+  q.frequency.setValueAtTime(480,t);
+  q.frequency.exponentialRampToValueAtTime(2500+random()*1700,t+duration*.57);
+  q.frequency.exponentialRampToValueAtTime(630,t+duration);
+  const carrier=osc('triangle',f*.72,q,t,t+duration+.02);
+  carrier.frequency.setValueAtTime(f*.72,t);carrier.frequency.exponentialRampToValueAtTime(f*1.7,t+duration*.63);
+  carrier.frequency.exponentialRampToValueAtTime(f*.9,t+duration);
+  const mod=amp(f*.44,carrier.frequency);mod.gain.setValueAtTime(f*.44,t);mod.gain.exponentialRampToValueAtTime(f*.035,t+duration);
+  osc('sine',f*.503,mod,t,t+duration+.02);
+ }
+ function cosmicAtmosphere(t,step,bar,state){
+  if(!p.spaceFx)return;
+  const random=drumRandom(state.measure+0xd7ea),k=state.k;
+  if(state.breakdown){if(step%32===0)nebulaPad(t,bar);if(k===9&&state.measure%2===1)astralChime(t,bar,step);return}
+  if(step%32===0)nebulaPad(t,bar);
+  if((state.age===0||k===0&&random()<.68)&&!state.roll)spectralWash(t,step,state);
+  if(!state.roll&&(k===3||k===11)&&random()<.68)astralChime(t,bar,step);
+  if(!state.roll&&k===5&&drumRandom(state.measure+0x8423)()<.48)warpSignal(t,bar,step);
+  if(state.extreme&&!state.roll&&state.climax&&textureDensity()>.5){
+   if(k===7&&drumRandom(step+0xa8b3)()<textureDensity()*.68)warpSignal(t,bar,step);
+   if(k===15&&drumRandom(step+0xa8b4)()<textureDensity()*.88)astralChime(t,bar,step)
+  }
+ }
+ let crescendoStart=-1,suiteMode="plain",richLeadActive=false,crescendoStatus=null,previewMode=preview?.mode??"fly",flowRichness=0;
+ // Metal modes and noise give ride and crash their own acoustic character.
+ function cymbal(t,v,crash=false,open=false){
+  const sample=crash?drumBank.crash:drumBank.ride,size=drumSize();
+  playKitSample(t,sample,v*(crash?2.45+.40*size:2.0+.40*size),crash?.47:.29,kit,1.01-.045*size,!crash&&!open)
+ }
+ // Crescendo keeps the original twenty-measure cycle. Galactic sustains
+ // momentum for most of a sixty-four-measure arc, with one seeded moment
+ // of reflection and a composed, eight-measure cinematic recovery.
  function cosmicRhythm(step){
-  const age=step-crescendoStart,k=step%16,measure=Math.floor(step/16);
+  const age=step-crescendoStart,k=step%16,measure=Math.floor(step/16),extreme=suiteMode==='extreme';
+  const ed=extreme?Math.max(0,Math.min(1,(p.extremeDrive??86)/100)):0;
   const introFill=age>=32&&age<48;
   const firstMeasure=Math.ceil((crescendoStart+48)/32)*2;
   const relative=measure-firstMeasure;
-  let solo=false,soloStart=-1,soloLength=0,major=false,minor=false;
+  let solo=false,soloStart=-1,soloLength=0,major=false,minor=false,drumSolo=false,drumAge=0,drumLength=0,breakdown=false;
+  let kind='intro',energy=extreme?.96+.34*Math.min(1,Math.max(0,age)/48):1,themeOnly=false,climax=false,arrival=false,arrivalPos=0,arrivalLimit=0,sectionProgress=0,sectionLocal=0,sectionLength=0,rebuildStyle=0;
+  if(extreme&&relative<0&&age>=0&&!introFill){
+   arrival=true;arrivalPos=age<32?age:age-48;arrivalLimit=age<32?32:firstMeasure*16-(crescendoStart+48);
+   solo=true;soloStart=Math.floor(step/32)*2;soloLength=2;kind=age<32?'arrival':'reveal';climax=true;
+   energy=1.06+.22*Math.sin(Math.PI*Math.min(1,(arrivalPos+1)/Math.max(1,arrivalLimit)))
+  }
   if(relative>=0){
-   const cycle=Math.floor(relative/16),within=relative%16;
-   const lengths=[[4,6],[6,4],[2,8],[8,2]];
+   const cycleLength=extreme?64:20,cycle=Math.floor(relative/cycleLength),within=relative%cycleLength;
+   const lengths=extreme?[[6,8],[8,6]]:[[4,6],[6,4],[2,8],[8,2]];
    const [a,b]=lengths[Math.floor(drumRandom(cycle+0x2a6)()*lengths.length)];
-   const second=a+2;
-   if(within<a){solo=true;soloStart=firstMeasure+cycle*16;soloLength=a}
-   else if(within>=second&&within<second+b){solo=true;soloStart=firstMeasure+cycle*16+second;soloLength=b}
-   else{
-    // Give the drummer dedicated response measures, rather than cutting a
-    // solo off at every other bar. Each response builds to a major roll.
-    major=within%2===1&&k>=8;
-    minor=within%2===0&&k>=12
+   const breakMid=drumRandom(cycle+0x2b15)()<.66;
+   const reflectionLength=drumRandom(cycle+0x6cd3)()<.60?2:4;
+   if(extreme)rebuildStyle=Math.floor(drumRandom(cycle+0x9bd2)()*3);
+   const sections=extreme?
+    [['peak',a],['drum',2],['lead',6],['peak',b],['drum',4],['theme',6],['lead',4],['ease',4],['break',reflectionLength],['rebuild',8],['peak',8],['drum',2],['lead',6-reflectionLength]]:
+    [['lead',a],['drum',2],...(breakMid?[['break',4]]:[]),['lead',b],['drum',4],...(!breakMid?[['break',4]]:[])];
+   let offset=0;
+   for(const [section,len] of sections){
+    if(within>=offset+len){offset+=len;continue}
+    kind=section;const local=within-offset,arc=(local+(k+.5)/16)/len;
+    sectionLocal=local;sectionLength=len;sectionProgress=(local*16+k)/Math.max(1,len*16-1);
+    const curve=sectionProgress*sectionProgress*(3-2*sectionProgress);
+    if(section==='lead'||section==='theme'||section==='rise'||section==='peak'||section==='ease'||section==='rebuild'){
+     solo=true;soloStart=firstMeasure+cycle*cycleLength+offset;soloLength=len;
+     themeOnly=section==='theme';climax=section==='peak';
+     if(extreme)energy=section==='ease'?1-.40*curve:section==='rebuild'?.60+.40*curve:section==='theme'?.96+.09*Math.sin(Math.PI*arc):section==='peak'?1.05+.24*Math.sin(Math.PI*arc):.98+.20*Math.sin(Math.PI*arc);
+    }else if(section==='break'){breakdown=true;if(extreme)energy=.60}
+    else{
+     drumLength=len===4?2:1;
+     drumSolo=p.drumDrive>0&&p.drums>0&&local>=len-drumLength;
+     if(drumSolo)drumAge=(local-(len-drumLength))*16+k;
+     else{major=local%2===1&&k>=8;minor=local%2===0&&k>=12}
+     if(extreme)energy=1+.29*arc
+    }
+    break
    }
   }
-  const fill=major||minor,roll=introFill||fill;
-  return {age,k,measure,introFill,major,minor,fill,roll,solo,soloStart,soloLength}
+  const fill=major||minor,roll=introFill||fill||drumSolo;
+  energy=extreme?1+(energy-1)*ed:1;
+  return {age,k,measure,introFill,major,minor,fill,roll,solo,soloStart,soloLength,drumSolo,drumAge,drumLength,breakdown,extreme,ed,kind,themeOnly,climax,energy,arrival,arrivalPos,arrivalLimit,sectionProgress,sectionLocal,sectionLength,rebuildStyle}
  }
- const soloCalls=[
-  [[0,0,.49],[3,2,.20],[4,1,.20],[5,3,.20,4],[6,5,.20],[7,3,.20,2],[8,4,.49],[11,2,.20],[12,3,.20,1],[13,2,.20]],
-  [[0,0,.45],[2,1,.20],[3,2,.20,4],[4,3,.20],[5,1,.20],[6,4,.20,3],[7,2,.20],[8,5,.55],[11,4,.20],[12,2,.20,1],[13,3,.20]],
-  [[0,2,.41],[2,0,.20],[3,-1,.20],[4,1,.20,2],[5,3,.20],[6,5,.20],[7,4,.20,2],[8,3,.54],[11,4,.20,5],[12,2,.20],[13,1,.20]],
-  [[0,0,.40],[3,1,.20,2],[4,4,.20],[5,3,.20],[6,5,.20,4],[7,3,.20],[8,2,.20],[9,4,.20,3],[10,1,.20],[11,2,.20],[12,4,.39]]
- ];
- const soloAnswers=[
-  [[14,1,.20],[15,2,.20,3],[16,4,.50],[19,5,.20],[20,3,.20,2],[21,1,.20],[22,3,.20,4],[23,5,.20],[24,3,.43],[26,2,.21],[27,1,.20]],
-  [[14,1,.20,2],[15,3,.20],[16,4,.20],[17,5,.20,4],[18,3,.44],[20,4,.20],[21,2,.20,1],[22,3,.20],[23,4,.20,5],[24,2,.44],[26,1,.20],[27,2,.20]],
-  [[14,2,.20],[15,3,.20,4],[16,5,.58],[19,4,.20,2],[20,3,.20],[21,1,.20],[22,-1,.20,0],[23,2,.20],[24,4,.42],[26,2,.20],[27,0,.20]],
-  [[14,1,.20],[15,0,.20],[16,2,.20],[17,4,.20,5],[18,3,.43],[20,2,.20,3],[21,4,.20],[22,5,.20,4],[23,2,.20],[24,3,.40],[26,1,.20],[27,2,.20]]
- ];
- function cosmicSoloEvents(bar,{k,measure,soloStart,soloLength}){
-  const chord=chordAt(bar),pool=[...new Set([...chord.notes,...chord.notes.slice(1,5).map(n=>n+12)])].sort((a,b)=>a-b);
-  const anchor=Math.max(1,Math.min(pool.length-4,pool.indexOf(theme[bar%8])));
-  const at=(measure-soloStart)*16+k,part=Math.floor(at/32),parts=soloLength/2,q=at%32;
-  const random=drumRandom(soloStart+0x7da),motif=Math.floor(random()*soloCalls.length);
-  const last=part===parts-1;
-  // Repeat the same rhythmic motif through the phrase, lift its answering
-  // contour across intermediate harmonies, then bring it back home.
-  const lift=part===0?0:last?0:part%2===1?1:2;
-  // A rare, brief octave-high answer is a peak in the arc, not the
-  // default solo register. Return to the home register for resolution.
-  const peakPart=parts>2?parts-2:parts-1;
-  const octave=parts>1&&part===peakPart&&q>=14&&q<26&&drumRandom(soloStart+0x3d1)()<.45?12:0;
-  const n=d=>pool[Math.max(0,Math.min(pool.length-1,anchor+d+lift))]+octave;
-  const dynamics=octave?.79:1;
-  const root=pool.filter(pitch=>pitch%12===chord.root).sort((a,b)=>Math.abs(a-pool[anchor])-Math.abs(b-pool[anchor]))[0]??pool[anchor];
-  if(q>=28){
-   if(last){
-    // The held final chord tone resolves the accelerated run. Its direct
-    // release fits before the drum response; reverb remains natural.
-    return q===28?[[root,0,.53,.97]]:[]
-   }
-   // No terminal cadence mid-solo: a pickup leads across the chord change.
-   if(q===28)return [[n(3),0,.43,.86]];
-   if(q===30)return [[n(2),0,.19,.72]];
-   if(q===31)return [[n(1),0,.112,.67],[n(2),.125,.11,.60]];
-   return []
+ // Per-instrument envelopes are tied to musical position, not wall time:
+ // every seed's reflection opens and closes at a phrase boundary.
+ function galacticProfile(state){
+  const full={transition:false,reflection:0,lead:1,bass:1,rest:0,electronic:1,kit:1,orbit:1,stars:1,radiance:1,thread:1,shimmer:1,counter:1,harmony:1,space:1,noteMotion:1};
+  if(!state?.extreme)return full;
+  const x=state.sectionProgress??0,kind=state.kind;
+  const smooth=(a,b)=>{const v=Math.max(0,Math.min(1,(x-a)/(b-a)));return v*v*(3-2*v)};
+  const fall=(a,b)=>1-smooth(a,b);
+  if(kind==='ease')return {transition:true,reflection:smooth(0,1),lead:.29+.71*fall(.10,.95),bass:fall(.12,.94),rest:.48*smooth(.18,.95),
+   electronic:fall(.15,1),kit:fall(.03,.83),orbit:fall(.12,.88),stars:fall(0,.82),radiance:fall(.10,.90),thread:fall(.06,.87),shimmer:fall(0,.70),counter:fall(.10,.91),harmony:fall(.15,.93),space:.70+.30*fall(0,1),noteMotion:.10+.90*fall(.12,.95)};
+  if(kind==='break')return {transition:true,reflection:1,lead:.29,bass:0,rest:.48,electronic:0,kit:0,orbit:0,stars:0,radiance:0,thread:0,shimmer:0,counter:0,harmony:0,space:.70,noteMotion:.10};
+  if(kind==='rebuild'){
+   // Seeded recovery orchestrations: melodic, bass-driven, or rhythm-led.
+   // All three reserve the brightest textures for the final lift.
+   const times=[
+    [[.03,.62],[.04,.65],[.14,.80],[.34,1]],
+    [[.14,.74],[.01,.49],[.13,.72],[.31,1]],
+    [[.19,.79],[.13,.72],[.02,.60],[.20,.96]]
+   ][state.rebuildStyle??0];
+   const [lead,bass,electronic,kit]=times.map(([a,b])=>smooth(a,b));
+   return {transition:true,reflection:fall(0,1),lead:.29+.71*lead,bass,rest:.48*(1-bass),electronic,kit,orbit:smooth(.18,.82),stars:smooth(.13,.72),radiance:smooth(.06,.62),thread:smooth(.22,.84),shimmer:smooth(.42,1),counter:smooth(.12,.73),harmony:smooth(.09,.76),space:.70+.30*smooth(0,1),noteMotion:.10+.90*smooth(.05,.90)}
   }
-  const events=q<14?soloCalls[motif]:soloAnswers[(motif+part)%soloAnswers.length];
-  const event=events.find(e=>e[0]===q);
+  return full
+ }
+ function galacticLeadDrive(state){
+  if(!state?.extreme)return 1;
+  const part=Math.floor((state.measure-state.soloStart)/2);
+  return state.kind==='theme'?.48:state.kind==='ease'?(part===0?.60:.12):state.kind==='rebuild'?([0,.36,.74,1][part]??1):1
+ }
+ // In a gradual flight build, the new instruments fade in first. The
+ // melodic changes wait for a two-measure chord boundary; no key reset
+ // or restart of the electronic groove is necessary.
+ function ensembleStateAt(step){
+  if(crescendoStart<0||step<crescendoStart||!richLeadActive)return null;
+  return cosmicRhythm(step)
+ }
+ // The same seeded melodic phrases heard during flight form the
+ // foundation of the cosmic lead. Virtuosic passages are answers within
+ // those phrases, not a continuous stream of subdivisions.
+ const modeScale=[0,2,4,5,7,9,11];
+ function scaleStep(note,offset){
+  let n=note,dir=Math.sign(offset);
+  for(let i=0;i<Math.abs(offset);i++){do{n+=dir}while(!modeScale.includes((n%12+12)%12))}
+  return n
+ }
+ function soloRegister(note,lo=60,hi=79){
+  while(note>hi)note-=12;
+  while(note<lo)note+=12;
+  return note
+ }
+ const soloTurns=[
+  [-2,-1,0,2,1,0], [0,1,2,3,1,0], [1,0,-1,1,2,0],
+  [0,2,1,3,2,1], [2,1,0,-1,1,0], [-1,1,0,2,3,1]
+ ];
+ function soloFlourish(state,part,parts){
+  const {soloStart}=state,drive=Math.max(0,Math.min(1,p.soloDrive/100));
+  if(!drive||state.themeOnly)return null;
+  const phrase=drumRandom(soloStart+0x7da),random=drumRandom(soloStart+part*139+0x7b3);
+  // A long solo has an opening theme, a development, and a resolution.
+  // Adjacent rapid windows are avoided in longer lead sections.
+  const favored=Math.floor(phrase()*2);
+  if(parts>=3&&part%2!==favored)return null;
+  if(parts===2&&part!==favored)return null;
+  if(state.extreme&&state.kind==='rise'&&part!==parts-1)return null;
+  if(random()>drive*(parts>=2?(state.climax?.98:.87):.57))return null;
+  const peak=parts>=3&&part===(favored===0?2:1)&&(!state.extreme||state.climax)&&drumRandom(soloStart+0x3d1)()<(state.climax?.43+.40*state.ed:.43);
+  const start=peak?22:random()<.5?10:22;
+  // Fast passages are mainly sixteenths, with up to two paired
+  // thirty-second notes. The tempo itself remains unchanged.
+  return {start,end:start+6,peak,shape:soloTurns[Math.floor(random()*soloTurns.length)],
+   splitA:random()<drive*.72?1+Math.floor(random()*2):-1,
+   splitB:!peak&&random()<drive*.30?4:-1,dir:random()<.5?1:-1}
+ }
+ // A reveal statement can begin on any beat. Its arcing runs lead to
+ // the actual seeded chord melody and stop cleanly at the drum fill.
+ const arrivalRhythms=[
+  [[0,0,4.1],[5,-3,.82],[6,-2,.82],[7,-1,.82],[8,0,4.0],[13,1,2.1],[16,0,3.4],[20,-4,.9],[21,-3,.9],[22,-2,.9],[23,-1,.85],[24,0,4.0],[29,-1,1.5]],
+  [[0,0,5.0],[6,2,.82],[7,1,.82],[8,-1,.82],[9,0,4.0],[14,1,1.5],[16,0,4.0],[21,-4,.86],[22,-2,.86],[23,-1,.86],[24,0,4.0],[29,1,1.5]],
+  [[0,0,3.4],[4,1,1.4],[6,-4,.86],[7,-3,.86],[8,-2,.86],[9,-1,.86],[10,0,4.0],[16,0,4.3],[21,3,.86],[22,2,.86],[23,1,.86],[24,0,4.0],[29,-1,1.4]]
+ ];
+ function extremeArrivalEvents(bar,state){
+  const q=state.arrivalPos,limit=state.arrivalLimit,random=drumRandom(crescendoStart+0x21ab+(state.age>=48?91:0));
+  const drive=Math.max(0,Math.min(1,p.soloDrive/100));
+  const source=arrivalRhythms[Math.floor(random()*arrivalRhythms.length)];
+  const fast=drive>=.55||random()<drive;
+  const phrase=fast?source:[[0,0,6],[8,1,3],[12,0,3],[16,0,6],[24,0,4],[29,-1,1.5]];
+  const event=phrase.find(e=>e[0]===q);
+  if(!event||q>=limit)return [];
+  const anchor=soloRegister((q<16?theme:answers)[bar%8],60,77);
+  const dir=anchor<64?-1:1,n=Math.max(60,Math.min(79,scaleStep(anchor,event[1]*dir)));
+  const next=phrase.find(e=>e[0]>q)?.[0]??limit;
+  const length=Math.max(.10,Math.min(event[2]/4,(Math.min(next,limit)-q)/4-.021));
+  const accent=q===0||q===16||event[1]===0&&length>.5;
+  if(fast&&event[2]<1&&q%7===0&&random()<drive*.58&&q+1<limit){
+   const grace=Math.max(60,Math.min(79,scaleStep(n,dir)));
+   return [[n,0,.108,.82],[grace,.125,.105,.68]]
+  }
+  return [[n,0,length,accent?1.02:length>=.5?.91:.78]]
+ }
+ const extremeContours=[
+  [-6,-5,-4,-3,-2,-3,-2,-1],[-5,-3,-4,-2,-1,1,0,-1],
+  [5,4,2,3,1,0,-2,-1],[-4,-2,-3,-1,0,2,1,-1],
+  [-5,-4,-2,-3,-1,1,2,1],[-4,-3,-1,0,-2,-1,1,2]
+ ];
+ let extremeBlocks=new Map();
+ function extremeLeadBlock(bar,state){
+  const part=Math.floor((state.measure-state.soloStart)/2),parts=state.soloLength/2,last=part===parts-1;
+  const key=[bar,state.soloStart,state.kind,p.soloDrive,p.extremeDrive].join('/');
+  if(extremeBlocks.has(key))return extremeBlocks.get(key);
+  const arr=Array.from({length:32},()=>[]),i=bar%8,chord=chordAt(bar);
+  const main=soloRegister(theme[i],60,77),reply=soloRegister(answers[i],60,77);
+  const root=[chord.root+60,chord.root+72].filter(n=>n<=79).sort((a,b)=>Math.abs(a-main)-Math.abs(b-main))[0]??main;
+  const anchor=q=>q>=timing[i]?reply:main,fit=(n,hi=79)=>Math.max(60,Math.min(hi,n));
+  const seed=drumRandom(state.soloStart+part*293+0x4bc9),phraseSeed=drumRandom(state.soloStart+0x5405);
+  const drive=Math.max(0,Math.min(1,p.soloDrive/100))*galacticLeadDrive(state),intensity=state.climax?1:state.kind==='rebuild'?.85:.78;
+  const put=(q,n,len,v,o=0)=>{if(q>=0&&q<32)arr[q].push([n,o,len,v])};
+  // Preserve the established motif and rhythmic phrasing; each run
+  // leads to a held note that belongs to this very same melody.
+  const quietPhrase=state.kind==='rebuild'&&part===0||state.kind==='ease'&&last;
+  const rhythmicTheme=quietPhrase?[[0,0,7],[9,1,3],[16,0,7],[25,-1,3]]:phraseFor(bar);
+  for(const [q,d,len] of rhythmicTheme){
+   if(last&&q>=28)continue;
+   const a=anchor(q),n=scaleStep(a,d),pitch=n<60||n>79?scaleStep(a,-d):n;
+   put(q,pitch,len/4,q===0||q===16?1.02:len>=3?.89:.75)
+  }
+  if(!arr[0].length)put(0,main,.78,1.03);
+  if(!arr[16].length)put(16,reply,.78,.95);
+  if(last)put(28,root,.64,.98);
+  const windows=[];
+  const firsts=[[6,12],[7,14],[9,16],[5,12]],seconds=[[19,26],[20,27],[21,28],[22,28]];
+  const chance=state.climax?Math.min(1,drive*1.30):Math.min(1,drive*1.10);
+  // Start the first featured solo with an unmistakable run; develop it
+  // with a second, shorter response in many of the subsequent phrases.
+  const first=drive>0&&(state.climax&&part===0&&drive>=.25||seed()<chance);
+  if(first)windows.push(firsts[Math.floor(seed()*firsts.length)]);
+  const second=drive>0&&seed()<drive*intensity*(state.climax?.88:state.kind==='rise'?.66:.56);
+  if(second||!first&&drive>0&&seed()<chance*.80)windows.push(seconds[Math.floor(seed()*seconds.length)]);
+  const peakPart=Math.floor(parts/2),sparkling=state.climax&&part===peakPart&&drive>.28&&phraseSeed()<.48+.45*state.ed;
+  if(sparkling&&!windows.length)windows.push(firsts[1]);
+  for(let w=0;w<windows.length;w++){
+   const [start,end]=windows[w],count=end-start,high=sparkling&&w===0;
+   let target=last&&end===28?root:anchor(end);
+   if(high){
+    const apex=chord.high.filter(n=>n>=83&&n<=86);
+    target=apex[Math.floor(seed()*apex.length)]??84
+   }
+   const shape=(high?[-8,-7,-6,-5,-4,-5,-4,-2]:extremeContours[Math.floor(seed()*extremeContours.length)]).slice(-count);
+   const dir=!high&&target<64?-1:1,split1=seed()<drive*.95?1+Math.floor(seed()*Math.max(1,count-3)):-1;
+   const split2=seed()<drive*(state.climax?.50:.27)?count-2:-1;
+   // The endpoint is accented, not another subdivision. Only the apex
+   // enters the highest register, and it occurs at most once per section.
+   for(let q=start;q<=end;q++)arr[q]=[];
+   for(let k=0;k<count;k++){
+    const pitch=fit(scaleStep(target,shape[k]*dir),high?81:79),v=.73+.15*k/(count-1)+(k===0||k===count-1?.05:0);
+    if(k===split1||k===split2){
+     const passing=fit(scaleStep(pitch,dir),high?81:79);
+     put(start+k,pitch,.108,v);put(start+k,passing,.102,v*.80,.125)
+    }else put(start+k,pitch,.208,v)
+   }
+   put(end,target,high?.80:last&&end===28?.64:.76,high?1.10:1.01)
+  }
+  // Account for both new run entrances and their held resolution.
+  // Every direct note leaves room for the next attack and the terminal
+  // cadence finishes before the dedicated drum passage.
+  const attacks=[];
+  for(let q=0;q<32;q++)for(const e of arr[q])attacks.push([q,e]);
+  for(let k=0;k<attacks.length;k++){
+   const [q,e]=attacks[k],next=attacks[k+1];
+   const end=next?next[0]/4+next[1][1]:8;
+   e[2]=Math.max(.095,Math.min(e[2],end-q/4-e[1]-.019))
+  }
+  if(extremeBlocks.size>=5)extremeBlocks.clear();
+  extremeBlocks.set(key,arr);return arr
+ }
+ function cosmicSoloEvents(bar,state){
+  if(state.extreme)return state.arrival?extremeArrivalEvents(bar,state):extremeLeadBlock(bar,state)[(state.measure%2)*16+state.k];
+  const {k,measure,soloStart,soloLength}=state;
+  const pos=(measure-soloStart)*16+k,part=Math.floor(pos/32),parts=soloLength/2,q=pos%32,last=part===parts-1;
+  const chord=chordAt(bar),i=bar%8,main=soloRegister(theme[i],60,77),reply=soloRegister(answers[i],60,77);
+  const root=Array.from({length:3},(_,i)=>chord.root+60+12*i).filter(n=>n<=79)
+   .sort((a,b)=>Math.abs(a-main)-Math.abs(b-main))[0]??main;
+  const anchor=q>=timing[i]?reply:main;
+  const run=soloFlourish(state,part,parts);
+  // Each rare high point is approached and left melodically. Only the
+  // single sustained apex may enter the highest register, not the run.
+  if(run&&q>=run.start&&q<run.end){
+   const idx=q-run.start;
+   if(run.peak){
+    const apexPool=chord.high.filter(n=>n>=83&&n<=86);
+    const apex=apexPool[Math.floor(drumRandom(soloStart+0x293)()*apexPool.length)]??84;
+    const contour=[-5,-4,-2,0,null,-3];
+    if(contour[idx]===null)return [];
+    const n=idx===3?apex:Math.min(81,scaleStep(apex,contour[idx]));
+    return [[n,0,idx===3?.43:.20,idx===3?1.04:idx===0?.83:.72]]
+   }
+   const center=Math.max(64,Math.min(74,run.start===10?main:reply));
+   const n=soloRegister(scaleStep(center,run.shape[idx]),60,79);
+   const split=idx===run.splitA||idx===run.splitB;
+   const strength=idx===0||idx===3?.89:idx===5?.79:.72;
+   if(split){
+    const next=soloRegister(scaleStep(n,run.dir),60,79);
+    return [[n,0,.111,strength],[next,.125,.103,strength*.78]]
+   }
+   return [[n,0,idx===5?.17:.21,strength]]
+  }
+  // Retain each song's existing rhythm and melodic contour. Repeated
+  // anchors and long notes make the faster passages feel intentional.
+  const pattern=phraseFor(bar);
+  let event=pattern.find(e=>e[0]===q);
+  if(last&&q>=28)return q===28?[[root,0,.61,.96]]:[];
+  if(run&&q===run.end)event=[q,0,4];
   if(!event)return [];
-  const [,degree,duration,second]=event;
-  if(second!==undefined)return [[n(degree),0,.112,.68*dynamics],[n(second),.125,.11,.61*dynamics]];
-  return [[n(degree),0,duration,(duration>.3?.94:.76)*dynamics]]
+  let duration=event[2]/4;
+  const next=pattern.find(e=>e[0]>q&&(!last||e[0]<28)&&(!run||e[0]<run.start||e[0]>=run.end));
+  let boundary=next?.[0]??32;
+  if(run&&q<run.start)boundary=Math.min(boundary,run.start);
+  
+  if(last)boundary=Math.min(boundary,28);
+  duration=Math.max(.12,Math.min(duration,(boundary-q)/4-.025));
+  const target=scaleStep(anchor,event[1]);
+  const pitch=target>79||target<60?scaleStep(anchor,-event[1]):target;
+  const accent=q===0||q===16||q===run?.end;
+  return [[pitch,0,duration,accent?.98:duration>=.7?.86:.69]]
  }
- function cosmicSolo(t,bar,state){
-  for(const [note,offset,length,velocity] of cosmicSoloEvents(bar,state))sing(t+offset*beat,note,length*beat,velocity)
+ // Short anacruses aim at a real seeded melody note or the root on
+ // the next downbeat. Lead and bass take turns; neither replaces the
+ // established theme with continuous running notes.
+ function pickupAllowed(state,j){
+  return !state||(!state.roll&&!state.breakdown&&!(state.solo&&!state.arrival&&state.measure-state.soloStart>=state.soloLength-2&&j>=28))
+ }
+ function baseLeadAt(bar,j,ctx,state){
+  if(!state||!state.roll&&!state.breakdown){
+   if(state?.solo)return cosmicSoloEvents(bar,state);
+   const event=flightLeadEvent(bar,j,ctx);
+   return event?[event]:[]
+  }
+  return []
+ }
+ function pickupLength(j,length,runs){
+  // Clear room before a run begins rather than doubling a held note.
+  for(const run of runs)if(j<run.start)length=Math.min(length,Math.max(.12,(run.start-j)/4-.035));
+  return length
+ }
+ function leadPickupShape(target,length,random){
+  const shapes=length===2?[[-2,-1],[-3,-1],[-1,1]]:
+   length===3?[[-3,-2,-1],[-4,-2,-1],[-2,-3,-1],[2,1,-1]]:
+   [[-4,-3,-2,-1],[-5,-3,-2,-1],[-4,-2,-3,-1],[3,2,1,-1]];
+  const shape=shapes[Math.floor(random()*shapes.length)];
+  // Near the bottom of the register, approach from above instead of
+  // wrapping the melody an octave. High sparkles belong to the solos.
+  const direction=target<=63?-1:1;
+  return shape.map(d=>Math.max(60,Math.min(79,scaleStep(target,d*direction))))
+ }
+ let pickupMemo=null,pickupKey='';
+ function pickupPlan(bar){
+  const key=[bar,crescendoStart,suiteMode,richLeadActive,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive].join('/');
+  if(key===pickupKey&&pickupMemo)return pickupMemo;
+  const contexts=[lastBar===bar?flightPhrase:flightContext(bar),flightContext(bar+1)];
+  const states=Array.from({length:33},(_,q)=>ensembleStateAt(bar*32+q));
+  const base=Array.from({length:33},(_,q)=>baseLeadAt(bar+(q===32?1:0),q%32,contexts[q===32?1:0],states[q]));
+  const safe=(start,end)=>{
+   // A run must resolve before a drum showcase or breakdown, not over it.
+   for(let q=start;q<=end;q++)if(!pickupAllowed(states[q],q%32))return false;
+   return true
+  };
+  const lr=drumRandom(bar+0x3e81),br=drumRandom(bar+0x5fd4);
+  const lead=[],bass=[];
+  // Favor the first substantial melodic entrance after a rest, a
+  // second-measure answer, or the following chord's downbeat.
+  const candidates=[];
+  for(let end=2;end<=32;end++){
+   const hit=base[end][0];
+   if(!hit||states[end]?.arrival||hit[2]<.48||hit[0]>=83||end>25&&end!==32)continue;
+   if(end>2&&end<8)continue;
+   const length=end===2?2:lr()<.38?4:3,start=end-length;
+   if(!safe(start,end))continue;
+   let replacing=0,fast=false;
+   for(let q=start;q<end;q++){
+    replacing+=base[q].length;
+    if(states[q]?.arrival||states[q]?.solo&&base[q].some(e=>e[2]<=.25||e[0]>=83))fast=true
+   }
+   if(fast||replacing>1)continue;
+   const preceding=base.slice(Math.max(0,start-5),start).some(a=>a.length);
+   const weight=(end===32?1.45:end>=15&&end<=22?1.15:.75)*(preceding?1:1.4);
+   const drive=Math.min(1,(states[end]?.solo?p.soloDrive:p.activity)/100)*galacticLeadDrive(states[end]);
+   if(drive>0)candidates.push({start,end,target:hit[0],rank:weight*(.4+.6*lr()),drive})
+  }
+  candidates.sort((a,b)=>b.rank-a.rank);
+  const pickLead=candidates[0];
+  if(pickLead&&lr()<pickLead.drive*(bar%8===restBar?.98:.84)){
+   lead.push({...pickLead,notes:leadPickupShape(pickLead.target,pickLead.end-pickLead.start,lr)})
+  }
+  // Bass runups settle on the octave-equivalent tonic of the chord
+  // that follows. Usually ascend by diatonic steps; occasional wider
+  // intervals and descending answers keep the motion less mechanical.
+  const bassCandidates=[];
+  for(const end of [16,32]){
+   const length=br()<.45?4:3,start=end-length;
+   if(!safe(start,end)||lead.some(run=>start<run.end+1&&end>run.start-1))continue;
+   const melodic=end===32?base[32].length>0:base.slice(14,20).some(a=>a.length);
+   const root=chordAt(bar+(end===32?1:0)).bass[0],upper=root<35||br()<.32;
+   const target=root+(upper?12:0),descending=br()<.25;
+   const shape=length===4?[-4,-3,-2,-1]:br()<.5?[-3,-2,-1]:[-5,-3,-1];
+   let notes=shape.map(d=>scaleStep(target,descending?-d:d));
+   // Move the whole gesture by an octave when needed; never fold an
+   // individual note and break its ascending/descending trajectory.
+   if(Math.min(...notes)<28)notes=notes.map(n=>n+12);
+   if(Math.max(...notes)>52)notes=notes.map(n=>n-12);
+   bassCandidates.push({start,end,notes,motion:galacticProfile(states[start]).noteMotion,rank:(melodic?1.25:.9)*(end===32?1.20:1)*(.55+.45*br())})
+  }
+  bassCandidates.sort((a,b)=>b.rank-a.rank);
+  const motion=Math.max(0,Math.min(1,p.motion/100));
+  if(bassCandidates.length&&br()<motion*bassCandidates[0].motion*.97)bass.push(bassCandidates[0]);
+  if(bassCandidates.length>1&&bass.length&&br()<motion*bassCandidates[1].motion*.23)bass.push(bassCandidates[1]);
+  pickupKey=key;return pickupMemo={lead,bass}
+ }
+ function playLeadWithPickups(t,j,bar,state,pickups){
+  const voice=state?.solo?soloSing:sing,expression=state?.extreme&&state?.solo?state.ed*(state.climax?1:state.kind==='rise'?.78:.46):0;
+  const run=pickups.lead.find(run=>j>=run.start&&j<run.end);
+  if(run){
+   const i=j-run.start,len=run.end-run.start;
+   voice(t,run.notes[i],beat*.19,(.57+.21*i/Math.max(1,len-1))*(1+.10*expression),expression);return
+  }
+  for(const [n,offset,length,v] of baseLeadAt(bar,j,flightPhrase,state)){
+   const shortened=pickupLength(j,length+offset,pickups.lead)-offset;
+   voice(t+offset*beat,n,Math.max(.09,shortened)*beat,(pickups.lead.some(run=>j===run.end)?Math.min(1.05,v+.08):v)*(1+.12*expression*(length>=.5?1:.25)),expression)
+  }
+ }
+ const drumSoloShapes=[
+  [0,0,1,0,2,1,0,3,1,0,2,3,4,3,2,4],
+  [0,1,0,2,0,1,2,3,0,0,1,2,3,4,3,4],
+  [1,0,2,0,1,2,0,3,1,3,2,1,0,2,3,4],
+  [0,0,2,1,0,3,1,2,0,1,3,2,3,4,2,4]
+ ];
+ function featuredDrumEvents(step,state){
+  if(!state.drumSolo)return [];
+  const {k,measure,drumAge,drumLength}=state,random=drumRandom(step+0x166d),phrase=drumRandom(measure+0x6d77);
+  const drive=p.drumDrive/100,progress=(drumAge+.5)/(16*drumLength),ramp=.76+.24*progress;
+  const shape=drumSoloShapes[Math.floor(phrase()*drumSoloShapes.length)];
+  // Rudiments in compound and straight subdivisions: ghost notes, doubles,
+  // paradiddle-like strokes and dense final snare/tom flourishes.
+  if(k%4===1&&random()>.48+drive*.45)return [];
+  const count=state.extreme&&k>=13&&random()<drive*state.ed*.55?4:
+   k>=12&&random()<drive*.72?3:random()<drive*(.44+.43*progress)?2:1;
+  const hits=[];
+  for(let i=0;i<count;i++){
+   const id=shape[(k+i+(measure%2?i:0))%16],snare=id===0,f=[188,152,125,102,77][id]*(.94+random()*.12);
+   const panPlace=[-.14,-.43,-.17,.17,.43][id]+(i%2?-.09:.09);
+   const accent=(k%4===0&&i===0?1:k>=12?.93:.79)*(i===0?1:.72);
+   hits.push([i*.25/count,f,(.056+.034*drive)*ramp*accent*(.91+.18*random()),panPlace,snare])
+  }
+  return hits
+ }
+ function featuredDrum(t,step,state){
+  for(const [offset,f,v,x,snare] of featuredDrumEvents(step,state))shell(t+offset*beat,f,v,x,snare);
+  if(state.drumAge===0||state.drumAge===state.drumLength*16-1)cymbal(t,.053,true)
+ }
+ function extremeHalo(t,bar,state){
+  if(!state.extreme||!state.ed||!p.radiance||state.roll||state.breakdown||state.k!==0&&state.age!==0&&state.age!==48)return;
+  if(state.kind!=='rise'&&state.kind!=='peak'&&state.kind!=='intro'&&state.kind!=='rebuild'&&!state.arrival)return;
+  if(galacticProfile(state).radiance<.025)return;
+  const random=drumRandom(state.measure+0xa73),chord=chordAt(bar);
+  const notes=[chord.pad[2]+12,chord.pad[3]+12,chord.pad[4]+12],duration=beat*2.9,release=beat*1.1;
+  for(let i=0;i<notes.length;i++){
+   const side=(i%2?1:-1)*(.32+i*.20),dest=pan(side,radiantBus);
+   dest.pan.setValueAtTime(side,t);dest.pan.linearRampToValueAtTime(side*.45,t+duration);
+   const g=env(dest,t,.017*state.ed*(state.climax?1:.65)*(1-i*.13),beat*.95,duration-beat*.95,release);
+   const q=filter('lowpass',900,g);q.frequency.setValueAtTime(720,t);
+   q.frequency.exponentialRampToValueAtTime(1850+p.light*11,t+duration*.83);
+   q.frequency.setTargetAtTime(760,t+duration,.20);
+   const f=hz(notes[i]);osc('triangle',f,amp(.72,q),t,t+duration+release+.01);
+   osc('sine',f*2,amp(.19+.10*random(),q),t,t+duration+release+.01)
+  }
+ }
+ // The kit breathes around the machine groove: laid-back snare,
+ // shifting kick placements, splashy half-open hats and longer rides.
+ function acousticHat(t,v,open=false,side=-.43){
+  playKitSample(t,open?drumBank.openHat:drumBank.hat,v*(2.15+.55*drumSize()),side,kit,1+(v-.020)*1.7)
+ }
+ const acousticGrooves=[
+  {kick:[0,7,10],snare:[4,12],hat:[2,6,10,14],open:[6,14],ride:[0,8],ghost:[11,15]},
+  {kick:[0,6,8,11],snare:[4,12],hat:[2,3,7,10,14],open:[3,14],ride:[0,9],ghost:[9,15]},
+  {kick:[0,5,10],snare:[4,12],hat:[2,6,9,14],open:[6,14],ride:[0,8,12],ghost:[3,11]},
+  {kick:[0,7,8,14],snare:[4,12],hat:[2,6,10,13],open:[6,13],ride:[0,8],ghost:[7,15]},
+  {kick:[0,6,11],snare:[4,12],hat:[3,6,10,14],open:[3,14],ride:[0,8],ghost:[11,15]}
+ ];
+ function openAcousticGroove(t,step,state,build){
+  const k=state.k,loose=Math.max(0,Math.min(1,(p.kitLoose??78)/100)),random=drumRandom(step+0x51b9),phrase=drumRandom(Math.floor(state.measure/2)+0xc97);
+  const human=()=>.86+random()*.26;
+  const lag=(base,range)=>Math.max(0,beat*(base+(random()-.5)*range)*loose);
+  if(loose===0){
+   // At zero use the original tight, closed articulation.
+   if(k%2===0)cymbal(t,(k%4===0?.021:.014)*build*human());
+   if(k%4===0&&(k===0||k===8||random()<.28)||k===10&&p.sync>45&&random()<.65)shell(t,60+random()*6,.096*build*human(),0);
+   if(k===4||k===12)shell(t,181+random()*12,.078*build*human(),-.12,true);
+   if(k===3||k===11||k===15&&random()<.5)shell(t,180+random()*16,.019*build*human(),-.16,true);
+   if((k===6||k===14)&&random()<.52)shell(t,112+random()*27,.035*build*human(),.25);
+   return
+  }
+  const pattern=acousticGrooves[(Math.floor(phrase()*acousticGrooves.length)+state.measure%2)%acousticGrooves.length];
+  if(pattern.kick.includes(k)&&(k===0||random()<.87+.10*p.sync/100))
+   shell(t+lag(.005,.014),60+random()*7,.084*build*human()*(k===0?1.14:.91),0);
+  if(pattern.snare.includes(k))shell(t+lag(.031,.035),177+random()*17,.086*build*human(),-.12,true);
+  if(pattern.ghost.includes(k)&&random()<.43)
+   shell(t+lag(.018,.035),181+random()*18,.018*build*human(),-.16,true);
+  if(pattern.ride.includes(k))cymbal(t+lag(.013,.025),.018*build*human(),false,true);
+  if(pattern.hat.includes(k)){
+   const open=pattern.open.includes(k)&&random()<.45+.52*loose;
+   acousticHat(t+lag(.013,.035),(.018+(open?.007:0))*build*human(),open,-.40)
+  }else if(k%2===0&&!pattern.ride.includes(k)&&random()<(1-loose)*.78)
+   acousticHat(t+lag(.01,.02),.011*build*human(),false,-.39);
+  if(k===15&&state.measure%2===1&&random()<.50)
+   acousticHat(t+lag(.017,.028),.020*build*human(),true,-.42)
+ }
+ // An interlocking mid-register sequence, a brighter stereo arpeggio
+ // and a lower counter-ostinato: independent rhythms, common harmony.
+ const threadPatterns=[
+  [0,2,1,3,2,4,1,3,0,1,4,2,3,2,1,0],
+  [0,3,1,2,4,2,0,1,3,1,4,2,1,3,2,0],
+  [2,0,1,4,3,1,2,0,3,4,2,1,3,0,2,1],
+  [0,2,4,1,3,2,1,4,2,0,3,1,4,3,1,2]
+ ];
+ const shimmerPatterns=[[0,3,1,4,2,5,3,4,1,2,0,3],[5,3,4,2,3,1,2,0,4,1,3,2],[0,2,4,1,3,5,2,4,1,3,2,0],[3,1,4,2,0,5,2,4,1,3,0,2]];
+ function extremeThreadEvents(step,bar,state){
+  if(!state.extreme||state.roll||state.breakdown)return [];
+  const density=textureDensity(),orbit=Math.max(0,Math.min(1,p.orbitDrive/100));
+  if(!density)return [];
+  const {k,measure}=state,random=drumRandom(step+0x5c21),phrase=drumRandom(bar+0x2e53);
+  const profile=galacticProfile(state),chord=chordAt(bar),events=[],arc=state.climax||state.arrival?1:.90;
+  const drive=density*arc,mid=[...new Set(chord.notes.map(n=>soloRegister(n,62,77)))].sort((a,b)=>a-b);
+  const high=[...new Set([...chord.arp.slice(1),...chord.high.slice(0,5)].map(n=>soloRegister(n,74,91)))].sort((a,b)=>a-b);
+  const pattern=threadPatterns[Math.floor(phrase()*threadPatterns.length)],shift=Math.floor(phrase()*4);
+  const shape=shimmerPatterns[Math.floor(phrase()*shimmerPatterns.length)],higherStart=[1,3,5,7][Math.floor(phrase()*4)];
+  const higherSpan=(state.climax||state.arrival?10:7)+Math.floor(phrase()*3);
+  // A moving pulse is mostly sixteenths, picking out distinct chord tones.
+  if(p.arp&&orbit&&profile.thread>.025&&random()<Math.min(.99,drive*(.67+.51*orbit)*(.55+.45*profile.thread))){
+   const idx=(step+shift)%pattern.length,n=mid[pattern[idx]%mid.length],v=(k%4===0?.95:.70+.13*random());
+   events.push([0,n,0,.21,v,-.43+.21*Math.sin(step*.63)]);
+   if(k%4===3&&random()<drive*.66){
+    events[events.length-1][3]=.108;
+    events.push([0,mid[pattern[(idx+1)%pattern.length]%mid.length],.125,.10,v*.76,-.26])
+   }
+  }
+  // Contrary-motion stereo shimmer rises in and out of the main pulse.
+  if(p.arp&&orbit&&profile.shimmer>.025&&(k>=higherStart&&k<higherStart+higherSpan||k>=14&&state.climax)&&random()<Math.min(1,drive*(.64+.49*orbit)*(.55+.45*profile.shimmer))){
+   const count=state.climax&&random()<drive*.32?3:2;
+   for(let n=0;n<count;n++){
+    const idx=(step*2+n+shift)%shape.length,pitch=high[shape[idx]%high.length];
+    events.push([1,pitch,n*.25/count,.22/count,(.64+.19*Math.sin(Math.PI*(k+.5)/16))*(n===0?1:.81),.68*Math.sin((step*2+n)*1.21)])
+   }
+  }
+  // A mid-bass counter-riff is separate from the sub/root bass; it breathes
+  // in the gaps and provides articulation on phone speakers.
+  if(p.bass&&p.motion&&profile.counter>.025&&[0,3,5,7,8,11,13,15].includes(k)&&random()<Math.min(1,drive*(.5+.72*p.motion/100)*(.55+.45*profile.counter))){
+   const pool=[...new Set(chord.bass.map(n=>soloRegister(n,47,59)))],idx=pattern[(k+shift)%pattern.length]%pool.length;
+   events.push([2,pool[idx],k%2?.026:0,k%4===0?.37:.20,k%4===0?.90:.73,.13*Math.sin(step*.69)])
+  }
+  return events
+ }
+ function textureNote(t,n,len,v,kind,x){
+  const dest=[threadBus,shimmerBus,counterBassBus,ensembleBus][kind],f=hz(n);
+  const tail=Math.min(beat*(kind===3?.72:kind===1?.29:.22),kind===3?.64:.19),attack=Math.min(kind===3?.055:kind===2?.014:.008,len*.25);
+  const panNode=pan(x,dest),g=env(panNode,t,v*[.050,.040,.054,.043][kind],attack,Math.max(0,len-attack),tail),cutoff=Math.min(10000,f*[2.8,3.9,3.1,2.65][kind]+[580,1120,230,600][kind]);
+  const q=filter('lowpass',cutoff,g);q.Q.value=kind===2?.73:kind===3?.65:1.05;
+  q.frequency.setValueAtTime(cutoff*(kind===3?.73:1.13),t);
+  q.frequency.setTargetAtTime(cutoff*(kind===3?1.09:.64),t+len*.20,Math.max(.024,len*.40));
+  const o=soloOsc(threadWaves[kind],f,q,t,t+len+tail+.014);
+  o.onended=()=>{o.disconnect();q.disconnect();g.disconnect();panNode.disconnect()}
+ }
+ function extremeEnsemble(t,step,bar,state){
+  if(!state.extreme||state.roll||state.breakdown)return;
+  const density=textureDensity();if(!density)return;
+  for(const [kind,n,o,len,v,x] of extremeThreadEvents(step,bar,state))
+   textureNote(t+o*beat,n,len*beat,v,kind,x);
+  // An enveloping polyphonic chord layer on top of the original pads.
+  // Long blooms are answered by syncopated, held analog chord figures.
+  if(!p.radiance||galacticProfile(state).harmony<.025)return;
+  const k=state.k,random=drumRandom(step+0x7ecb),arrival=state.age===0||state.age===48;
+  const sustained=k===0||arrival,active=sustained||((k===6||k===11||k===14)&&random()<density*(state.climax?.87:.54));
+  if(!active)return;
+  const chord=chordAt(bar),notes=[chord.pad[1]+12,chord.pad[2]+12,chord.pad[3]+12,chord.pad[4]+12].map(n=>soloRegister(n,62,81));
+  const voicing=[...new Set(notes)].sort((a,b)=>a-b),len=(sustained?2.8:1.05)*beat;
+  const strength=sustained?(state.climax?1.08:.88):.69;
+  for(let i=0;i<voicing.length;i++){
+   const side=(i%2?1:-1)*(.37+.12*i),n=voicing[i];
+   textureNote(t+(sustained?i*.019:i*.011)*beat,n,len,strength*(1-i*.085),3,side)
+  }
  }
  function cosmicLayer(t,step,bar,state){
   const {age,k,measure,introFill,major,fill,roll,solo}=state;
   const random=drumRandom(step+0x359),phraseRand=drumRandom(measure+0x6ce);
-  const build=age<32?.67+.33*age/32:1;
+  const build=age<32?(state.extreme?.89+.11*age/32:.67+.33*age/32):1;
   const human=()=>.89+random()*.22;
-  crescendoStatus=roll?'fill':age<32?'rising':'full';
+  crescendoStatus=state.breakdown?'breakdown':state.drumSolo?'drumSolo':roll?'fill':state.arrival?'peak':age<32?'rising':state.kind==='peak'?'peak':state.kind==='rise'?'rise':state.kind==='theme'?'theme':state.kind==='ease'?'easing':state.kind==='rebuild'?'rebuild':'full';
+  if(state.breakdown){
+   if(!state.extreme&&(k===0||k===8))cymbal(t,.014);
+   cosmicAtmosphere(t,step,bar,state);return
+  }
   const offset=age===0?0:k;
   if(age===0||age===48||k===0&&measure%4===0)cymbal(t,.048*build,true);
-  if(k%2===0)cymbal(t,(k%4===0?.021:.014)*build*human());
-  if(k%4===0&&(k===0||k===8||!introFill&&random()<.28)||
-      k===10&&p.sync>45&&random()<.65)
-   shell(t,60+random()*6,.096*build*human(),0);
-  if(!introFill&&!fill){
-   if(k===4||k===12)shell(t,181+random()*12,.078*build*human(),-.12,true);
-   if(k===3||k===11||k===15&&random()<.5)shell(t,180+random()*16,.019*build*human(),-.16,true);
-   if((k===6||k===14)&&random()<.52)shell(t,112+random()*27,.035*build*human(),.25);
-   if(k===7&&random()<.45)cymbal(t+beat/8,.013*build);
-  }else{
+  if(!roll&&galacticProfile(state).kit>.015)openAcousticGroove(t,step,state,build);
+  else if(roll){
+   // Allow the featured fill to use the whole kit without a repetitive
+   // accompaniment underneath. The independent electronic groove runs.
+   if(k%4===0)cymbal(t,.015*build*human(),false,true);
+   if(k===0||k===8)shell(t,60+random()*6,.091*build*human(),0)
+  }
+  if(state.drumSolo)featuredDrum(t,step,state);
+  else if(roll){
    const i=introFill?age-32:major?k-8:k-12;
    const span=introFill?16:major?8:4;
    const shapes=[[194,178,158,132,112,91,79,67],[184,168,129,111,148,104,82,71],[190,181,194,165,136,112,92,76],[120,160,186,159,114,145,98,70]];
@@ -64299,54 +65225,155 @@ function liveScore(c,out,preview=null){
    const f=shape[Math.min(7,Math.floor(i*8/span))],snare=i<span*.27;
    const strength=(.047+.042*(i+1)/span)*human();
    shell(t,f,strength,(1.1*i/span-.55),snare);
-   if(i%4===2||i>=span-2)shell(t+beat/8,f*(.93+random()*.13),strength*.69,.32-i*.55/span,snare)
+   if(i%4===2||i>=span-2)shell(t+beat/8,f*(.93+random()*.13),strength*.69,.32-i*.55/span,snare);
+   if(state.extreme&&state.ed>.25&&i>=span-4&&random()<state.ed)
+    shell(t+beat*3/16,f*.82,strength*.56,.48-i*.65/span,false)
   }
-  // Chord-aware high answers let the original lead and bass continue to
-  // carry the melody; these brief sweeps add height without replacing them.
-  const chord=chordAt(bar);
-  if(!roll&&!solo&&p.arp&&p.high&&p.activity&&(offset===6||offset===7||offset===14||offset===15)){
-   const chance=drumRandom(measure+0x9ef)();
-   if(chance<.28+.65*p.activity/100){
-    const shape=measure%2?[5,4,3,5,6,4,2,3]:[1,3,2,4,3,5,6,7];
-    const i=(offset%8-6)*2+(offset>=8?4:0);
-    for(let a=0;a<2;a++)sparkle(t+a*beat/8,chord.high[shape[i+a]],step*2+a,.41*Math.sqrt(p.high/70)*build,true)
-   }
+  if(state.extreme&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
+   // A rising orchestral tom figure carries the last bar into the return.
+   const accent=[8,12,14,15].indexOf(k);
+   if(accent>=0)shell(t,[77,95,116,140][accent],(.025+.009*accent)*state.ed,-.32+.19*accent)
   }
+  if(state.extreme&&state.kind==='peak'&&state.measure===state.soloStart&&k===0&&cosmicRhythm(step-1).kind==='rebuild'){
+   if(measure%4!==0)cymbal(t,.055*state.ed,true);
+   shell(t,57,.100*state.ed,0)
+  }
+  if(state.extreme&&age===48){cymbal(t,.063*state.ed,true);shell(t,54,.12*state.ed,0)}
+  extremeHalo(t,bar,state);
+  extremeEnsemble(t,step,bar,state);
+  cosmicOrbit(t,step,bar,state);
+  radiantChord(t,bar,state);
+  cosmicAtmosphere(t,step,bar,state);
  }
 
+ // Level match the *arrangements*, not every drum hit. This model
+ // compensates predictable layer additions while a slow, bounded trim
+ // handles seeded differences. Intentional dynamics remain in the mix.
+ const levelClamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const powerOf=x=>x*x;
+ let mountMix=0,richMix=0,extremeMix=0,breakMix=0,meanPower=.0435**2,levelTrim=1,levelReadAt=start,levelMeasured=false;
+ let levelMatchInfo={gain:.76,trim:1,target:.0355};
+ function matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll,menuPaused,energy,reflection,transition}){
+  const approach=(v,target,seconds)=>v+(target-v)*(1-Math.exp(-dt/seconds));
+  mountMix=approach(mountMix,mounted?1:0,mounted?.36:.62);
+  richMix=approach(richMix,cosmic?fullness:0,.40);
+  extremeMix=approach(extremeMix,extremeActive?1:0,.38);
+  const breakAmount=extremeActive?reflection:quietBreak?1:0;
+  breakMix=approach(breakMix,breakAmount,breakAmount>breakMix?1.10:.32);
+  const lead=p.lead/70,bass=p.bass/70,arp=p.arp/62,drum=p.drums/80;
+  const rad=p.radiance/81,space=p.spaceFx/82,orbit=Math.sqrt(p.orbitDrive/88);
+  const m=mountMix,r=richMix,e=extremeMix,density=textureDensity();
+  // Relative program power, calibrated against the existing Flying mix.
+  // A richer arrangement needs less master gain, not an extra boost.
+  const padP=.00052;
+  const ridingP=powerOf(m)*(.00093*powerOf(lead)+.00112*powerOf(bass)+.00040*powerOf(arp));
+  const electroP=.00070*powerOf(drum*level*(1-.28*r));
+  const kitP=.00490*powerOf(drum*level*r)*(.84+.20*drumSize());
+  const atmosphereP=.00140*powerOf(r)*(.53*powerOf(arp*orbit)+.27*powerOf(rad)+.20*powerOf(space));
+  const cosmicMelodyP=.00036*powerOf(m*r)*(.5*powerOf(lead)+.5*powerOf(bass));
+  const extremeP=powerOf(m*e)*(.0029*(.53*powerOf(lead)+.47*powerOf(bass))+
+    .0117*powerOf(density)*(.49*powerOf(arp*orbit)+.29*powerOf(rad)+.22*powerOf(bass)));
+  const target=.0355+.008*m,expected=padP+ridingP+electroP+kitP+atmosphereP+cosmicMelodyP+extremeP;
+  const nominal=levelClamp(target/Math.sqrt(expected),.20,1.62);
+  // A deliberately stripped-down passage remains softer, but don't let
+  // the absence of the dense layers make the following beat a shock.
+  const gentleTarget=target*.68;
+  const gentleGain=Math.min(nominal*2.30,gentleTarget/Math.sqrt(padP+.00050*powerOf(m)*(.50*powerOf(lead)+.50*powerOf(bass))));
+  const predicted=nominal*Math.pow(Math.max(1,gentleGain/nominal),breakMix);
+  // Measure several seconds of program, rather than chasing every
+  // note. Hold this correction through drum features, breakdowns, and
+  // pause menus, protecting the actual musical phrasing and drum punch.
+  if(now-levelReadAt>=.12){
+   const elapsed=Math.min(.45,now-levelReadAt);levelReadAt=now;
+   if(!menuPaused&&!quietBreak&&!transition&&!roll&&breakMix<.18&&now-start>1.8){
+    const raw=weightedScorePower(),estimated=raw*powerOf(nominal);
+    if(raw>.000002&&Number.isFinite(raw)){
+     if(!levelMeasured){meanPower=powerOf(target);levelMeasured=true}
+     meanPower=approach(meanPower,estimated,4.5);
+     const desired=levelClamp(target/Math.sqrt(Math.max(.000001,meanPower)),.72,1.30);
+     levelTrim=approach(levelTrim,desired,2.7)
+    }
+   }
+  }
+  // Smoothly interpolate in decibels if the studio control is reduced;
+  // the default is the fully level-matched mix. The user's independent
+  // music volume slider is still the final authority.
+  const amount=levelClamp((p.levelMatch??100)/100,0,1);
+  const old=.76+.25*fullness*(extremeActive?Math.min(1.07,energy):1);
+  const matched=levelClamp(predicted*levelTrim,.16,1.78);
+  const gain=old*Math.pow(matched/old,amount);
+  bus.gain.setTargetAtTime(gain,now,.40);
+  levelMatchInfo={gain,trim:levelTrim,target,nominal,measuredRms:Math.sqrt(meanPower),breakMix}
+ }
  let at=start+.03,step=0,inside=false,dead=false;
- let lastFlight=0,lastValues='',level=0;
+ let lastFlight=0,lastValues='',level=0,lastFlowTick=start;
  function schedule(){
   if(dead||c.state==='closed'){clearInterval(timer);return}
   if(c.state!=='running')return;
   if((preview||templeMusic)&&!inside){inside=true;lastFlight=c.currentTime;step=0;at=c.currentTime+.025;drumAt=at;drumStep=0}
-  const now=c.currentTime;
-  const crescendoWanted=inside&&(preview?previewFinale:finale.active);
-  if(!crescendoWanted&&crescendoStart>=0){
-   crescendoStart=-1;crescendoStatus=null;bus.gain.setTargetAtTime(.76,now,.34)
+  const now=c.currentTime,dt=Math.min(.30,Math.max(0,now-lastFlowTick));lastFlowTick=now;
+  const menuPaused=!preview&&scorePaused();
+  const extremeWanted=inside&&(preview?previewMode==='extreme':finale.active);
+  const mounted=inside&&(preview?labRiding:scoreMounted()||finale.active);
+  const finalDome=mounted&&!preview&&scoreFinalChamber();
+  const forceCrescendo=mounted&&(preview?previewMode==='crescendo':finalDome);
+  const speed=mounted?(preview?(labMoving?16:0):scoreVelocity()):0;
+  const pace=Math.max(0,Math.min(1,(speed-3)/9)),target=extremeWanted||forceCrescendo?1:mounted?pace*pace*(3-2*pace):0;
+  if(!mounted&&!extremeWanted)flowRichness=0;
+  else if(!menuPaused||extremeWanted){
+   if(extremeWanted)flowRichness=1;
+   else if(forceCrescendo){
+    // Guarantee a full Crescendo on entering the final chamber, even
+    // on a very short or interrupted run. Instrument gains still glide.
+    if(finalDome)flowRichness=Math.max(flowRichness,.72);
+    flowRichness=Math.min(1,flowRichness+dt/1.35)
+   }else if(target>flowRichness)flowRichness=Math.min(target,flowRichness+dt/Math.max(1,p.buildTime??24));
+   else flowRichness=Math.max(target,flowRichness-dt/Math.max(1,p.easeTime??9))
+  }
+  const blend=flowRichness*flowRichness*(3-2*flowRichness);
+  const wantedSuite=extremeWanted?'extreme':mounted&&(forceCrescendo||flowRichness>.025)?'crescendo':'plain';
+  if(wantedSuite==='plain'&&crescendoStart>=0){
+   crescendoStart=-1;suiteMode='plain';richLeadActive=false;crescendoStatus=null
   }
   const cosmic=crescendoStart>=0;
-  const airborne=inside&&(crescendoWanted||(preview?labMoving:scoreFlight()));
+  const mixStep=Math.max(crescendoStart,step-Math.max(0,Math.ceil((at-now)/(beat/4))));
+  const mixState=cosmic?cosmicRhythm(mixStep):null;
+  const quietBreak=richLeadActive&&!!mixState?.breakdown;
+  const extremeActive=suiteMode==='extreme',energy=mixState?.energy??1,profile=galacticProfile(mixState);
+  const fullness=extremeWanted?1:blend;
+  const airborne=inside&&(extremeWanted||(preview?labMoving:scoreFlight()));
   if(airborne)lastFlight=now;
-  const stillTime=crescendoWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
-  const menuPaused=!preview&&scorePaused();
+  const stillTime=extremeWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
   const progress=Math.max(0,Math.min(1,(stillTime-p.hold)/p.fade));
   level=inside?1-progress*progress*(3-2*progress):0;
-  drumMeter=menuPaused?0:level*Math.min(1,p.drums/80);
-  // Keep the electronic percussion running underneath the acoustic kit.
-  drums.gain.setTargetAtTime(menuPaused?0:level*p.drums/80*(cosmic?.72:1),now,menuPaused?.16:level===1?.085:.028);
-  kit.gain.setTargetAtTime(menuPaused||!cosmic?0:p.drums/80,now,.16);
-  // The melody and astral arpeggios belong to the mounted temple journey.
-  // Keep the phrase clock moving and allow the existing echo/reverb tails to ring.
-  const mounted=inside&&(preview?labRiding:scoreMounted()||finale.active);
-  leadBus.gain.setTargetAtTime(mounted?p.lead/70:0,now,mounted?.38:.65);
-  stars.gain.setTargetAtTime(mounted?p.arp/62:0,now,mounted?.38:.65);
-  bassBus.gain.setTargetAtTime(mounted?p.bass/70:0,now,mounted?.38:.65);
-  restBass.gain.setTargetAtTime(mounted?0:.24*p.bass/70,now,.65);
+  const drumDynamics=extremeActive?profile.kit*Math.min(1.17,energy):quietBreak?.15:1;
+  drumMeter=menuPaused?0:level*Math.min(1,p.drums/80)*Math.min(1,extremeActive?Math.max(profile.electronic,profile.kit)*Math.min(1.17,energy):drumDynamics);
+  // No abrupt drum buffer restart. Acoustic drums, arps and radiance
+  // smoothly blend in over the ordinary running groove and respect hover.
+  matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll:!!mixState?.roll,menuPaused,energy,reflection:profile.reflection,transition:profile.transition});
+  const quiet=extremeActive?profile.electronic:quietBreak?.15:1;
+  drums.gain.setTargetAtTime(menuPaused?0:level*p.drums/80*quiet*(1-.28*fullness)*(extremeActive?Math.min(1.1,energy):1),now,menuPaused?.16:level===1?.085:.028);
+  const kitLevel=menuPaused||!cosmic?0:level*p.drums/80*fullness*drumDynamics;
+  kit.gain.setTargetAtTime(kitLevel,now,.20);
+  snareSend.gain.setTargetAtTime(kitLevel*(.43+.56*Math.max(0,Math.min(1,(p.kitLoose??78)/100))),now,.20);
+  drumRoomReturn.gain.setTargetAtTime(.24+.32*drumSize(),now,.24);
+  const orbitDynamics=extremeActive?Math.max(.45,Math.min(1.26,energy)):1;
+  vortexBus.gain.setTargetAtTime(cosmic&&(!quietBreak||extremeActive)?p.arp/62*Math.sqrt(p.orbitDrive/100)*fullness*orbitDynamics*profile.orbit:0,now,.35);
+  spaceBus.gain.setTargetAtTime(cosmic?p.spaceFx/100*fullness*(extremeActive?profile.space*(profile.transition?1:Math.min(1.18,energy)):quietBreak?.70:1):0,now,.50);
+  radiantBus.gain.setTargetAtTime(cosmic&&(!quietBreak||extremeActive)?p.radiance/100*fullness*(extremeActive?Math.min(1.26,energy)*profile.radiance:1):0,now,.42);
+  const texture=extremeActive?textureDensity()*Math.max(.68,Math.min(1.20,energy)):0;
+  threadBus.gain.setTargetAtTime(texture*profile.thread*p.arp/70,now,.28);
+  shimmerBus.gain.setTargetAtTime(texture*profile.shimmer*p.arp/70,now,.27);
+  counterBassBus.gain.setTargetAtTime(texture*profile.counter*p.bass/70,now,.25);
+  ensembleBus.gain.setTargetAtTime(texture*profile.harmony*p.radiance/90,now,.40);
+  leadBus.gain.setTargetAtTime(mounted?p.lead/70*(extremeActive?profile.lead*Math.min(1.13,Math.max(.80,energy)):quietBreak?.36:1):0,now,mounted?.38:.65);
+  stars.gain.setTargetAtTime(mounted?p.arp/62*(extremeActive?profile.stars*Math.min(1.14,energy):quietBreak?.15:1):0,now,mounted?.38:.65);
+  bassBus.gain.setTargetAtTime(mounted?p.bass/70*(extremeActive?profile.bass*Math.min(1.12,Math.max(.70,energy)):quietBreak?.28:1):0,now,mounted?.38:.65);
+  restBass.gain.setTargetAtTime(mounted&&extremeActive?profile.rest*p.bass/70:quietBreak?.48*p.bass/70:mounted?0:.24*p.bass/70,now,.65);
   const values=JSON.stringify(p);
   if(lastValues!==values){
-   for(const q of activeNotes)q.Q.setTargetAtTime(color.q(),now,.05);lastValues=values;beat=60/p.tempo;
-   for(const [param,v] of [[lfo.frequency,color.rate()],[sweep.gain,color.depth()],[trem.frequency,2/beat],[echo.delayTime,.75*beat],[air.gain,p.room/100],[veil.frequency,455+14*p.light],[depth.gain,p.pulse*.003]])param.setTargetAtTime(v,now,.09);
+   for(const q of activeNotes)q.Q.setTargetAtTime(color.q(),now,.05);for(const q of soloNotes)q.Q.setTargetAtTime(soloQ(),now,.05);lastValues=values;beat=60/p.tempo;
+   for(const [param,v] of [[lfo.frequency,color.rate()],[sweep.gain,color.depth()],[soloSweep.gain,color.depth()*.21],[trem.frequency,2/beat],[echo.delayTime,.75*beat],[orbitalL.delayTime,.375*beat],[orbitalR.delayTime,.625*beat],[air.gain,p.room/100],[veil.frequency,455+14*p.light],[depth.gain,p.pulse*.003]])param.setTargetAtTime(v,now,.09);
   }
   if(at<now){
    if(inside&&!preview){
@@ -64359,14 +65386,19 @@ function liveScore(c,out,preview=null){
   const horizon=preview?.background?.()?3.2:.22;
   while(at<c.currentTime+horizon){
    let t=at+(step%2?p.swing*.00125*beat:0),j=step%32,bar=Math.floor(step/32),alt=bar%2;
-   if(crescendoWanted&&crescendoStart<0&&step%4===0){
-    crescendoStart=step;bus.gain.setTargetAtTime(.96,at,beat*2);
-    kit.gain.setTargetAtTime(menuPaused?0:p.drums/80,now,.075);
-    // Only the game starts its existing twelve-beat movement-lock timer.
-    if(!preview){
+   if(wantedSuite!=='plain'&&wantedSuite!==suiteMode&&step%4===0){
+    suiteMode=wantedSuite;crescendoStart=step;
+    richLeadActive=suiteMode==='extreme'||forceCrescendo||flowRichness>=.55;
+    if(suiteMode==='extreme'&&!preview){
+     // The final movement lock still follows the original twelve beats.
+     // It is only started when Galactic begins, never by adaptive flight.
      finale.ctx=c;finale.end=at+beat*12;
      finale.until=performance.now()+1000*(finale.end-c.currentTime)
     }
+   }
+   if(suiteMode==='crescendo'&&(j===0||forceCrescendo&&step%4===0)){
+    if(forceCrescendo||flowRichness>=.55)richLeadActive=true;
+    else if(flowRichness<=.36)richLeadActive=false
    }
    if(!j){
     const notes=inside?chordAt(bar).pad.slice():(alt?[48,55,62,64,71]:[48,55,59,64,67]);
@@ -64381,7 +65413,7 @@ function liveScore(c,out,preview=null){
     if(preview&&level>0&&p.drums>0)drumStepAt(step,t-(step%2?p.swing*.00125*beat:0));
     r=(trackSeed^Math.imul(step+1,0x85ebca6b))>>>0;
     const cosmicState=crescendoStart>=0?cosmicRhythm(step):null;
-    ensemble(t,j,bar,alt,cosmicState);
+    ensemble(t,j,bar,alt,ensembleStateAt(step));
     if(cosmicState)cosmicLayer(t,step,bar,cosmicState)
    }
    step++;at+=beat/4
@@ -64389,11 +65421,14 @@ function liveScore(c,out,preview=null){
  }
  bus.gain.setTargetAtTime(.76,start,.48);
  const timer=setInterval(schedule,50);schedule();renderGroove();
- const stop=()=>{dead=true;try{drumLoop?.stop()}catch{}lfo.stop();trem.stop();sway.stop();clearInterval(timer);bus.gain.setTargetAtTime(0,c.currentTime,.08);setTimeout(()=>bus.disconnect(),700)};
+ const stop=()=>{dead=true;try{drumLoop?.stop()}catch{}lfo.stop();trem.stop();sway.stop();clearInterval(timer);bus.gain.setTargetAtTime(0,c.currentTime,.08);setTimeout(()=>{scoreSum.disconnect();levelHP.disconnect();levelShelf.disconnect();levelSplit.disconnect();bus.disconnect();mixGuard.disconnect()},700)};
  if(preview){
   stop.pump=()=>schedule();
-  stop.crescendo=enabled=>{previewFinale=enabled};
-  stop.crescendoPhase=()=>!previewFinale?null:crescendoStart<0?'queued':crescendoStatus
+  stop.mode=mode=>{
+   if(mode==='fly'&&(previewMode==='crescendo'||previewMode==='extreme'))flowRichness=0;
+   previewMode=mode
+  };
+  stop.arrangementInfo=()=>({blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase:crescendoStart<0?'queued':crescendoStatus,richLead:richLeadActive})
  }
  return stop
 }
