@@ -5,7 +5,7 @@ Download html file and open with Chrome or use a previewer below
 
 Playable in browser preview 
 
-[https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.htm)
+[https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html)
 
 Music generation debug screen 
 
