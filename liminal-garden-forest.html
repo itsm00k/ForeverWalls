@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 218</title>
+<title>ForeverWalls · Beta 221</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -328,8 +328,7 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 #hud #counsel.temple-line p{margin:0}
 #hud #counsel.temple-line button:not([hidden]){margin:0;min-height:40px;height:auto;padding:8px 14px}
 @media(orientation:landscape) and (min-width:640px){
- #hud #counsel.temple-line:not([hidden]){left:auto;right:calc(16px + env(safe-area-inset-right));transform:none}
- #hud #counsel.temple-line.temple-left:not([hidden]){right:auto;left:calc(16px + env(safe-area-inset-left))}
+ #hud #counsel.temple-line:not([hidden]){left:50%;right:auto;transform:translateX(-50%)}
 }
 @media(max-height:480px){
  #hud :is(#counsel,#invite):not([hidden]){padding:10px 15px}
@@ -350,6 +349,8 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 </style><style>
 #cosmic-end:not([hidden]){display:flex;position:fixed;z-index:500;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(94vw,890px);box-sizing:border-box;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap;background:#08131de6;border:1px solid #b3dedb50;box-shadow:0 12px 44px #0005;color:#effffc;padding:16px;border-radius:20px;text-align:center;font:14px system-ui;max-height:55vh;overflow:auto;touch-action:pan-y;animation:arrive 1s ease}
 @keyframes arrive{from{opacity:0}to{opacity:1}}
+#cosmic-end a{display:block;color:#b3efde;font-size:12px;margin-top:7px;padding:6px 10px;border:1px solid #b3efde55;border-radius:12px;text-decoration:none;min-height:24px;box-sizing:border-box}
+#cosmic-end a:hover,#cosmic-end a:focus-visible{background:#b3efde22}
 #cosmic-end small{display:block;letter-spacing:.2em;color:#96d7ce;text-transform:uppercase;font-size:10px;margin-bottom:4px}
 #cosmic-end strong{font:clamp(16px,2vw,21px) Georgia;color:#ffe4b8}
 #cosmic-end aside{display:flex;gap:2px 16px;justify-content:center;flex-wrap:wrap}
@@ -463,17 +464,17 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 
 </head>
 <body><section id="cosmic-end" hidden>
-<div><small>Temple seed</small><strong id="temple-phrase"></strong></div>
-<div><small>Music seed</small><strong id="song-phrase"></strong></div>
+<div><small>Temple seed</small><strong id="temple-phrase"></strong><a id="space-builder" href="#builder">Open Builder</a></div>
+<div><small>Music seed</small><strong id="song-phrase"></strong><a id="space-music" href="#music">Open Music Studio</a></div>
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 218</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 221</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 218</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 221</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -53592,7 +53593,7 @@ async function enterWorld(run=null){templeMusic=false;score=null;scoreFlight=()=
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
- for(const key of ['grooveStyle','grooveMix','radiance','mood'])tuning[key]=newGroove[key];
+ for(const key of ['grooveStyle','grooveMix','radiance','mood','phaseTuning',...galacticDials])tuning[key]=newGroove[key];
 const notice=document.getElementById('notice'),cleanups=[],pendingTimers=new Set();
 function listen(target,event,fn,options){
  if(!target?.addEventListener)return;
@@ -55128,6 +55129,13 @@ function buildSkyGarden(p,r,portalMat,edge){
 // Three distinct multi-storey architecture recipes and denser gardens for the older recipes.
 function volume(r,x,z,rx,rz,bottom,top,deck=false,shape='box',inner=0){let v={x,z,rx,rz,bottom,top,deck,shape,inner};r.volumes.push(v);return v}
 function footprint(v,x,z,pad=0){let dx=abs(x-v.x),dz=abs(z-v.z);
+ if(v.wallPond){
+  const a=v.wallPond,t=(a.z0-z)/(a.z0-a.z1);
+  if(t< -pad/(a.z0-a.z1)||t>1+pad/(a.z0-a.z1))return false;
+  const i=clamp(t)*20,k=min(19,Math.floor(i)),outer=a.side*mix(a.reaches[k],a.reaches[k+1],i-k);
+  const q=a.side*(outer-x),d=wallBasinDepth(clamp(t),a.depth,a.key);
+  return q>=-.16-pad&&q<=d+pad
+ }
  if(v.stairPoly){
   if(dx>v.rx+pad+1e-6||dz>v.rz+pad+1e-6)return false;
   const q=v.stairPoly;
@@ -55563,7 +55571,7 @@ function routeElevation(z){
  if(z>=-26){
   const slope=clamp((stairZ+2.55-z)/8.075);
   return 1.58+mainTop*slope+throatRise(z)+(H+3.2-mainTop-1.58)*smooth(-z,22.7,26)
- }let r=roomByZ(z);if(!r?.routeProfile)return H+3.2;let t=clamp((r.front-z)/r.len),p=r.routeProfile;for(let k=1;k<p.length;k++)if(t<=p[k][0])return lakeFlightClearance(r,z,H+mix(p[k-1][1],p[k][1],smooth(t,p[k-1][0],p[k][0])));return lakeFlightClearance(r,z,H+p[p.length-1][1])}
+ }let r=roomByZ(z);if(!r?.routeProfile)return H+3.2;return H+revealRailHeight(r,z)+guideCorrection(r,z)[1]}
 
 // The guide and collision system use the same cross sections as the architecture.
 function bend(l,z){
@@ -55599,6 +55607,88 @@ function revealBend(r,z){
  const t=(r.front-z)/r.len,q=abs(t-a.t)/a.span;
  return q>=1?0:a.shift*(1-q*q)**2
 }
+function guideRoomBaseX(r,z){
+ if(r.secondPass){const t=clamp((r.front-z)/r.len);return -r.hand*(r.kind==='gallery'?13:5.6)*sin(TAU*t)*sin(PI*t)**2}
+ return bypass(r,z)+revealBend(r,z)
+}
+function guideCorrection(r,z){
+ let x=0,y=0;
+ for(const q of r.safeGuide||[]){
+  if(z<q.lo||z>q.hi)continue;
+  const k=smooth(z,q.lo,q.a)*(1-smooth(z,q.b,q.hi));x+=q.dx*k;y+=q.dy*k
+ }
+ return [x,y]
+}
+function guideDoorCap(x,w=entryW,h=entryH,r=entryR){
+ const a=abs(x);if(a>w-.46)return -99;
+ const q=max(0,(a-(w-r))/r);return H+h-r+r*sqrt(max(0,1-q*q))-2.1
+}
+function guideRoomClear(r,x,z,y,pad=.64){
+ const foot=y+H;
+ if(abs(x)>approachLimit(r,z,x<0?-1:1)-.85||outsideCurve(r,x,z,foot))return false;
+ const floor=-(r.drop||0);
+ if(y<floor+1.05||y>r.h-(r.design?6.3:2.45))return false;
+ if(abs(z-r.front)<1.15||abs(z-r.back)<1.15){
+  if(abs(x)>entryW-.9||foot>guideDoorCap(x)-.25)return false
+ }
+ for(const a of r.lowArches||[])if(abs(z-a.z)<1.05&&abs(x)<8.05*a.scale+.55){
+  if(abs(x)>entryW*a.scale-.72||foot>guideDoorCap(x/a.scale,entryW,entryH*a.ys,entryR*a.ys)-.25)return false
+ }
+ if(!r.lowCourt&&(r.kind==='portal'||r.kind==='arcade'))for(let k=1;k<=(r.archCount||5);k++){
+  if(abs(z-(r.front-k*r.len/((r.archCount||5)+1)))<1.05&&abs(x)<8.05*archScale(r)+.62){
+   if(abs(x)>entryW*archScale(r)-.70||foot>guideDoorCap(x/archScale(r))-.25)return false
+  }
+ }
+ if(r.kind==='oval')for(let k=1;k<=(r.archCount||5);k++)if(abs(z-ovalZ(r,k))<1.05&&abs(x)<ovalOuterW+.6){
+  if(abs(x)>ovalInnerW-.60||foot>H+ovalTop(x)-2.35||abs(x)>4.6&&foot<H+ovalBottom(x)+.4)return false
+ }
+ if(r.kind==='balcony'&&abs(abs(x)-(r.w-balconyWidth+.13))<.68&&z<r.front-2.1&&z>r.back+2.1&&y<balconyProfile(r,(r.cx||0)+Math.sign(x||1)*(r.w-2),z)+1.65)return false;
+ for(const v of r.volumes||[]){
+  if(abs(z-v.z)>v.rz+pad||abs(x-v.x)>v.rx+pad)continue;
+  const top=volumeTop(v,x,z),bottom=v.walkSpan?top-v.walkDepth:v.bottom;
+  if(y<top+(v.deck?1.14:.48)&&y+2.30>bottom&&footprint(v,x,z,pad))return false
+ }
+ for(const o of r.obstacles||[])if(y<o.top+.48&&hypot((x-o.x)/(o.rx+pad),(z-o.z)/(o.rz+pad))<1)return false;
+ return true
+}
+function prepareSafeGuide(r){
+ r.safeGuide=[];r.guideUnresolved=0;
+ if(r.hatch||r.kind==='original'||!r.volumes||r.len<9||r.preview&&(r.len>280||r.w>65||r.previewSize?.depth>0))return;
+ const lo=r.back+.9,hi=r.front-.9,step=.60,n=Math.ceil((hi-lo)/step);
+ const sample=Array.from({length:n+1},(_,i)=>{
+  const z=mix(lo,hi,i/n);return {z,x:guideRoomBaseX(r,z),y:revealRailHeight(r,z)}
+ });
+ const clear=(s,dx=0,dy=0)=>{const c=guideCorrection(r,s.z);return guideRoomClear(r,s.x+c[0]+dx,s.z,s.y+c[1]+dy)};
+ const bad=sample.map((s,i)=>!clear(s)?i:-1).filter(i=>i>=0);
+ if(!bad.length)return;
+ const regions=[];
+ for(const i of bad){
+  const prev=regions[regions.length-1];
+  if(prev&&i-prev.b<14)prev.b=i;else regions.push({a:i,b:i})
+ }
+ const choices=[];
+ for(const dy of [0,.8,1.6,2.5,3.5,4.8,6.2,8.0,-1.0,-2.1,-3.4,-4.8])for(const dx of [0,-1.5,1.5,-3,3,-4.8,4.8,-7,7]){
+  if(dx||dy)choices.push({dx,dy,cost:abs(dx)*1.24+abs(dy)*(dy<0?1.20:.80)})
+ }
+ choices.sort((a,b)=>a.cost-b.cost);
+ for(const region of regions){
+  const a=sample[max(0,region.a-2)].z,b=sample[min(n,region.b+2)].z;
+  let fix=null;
+  for(const length of [6,9,13,18]){
+   const left=max(lo,a-length),right=min(hi,b+length);
+   if(left>=a-.5||right<=b+.5)continue;
+   const relevant=sample.filter(s=>s.z>=left-.65&&s.z<=right+.65);
+   for(const q of choices){
+    const k=z=>smooth(z,left,a)*(1-smooth(z,b,right));
+    if(relevant.every(s=>clear(s,q.dx*k(s.z),q.dy*k(s.z)))){
+     fix={lo:left,hi:right,a,b,dx:q.dx,dy:q.dy};break
+    }
+   }
+   if(fix)break
+  }
+  if(fix)r.safeGuide.push(fix);else r.guideUnresolved++
+ }
+}
 function sightline(z){return -Math.atan2(routeCenter(z-8)-routeCenter(z+4),12)}
 // A chord at either end joins the elliptical shell to the flat door frames.
 function planCurve(r){
@@ -55621,9 +55711,39 @@ function wallReach(r,z){
  const u=clamp((r.front-z)/r.len);
  return w-(w-r.curve.neck)*.155*(.5+.5*cos(TAU*r.curve.lobes*u+r.curve.phase))*sin(PI*u)
 }
+// The dark upper envelope is a material effect, not extra light sources or
+// artificial fog. Keep the first half of the walls at normal illumination.
+function upperVoid(r){
+ if(r.kind==='original'||r.hatch||r.dome||r.landmark||r.h<15||['coves','oculi'].includes(r.fixture))return false;
+ return r.fixture==='lightboxes'||r.fixture==='skylight'||(!r.lowCourt&&(r.detailSeed>>>10)%4===0)
+}
+function highWallShade(mat,r){
+ if(!upperVoid(r))return mat;
+ const finish=mat.clone();
+ const start=H+r.h*(r.h<23?.47:.49),end=H+r.h*.998;
+ finish.customProgramCacheKey=()=> 'fw219-upper-void';
+ finish.onBeforeCompile=function(shader,gl){
+  T.Material.prototype.onBeforeCompile.call(this,shader,gl);
+  shader.uniforms.fwShadeHeight={value:new T.Vector2(start,end)};
+  shader.vertexShader='varying float fwWallHeight;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   vec4 fwWallPos=vec4(transformed,1.);
+   #ifdef USE_INSTANCING
+   fwWallPos=instanceMatrix*fwWallPos;
+   #endif
+   fwWallHeight=(modelMatrix*fwWallPos).y;
+  `);
+  shader.fragmentShader='varying float fwWallHeight;uniform vec2 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   float fwD=smoothstep(fwShadeHeight.x,fwShadeHeight.y,fwWallHeight);
+   outgoingLight*=mix(1.,.023,fwD);
+   #include <opaque_fragment>
+  `);
+ };
+ return finish
+}
 function curvedWalls(p,r,mat,edge){
  const {neck,depth,mid}=r.curve,limit=Math.acos(neck/r.w);
- const glaze=mat.clone();glaze.side=T.DoubleSide;
+ const base=mat.clone();base.side=T.DoubleSide;const glaze=highWallShade(base,r),upperEdge=highWallShade(edge,r);
  for(const side of [-1,1]){
   function arc(u,y,inset=0){
    const a=(2*u-1)*limit,x=side*cos(a),z=sin(a),d=hypot(x/r.w,z/depth);
@@ -55638,7 +55758,7 @@ function curvedWalls(p,r,mat,edge){
   mesh(p,grid(count,1,(u,v)=>[...arc(u,v*(r.h+(r.drop||0))),null,dist[Math.round(u*count)]*.18,v*r.h*.18]),glaze,0,0,0,false);
   for(const y of [.32,3.7,r.h*.58,r.h-.38]){
    const line=Array.from({length:73},(_,i)=>arc(i/72,y,.12));
-   pipe(p,y===.32?amberLine:y===3.7?bronze:edge,line,y>4?.19:.095)
+   pipe(p,y===.32?amberLine:y===3.7?bronze:upperEdge,line,y>4?.19:.095)
   }
   const bays=Math.floor(dist[count]/5.7);
   for(let j=0;j<bays;j++){
@@ -55650,13 +55770,13 @@ function curvedWalls(p,r,mat,edge){
 }
 function roundEnds(p,r,mat){
  if(r.curve)return;
- r.corners=[];const tile=mat.clone();tile.side=T.DoubleSide;
+ r.corners=[];const base=mat.clone();base.side=T.DoubleSide;const tile=highWallShade(base,r),upperTrim=highWallShade(amberLine,r),upperBronze=highWallShade(bronze,r);
  for(let side of [-1,1])for(let end of [-1,1]){
  let radius=min(r.w-8.6,r.w*(side===r.hand*end?.59:.33)),x=side*(r.w-radius),z=end===1?r.front-radius:r.back+radius;
  r.corners.push({side,end,radius,x,z});
  const arc=(t,y,inset=0)=>[x+side*(radius-inset)*cos(t*PI/2),H+y,z+end*(radius-inset)*sin(t*PI/2)];
  mesh(p,grid(26,1,(u,v)=>[...arc(u,v*(r.h+(r.drop||0))),null,u*radius*.34,v*r.h*.21]),tile,0,0,0,false);
- for(let y of [.28,3.7,r.h*.67,r.h-.6])pipe(p,y===.28||y===r.h*.67?amberLine:bronze,Array.from({length:19},(_,k)=>arc(k/18,y,.11)),y===.28?.055:.105);
+ for(let y of [.28,3.7,r.h*.67,r.h-.6])pipe(p,y===.28?amberLine:y===r.h*.67?upperTrim:upperBronze,Array.from({length:19},(_,k)=>arc(k/18,y,.11)),y===.28?.055:.105);
  for(let k=1;k<radius/2.9;k++){let u=k/(radius/2.9),[xx,yy,zz]=arc(u,0,.14);if(radius>6)niche(p,xx,H+r.h*.48,zz,Math.atan2(x-xx,z-zz),1.05,k%3===1)}
  }
 }
@@ -56402,7 +56522,7 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 218 room budget: more distinct planting locations, not more polygons
+// Beta 221 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
@@ -57368,7 +57488,7 @@ function templeCeiling(p,r,wall,edge){
  const warm=new T.MeshBasicMaterial({color:new C(r.accent).lerp(new C(0xffc38e),.30),side:T.DoubleSide});
  const top=(x,z,d=0)=>[x,y+d,z];
  if(['circles','lanterns'].includes(r.fixture)){
-  box(p,darkCeil,0,y+.13,mid,2*w,.26,L,false);
+  box(p,upperVoid(r)?voidCeiling:darkCeil,0,y+.13,mid,2*w,.26,L,false);
   for(let j=0;j<rows;j++)for(const side of [-1,1]){
    const z=r.back+(j+.5)*step,x=side*w*.43;
    if(r.fixture==='lanterns')pendant(p,x,y-1.4,z,j%2===0);
@@ -57404,21 +57524,21 @@ function templeCeiling(p,r,wall,edge){
  }
 }
 function specialPortals(p,r,wall){
- const lift=r.previewSize?.depth||0,L=r.len,w=r.w;
+ const lift=r.previewSize?.depth||0,L=r.len,w=r.w,upper=highWallShade(wall,r);
  for(const end of [r.front,r.back]){
   if(lift>0){
    const raised=group(p,0,lift,0);box(p,wall,0,H+lift/2,end,2*w,lift,.32,false);
-   portalWall(raised,end,w,r.h-lift,wall,false,L);portalFrame(raised,end,wall);
+   portalWall(raised,end,w,r.h-lift,upper,false,L);portalFrame(raised,end,wall);
    const z=end+(end===r.front?-1:1)*2.5;
    box(p,wall,0,H+lift/2,z,15.2,lift,5,false);
    volume(r,0,z,7.6,2.5,0,lift,true)
-  }else{portalWall(p,end,w,r.h,wall,false,L);portalFrame(p,end,wall)}
+  }else{portalWall(p,end,w,r.h,upper,false,L);portalFrame(p,end,wall)}
  }
 }
 function templeRoomShell(p,r,wall,edge){
- floorFor(r,p);const z=(r.front+r.back)/2;
+ floorFor(r,p);const z=(r.front+r.back)/2,upper=highWallShade(wall,r);
  for(const side of [-1,1]){
-  box(p,wall,side*r.w,H+r.h/2,z,.45,r.h,r.len,false);
+  box(p,upper,side*r.w,H+r.h/2,z,.45,r.h,r.len,false);
   box(p,edge,side*(r.w-.3),H+.28,z,.15,.55,r.len,false)
  }
  specialPortals(p,r,wall);
@@ -57461,7 +57581,7 @@ function layeredHedgeCourt(p,r,wall,edge){
  const slab=std(0xaf8d91,.68,{side:T.DoubleSide});
  planarCut(p,slab,rectangleOutline(-w,w,r.back,r.front),holes.map(o=>o.outline),(x,z)=>[x,H,z]);
  box(p,wall,0,lower-.16,mid,w*2,.32,L,false);
- for(const side of [-1,1])box(p,wall,side*w,(lower+H+r.h)/2,mid,.52,H+r.h-lower,L,false);
+ const upper=highWallShade(wall,r);for(const side of [-1,1])box(p,upper,side*w,(lower+H+r.h)/2,mid,.52,H+r.h-lower,L,false);
  for(const end of [r.front,r.back])box(p,wall,0,(H+lower)/2,end,2*w,H-lower,.38,false);
  specialPortals(p,r,wall);
  templeCeiling(p,r,wall,edge);
@@ -57636,15 +57756,15 @@ function finalRotunda(p,r,wall,edge){
  const entry=.15,exit=r.preview?.86:clamp((r.front-(hatch+11))/L,.62,.84);
  r.routeProfile=[[0,3.2],[entry,3.25],[.36,-drop+3.15],[.54,-drop+3.45],[exit,3.2],[1,3.2]];
 }
-function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];r.lowArches=[];r.mallLawns=[];r.mallPools=[];r.submergedPlanters=[];r.mallFloorHoles=[];r.lakeBasins=[];r.lakeWalks=[];r.lakeIslands=[];r.lakeOverlooks=[];r.mallStats={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0};if(!r.visit)rooms.push(r);if(!r.hatch)lightRoom(p,r);const z=(r.front+r.back)/2;
+function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];r.safeGuide=[];r.lowArches=[];r.mallLawns=[];r.mallPools=[];r.submergedPlanters=[];r.mallFloorHoles=[];r.lakeBasins=[];r.lakeWalks=[];r.lakeIslands=[];r.lakeOverlooks=[];r.mallStats={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0};if(!r.visit)rooms.push(r);if(!r.hatch)lightRoom(p,r);const z=(r.front+r.back)/2;
  const wallMotif=!r.landmark&&!r.hatch&&(r.detailSeed>>>0)%3===0?{style:((r.detailSeed>>>3)%3),tint:r.accent}:null;
  const wall=wallTile(r.color,7,max(4,r.h/4.8),false,wallMotif),portalMat=wallTile(r.color,.42,.42);
  r.featureTile=portalMat;
  if(r.hatch){finalRotunda(p,r,portalMat,edge);return}
  if(r.lowCourt){lowBotanicalCourt(p,r,portalMat,edge);return}
  if(r.layeredMaze){layeredHedgeCourt(p,r,portalMat,edge);return}
- floorFor(r,p);if(r.curve)curvedWalls(p,r,wallMotif?wall:portalMat,edge);else for(let s of [-1,1]){
- box(p,wall,s*r.w,H+r.h/2,z,.52,r.h,r.len,false);
+ const shadedWall=highWallShade(wall,r),shadedPortal=highWallShade(portalMat,r);floorFor(r,p);if(r.curve)curvedWalls(p,r,wallMotif?wall:portalMat,edge);else for(let s of [-1,1]){
+ box(p,shadedWall,s*r.w,H+r.h/2,z,.52,r.h,r.len,false);
  box(p,edge,s*(r.w-.3),H+.19,z,.11,.35,r.len,false);box(p,bronze,s*(r.w-.31),H+3.7,z,.075,.065,r.len,false);
  for(let yy of (r.monumental?Array.from({length:Math.min(r.preview?12:Infinity,Math.floor(r.h/9.4))},(_,k)=>3.6+k*9.4):r.h>=29?[3.4,8.4,13.2,r.h*.67,r.h-4.4]:[3.4,8.4,13.2]))for(let t=0;t<Math.floor(r.len/6.1);t+=r.preview?Math.ceil(r.len/320):1)niche(p,s*(r.w-.28),H+yy,r.front-3.3-t*6.1,-s*PI/2,r.kind==='rotunda'?1.16:.72,r.kind==='rotunda'?t%2===0:(t+Math.round(yy)+s+7)%5===0);
  }
@@ -57653,16 +57773,16 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
   const raised=group(p,0,lift,0);raised.userData.interior=true;
   for(const end of [r.front,r.back]){
    box(p,wall,0,H+lift/2,end,2*span,lift,.30,false);
-   portalWall(raised,end,span,r.h-lift,r.curve&&!wallMotif?portalMat:wall,false,r.len,!!r.curve);
+   portalWall(raised,end,span,r.h-lift,r.curve&&!wallMotif?shadedPortal:shadedWall,false,r.len,!!r.curve);
    portalFrame(raised,end,portalMat)
   }
  }else{
- portalWall(p,r.front,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?portalMat:wall,false,r.len,!!r.curve);portalFrame(p,r.front,portalMat);
- if(index===chambers.length-1&&!r.preview){box(p,wall,0,H+r.h/2,r.back,2*(r.curve?.neck??r.w),r.h,.36,false);for(let i=-3;i<=3;i++)niche(p,i*2.6,H+3.4,r.back+.25,0,1.1)}
- else {portalWall(p,r.back,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?portalMat:wall,false,r.len,!!r.curve);portalFrame(p,r.back,portalMat)}
+ portalWall(p,r.front,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?shadedPortal:shadedWall,false,r.len,!!r.curve);portalFrame(p,r.front,portalMat);
+ if(index===chambers.length-1&&!r.preview){box(p,shadedWall,0,H+r.h/2,r.back,2*(r.curve?.neck??r.w),r.h,.36,false);for(let i=-3;i<=3;i++)niche(p,i*2.6,H+3.4,r.back+.25,0,1.1)}
+ else {portalWall(p,r.back,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?shadedPortal:shadedWall,false,r.len,!!r.curve);portalFrame(p,r.back,portalMat)}
  }
  if(r.dome){domeRoof(p,r,darkCeil,z)}else if(['lightboxes','coves','oculi'].includes(r.fixture)&&!r.curve){templeCeiling(p,r,portalMat,edge)}else{
- box(p,darkCeil,0,H+r.h+.16,z,2*r.w,.32,r.len,false);
+ box(p,upperVoid(r)?voidCeiling:darkCeil,0,H+r.h+.16,z,2*r.w,.32,r.len,false);
  if(r.design||betaStyles.includes(r.kind)||r.kind==='oval'){}else if(r.curve){
   for(let f of [.44,.79]){
    const path=Array.from({length:97},(_,i)=>[f*r.w*cos(i*TAU/96),H+r.h-.22,z+f*r.curve.depth*sin(i*TAU/96)]);
@@ -57864,6 +57984,79 @@ function hallOffset(l,z,x){
  // Do not pull the recessed channels, dry crossovers or center lane apart.
  return x+Math.sign(x)*hallExpansion(l,z)*clamp((abs(x)-3.72)/2.8)
 }
+function wallBasinDepth(t,depth,key){
+ const q=sin(PI*clamp(t));
+ return .44+(depth-.44)*pow(max(0,q),.64)*(1+.10*sin(TAU*t+(key%11)*.43))
+}
+function wallAttachedBasin(p,point,length,depth,base,top,key,mat,trim){
+ const n=max(16,Math.ceil(length*2.4)),d=t=>wallBasinDepth(t,depth,key),water=top-.17;
+ mat.side=T.DoubleSide;const edge=trim;
+ const section=(t,inset,y)=>point(t,inset,y);
+ const strip=(m,fn,waterSurface=false)=>{
+  const g=grid(1,n,(u,t)=>{
+   const [x,y,z]=fn(u,t);
+   return [x,y,z,null,waterSurface?u:(u*.5),waterSurface?t:length*t/4]
+  });
+  const o=mesh(p,g,m,0,0,0,false);o.name=waterSurface?'Wall-integrated water surface':'Wall-integrated pond';if(waterSurface){indoorWater.push(o);o.userData.waterFamily=key%3===0?'jade':key%3===1?'cyan':undefined}return o
+ };
+ // Front wall, interior wet face, coping and rear ledge are continuous,
+ // with the wall-side edge buried in the room itself.
+ const face=(inside)=>mesh(p,grid(1,n,(u,t)=>{
+  const y=mix(inside?water-.23:base,inside?top-.025:top,u);
+  const a=section(t,d(t)-(inside?.20:0),y);return [...a,null,(y-base)/4,length*t/4]
+ }),mat,0,0,0,false);
+ face(false);face(true);
+ strip(edge,(u,t)=>section(t,d(t)-u*.23,top-.035*sin(PI*u)));
+ strip(edge,(u,t)=>section(t,mix(-.11,.12,u),top));
+ for(const t of [0,1]){
+  mesh(p,grid(1,1,(u,v)=>{const a=section(t,mix(-.11,d(t),u),mix(base,top,v));return [...a,null,u*d(t)/4,v*(top-base)/4]}),mat,0,0,0,false);
+ }
+ const surface=strip(indoorWaterMat,(u,t)=>section(t,mix(.11,d(t)-.20,u),water),true);
+ // Select a handful of leaves on the broad part of the real water surface.
+ for(let i=0;i<min(10,max(3,Math.floor(length/1.3)));i++){
+  const t=.20+.60*(i+.5)/min(10,max(3,Math.floor(length/1.3))),w=d(t),inset=mix(.34,w-.34,.28+.47*((i*.618)%1));
+  if(w<.78)continue;
+  const [x,y,z]=point(t,inset,water+.027),rad=min(.29,w*.15);
+  inst(p,'petal',x,y,z,rad,.022,rad*.89,0,i*2.4,0,[0x67924f,0x7fa85b,0x4d8557][i%3]);
+  if((key+i)%5===0)flower(p,x,y+.05,z,.105,0xffd5d4)
+ }
+ return surface
+}
+function hallWallBasins(p,l){
+ l.wallPonds=[];
+ if(l.mode==='overlook'||l.len<31)return;
+ const key=l.detail>>>0,target=l.mode==='lagoon'||l.mode==='arcade'?4:l.len>72?3:2;
+ const old=seed;seed=(key^0x114cb3e7)>>>0;
+ try{
+  const mat=l.pondTile||wallTile(l.tint,1,1,true),trim=ivory;
+  // Reserve existing planting islands, frames, sculpted rock approaches
+  // and the recessed water runs. The through lane remains untouched.
+  for(let i=0;i<target;i++){
+   let placed=false;
+   for(const length of [min(7.2,l.len*.14),min(4.8,l.len*.11),2.8]){
+    if(placed)break;
+    for(let j=0;j<40&&!placed;j++){
+     const side=(i+j)%2?1:-1,t=.12+.76*((i*.27+j*.61803398875+key%19/19)%1),z=mix(l.front,l.back,t),z0=z+length/2,z1=z-length/2;
+     if(z0>l.front-2.4||z1<l.back+2.4||l.frames.some(f=>abs(f.z-z)<length/2+.95))continue;
+     const depth=(hallExpansion(l,z)>.5?2.05:1.45)+(key%4)*.12,top=.82+((key>>>6)%4)*.18;
+     const point=(u,d,y)=>{const zz=mix(z0,z1,u);return [linkCenter(l,zz)+side*(hallHalfWidth(l,zz)-d),H+y,zz]};
+     let minX=Infinity,maxX=-Infinity,clear=true;
+     for(let k=0;k<=16;k++){
+      const u=k/16,zz=mix(z0,z1,u),w=wallBasinDepth(u,depth,key),inner=point(u,w,top)[0],outer=point(u,-.12,top)[0];
+      if(hallHalfWidth(l,zz)-w<max(4.70,(l.runOuter||0)+.35)){clear=false;break}
+      minX=min(minX,inner,outer);maxX=max(maxX,inner,outer)
+     }
+     if(!clear)continue;
+     const x=(maxX+minX)/2,rx=(maxX-minX)/2,rz=length/2;
+     if(l.plants.some(a=>abs(a.z-z)<a.r+rz+.24&&abs(a.x-x)<a.r+rx+.24)||
+        [...l.ponds,...l.approachRocks,...l.wallPonds].some(a=>abs(a.z-z)<a.rz+rz+.25&&abs(a.x-x)<a.rx+rx+.25))continue;
+     wallAttachedBasin(p,point,length,depth,0,top,key,mat,trim);
+     l.wallPonds.push({x,z,rx,rz,z0,z1,depth,side,top,key});placed=true
+    }
+   }
+  }
+ }finally{seed=old}
+}
 function hallDestinationPond(p,mat,rx,rz,key,tint){
  const outline=mallPoolOutline(0,0,rx,rz,key),water=.47;
  poolCoping(p,outline,0,0,0,.68,mat);
@@ -57898,7 +58091,7 @@ function passage(p,l,prev,next){
  const tile=wallTile(rose?soft[0]:grove?'#edb3cf':l.tint,1,1,true);
  if(rose){tile.emissive=new C(soft[0]);tile.emissiveIntensity=.15;tile.roughness=.43;tile.envMapIntensity=.095}
 
- tile.side=T.DoubleSide;
+ tile.side=T.DoubleSide;l.pondTile=tile;
  const frame=wallTile(grove||rose?l.tint:next.color,.37,.37,true);
  const at=t=>mix(l.front,l.back,t),rows=short?16:96;
  const n=short?max(1,Math.floor(len/16)):max(2,Math.floor(len/(l.bay*(grove?1:rose?1.16:1.58))));
@@ -58218,8 +58411,8 @@ function passageHeight(l,z){
 
 function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.group=p;
  l.frames=[];l.plants=[];l.ponds=[];l.approachRocks=[];l.destinationPlan=null;l.destinationGarden=null;
- if(l.mode!=='vault'||l.len<55){passage(p,l,prev,next);hallApproachLandscaping(p,l);return}
- const mat=wallTile(l.tint,2,1.5),portalMat=wallTile(next.color,.34,.34),f=porcelain.clone(),ceiling=darkCeil.clone();mat.side=f.side=ceiling.side=T.DoubleSide;
+ if(l.mode!=='vault'||l.len<55){passage(p,l,prev,next);hallApproachLandscaping(p,l);hallWallBasins(p,l);return}
+ const mat=wallTile(l.tint,2,1.5),portalMat=wallTile(next.color,.34,.34),f=porcelain.clone(),ceiling=darkCeil.clone();mat.side=f.side=ceiling.side=T.DoubleSide;l.pondTile=mat;
  let len=l.front-l.back,rows=96;for(let q of [.13,.39,.64,.88]){let zz=mix(l.front,l.back,q);fixedPoint(p,l.light||0xffc38c,105,21,linkCenter(l,zz)+((q>.5)?3.0:-3.0),H+4.5,zz)}
  let floor=mesh(p,grid(1,rows,(u,v)=>{let z=l.front-v*len;return [linkCenter(l,z)+(u-.5)*2*linkW,H,z,null,u,v*9]}),f,0,0,0,false);indoorFloors.push(floor);
  mesh(p,grid(1,rows,(u,v)=>{let z=l.front-v*len;return [linkCenter(l,z)+(u-.5)*2*linkW,H+linkH,z,null,u,v]}),ceiling,0,0,0,false);
@@ -58231,7 +58424,7 @@ function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.gro
  for(let k=0;k<7;k++){let zz=mix(l.front-.78,l.back+.78,k/6),x=linkCenter(l,zz);
  l.frames.push({x,z:zz,scale:1});mesh(p,narrowArch,portalMat,x,H,zz-.27,false);
  box(p,k%3===l.lamp?blueGlow:offLamp,x,H+linkH-.16,zz,3.8,.10,.65,false)}
- hallApproachLandscaping(p,l)
+ hallApproachLandscaping(p,l);hallWallBasins(p,l)
 }
 let lastVisitedHall=null,lastVisitedRoom=null;
 function hallwaySnapshot(l){
@@ -59244,6 +59437,90 @@ function plantedMallPond(r,x,z,rx,rz,y,style,key){
  volume(r,x,z,rx+.13,rz+.13,y,top+.12,false,'disc');
  return true
 }
+function chamberWallBasins(r){
+ r.wallPonds=[];
+ if(!r.group||!r.volumes||r.hatch||r.landmark||r.kind==='original'||r.kind==='oval'||r.kind==='canyon'||r.len<35||r.w<11||r.h<11||r.preview&&(previewDensity<25||r.previewSize?.depth>0||r.len>290||r.w>75))return;
+ const key=r.detailSeed>>>0,wet=mallWet(r),compact=r.lowCourt||r.layeredMaze||r.h<27||r.len<85;
+ if(!wet&&!compact&&(key>>>15)%4===0)return;
+ const target=compact?min(5,max(3,Math.round(r.len/24))):wet?4:3,old=seed;seed=(key^0x871ac61b)>>>0;
+ const mat=r.featureTile?.clone()||wallTile(r.color,1,1,true),trim=glaze(r.accent,.27),floor=-(r.drop||0);
+ try{
+  for(let i=0;i<target;i++){
+   let placed=false;
+   for(const length of [min(13,r.len*.13),min(9,r.len*.10),4.5,3.2]){
+    if(placed)break;
+    for(let j=0;j<48&&!placed;j++){
+     const side=(i+j)%2?1:-1,t=.13+.74*((i*.31+j*.61803398875+key%23/23)%1),z=mix(r.front,r.back,t),z0=z+length/2,z1=z-length/2;
+     if(z0>r.front-6||z1<r.back+6||r.lowArches?.some(a=>abs(a.z-z)<length/2+1&&r.w<10.5))continue;
+     const depth=min(r.w*.18,compact?3.15:4.2)*(length<5?.70:1),base=r.kind==='balcony'?balconyProfile(r,(r.cx||0)+side*(r.w-.5),z):floor,top=base+1.02+(key%5)*.25;
+     if(top>r.h-3)continue;
+     // The back contour follows the actual curved wall or rounded corner.
+     const point=(u,d,y)=>{const zz=mix(z0,z1,u);return [side*(approachLimit(r,zz,side)-d),H+y,zz]};
+     let x0=Infinity,x1=-Infinity,valid=true;
+     for(let k=0;k<=20;k++){
+      const u=k/20,zz=mix(z0,z1,u),inner=point(u,wallBasinDepth(u,depth,key),top)[0],outer=point(u,-.14,top)[0];
+      if(abs(inner)-abs(guideRoomBaseX(r,zz))<5.7){valid=false;break}
+      x0=min(x0,inner,outer);x1=max(x1,inner,outer);
+      // A pool on a balcony must sit on a continuous, level deck.
+      if(r.kind==='balcony'&&abs(balconyProfile(r,(r.cx||0)+side*(r.w-.5),zz)-base)>.04){valid=false;break}
+     }
+     if(!valid)continue;
+     const x=(x0+x1)/2,rx=(x1-x0)/2,rz=length/2;
+     if(lakeWalkConflict(r,x,z,rx,rz,base,top+.16))continue;
+     const hit=v=>abs(v.x-x)<v.rx+rx+.18&&abs(v.z-z)<v.rz+rz+.18&&base<v.top+.15&&top>(v.bottom??floor)-.15;
+     if(r.volumes.some(hit)||r.obstacles.some(hit)||r.gates?.some(g=>abs(g.x-x)<g.rx+rx+.2&&abs(g.z-z)<g.rz+rz+.2))continue;
+     wallAttachedBasin(r.group,point,length,depth,base,top,key,mat,trim);
+     const v=volume(r,x,z,rx,rz,base,top+.05,false);
+     v.wallPond={side,z0,z1,depth,key,reaches:Array.from({length:21},(_,i)=>approachLimit(r,mix(z0,z1,i/20),side))};v.approach=true;
+     r.wallPonds.push({x,z,rx,rz,z0,z1,depth,side,base,top,key});placed=true
+    }
+   }
+  }
+ }finally{seed=old}
+}
+function compactGardenFinish(r){
+ r.compactGardenCount=0;
+ const compact=r.lowCourt||r.layeredMaze||r.h<=25||r.len<80;
+ if(!compact||!r.group||!r.volumes||r.hatch||r.landmark||r.kind==='original'||r.h<11||r.w<11||r.len<30||
+    r.preview&&(previewDensity<25||r.previewSize?.depth>0||r.len>280||r.w>65))return;
+ const saved=seed,oldTree=previewTree;seed=(r.detailSeed^0x257bb61a)>>>0;if(r.preview)previewTree=min(1.18,previewTree);
+ const p=r.group,mat=r.featureTile||wallTile(r.color,1,1,true),trim=glaze(r.accent,.30),floor=-(r.drop||0);
+ const goal=min(18,max(8,Math.round(r.len/7.5))),riseGoal=min(7,max(3,Math.round(r.len/20)));
+ try{
+  for(let mode=0;mode<2;mode++){
+   const count=mode?riseGoal:goal;let done=0;
+   for(let j=0;j<count*30&&done<count;j++){
+    const side=j%2===0?1:-1,t=.105+.79*((j*.61803398875+done*.263+(r.detailSeed%37)/37)%1),z=mix(r.front,r.back,t);
+    const reach=wallReach(r,z),rad=(mode?.75:1.10)+(j%4)*.22,rz=rad*(j%3===0?1.55:1.13);
+    const minX=max(6.6,abs(guideRoomBaseX(r,z))+5.6)+rad,maxX=reach-rad-1.0;if(minX>=maxX)continue;
+    const x=side*mix(minX,maxX,.28+.65*((j*.4729)%1)),y=mode?min(r.h-4.7,max(5.4,r.h*.54)):floor;
+    const high=mode?2.2:j%4===0?4.7:1.95;
+    if(!approachFree(r,x,z,rad+.28,rz+.28,y-(mode?.42:0),y+high,true))continue;
+    if(mode&&r.kind==='balcony'&&abs(x)>r.w-balconyWidth-.5)continue;
+    if(!mode&&r.kind==='balcony'&&abs(x)>r.w-balconyWidth-.5)continue;
+    const cableX=x+side*rad*.80,cabled=mode&&y+high<r.h-.7&&approachFree(r,cableX,z,.12,.12,y+.46,r.h-.70,true);
+    const posted=mode&&!cabled&&y>floor+.1&&approachFree(r,x,z,.24,.24,floor,y-.02,true);
+    if(mode&&!cabled&&!posted)continue;
+    // Dense, varied smaller groupings: shaped tiled beds, quartz and
+    // ground cover with occasional clipped trees; modest mesh count.
+    drum(p,mat,x,H+y+.22,z,rad,.44,rz);
+    drum(p,trim,x,H+y+.44,z,rad+.045,.10,rz+.045);
+    drum(p,mallGravel,x,H+y+.49,z,rad*.91,.055,rz*.91);
+    if(!mode&&j%4===0)clippedTree(p,x,H+y+.51,z,2.65,.66,j%8===0);
+    for(let k=0;k<5;k++){
+     const a=k*2.4,xx=x+cos(a)*rad*.51,zz=z+sin(a)*rz*.51;
+     broad(p,xx,H+y+.54,zz,.44,4);
+     tuft(p,xx,H+y+.62,zz,.36,3);
+     if(k%3===0)flower(p,xx,H+y+.72,zz,.11,0xffd4d9)
+    }
+    const anchor=volume(r,x,z,rad+.28,rz+.28,y-(mode?.02:0),y+high,false,'disc');
+    if(cabled)supportCable(p,r,cableX,z,y+.45,r.h,.056,anchor);
+    else if(posted){drum(p,mat,x,H+(floor+y)/2,z,.23,y-floor,.23);volume(r,x,z,.24,.24,floor,y,false,'disc')}
+    done++;r.compactGardenCount++
+   }
+  }
+ }finally{seed=saved;previewTree=oldTree}
+}
 function mallPonds(r){
  if(!r.group||r.hatch||r.kind==='original'||!r.mallFloor||r.kind==='oval')return;
  const factor=r.preview?clamp((previewDensity??50)/50,0,1.2):1;
@@ -59844,14 +60121,17 @@ function architecturalReveal(r,phase='structure'){
   }
  }finally{seed=oldSeed}
 }
+chambers.forEach(chamberWallBasins);
 chambers.forEach(mallWells);
 chambers.forEach(mallPonds);
 chambers.forEach(mallMonuments);
 chambers.forEach(r=>architecturalReveal(r,"screens"));
 chambers.forEach(mallLandscape);
 chambers.forEach(richerChamber);
+chambers.forEach(compactGardenFinish);
 chambers.forEach(mallFinishBeds);
 chambers.forEach(clearSupportCables);
+chambers.forEach(prepareSafeGuide);
 chambers.forEach(r=>applyWaterFamilies(r.group,r));
 
 
@@ -60646,6 +60926,7 @@ function blocked(x,z,y=0,air=false){
     const dz=z-q.z,dx=x-q.x,co=1/hypot(1,q.slope),sn=q.slope*co;
     if(hypot((dx*co-dz*sn)/(q.rx+.28),(dx*sn+dz*co)/(q.rz+.28))<1&&(!air||y<H+q.top+.15))return true
    }
+   for(const q of l.wallPonds||[]){const t=(q.z0-z)/(q.z0-q.z1),d=hallHalfWidth(l,z)-q.side*(x-linkCenter(l,z));if(t>=-.035&&t<=1.035&&d>=-.2&&d<wallBasinDepth(clamp(t),q.depth,q.key)+.3&&(!air||y<H+q.top+.18))return true}
    for(const q of l.approachRocks||[])if(abs(x-q.x)<q.rx+.26&&abs(z-q.z)<q.rz+.26&&(!air||y<H+q.top+.12))return true;
    if(!air&&l.waterPath&&abs(x-linkCenter(l,z))<(l.canalHalf||1.10)+.22&&l.canalSegments?.some(([a,b])=>{const t=(l.front-z)/(l.front-l.back);return t>a-.002&&t<b+.002}))return true;
    if(!air&&l.waterRuns){const ax=abs(x-linkCenter(l,z)),t=(l.front-z)/(l.front-l.back);
@@ -60702,15 +60983,19 @@ function checkEnding(){
  if(settings.open)settings.close();
  card.querySelector('#temple-phrase').textContent=seedWords(worldSeed);
  card.querySelector('#song-phrase').textContent=seedWords(songSeed);
+ card.querySelector('#space-music').href='#music-'+seedWords(songSeed);card.querySelector('#space-builder').href='#builder-'+seedWords((roomSnapshot(roomByZ(player.z))||lastVisitedRoom)?.raw?.detailSeed??worldSeed);
  card.hidden=xrActive;hud.style.display='none';
  if(xrActive){toggleVRMenu(true);drawVRMenu()}
 }
 function drawCosmicMenu(){
  const map=vrPanel.material.map,c=map.image.getContext('2d');
- c.clearRect(0,0,960,1024);c.fillStyle='#081322de';c.fillRect(28,370,904,630);c.textAlign='center';
+ c.clearRect(0,0,960,1024);c.fillStyle='#081322de';c.fillRect(28,225,904,775);c.textAlign='center';
  function line(txt,y,size,color){c.font=size+'px '+(/^(TEMPLE|MUSIC)   \/   /.test(txt)?'monospace':'system-ui');c.fillStyle=color;c.fillText(txt,480,y,835)}
- line('TEMPLE   /   '+seedWords(worldSeed),443,35,'#d5fff7');
- line('MUSIC   /   '+seedWords(songSeed),504,35,'#ffe3ae');
+ line('TEMPLE   /   '+seedWords(worldSeed),285,35,'#d5fff7');
+ line('MUSIC   /   '+seedWords(songSeed),347,35,'#ffe3ae');
+ c.fillStyle='#28464d';c.fillRect(65,389,400,92);c.fillRect(495,389,400,92);
+ line('Exit VR · Editors',520,27,'#bfe6dc');
+ c.font='32px system-ui';c.fillStyle='#effffc';c.fillText('Builder',265,445,370);c.fillText('Music Studio',695,445,370);
  choices.forEach((el,i)=>line((el.checked?'☑  ':'☐  ')+el.parentNode.textContent,600+i*83,34,el.disabled?'#929ba4':'white'));
  c.fillStyle='#ace6da';c.fillRect(220,830,520,110);line('New Run',900,44,'#102023');
  map.needsUpdate=true;menuDirty=false
@@ -60750,11 +61035,7 @@ function flyStep(x,z,step){
 function walk(x,y,ang,dist){if(watching())return;let l=max(1,hypot(x,y)),dx=(x*cos(ang)+y*sin(ang))*dist/l,dz=(-x*sin(ang)+y*cos(ang))*dist/l;let n=max(1,Math.ceil(hypot(dx,dz)/.1));for(let i=0;i<n;i++){let nx=player.x+dx/n,nz=player.z+dz/n;if(flying?flyStep(nx,player.z,hypot(dx,dz)/n):walkableStep(nx,player.z))player.x=nx;if(flying?flyStep(player.x,nz,hypot(dx,dz)/n):walkableStep(player.x,nz))player.z=nz;}}
 // A route-aware scenic glide. Camera yaw is completely independent from travel direction.
 function routeCenter(z){let l=linkByZ(z),r=roomByZ(z);
- if(!l&&r?.secondPass){
-  const t=clamp((r.front-z)/r.len);
-  return r.cx-r.hand*(r.kind==='gallery'?13:5.6)*sin(TAU*t)*sin(PI*t)**2
- }
- return l?linkCenter(l,z):r?(r.cx||0)+bypass(r,z)+revealBend(r,z):0}
+ return l?linkCenter(l,z):r?(r.cx||0)+guideRoomBaseX(r,z)+guideCorrection(r,z)[0]:0}
 function routeHalfWidth(z){
  let l=linkByZ(z),r=roomByZ(z);if(l)return l.narrow&&abs(z-l.front)<1.9?oldW-.95:hallHalfWidth(l,z)-1.1;
  if(!r)return .65+1.5*max(smooth(z,-9.6,-4),smooth(-z,23.2,29));
@@ -60789,7 +61070,7 @@ function guidedMotion(x,y,up,dt){
  for(let k=0;k<n;k++){
   let slope=(routeCenter(player.z-.25)-routeCenter(player.z+.25))*2,rise=(routeElevation(player.z-.25)-routeElevation(player.z+.25))*2;
   let nextZ=player.z+dz/n/hypot(1,slope,rise),offset=player.x-routeCenter(player.z),desired=offset+lateral/n;
-  if(abs(x)<.12&&abs(dz)>.02)desired*=exp(-abs(dz/n)*.20);
+  if(abs(x)<.12&&abs(dz)>.02)desired*=exp(-abs(dz/n)*(autoGlide?.48:.20));
   let width=routeHalfWidth(nextZ);desired=clamp(desired,-width,width);
   let nextX=routeCenter(nextZ)+desired;
   // Follow a gentle vertical rail through tiered voids and over mezzanine crossings.
@@ -60800,7 +61081,24 @@ function guidedMotion(x,y,up,dt){
   }
   // Small horizontal steps use existing collision and automatic clearance, not teleportation.
   let limit=max(.07,abs(dz/n)*1.28+abs(lateral/n)),dx=clamp(nextX-player.x,-limit,limit),dZ=nextZ-player.z;
-  if(abs(dx)+abs(dZ)>.0001){let mag=hypot(dx,dZ);walk(dx/mag,dZ/mag,0,mag)}
+  if(abs(dx)+abs(dZ)>.0001){
+   const mag=hypot(dx,dZ),nx=player.x+dx,nz=player.z+dZ;
+   const automatic=autoGlide&&abs(x)<.12&&abs(up)<.04&&guideManualTimer<=0;
+   if(automatic&&mag<.65&&flyStep(nx,nz,mag)){player.x=nx;player.z=nz}
+   else if(automatic&&!canFlyTo(nx,nz)&&!spaceEntered){
+    // A rider may have started Auto while off the safe rail. Ease back
+    // toward it, or climb/descend around the obstruction before proceeding.
+    const ahead=routeElevation(nextZ+Math.sign(dz)*1.7),base=floorHeight(nx,nz),cap=airCap(nx,nz)-.25;
+    let recovery=null;
+    for(const off of [0,.8,1.6,2.7,-.8,-1.6,-2.7,4,-4]){
+     const yy=clamp(ahead+off,base,max(base,cap));
+     if(!blocked(nx,nz,yy,true)&&!blocked(player.x,player.z,yy,true)){recovery=yy;break}
+    }
+    if(recovery!==null)climb(clamp(recovery-player.y,-mag*.75,mag*.85));
+    if(flyStep(nx,nz,mag)){player.x=nx;player.z=nz}
+    else if(abs(dx)>.001&&canFlyTo(nx,player.z))player.x=nx
+   }else walk(dx/mag,dZ/mag,0,mag)
+  }
  }
  if(!xrActive&&!movie)yaw+=sightline(player.z)-startHeading;
  // Preserve a comfortable selected viewing altitude, descending gently at portals.
@@ -61269,8 +61567,21 @@ function currentMusicPhase(){
  if(scoreFinalChamber()||score?.previewPhase?.()==='crescendo')return 'crescendo';
  return 'fly'
 }
-elBy('audio-test').onclick=e=>{
- if(testingMusic||finale.active){e.preventDefault();return}
+let spaceMusicLaunching=false;
+async function openMusicFromSpaceVR(){
+ if(spaceMusicLaunching)return;spaceMusicLaunching=true;
+ const session=renderer.xr.getSession();let ended;
+ try{
+  if(session){
+   const flat=new Promise(resolve=>{ended=()=>{renderer.xr.removeEventListener('sessionend',ended);resolve()};renderer.xr.addEventListener('sessionend',ended)});
+   await Promise.all([session.end(),flat])
+  }
+  document.getElementById('space-music').click()
+ }catch(e){console.warn('Could not open Music Studio from VR.',e)}
+ finally{if(ended)renderer.xr.removeEventListener('sessionend',ended);spaceMusicLaunching=false}
+}
+function openMusicStudio(e){
+ if(testingMusic){e.preventDefault();return}
  // This is a real same-file relative link for sharing/opening in a new
  // tab. A normal click opens the editor over the current run instead.
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -61290,12 +61601,13 @@ elBy('audio-test').onclick=e=>{
   testingMusic=false;holder.remove();if(keep){rememberMix(songSeed,tuning);Object.assign(tuning,params)}
   // The game pre-renders its percussion loop so loading cannot interrupt
   // it. Rebuild that loop if a kept editor arrangement changes the beat.
-  if(keep){rememberMix(chosen,params);if(chosen!==songSeed||changedGroove)chooseSong(chosen,params)}
+  if(keep){rememberMix(chosen,params);if(chosen!==songSeed||changedGroove)chooseSong(chosen,params);if(finale.locked){card.querySelector('#song-phrase').textContent=seedWords(songSeed);card.querySelector('#space-music').href='#music-'+seedWords(songSeed)}}
   if(soundOn)unlockAudio();
   clock.getDelta();viewDirty=true;
   if(settings.open)settings.close()
  },initialPhase)
-};
+}
+elBy('audio-test').onclick=openMusicStudio;document.getElementById('space-music').onclick=openMusicStudio;
 elBy('audio-open').onclick=()=>soundPage(true);
 elBy('audio-back').onclick=()=>soundPage(false);
 elBy("options").addEventListener('cancel',e=>{if(elBy("options").classList.contains('sound-page')){e.preventDefault();soundPage(false)}});
@@ -61313,7 +61625,7 @@ elBy('music-form').onsubmit=e=>{
 };
 elBy('new-song').onclick=()=>{const n=nextSongSeed(songSeed);chooseSong(n,songMix(n))};
 function chooseSong(n,mixOverride){
- if(finale.active)return;
+ if(finale.active&&!finale.locked)return;
  if(!mixOverride||!('tempo' in mixOverride))rememberMix(songSeed,tuning);
  Object.assign(tuning,mixOverride||readSongMix(n));
  rememberMix(n,tuning);
@@ -62415,7 +62727,11 @@ function menuHit(s,activate){
   if(activate){
    const i=Math.floor((y-540)/83);
    if(i>=0&&i<3&&!choices[i].disabled){choices[i].checked=!choices[i].checked;drawVRMenu()}
-   if(y>=830&&y<=940&&u>=220&&u<=740)nextRun.click()
+   if(y>=830&&y<=940&&u>=220&&u<=740)nextRun.click();
+   if(y>=389&&y<=481){
+    if(u>=65&&u<=465)openBuilderFromVR();
+    if(u>=495&&u<=895)openMusicFromSpaceVR()
+   }
   }
   return
  }
@@ -62495,11 +62811,9 @@ function placeFlatCaption(){
  else currentSpeakerBody().localToWorld(captionFocus.set(0,1.66,.32));
  captionFocus.project(view);
  if(emerge){
-  // Use the low edge, on the side opposite the temple in landscape.
-  // In portrait the compact inline reply sits at the very bottom.
-  box.classList.remove('upper-caption');
-  const left=box.classList.contains('temple-left');
-  box.classList.toggle('temple-left',captionFocus.z<1&&captionFocus.x>(left?-.10:.12));
+  // Always center the compact exchange below the temple, without
+  // snapping it to a far corner when the player turns.
+  box.classList.remove('upper-caption','temple-left');
   return
  }
  // Stay on the opposite edge when looking up or down. Hysteresis
@@ -65403,7 +65717,7 @@ function realizeRoom(n){
    if(r.kind==='terrace'&&!r.china&&!r.tiledMaze){r.layeredMaze=true;r.fixture='lightboxes';r.h=24+detailSeed%5}
   }
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
-  addRoom(r,i);r.recipeRaw=recipeRaw;architecturalReveal(r);echoGarden(r,n);pineCourt(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,"screens");mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);applyWaterFamilies(r.group,r);bake();
+  addRoom(r,i);r.recipeRaw=recipeRaw;architecturalReveal(r);echoGarden(r,n);pineCourt(r);chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,"screens");mallLandscape(r);richerChamber(r);compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r);prepareSafeGuide(r);applyWaterFamilies(r.group,r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
   for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
   r.group.updateMatrixWorld(true);
@@ -66465,18 +66779,18 @@ function chamberStudio(standalone){
     }
    }
   }else addRoom(room,src.index);
-  architecturalReveal(room);echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallWells(room);mallPonds(room);mallMonuments(room);architecturalReveal(room,"screens");mallLandscape(room);clearSupportCables(room);
+  architecturalReveal(room);echoGarden(room,src.decorationIndex??src.index);pineCourt(room);chamberWallBasins(room);mallWells(room);mallPonds(room);mallMonuments(room);architecturalReveal(room,"screens");mallLandscape(room);clearSupportCables(room);
   if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&(L<=260&&w<=50||src===currentRoom&&L===initial.length&&w===initial.width/2)){
    const oldDensity=previewDensity;previewDensity=null;richerChamber(room);previewDensity=oldDensity
   }
-  mallFinishBeds(room);
+  compactGardenFinish(room);mallFinishBeds(room);
   root.add(room.group);
   const profile=room.routeProfile||[[0,3.2],[1,3.2]];
   function rail(u){
    const z=room.len*(1-u),idx=profile.findIndex((p,i)=>i&&p[0]>=u);
    const h=idx>0?mix(profile[idx-1][1],profile[idx][1],smooth(u,profile[idx-1][0],profile[idx][0])):3.2;
    const dive=smooth(Math.min(u,1-u),0,.36);
-   return new V(bypass(room,z)+revealBend(room,z),lakeFlightClearance(room,z,H+h+1.1+d.depth*(1-dive)),L*(1-u))
+   const correction=guideCorrection(room,z);return new V(guideRoomBaseX(room,z)+correction[0],lakeFlightClearance(room,z,H+h+1.1+d.depth*(1-dive))+correction[1],L*(1-u))
   }
   const active=activeLayers();
   const single=active.length===1;
@@ -66599,9 +66913,9 @@ function chamberStudio(standalone){
    }
    previewScale=oldScale;previewDensity=oldDensity
   }
-  $('plantStats').textContent=hanging+' suspended · '+placed+' extra themed features · '+planted+' planting clusters · '+(room.submergedPlanters?.length||0)+' illuminated planters'+(room.revealFeatures?.length?' · '+room.revealFeatures.map(a=>a.kind).join(', '):'');
+  $('plantStats').textContent=hanging+' suspended · '+placed+' extra themed features · '+planted+' planting clusters · '+(room.submergedPlanters?.length||0)+' illuminated planters · '+(room.wallPonds?.length||0)+' wall ponds · '+(room.compactGardenCount||0)+' compact garden beds'+(room.revealFeatures?.length?' · '+room.revealFeatures.map(a=>a.kind).join(', '):'');
   $('count').textContent=single?(placed?placed+' extra features':'Game layout'):placed+' mixed features';
-  seed=savedDensitySeed;previewTree=1;previewScale=1;previewDensity=null;
+  seed=savedDensitySeed;previewTree=1;previewScale=1;previewDensity=null;prepareSafeGuide(room);
   for(const r of room.scenicVistas||[])if(Number.isFinite(r.x+r.z))features.push({x:r.x,z:r.z,y:H+5});
   for(const child of root.children)applyWaterFamilies(child,room,d.waterFamily);
   const chamberChildren=new Set(root.children);
@@ -66619,7 +66933,7 @@ function chamberStudio(standalone){
    else focusWidth=4.25+(hallKey%3)*.55;
   }
   const expanse=s=>focusWidth*courtBulge(s,focusT,focusSpan),lift=s=>courtLift(focusWidth,s,focusT,focusSpan);
-  const courtObjects=[];
+  const courtObjects=[],studioWallPonds=[];
   canFly=v=>{
    const {x,y,z}=v;
    const insideChamber=z>=0&&z<=L&&abs(x)<wallReach(room,z)-.62;
@@ -66628,6 +66942,7 @@ function chamberStudio(standalone){
     const radial=hypot(x-R,z-clamp(z,0,L));
     const extra=z>=0&&z<=L&&x>R?expanse(PI*R+z):0;
     if((z<0||z>L||x>w)&&abs(radial-R)<half+extra-.65&&y>=H+d.depth+.55&&y<H+d.depth+11.6+(extra?lift(PI*R+z):0)){
+     if(studioWallPonds.some(q=>z>=q.z1-.22&&z<=q.z0+.22&&-q.side*(x-2*R)>=half+expanse(PI*R+z)-wallBasinDepth(clamp((z-q.z1)/(q.z0-q.z1)),q.depth,q.key)-.28&&y<H+d.depth+q.top+.25))return false;
      if(courtObjects.some(q=>hypot((x-q.x)/(q.rx+.45),(z-q.z)/(q.rz+.45))<1&&y<H+d.depth+q.top+.4))return false;
      if((abs(z)<.65||abs(z-L)<.65)&&x<R&&(abs(x)>4.5||y>H+d.depth+8))return false;
      return true
@@ -66730,7 +67045,14 @@ function chamberStudio(standalone){
      if(hallStyle==='overlook')clippedTree(bedGroup,sign*half*.44,H-10,0,6.3,1.6);
      else if(hallStyle==='arcade'||hallStyle==='lagoon'){
       const key=((recentHall?.mode===hallStyle?recentHall.detail:d.detail)^Math.imul(i+1,0x6d2b79f5)^(sign>0?0x1dbac33:0))>>>0;
-      if(!waterPath&&half>=4.5&&key%5<(hallStyle==='lagoon'?4:2)){
+      if(!waterPath&&half>=5.5&&t>PI*R+3.3&&t<PI*R+L-3.3&&key%3===0){
+       const len=min(5.8,S/bays*.64),depth=min(1.8,half*.25),top=1.05+key%3*.17;
+       const zc=t-PI*R,z0=zc+len/2,z1=zc-len/2;
+       const point=(u,inset,y)=>{const zz=mix(z1,z0,u),w=half+expanse(PI*R+zz),v=hallAt(PI*R+zz,sign*(w-inset),y);return [v.x,v.y,v.z]};
+       wallAttachedBasin(root,point,len,depth,0,top,key,frame,ivory);
+       // hallAt uses reversed lateral axis on the straight return.
+       studioWallPonds.push({z0,z1,depth,top,key,side:sign});
+      }else if(!waterPath&&half>=4.5&&key%5<(hallStyle==='lagoon'?4:2)){
        const q=group(bedGroup,sign*(half-2.55),0,0);q.userData.interior=true;
        hallPond(q,frame,min(1.42,half*.18),min(2.9,S/bays*.37),0,key)
       }else cypress(bedGroup,sign*(half-2.1),0,1.12,4.5,frame)
@@ -67141,7 +67463,7 @@ function launchBuilder(e){
  e.preventDefault();
  if(!settings.classList.contains('studioLights')&&!builderLaunching)chamberStudio(false)
 }
-for(const id of ['builder-open','open-builder'])document.getElementById(id).onclick=launchBuilder;
+for(const id of ['builder-open','open-builder','space-builder'])document.getElementById(id).onclick=launchBuilder;
 let builderLaunching=false;
 async function openBuilderFromVR(){
  if(builderLaunching)return;
@@ -67376,7 +67698,119 @@ function nextSongSeed(previous){
  return n
 }
 const grooveNames=["Temple drive","Jetstream","Crosswind","Orbit roll","Pulse rush","Slipstream"];
-const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98],mood:[0,100]};
+const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98],mood:[0,100],ensembleSync:[75,96],bassVirtuosity:[78,98],piano:[50,77]};
+const galacticDials=['ensembleSync','bassVirtuosity','piano'];
+const scorePhaseNames={landed:'Standing',still:'Riding',fly:'Flying',crescendo:'Crescendo',extreme:'Galactic'};
+const scorePhaseKeys=Object.keys(scorePhaseNames);
+const scorePhaseControls=[
+ ['intensity','Intensity','Arrangement activity and energy, not master volume.'],
+ ['mood','Mood color','Darker, warmer voicings ↔ brighter, more adventurous color. Key and progression stay the same.'],
+ ['pads','Pad presence','Level of the sustained harmony.'],
+ ['lead','Lead presence','Melody level and articulation.'],
+ ['bass','Bass & movement','Bass level and rhythmic motion where active.'],
+ ['arp','Arpeggios & flourishes','Amount of orbiting and sparkling notes.'],
+ ['drums','Percussion','Rhythm and acoustic-kit prominence.'],
+ ['solos','Solo & fill detail','Intricacy of the lead, bass and percussion features.'],
+ ['space','Atmosphere','Reverb, spatial echoes and cosmic textures.'],
+ ['ensemble','Ensemble coordination','Shared hits and coordinated instrumental answers.'],
+ ['piano','Background piano','Quiet chord-tone figures in the spaces between phrases.']
+];
+const phaseApplicable={
+ landed:['intensity','mood','pads','bass','space'],
+ still:['intensity','mood','pads','lead','bass','arp','space'],
+ fly:['intensity','mood','pads','lead','bass','arp','drums','space'],
+ crescendo:scorePhaseControls.map(c=>c[0]).filter(k=>k!=='ensemble'&&k!=='piano'),extreme:scorePhaseControls.map(c=>c[0])
+};
+function cleanPhaseTuning(value){
+ const clean={};
+ for(const phase of scorePhaseKeys){
+  const row={};
+  for(const key of phaseApplicable[phase]){
+   const n=value?.[phase]?.[key];
+   if(Number.isFinite(n)&&n!==0)row[key]=Math.max(-100,Math.min(100,Math.round(n)));
+  }
+  if(Object.keys(row).length)clean[phase]=row
+ }
+ return clean
+}
+function phaseTuningCount(value){return scorePhaseKeys.filter(k=>Object.keys(value?.[k]||{}).length).length}
+function setPhaseTuning(value,phase,key,amount){
+ const clean=cleanPhaseTuning(value);
+ if(!phaseApplicable[phase]?.includes(key))return clean;
+ const n=Math.max(-100,Math.min(100,Math.round(amount)||0)),row={...(clean[phase]||{})};
+ if(n)row[key]=n;else delete row[key];
+ if(Object.keys(row).length)clean[phase]=row;else delete clean[phase];
+ return clean
+}
+function resetPhaseTuning(value,phase){
+ const clean=cleanPhaseTuning(value);delete clean[phase];return clean
+}
+// Quantize the arrangement weights modestly: mixer envelopes smooth the
+// tiny gain changes; discrete note plans stay stable instead of being rebuilt
+// on every scheduler tick during the long flight-to-Crescendo crossfade.
+function phaseWeights(mounted,flight,rich,galactic=false){
+ const q=v=>Math.round(Math.max(0,Math.min(1,v))*16)/16;
+ if(!mounted)return [1,0,0,0,0];
+ if(galactic)return [0,0,0,0,1];
+ const f=q(flight),r=q(rich);
+ return [0,1-f,f*(1-r),f*r,0]
+}
+function applyPhaseMix(base,weights,out={}){
+ Object.assign(out,base);
+ out.phasePad=1;out.phaseColor=0;
+ const rows=base.phaseTuning;
+ if(!rows||!Object.keys(rows).length)return out;
+ const offset=key=>{
+  let n=0;
+  for(let i=0;i<scorePhaseKeys.length;i++)if(weights[i])n+=(rows[scorePhaseKeys[i]]?.[key]||0)*weights[i];
+  return n/100
+ };
+ const intensity=offset('intensity'),mood=offset('mood'),pads=offset('pads'),lead=offset('lead'),bass=offset('bass'),arp=offset('arp'),drums=offset('drums'),solos=offset('solos'),space=offset('space'),ensemble=offset('ensemble'),piano=offset('piano');
+ if(!(intensity||mood||pads||lead||bass||arp||drums||solos||space||ensemble||piano))return out;
+ // Controls are relative, preserve explicit global mutes, and do not
+ // change the seed's pitch collection, tempo, rhythm pattern or chord route.
+ const scale=(k,v,max=100)=>{
+  const x=base[k];
+  if(!Number.isFinite(x)||v===0)return;
+  out[k]=Math.max(0,Math.min(max,Math.round(x*(1+Math.max(-1,v)))));
+ };
+ const shift=(k,v,max=100)=>{
+  if(!Number.isFinite(base[k])||!v)return;
+  out[k]=Math.max(0,Math.min(max,Math.round(base[k]+v)))
+ };
+ out.phasePad=Math.max(.08,Math.min(1.65,1+.64*pads+.16*intensity));
+ out.phaseColor=mood;
+ scale('lead',.72*lead+.18*intensity,118);
+ scale('bass',.72*bass+.14*intensity,118);
+ scale('arp',.78*arp+.24*intensity,118);
+ scale('drums',.84*drums+.14*intensity,118);
+ scale('motion',.68*bass+.34*intensity);
+ scale('activity',.55*arp+.33*lead+.40*intensity);
+ scale('high',.52*arp+.15*mood+.20*intensity);
+ scale('soloDrive',.72*solos+.27*intensity);
+ scale('drumDrive',.52*solos+.38*drums+.20*intensity);
+ scale('orbitDrive',.63*arp+.30*intensity);
+ scale('extremeDensity',.49*intensity+.30*arp+.20*solos);
+ scale('extremeDrive',.48*intensity+.20*solos);
+ scale('spaceFx',.85*space+.12*intensity);
+ scale('radiance',.32*mood+.27*space+.18*intensity);
+ scale('ensembleSync',ensemble);scale('bassVirtuosity',.50*solos+.27*bass+.20*intensity);scale('piano',piano);
+ shift('light',31*mood+8*intensity);
+ shift('pulse',16*intensity+8*mood);
+ shift('bite',19*mood+12*lead+8*intensity);
+ shift('room',35*space-8*mood);
+ return out
+}
+function phasePadVoicing(notes,color){
+ // Same chord, gently open or close its register. No transposition or
+ // newly introduced pitch class; bright notes remain below the lead.
+ if(color>.34){
+  for(let at=1;at<notes.length;at++)if(notes[at]+12<=77&&!notes.includes(notes[at]+12)){notes[at]+=12;break}
+ }else if(color<-.34){
+  for(let at=notes.length-1;at>0;at--)if(notes[at]-12>=48&&!notes.includes(notes[at]-12)){notes[at]-=12;break}
+ }
+ return notes.sort((a,b)=>a-b)
+}
 function songMix(n){
  let state=n>>>0;
  function draw(){
@@ -67386,23 +67820,25 @@ function songMix(n){
   return ((x^x>>>14)>>>0)/4294967296
  }
  const values={};
- for(const [k,[a,b]] of Object.entries(songRanges))values[k]=a+Math.floor(draw()*(b-a+1));
+ for(const [k,[a,b]] of Object.entries(songRanges))if(!galacticDials.includes(k))values[k]=a+Math.floor(draw()*(b-a+1));
  // Most visits feel bittersweet; a seeded minority retain the full emotional range.
  values.mood=Math.round(draw()<.28?draw()*100:25+(draw()+draw())*25);
- return values
+ for(const k of galacticDials){const [a,b]=songRanges[k];values[k]=a+Math.floor(draw()*(b-a+1))}
+ values.phaseTuning={};return values
 }
 function readSongMix(n){
  const values=songMix(n);
  try{
   const old=JSON.parse(localStorage.getItem('fw.arrangements')||'[]').find(a=>a[0]===n)?.[1];
-  for(const k of Object.keys(values))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:k==='grooveStyle'?5:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
+  for(const k of Object.keys(songRanges))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:k==='grooveStyle'?5:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
+  values.phaseTuning=cleanPhaseTuning(old?.phaseTuning)
  }catch{}
  return values
 }
 function rememberMix(n,p){
  try{
   const list=JSON.parse(localStorage.getItem('fw.arrangements')||'[]').filter(a=>a[0]!==n);
-  localStorage.setItem('fw.arrangements',JSON.stringify([[n,{...p}],...list.slice(0,31)]))
+  localStorage.setItem('fw.arrangements',JSON.stringify([[n,{...p,phaseTuning:cleanPhaseTuning(p.phaseTuning)}],...list.slice(0,31)]))
  }catch{}
 }
 function moodName(mood){return mood<20?'Brooding':mood<38?'Moody':mood<63?'Melancholic':mood<82?'Hopeful':'Bright'}
@@ -67508,7 +67944,7 @@ function songInfoRows(seed,p){
  const seconds=Math.round(route.length*8*60/p.tempo);
  const time=String(Math.floor(seconds/60))+':'+String(Math.round(seconds)%60).padStart(2,'0');
  return [
-  ['Tempo',p.tempo+' BPM'],['Time signature','4/4'],['Mood',moodName(p.mood)+' · '+p.mood],
+  ['Tempo',p.tempo+' BPM'],['Time signature','4/4'],['Song mood',moodName(p.mood)+' · '+p.mood],['Phase tuning',phaseTuningCount(p.phaseTuning)?scorePhaseKeys.filter(k=>p.phaseTuning?.[k]).map(k=>scorePhaseNames[k]).join(' · '):'Default'],
   ['Key',name(center)+' minor (modal)'],['Mode',mode==='Aeolian'?'Aeolian (natural minor)':mode],
   ['Diatonic palette',ordered.map(name).join(' · ')],
   ['Chord progression · Roman numerals',route.map(i=>roman(chords[i])).join(' – ')],
@@ -67520,7 +67956,8 @@ function songInfoRows(seed,p){
   ['Syncopation control',p.sync+'%'],['Swing control',p.swing+'%'],
   ['Reference tuning','A4 = 446 Hz'],
   ['Lead timbre','Filtered triangle/saw · rounded additive solo'],
-  ['Arrangement','Flying → Crescendo → Galactic · evolving seeded themes']
+  ['Arrangement','Flying → Crescendo → Galactic · evolving seeded themes'],
+  ['Galactic ensemble','Shared accents · bass features · voice-led organ']
  ]
 }
 function renderSongInfo(target,seed,params){
@@ -67545,14 +67982,135 @@ if(route?.[2])try{linkedSeed=parsePhrase(decodeURIComponent(route[2]).replace(/-
 const musicLab=labName==='music';
 let scoreFlight=()=>false,scorePaused=()=>false,scoreHover=()=>0,scoreMounted=()=>false,scoreBoarding=()=>false,scoreVelocity=()=>0,scoreFinalChamber=()=>false,scoreChambersPassed=()=>0,labMoving=true,labRiding=true,drumMeter=0,scoreStep=0;
 const tuning=mountMusic(document.body,null,null);
+// Standalone render: the same score scheduler and instruments as the game,
+// isolated from gameplay state and the live studio transport.
+function checkExportAbort(signal){if(signal.aborted)throw new DOMException('Export cancelled','AbortError')}
+function journeyPhases(params){
+ const bar=8*60/params.tempo,snap=t=>Math.round(t/bar)*bar+.03;
+ const marks=[snap(9),snap(24),snap(146),snap(197),snap(285)];
+ return {marks,phaseAt:t=>t<marks[0]?'landed':t<marks[1]?'still':t<marks[2]?'fly':t<marks[3]?'crescendo':t<marks[4]?'extreme':'landed'}
+}
+async function renderJourney(seed,params,update,signal){
+ checkExportAbort(signal);
+ const Offline=globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext;
+ if(!Offline)throw Error('This browser does not support offline audio rendering.');
+ const duration=300,rate=32000,c=new Offline(2,duration*rate,rate);
+ if(typeof c.suspend!=='function'||typeof c.resume!=='function')throw Error('This browser cannot render a dynamic score offline.');
+ const p={...params,baseTime:Math.min(params.baseTime??55,52),buildTime:Math.min(params.buildTime??65,65)};
+ const {phaseAt}=journeyPhases(p),out=c.createGain();out.connect(c.destination);
+ out.gain.setValueAtTime(.75,0);out.gain.setValueAtTime(.75,290);out.gain.linearRampToValueAtTime(0,299.98);
+ const score=liveScore(c,out,{seed,params:p,mode:'landed',offline:true,phaseAt});
+ let pending=c.suspend(.20),completion=c.startRendering(),last=-1;
+ // Attach a rejection observer during the suspended rendering sequence.
+ completion.catch(()=>{});
+ try{
+  for(let i=1;i<duration*5;i++){
+   await pending;checkExportAbort(signal);
+   score.pump();
+   const pct=Math.min(100,Math.floor(i/(duration*5)*100));
+   if(pct!==last){last=pct;update('Rendering arrangement · '+pct+'%')}
+   if(i+1<duration*5)pending=c.suspend((i+1)/5);
+   await c.resume()
+  }
+  const buffer=await completion;checkExportAbort(signal);return buffer
+ }catch(e){
+  score();
+  if(c.state==='suspended')try{await c.resume()}catch{}
+  throw e
+ }finally{score()}
+}
+async function exportPeak(buffer,signal){
+ const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+ let peak=0;
+ for(let i=0;i<buffer.length;i++){
+  peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
+  if(i%262144===0){checkExportAbort(signal);await new Promise(ok=>setTimeout(ok,0))}
+ }
+ return Math.min(4,.95/Math.max(.00001,peak))
+}
+function exportSample(value,gain){return Math.round(Math.max(-1,Math.min(1,value*gain))*32767)}
+async function journeyWav(buffer,gain,update,signal){
+ const bytes=new ArrayBuffer(44+buffer.length*4),head=new DataView(bytes);
+ const tag=(offset,str)=>{for(let i=0;i<str.length;i++)head.setUint8(offset+i,str.charCodeAt(i))};
+ tag(0,'RIFF');head.setUint32(4,bytes.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');
+ head.setUint32(16,16,true);head.setUint16(20,1,true);head.setUint16(22,2,true);
+ head.setUint32(24,buffer.sampleRate,true);head.setUint32(28,buffer.sampleRate*4,true);head.setUint16(32,4,true);head.setUint16(34,16,true);tag(36,'data');head.setUint32(40,buffer.length*4,true);
+ const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+ for(let i=0;i<buffer.length;i++){
+  head.setInt16(44+i*4,exportSample(left[i],gain),true);head.setInt16(46+i*4,exportSample(right[i],gain),true);
+  if(i%262144===0){checkExportAbort(signal);update('Writing WAV · '+Math.floor(i/buffer.length*100)+'%');await new Promise(ok=>setTimeout(ok,0))}
+ }
+ return new Blob([bytes],{type:'audio/wav'})
+}
+function journeyMp3(buffer,gain,update,signal){
+ return new Promise((resolve,reject)=>{
+  checkExportAbort(signal);
+  const source=`let encoder,chunks=[];
+  self.onmessage=e=>{try{
+   if(e.data.init){
+    importScripts('https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js');
+    encoder=new lamejs.Mp3Encoder(2,e.data.rate,160);
+    self.postMessage({ready:true});
+   }else if(e.data.done){
+    const last=encoder.flush();if(last.length)chunks.push(last);
+    self.postMessage({blob:new Blob(chunks,{type:'audio/mpeg'})});
+   }else{
+    const data=encoder.encodeBuffer(e.data.left,e.data.right);
+    if(data.length)chunks.push(data);
+    self.postMessage({ready:true});
+   }
+  }catch(error){self.postMessage({error:String(error.message||error)})}}`;
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  let worker;
+  try{worker=new Worker(url)}catch(e){URL.revokeObjectURL(url);reject(e);return}
+  let pos=0,settled=false,timeout;
+  const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+  function settle(error,blob){
+   if(settled)return;settled=true;clearTimeout(timeout);worker.terminate();URL.revokeObjectURL(url);signal.removeEventListener('abort',cancel);
+   if(error)reject(error);else resolve(blob)
+  }
+  function cancel(){settle(new DOMException('Export cancelled','AbortError'))}
+  function arm(){clearTimeout(timeout);timeout=setTimeout(()=>settle(Error('MP3 encoder timed out')),35000)}
+  signal.addEventListener('abort',cancel,{once:true});
+  worker.onerror=e=>settle(Error(e.message||'MP3 encoder failed'));
+  worker.onmessage=e=>{
+   try{
+    checkExportAbort(signal);arm();
+    if(e.data.error){settle(Error(e.data.error));return}
+    if(e.data.blob){settle(null,e.data.blob);return}
+    if(!e.data.ready)return;
+    if(pos>=buffer.length){worker.postMessage({done:true});return}
+    const n=Math.min(1152*32,buffer.length-pos),l=new Int16Array(n),r=new Int16Array(n);
+    for(let i=0;i<n;i++){l[i]=exportSample(left[pos+i],gain);r[i]=exportSample(right[pos+i],gain)}
+    pos+=n;update('Encoding MP3 · '+Math.floor(pos/buffer.length*100)+'%');
+    worker.postMessage({left:l,right:r},[l.buffer,r.buffer])
+   }catch(error){settle(error)}
+  };
+  arm();worker.postMessage({init:true,rate:buffer.sampleRate})
+ })
+}
+async function encodeJourney(buffer,format,update,signal){
+ update('Checking audio peaks…');const gain=await exportPeak(buffer,signal);
+ if(format==='mp3'){
+  update('Loading MP3 encoder…');
+  try{return {blob:await journeyMp3(buffer,gain,update,signal),format:'mp3'}}
+  catch(e){
+   checkExportAbort(signal);console.warn('MP3 unavailable; exporting lossless WAV instead.',e);
+   return {blob:await journeyWav(buffer,gain,update,signal),format:'wav',warning:'MP3 encoder could not load or finish. Your lossless WAV is ready.'}
+  }
+ }
+ return {blob:await journeyWav(buffer,gain,update,signal),format:'wav'}
+}
+
 function mountMusic(host,holder,leave,initialPhase='fly'){
  const groups=[
  ['Rhythm',['tempo','Tempo',84,55,240,' BPM'],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,5,''],['grooveMix','Beat variation',68]],
  ['Tone & space',['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
  ['Bass & orbit',['bass','Bass level',70],['motion','Bass movement',65],['arp','Astral arpeggios',62],['activity','Flourish frequency',52],['high','High flourishes',70]],
  ['Crescendo & Galactic',['soloDrive','Solo intricacy',88],['orbitDrive','Arpeggio intensity',91],['spaceFx','Psychedelic FX',82],['drumDrive','Drum solo intricacy',89],['radiance','Harmonic radiance',81],['extremeDrive','Galactic dynamics',86],['kitLoose','Acoustic looseness',78],['kitSize','Acoustic kit size',90],['extremeDensity','Galactic ensemble density',94]],
+ ['Galactic musicians',['ensembleSync','Ensemble coordination',84],['bassVirtuosity','Virtuoso bass',88],['piano','Background piano',62]],
  ['Flight response',['hold','Hold while still',4,0,15,' s'],['fade','Fade duration',3,1,12,' s'],['baseTime','Minimum base-flight duration',55,0,180,' s'],['baseChambers','Minimum chambers passed (game)',4,0,12,''],['buildTime','Crescendo build-up',65,15,180,' s'],['easeTime','Crescendo ease-down',9,3,24,' s']]];
- const key='fw.score.135',p={},inputs=[],defs=groups.flatMap(g=>g.slice(1));
+ const key='fw.score.135',p={phaseTuning:{}},inputs=[],defs=groups.flatMap(g=>g.slice(1));
  function load(reset=false){
   let values={};try{if(!reset)values=JSON.parse(localStorage.getItem(key))||{}}catch{}
   // Old versions stored the shorter rise on this same key. Preserve a
@@ -67561,10 +68119,10 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   for(const [id,,v,min=0,max=100] of defs)p[id]=Number.isFinite(values[id])?Math.max(min,Math.min(max,values[id])):v
  }
  load();
- if(holder)Object.assign(p,tuning);
+ if(holder){Object.assign(p,tuning);p.phaseTuning=cleanPhaseTuning(tuning.phaseTuning)}
  let moodTimer=0;
  const before=JSON.stringify(p);
- let previewSeed=holder?songSeed:(musicLab&&linkedSeed)||nextSongSeed(0),score;
+ let previewSeed=holder?songSeed:(musicLab&&linkedSeed)||nextSongSeed(0),score,exportAbort=null,exportURL=null;
  const studioCache=new Map();
  if(musicLab&&!holder)Object.assign(p,readSongMix(previewSeed));
  if(!holder)addEventListener('storage',e=>{if(e.key===key){load();inputs.forEach(fn=>fn());if(musicLab)updateSongInfo()}});
@@ -67608,12 +68166,32 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  .song-info .wide dd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:500}
  @container (min-width:580px){.song-info dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
  #studio .song-info{margin:14px 0 0;}
+ #studio .phase-box{padding:0 14px 14px}
+ #studio .phase-box p{margin:4px 0 12px}
+ #studio .phase-head{display:flex;gap:8px 12px;align-items:end;flex-wrap:wrap}
+ #studio .phase-head label{flex:1 1 150px;margin:0}
+ #studio #phase-choice{margin:3px 0 0}
+ #studio .phase-dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:4px 18px;margin-top:8px}
+ #studio .phase-dials label{margin:5px 0}
+ #studio .phase-dials label small{display:block;font-size:11px;color:#9fc2b9;min-height:14px;line-height:1.4}
+ #studio .phase-dials output{font-size:12px}
+ #studio .phase-hold{display:flex;align-items:center;gap:8px;min-height:36px;margin:4px 0 0;color:#adcfc4}
+ #studio .phase-hold input{width:18px;height:18px;flex-shrink:0;accent-color:#94dfbe}
+ #studio #phase-summary{float:right;font-weight:400;font-size:11px;color:#a9c7bd;margin-left:8px}
+ #studio .phase-edited{border-color:#9acfbd!important}
+ #studio button:disabled{opacity:.48;cursor:default}
+
  #rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:14px;margin:18px 0}
  #studio label{display:block;margin:10px 0;font-size:14px}
  #studio output{float:right;color:#aaefcf;font-variant-numeric:tabular-nums}
  #studio input[type=range]{display:block;width:100%;margin:2px 0;height:32px;accent-color:#94dfbe;touch-action:pan-y;cursor:pointer}
  #studio select{display:block;width:100%;min-height:44px;margin:6px 0 0;padding:8px 10px;font:16px system-ui;background:#182f31;border:1px solid #50716e;border-radius:10px;color:#edf5ed;color-scheme:dark}
  #studio p{line-height:1.6;color:#b2cec8;font-size:14px}
+ #studio .export-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+ #studio #exportFormat{width:auto;flex:1 1 110px;margin:0}
+ #studio .export-status{display:block;color:#abd5cb;font-size:12px;line-height:1.5;margin:8px 0}
+ #studio #downloadExport{display:inline-flex}
+ #studio [hidden]{display:none!important}
  #studio #ticks{display:flex;gap:4px;width:100%;min-width:0}
  #ticks i{height:20px;background:#365655;flex:1;border-radius:3px}
  #ticks i.active{background:#ffd499}
@@ -67625,11 +68203,19 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  <form id="seedForm"><input type="text" id="seedField" aria-label="Music seed" placeholder="Seed or m00k.me link" spellcheck="false" autocomplete="off"><button type="submit">Play seed</button><div style="display:flex;gap:6px;width:100%"><button type="button" id="labCopy">Copy</button><button type="button" id="labPaste">Paste</button><button type="button" id="shareMusic">Share</button></div></form>
  <small role="status" id="seedInfo"></small></div>
  <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button></div><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div></nav>
+ <details class="song-info" id="studio-phase"><summary>Phase tuning <span id="phase-summary"></span></summary>
+ <div class="phase-box"><p>Fine-tune this seed one phase at a time. Zero uses the song-wide mix; the phases blend automatically in flight and in your export.</p>
+ <div class="phase-head"><label for="phase-choice">Phase<select id="phase-choice"></select></label><button type="button" id="reset-phase">Reset selected phase</button></div>
+ <label class="phase-hold" id="phase-hold-row"><input type="checkbox" id="holdFlying">Hold Flying at its base mix for preview</label>
+ <div id="phase-dials" class="phase-dials"></div></div></details>
  <details class="song-info" id="studio-song-info"><summary>Song Info</summary><dl id="studio-song-facts"></dl></details>
- <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset defaults</button></footer></main></div>`;
+ <details class="song-info" id="studio-export"><summary>Export song · 5 minutes</summary>
+ <p>A complete arrangement from the current seed and settings, with a short garden introduction, flight, Crescendo, Galactic and a final fade. Includes your phase tuning. Render locally; MP3 needs internet for the encoder, WAV works offline.</p>
+ <div class="export-row"><select id="exportFormat" aria-label="Export format"><option value="mp3">MP3 · 160 kbps</option><option value="wav">WAV · lossless PCM</option></select><button type="button" id="exportTrack">Render song</button><button type="button" id="cancelExport" hidden>Cancel</button></div><small id="exportStatus" role="status" class="export-status"></small><a id="downloadExport" hidden>Download song</a></details>
+ <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset song-wide defaults</button></footer></main></div>`;
  const $=id=>holder?host.getElementById(id):document.getElementById(id);
  function updateSongInfo(){renderSongInfo($('studio-song-facts'),previewSeed,p)}
- function save(){updateSongInfo();$('seedInfo').textContent='Seed '+previewSeed+' · '+p.tempo+' BPM';if(!holder)rememberMix(previewSeed,p);if(holder){$('saved').textContent='Preview · '+seedWords(previewSeed);return}try{localStorage.setItem(key,JSON.stringify(p));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Storage unavailable · preview only'}}
+ function save(){updateSongInfo();$('seedInfo').textContent='Seed '+previewSeed+' · '+p.tempo+' BPM';if(!holder)rememberMix(previewSeed,p);if(holder){$('saved').textContent='Preview · '+seedWords(previewSeed);return}try{const {phaseTuning,...globalMix}=p;localStorage.setItem(key,JSON.stringify(globalMix));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Storage unavailable · preview only'}}
  for(const [name,...rows] of groups){
   const card=document.createElement('section');card.innerHTML='<h2>'+name+'</h2>';$('rack').append(card);
   for(const [id,title,v,min=0,max=100,u='%'] of rows){
@@ -67652,6 +68238,39 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters with a strong downbeat when flight controls are handed over inside the temple. A dusty electronic groove carries flight and Crescendo. The acoustic kit joins in Crescendo; elaborate fills, drum solos and rapid EDM percussion are reserved for Galactic. The beat persists through loading and fades after hovering. Pausing in the game menu silences the drums.</p>');
  $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save();queueMood()};
  let c,g,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly';
+ let holdFlying=false;
+ const phaseInputs=[];
+ for(const phase of scorePhaseKeys)$('phase-choice').add(new Option(scorePhaseNames[phase],phase));
+ for(const [id,title,description] of scorePhaseControls){
+  const label=document.createElement('label');
+  label.innerHTML=title+'<output></output><input type="range" min="-100" max="100" step="5"><small>'+description+'</small>';
+  const dial=label.querySelector('input'),output=label.querySelector('output');
+  dial.setAttribute('aria-label',title+' for selected phase');$('phase-dials').append(label);guardRange(dial);
+  phaseInputs.push({id,label,dial,output});
+  dial.oninput=()=>{
+   p.phaseTuning=setPhaseTuning(p.phaseTuning,studioMode,id,+dial.value);
+   refreshPhasePanel();save();score?.pump()
+  }
+ }
+ function refreshPhasePanel(){
+  $('phase-choice').value=studioMode;$('phase-hold-row').hidden=studioMode!=='fly';
+  const settings=p.phaseTuning?.[studioMode]||{};
+  for(const {id,label,dial,output} of phaseInputs){
+   const applicable=phaseApplicable[studioMode].includes(id),n=settings[id]||0;
+   label.hidden=!applicable;dial.disabled=!applicable;dial.value=n;
+   output.textContent=n===0?'Default':id==='mood'?(n<0?'Darker ':'Brighter ')+Math.abs(n):(n>0?'+':'')+n;dial.setAttribute('aria-valuetext',output.textContent);
+  }
+  const count=phaseTuningCount(p.phaseTuning);
+  $('phase-summary').textContent=scorePhaseNames[studioMode]+(count?' · '+count+' tuned':'');
+  $('reset-phase').disabled=!Object.keys(settings).length;
+  for(const phase of scorePhaseKeys){const edited=!!p.phaseTuning?.[phase];$(phase).classList.toggle('phase-edited',edited);$(phase).setAttribute('aria-label',scorePhaseNames[phase]+(edited?' · customized phase':''))}
+ }
+ $('phase-choice').onchange=()=>selectMode($('phase-choice').value);
+ $('reset-phase').onclick=()=>{
+  p.phaseTuning=resetPhaseTuning(p.phaseTuning,studioMode);refreshPhasePanel();save();score?.pump()
+ };
+ $('holdFlying').onchange=()=>{holdFlying=$('holdFlying').checked;score?.pump()};
+
  let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
  let sessionOwned=false,sessionType=null;
  const backgroundKey='fw.music.background';
@@ -67764,7 +68383,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  document.addEventListener('visibilitychange',visibilityChanged);
  window.addEventListener('pageshow',visibilityChanged);
  function closePreviewPlayback(){
-  clearTimeout(moodTimer);disposed=true;++playEpoch;
+  clearTimeout(moodTimer);disposed=true;++playEpoch;exportAbort?.abort();if(exportURL)URL.revokeObjectURL(exportURL);
   document.removeEventListener('visibilitychange',visibilityChanged);
   window.removeEventListener('pageshow',visibilityChanged);
   releaseMediaSession();
@@ -67774,7 +68393,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  const modes=['landed','still','fly','crescendo','extreme'];
  function selectMode(id){
   studioMode=id;labMoving=id==='fly'||id==='crescendo'||id==='extreme';labRiding=id!=='landed';score?.mode(id);
-  for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id))
+  for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id));refreshPhasePanel()
  }
  function queueMood(){
   clearTimeout(moodTimer);
@@ -67788,15 +68407,37 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
    directOut=c.createGain();g.connect(directOut);directOut.connect(c.destination)
   }
   if(score)score();
-  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,mode:studioMode,background:()=>backgroundPlay&&document.hidden})
+  scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,mode:studioMode,holdFlying:()=>holdFlying&&studioMode==='fly',background:()=>backgroundPlay&&document.hidden})
  }
  function resumeScore(){
+  if(exportAbort)return;
   if(!c)makeScore();
   wantsMusic=true;syncPlayback()
  }
  function pauseScore(){
   wantsMusic=false;syncPlayback()
  }
+ $('cancelExport').onclick=()=>exportAbort?.abort();
+ $('exportTrack').onclick=async()=>{
+  if(exportAbort)return;
+  const abort=new AbortController(),seed=previewSeed,params={...p,phaseTuning:cleanPhaseTuning(p.phaseTuning)},format=$('exportFormat').value;
+  exportAbort=abort;pauseScore();
+  if(exportURL){URL.revokeObjectURL(exportURL);exportURL=null}
+  $('downloadExport').hidden=true;$('exportTrack').disabled=true;$('exportFormat').disabled=true;$('cancelExport').hidden=false;
+  const status=message=>{if(!disposed)$('exportStatus').textContent=message};
+  try{
+   status('Preparing five-minute arrangement…');
+   const rendered=await renderJourney(seed,params,status,abort.signal);
+   checkExportAbort(abort.signal);
+   const result=await encodeJourney(rendered,format,status,abort.signal);
+   checkExportAbort(abort.signal);
+   if(disposed)return;
+   exportURL=URL.createObjectURL(result.blob);
+   const link=$('downloadExport');link.href=exportURL;link.download='ForeverWalls-'+seedWords(seed)+'.'+result.format;link.textContent='Download '+result.format.toUpperCase();link.hidden=false;
+   status(result.warning||'Ready · '+seedWords(seed)+' · 5:00');
+  }catch(e){status(abort.signal.aborted?'Export cancelled.':'Export failed: '+(e.message||e))}
+  finally{exportAbort=null;if(!disposed){$('exportTrack').disabled=false;$('exportFormat').disabled=false;$('cancelExport').hidden=true}}
+ };
  function displaySeed(){
   $('seedDisplay').textContent=seedWords(previewSeed);
   $('seedInfo').textContent='Seed '+previewSeed+' · '+p.tempo+' BPM';
@@ -67808,7 +68449,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   if(!holder)rememberMix(previewSeed,p);
   const recalled=studioCache.get(n);
   if(shuffle)Object.assign(p,songMix(n));
-  else if(recalled){for(const k of Object.keys(songRanges))p[k]=recalled[k]}
+  else if(recalled){for(const k of Object.keys(songRanges))p[k]=recalled[k];p.phaseTuning=cleanPhaseTuning(recalled.phaseTuning)}
   else Object.assign(p,readSongMix(n));
   previewSeed=n;inputs.forEach(fn=>fn());displaySeed();save();
   if(!holder)rememberMix(n,p);
@@ -67840,7 +68481,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   const labels={queued:'waiting for the beat',rising:'building',fill:'acoustic drum fill',drumSolo:'acoustic drum solo',breakdown:'gentle breakdown',easing:'easing into reflection',rebuild:'cinematic rebuild',theme:'melodic theme',rise:'rising passage',peak:'climactic peak',full:'full arrangement'};
   const ridingLabel='lead and arpeggios · no drums';
   $('env').value=active?drumMeter:0;
-  $('status').textContent=!active?'Preview stopped':studioMode==='extreme'?'Galactic · '+(labels[phase]||'building'):
+  $('status').textContent=!active?'Preview stopped':studioMode==='extreme'?'Galactic · '+(labels[phase]||'building')+(info?.ensembleRole&&!['fill','drumSolo','breakdown'].includes(phase)?' · '+info.ensembleRole:''):
    studioMode==='crescendo'?'Crescendo · '+(labels[phase]||'building'):
    studioMode==='fly'?(pct>=99?'Flying · Crescendo':pct>0?'Flying · Crescendo blend '+pct+'%':(info?.baseRemaining??0)>0?'Flying · base mix · Crescendo in '+Math.ceil(info.baseRemaining)+' s':'Flying · beginning crescendo'):
    !labRiding?'Standing · pads and quiet bass':'Riding · '+ridingLabel+(pct>0?' · Crescendo easing down '+pct+'%':'')
@@ -67881,8 +68522,8 @@ function getSoundAsset(cache,key){
  const value=cache.get(key);cache.delete(key);cache.set(key,value);return value
 }
 function liveScore(c,out,preview=null,gameOptions=null){
- const p=preview?.params||tuning;let beat=60/p.tempo;const trackSeed=preview?.seed??songSeed;
- liveScore.lastSeed=trackSeed;
+ const baseParams=preview?.params||tuning,p={...baseParams,phasePad:1,phaseColor:0};let beat=60/p.tempo;const trackSeed=preview?.seed??songSeed;
+ if(!preview?.offline)liveScore.lastSeed=trackSeed;
  let r=trackSeed;
  function rand(){r=(Math.imul(1664525,r)+1013904223)>>>0;return r/4294967296}
  // Related minor/modal palettes; the seed selects the harmonic route,
@@ -67984,11 +68625,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  const drums=amp(0,dry),leadBus=amp(0,dry),depth=own(c.createGain());depth.gain.value=.13;
  const noise=c.createBuffer(1,c.sampleRate,c.sampleRate);
- let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=2*Math.random()-1;
+ let noiseSeed=(trackSeed^0x563d9aef)>>>0;
+ const noiseRandom=preview?.offline?()=>{noiseSeed=(Math.imul(1664525,noiseSeed)+1013904223)>>>0;return noiseSeed/4294967296}:Math.random;
+ let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=2*noiseRandom()-1;
  // At 2.8s the original diffuse hall is already over 40dB down.
  // Retain its decay and fade the inaudible end in the game context.
  const hallSeconds=preview?4:2.8,ir=c.createBuffer(2,Math.ceil(c.sampleRate*hallSeconds),c.sampleRate);
- for(let k=0;k<2;k++){d=ir.getChannelData(k);for(let i=0;i<d.length;i++){const time=i/c.sampleRate;d[i]=(2*Math.random()-1)*Math.exp(-1.65*time)*Math.min(1,time/.034)*Math.min(1,(hallSeconds-time)/.24)}}
+ for(let k=0;k<2;k++){d=ir.getChannelData(k);for(let i=0;i<d.length;i++){const time=i/c.sampleRate;d[i]=(2*noiseRandom()-1)*Math.exp(-1.65*time)*Math.min(1,time/.034)*Math.min(1,(hallSeconds-time)/.24)}}
  let hall=link(c.createConvolver(),air);hall.buffer=ir;
  const wash=filter('lowpass',3200,hall),echo=link(c.createDelay(),wash);
  echo.delayTime.value=.75*beat;echo.connect(amp(.38,echo));
@@ -68324,7 +68967,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const Offline=globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext;
   if(!Offline)return;
   try{
-   const params={...p},sampleRate=Math.min(c.sampleRate,32000),frames=Math.round(grooveLength*60/params.tempo/4*sampleRate);
+   const params={...baseParams},sampleRate=Math.min(c.sampleRate,32000),frames=Math.round(grooveLength*60/params.tempo/4*sampleRate);
    const cacheKey=[trackSeed,sampleRate,params.tempo,params.sync,params.swing,params.density,params.grooveStyle,params.grooveMix].join('/');
    const cached=getSoundAsset(soundAssetCache.groove,cacheKey);
    if(cached){drumBuffers=cached;return}
@@ -68604,6 +69247,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(lastBar!==bar){
    const stepRandom=r;r=(trackSeed^Math.imul(bar+1,0x8d12e4a9))>>>0;compose(bar);r=stepRandom
   }
+  if(cosmic?.extreme){performGalactic(t,j,bar,cosmic);return}
   const floating=j>=runStart&&j<runEnd&&p.activity>0;
   // In the cosmic arrangement, let the solo answer the theme and give
   // the drum rolls their own foreground. Sustained notes may ring out.
@@ -69708,46 +70352,297 @@ function liveScore(c,out,preview=null,gameOptions=null){
   q.frequency.setTargetAtTime(cutoff*(kind===3?1.09:.64),t+len*.20,Math.max(.024,len*.40));
   soloOsc(threadWaves[kind],f,q,t,t+len+tail+.014)
  }
- function extremeEnsemble(t,step,bar,state){
-  if(!state.extreme||state.roll||state.breakdown)return;
+ function extremeEnsemble(t,step,bar,state,slot){
+  if(!state.extreme||state.roll||state.breakdown||slot?.clear)return;
   const density=textureDensity();if(!density)return;
-  for(const [kind,n,o,len,v,x] of extremeThreadEvents(step,bar,state))
-   textureNote(t+o*beat,n,len*beat,v,kind,x);
-  // An enveloping polyphonic chord layer on top of the original pads.
-  // Long blooms are answered by syncopated, held analog chord figures.
-  if(!p.radiance||galacticProfile(state).harmony<.025)return;
-  const k=state.k,random=drumRandom(step+0x7ecb),arrival=state.age===0||state.age===48;
-  const sustained=k===0||arrival,active=sustained||((k===6||k===11||k===14)&&random()<density*(state.climax?.87:.54));
-  if(!active)return;
-  const chord=chordAt(bar),notes=[chord.pad[1]+12,chord.pad[2]+12,chord.pad[3]+12,chord.pad[4]+12].map(n=>soloRegister(n,62,81));
-  const voicing=[...new Set(notes)].sort((a,b)=>a-b),len=(sustained?2.8:1.05)*beat;
-  const strength=sustained?(state.climax?1.08:.88):.69;
-  for(let i=0;i<voicing.length;i++){
-   const side=(i%2?1:-1)*(.37+.12*i),n=voicing[i];
-   textureNote(t+(sustained?i*.019:i*.011)*beat,n,len,strength*(1-i*.085),3,side)
+  const events=extremeThreadEvents(step,bar,state);
+  for(const [kind,n,o,len,v,x] of events){
+   if(kind===3||kind===2&&(slot?.bass.length||slot?.feature)||kind===1&&slot?.piano.length)continue;
+   if(slot?.feature&&(kind!==1||step%4!==0))continue;
+   if(slot?.lead.length>1&&kind===0)continue;
+   textureNote(t+o*beat,n,len*beat,v,kind,x)
   }
+ }
+ // Shared two-measure score: consult actual future drum sections,
+ // chord changes and lead attacks before arranging the ensemble.
+ const bandPatterns=[[[0,6,12,18,23,28],[0,5,10,16,22,27,30]],[[0,3,10,16,19,26],[0,6,11,16,23,29]],[[0,7,11,16,22,26],[0,5,12,17,24,30]],[[0,5,9,15,21,27],[0,3,8,16,21,28]]];
+ const bandRoles=['lead flight','bass foreground','ensemble dialogue','lead flight','bass foreground','ensemble dialogue'];
+ const bassContours=[[-5,-3,-4,-2,-3,-2,-1],[-5,-4,-2,-3,-1,1,-1],[5,3,4,2,3,1,2,1],[-4,-2,-3,-1,-2,0,-1],[-5,-3,-2,-1,-2,1,0,-1]];
+ const clampBand=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const bandNote=(pc,around,lo,hi)=>{
+  const cls=(pc%12+12)%12;let best=null,err=Infinity;
+  for(let n=lo;n<=hi;n++)if((n%12+12)%12===cls&&Math.abs(n-around)<err){best=n;err=Math.abs(n-around)}
+  if(best===null)best=cls+12*Math.round((around-cls)/12);
+  return best
+ };
+ const bandChordTone=(ch,around,lo,hi)=>{
+  const tones=[...new Set(ch.pad.map(n=>(n%12+12)%12))];
+  const candidates=tones.map(n=>bandNote(n,around,lo,hi));
+  const inRange=candidates.filter(n=>n>=lo&&n<=hi);
+  return (inRange.length?inRange:candidates).sort((a,b)=>Math.abs(a-around)-Math.abs(b-around))[0]
+ };
+ // A warm single-oscillator bass with controlled legato.
+ const bandBassWave=c.createPeriodicWave(new Float32Array(8),Float32Array.of(0,.96,.31,.13,.035,.055,.016,.011),{disableNormalization:true});
+ let bandBassSlur=null,bandBassAttacks=0,bandBassLegato=0;
+ function newBandBass(t,n,d,v){
+  const f=hz(n),len=d*beat,attack=Math.min(.018,len*.22),tail=Math.min(.105,len*.35),end=t+len+tail+.012;
+  const g=env(bassBus,t,v,attack,Math.max(0,len-attack),tail),cut=Math.min(1450,f*5.1+310),q=filter('lowpass',cut,g);
+  q.Q.value=.61;q.frequency.setValueAtTime(cut*1.16,t);q.frequency.setTargetAtTime(cut*.84,t+Math.min(.022,len*.35),.055);
+  const o=soloOsc(bandBassWave,f,q,t,end);
+  return {graph:currentGraph,source:o,gain:g.gain,cutoff:q.frequency,t,n,end,noteEnd:t+len,v,attack,cut}
+ }
+ function bandBass(t,e){
+  if(!p.bass||scoreMuted){bandBassSlur=null;return}
+  const {n,len,v,slur}=e,prev=bandBassSlur,seconds=len*beat,interval=prev?Math.abs(prev.n-n):99;
+  if(slur&&prev&&!prev.graph.released&&interval>0&&interval<=7&&t>=prev.t+prev.attack+.004&&t-prev.noteEnd<=Math.min(.09,beat*.17)&&t-prev.noteEnd>=-beat*.14&&prev.end>c.currentTime+.004){
+   bandBassLegato++;
+   const attack=Math.min(.014,seconds*.22),tail=Math.min(.105,seconds*.35),end=t+seconds+tail+.012,cut=Math.min(1450,hz(n)*5.1+310);
+   const g=prev.gain,start=Math.max(c.currentTime+.001,Math.min(prev.noteEnd,t));
+   if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(start);else{g.cancelScheduledValues(start);g.setValueAtTime(prev.v,start)}
+   g.linearRampToValueAtTime(prev.v*.92,t);g.linearRampToValueAtTime(v,t+attack);
+   g.setValueAtTime(v,t+seconds);g.exponentialRampToValueAtTime(.00001,t+seconds+tail);
+   prev.source.frequency.cancelScheduledValues(t);prev.source.frequency.setValueAtTime(hz(prev.n),t);
+   prev.source.frequency.exponentialRampToValueAtTime(hz(n),t+Math.min(.009,seconds*.12));prev.source.stop(end);
+   prev.cutoff.cancelScheduledValues(t);prev.cutoff.setValueAtTime(prev.cut*.84,t);prev.cutoff.setTargetAtTime(cut*.98,t,.027);
+   Object.assign(prev,{t,n,v,end,noteEnd:t+seconds,attack,cut});return
+  }
+  if(prev&&!prev.graph.released&&prev.end>t&&t>prev.t+prev.attack){
+   const z=Math.max(c.currentTime+.001,Math.min(t,prev.noteEnd)),g=prev.gain;
+   if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(z);else{g.cancelScheduledValues(z);g.setValueAtTime(prev.v,z)}
+   g.setTargetAtTime(.00001,t,.016)
+  }
+  bandBassSlur=newBandBass(t,n,len,v);if(bandBassSlur)bandBassAttacks++
+ }
+ function choirVoicing(bar){
+  const ch=chordAt(bar),previous=chordAt(Math.max(0,bar-1)),anchors=[59,67,75],notes=[];
+  for(let i=0;i<3;i++){
+   const before=bandChordTone(previous,anchors[i],anchors[i]-4,anchors[i]+4);
+   const lo=i?Math.max(notes[i-1]+3,anchors[i]-5):54,hi=anchors[i]+6;
+   notes.push(bandChordTone(ch,before,Math.min(lo,hi),hi))
+  }
+  return notes
+ }
+ const choirWave=c.createPeriodicWave(new Float32Array(8),Float32Array.of(0,.82,.36,.16,.045,.027,.012,.006),{disableNormalization:true});
+ const tineWave=c.createPeriodicWave(new Float32Array(8),Float32Array.of(0,.90,.24,.14,.05,.028,.021,.009),{disableNormalization:true});
+ function choirNote(t,n,len,v,side,stab){
+  const f=hz(n),d=len*beat,attack=Math.min(d*.36,stab?.035:beat*.46),release=Math.min(beat*(stab?.48:.85),stab?.32:.65);
+  const g=env(pan(side,ensembleBus),t,v*(stab?.037:.043),attack,Math.max(0,d-attack),release);
+  const q=filter('lowpass',Math.min(3200,940+f*1.8),g);q.Q.value=.52;
+  q.frequency.setValueAtTime(650+f*.62,t);q.frequency.setTargetAtTime(Math.min(3800,1250+p.light*16+f),t,Math.max(.035,attack*.7));
+  q.frequency.setTargetAtTime(650+f*.8,t+d,.16);
+  soloOsc(choirWave,f,q,t,t+d+release+.014)
+ }
+ const pianoBus=amp(0,dry);pianoBus.connect(amp(.29,wash));pianoBus.connect(amp(.25,echo));
+ function pianoTwinkle(t,n,v,side){
+  const f=hz(n),life=Math.min(1.25,beat*1.9),dest=pan(side,pianoBus);
+  const g=amp(0,dest);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.034*v,t+.006);g.gain.exponentialRampToValueAtTime(.00001,t+life);
+  const q=filter('lowpass',Math.min(7600,f*3.4+800),g);q.frequency.setTargetAtTime(Math.min(5200,f*1.7+620),t+.026,.09);
+  soloOsc(tineWave,f,q,t,t+life+.012);
+  const edge=env(dest,t,.008*v,.003,.006,.11);osc('sine',f*2.004,edge,t,t+.125)
+ }
+ let bandMemo=null,bandKey='',bandPlanBuilds=0,bandAccentCount=0,bandRuns=0,bandPianoNotes=0,bandOrganNotes=0,bandBassNotes=0,bandRole='lead flight';
+ function galacticPlan(bar){
+  const key=[bar,crescendoStart,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive,p.extremeDensity,p.ensembleSync,p.bassVirtuosity,p.piano,p.arp,p.radiance,p.bass,p.lead].join('/');
+  if(key===bandKey&&bandMemo)return bandMemo;
+  bandKey=key;bandPlanBuilds++;
+  const start=bar*32,ch=chordAt(bar),next=chordAt(bar+1),states=Array.from({length:33},(_,q)=>ensembleStateAt(start+q));
+  const planned=pickupPlan(bar).articulation.map(row=>row.map(e=>e.slice()));
+  const slots=Array.from({length:32},(_,q)=>({q,accent:0,offset:0,reply:false,feature:false,bass:[],organ:[],piano:[],clear:false,lead:planned[q]}));
+  const seed=drumRandom(bar+0x44239),group=Math.floor((start-crescendoStart)/64),groupR=drumRandom(group+0x5f42a);
+  const shape=bandPatterns[Math.floor(groupR()*bandPatterns.length)][(bar+group)%2];
+  const cohesion=clampBand((p.ensembleSync??84)/100),virtuosity=clampBand((p.bassVirtuosity??88)/100),motion=clampBand(p.motion/100);
+  let role=bandRoles[Math.floor(groupR()*bandRoles.length)];
+  const representative=states.find(s=>s?.extreme&&!s.roll&&!s.breakdown);
+  if(representative?.arrival)role='takeoff';else if(representative?.kind==='theme')role='harmonic theme';else if(!representative)role=states.some(s=>s?.drumSolo||s?.roll)?'drum spotlight':'reflection';
+  for(const slot of slots){
+   const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown||!cohesion||s.drumSolo)continue;
+   const takeoff=[0,6,11,16,22,27,32,40,46,48].includes(s.age);
+   const closing=s.kind==='rebuild'&&s.sectionLocal===s.sectionLength-1&&[8,14].includes(s.k);
+   const normal=!s.arrival&&!s.roll&&s.kind!=='ease'&&(s.kind!=='rebuild'||s.sectionProgress>.55)&&shape.includes(q)&&
+      (role==='ensemble dialogue'||closing||seed()<cohesion*(role==='bass foreground'?.72:role==='harmonic theme'?.37:.55));
+   if(takeoff||closing||normal){
+    if(!takeoff&&seed()>cohesion*.95+.05)continue;
+    slot.accent=takeoff&&(s.age===0||s.age===48)?1:q%16===0?.87:.68+.24*seed();
+    slot.offset=.003+.011*seed();slot.clear=true
+   }
+  }
+  for(let q=1;q<32;q++){
+   const s=states[q];if(!s?.extreme||s.roll||s.breakdown||slots[q].accent)continue;
+   if(q+1<32&&slots[q+1].accent>.77&&q%4!==0&&seed()<cohesion*.76)slots[q].reply=true
+  }
+  // Reserve a quiet part of the prepared lead for a bass phrase which
+  // knows its next accent or chord before its first note is played.
+  const candidates=[];
+  if(p.bass>0&&motion>0&&virtuosity>0){
+   const ends=[...slots.filter(s=>s.accent&&s.q>=7).map(s=>s.q),16,28,32];
+   for(const end of [...new Set(ends)])for(const span of [6,8,10]){
+    const a=end-span;if(a<1||end>32||!states[end]?.extreme||states[end]?.roll||states[end]?.breakdown)continue;
+    if(states.slice(a,end).some(s=>!s?.extreme||s.roll||s.breakdown||s.kind==='ease'||s.kind==='rebuild'&&s.sectionProgress<.48))continue;
+    if(slots.slice(a+1,end).some(s=>s.accent>.81))continue;
+    const leadAttacks=slots.slice(a,end).reduce((n,s)=>n+s.lead.length,0);
+    if(role==='lead flight'&&leadAttacks>3)continue;
+    const spare=role==='bass foreground'?1:1/(1+.42*leadAttacks),boundary=end===32?1.35:end===16?1.10:1.17;
+    candidates.push({a,end,span,score:spare*boundary*(.6+.4*seed())*(span===8?1.12:1)})
+   }
+  }
+  candidates.sort((a,b)=>b.score-a.score);
+  const windows=[],chance=motion*virtuosity*(role==='bass foreground'?1.65:role==='lead flight'?.95:1.25);
+  if(candidates.length&&(role==='bass foreground'&&chance>.35||seed()<chance)){
+   windows.push(candidates[0]);
+   const another=candidates.find(v=>windows.every(w=>v.end+3<w.a||v.a>w.end+3));
+   if(another&&role==='bass foreground'&&seed()<chance*.65)windows.push(another)
+  }
+  for(const w of windows)if(role==='bass foreground'||role==='ensemble dialogue'){
+   for(let q=w.a;q<w.end;q++){
+    slots[q].feature=true;
+    if(q===w.a&&slots[q].lead.length&&role==='bass foreground'){
+     const e=slots[q].lead[0];e[2]=Math.min((w.end-q)/4-.04,Math.max(e[2],1.15));slots[q].lead=[e]
+    }else slots[q].lead=[]
+   }
+  }
+  let lastLead=theme[bar%8],joined=0;
+  for(const slot of slots){
+   const s=states[slot.q];if(!s?.extreme||s.roll||s.breakdown){slot.lead=[];continue}
+   if(slot.accent){
+    const existing=slot.lead[0];
+    if(existing){existing[1]=slot.offset;existing[3]*=1+.09*slot.accent}
+    else if(p.lead&&joined<3&&(role==='ensemble dialogue'||role==='takeoff'||slot.accent>.84)&&!slot.feature){
+     const n=bandChordTone(ch,lastLead,60,80);
+     slot.lead=[[n,slot.offset,slot.accent>.85?.64:.32,.87+.09*slot.accent]];joined++
+    }
+   }
+   if(slot.lead.length)lastLead=slot.lead.at(-1)[0]
+  }
+  const leadList=slots.flatMap(s=>s.lead.map(e=>({q:s.q,e,pos:s.q/4+e[1]}))).sort((a,b)=>a.pos-b.pos);
+  for(let i=0;i<leadList.length;i++){
+   const a=leadList[i],b=leadList[i+1],boundary=slots.slice(a.q+1).find(x=>states[x.q]?.roll||states[x.q]?.breakdown)?.q??32;
+   a.e[2]=Math.max(.055,Math.min(a.e[2],(b?.pos??8)-a.pos-.012,boundary/4-a.pos-.014))
+  }
+  let lastBass=ch.bass[0];
+  const addBass=(q,n,o,len,v,slur=false)=>{if(q>=0&&q<32)slots[q].bass.push({n,offset:o,len,v,slur})};
+  for(const slot of slots){
+   const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown||!p.bass)continue;
+   let e=s.roll?(q%8===0||s.age===32?[ch.bass[0],.62,.074]:null):extremeBassEvent(q,bar,s);
+   if(!motion)e=(q===0||s.age===0)?[ch.bass[0],7.6,.077]:null;
+   if(slot.accent&&motion>0){const pitch=q%16===0||s.age===48?ch.bass[0]:bandChordTone(ch,lastBass,30,51);e=[pitch,slot.accent>.85?.65:.35,.093+.019*slot.accent]}
+   if(!e)continue;
+   const anchor=slot.accent>.85||q%16===0,pitch=anchor?e[0]:bandNote(e[0],lastBass,29,54);
+   addBass(q,pitch,slot.accent?slot.offset:0,e[1],e[2],!anchor);lastBass=pitch
+  }
+  for(const w of windows){
+   const targetChord=w.end===32?next:ch,land=w.end===32?targetChord.bass[0]:slots[w.end]?.bass[0]?.n??targetChord.bass[0];
+   const center=bandNote(land,land<32?land+12:land,32,49),contour=bassContours[Math.floor(seed()*bassContours.length)],positions=[];
+   for(let q=w.a;q<w.end;q++){
+    if(w.span>=8&&q===w.a+2&&seed()<.45&&!slots[q].accent)continue;
+    positions.push(q);if(virtuosity>.60&&q===w.end-3&&seed()<.62)positions.push(q+.5)
+   }
+   const offsets=positions.map((_,i)=>contour[((contour.length-positions.length+i)%contour.length+contour.length)%contour.length]);
+   offsets[offsets.length-1]=seed()<.76?-1:1;
+   const notes=offsets.map(d=>scaleStep(center,d));
+   while(Math.min(...notes)<28){for(let i=0;i<notes.length;i++)notes[i]+=12}
+   while(Math.max(...notes)>55){for(let i=0;i<notes.length;i++)notes[i]-=12}
+   for(let q=w.a;q<w.end;q++){if(!slots[q].accent)slots[q].bass=[];slots[q].feature=true}
+   for(let i=0;i<positions.length;i++){
+    const pos=positions[i],q=Math.floor(pos);if(slots[q].accent)continue;
+    const gap=((positions[i+1]??w.end)-pos)/4,accent=i===0||i%3===2;
+    addBass(q,notes[i],(pos-q)/4,Math.max(.058,gap*(accent?.85:.96)),.071+.019*i/Math.max(1,positions.length-1)+(accent?.009:0),!accent)
+   }
+   if(w.end<32){const slot=slots[w.end];slot.bass=[];addBass(w.end,center,slot.offset,.59,.108,false)}
+   bandRuns++
+  }
+  const events=slots.flatMap(s=>s.bass.map(e=>({q:s.q,e,pos:s.q/4+e.offset}))).sort((a,b)=>a.pos-b.pos);
+  for(let i=0;i<events.length;i++){
+   const a=events[i],b=events[i+1],stop=slots.slice(a.q+1).find(s=>states[s.q]?.breakdown)?.q??32;
+   a.e.len=Math.max(.052,Math.min(a.e.len,(b?.pos??8)-a.pos-.008,stop/4-a.pos-.013))
+  }
+  // Organ harmonies build one voice at a time, then answer together.
+  const voicing=choirVoicing(bar),nextVoice=choirVoicing(bar+1),starts=role==='harmonic theme'?[0,3,6]:[0,2,5];
+  function addChoir(q,i,n,len,v,stab=false){
+   const slot=slots[q],s=states[q];if(!slot||!s?.extreme||s.breakdown||s.drumSolo||(!stab&&s.roll)||!p.radiance)return;
+   slot.organ.push({n,len,v,side:(i-1)*.31,stab,offset:stab?slot.offset+i*.005:0})
+  }
+  for(let i=0;i<3;i++){
+   const q=starts[i],stop=slots.slice(q+1).find(s=>states[s.q]?.roll||states[s.q]?.breakdown||s.accent>.84)?.q??16;
+   if(q<stop)addChoir(q,i,voicing[i],Math.max(.11,(Math.min(16,stop)-q)/4-.04),.83-i*.10);
+   const aq=16+starts[i],note=i===2?bandChordTone(ch,nextVoice[i],69,81):voicing[i],end=slots.slice(aq+1).find(s=>states[s.q]?.roll||states[s.q]?.breakdown||s.accent>.84)?.q??32;
+   if(aq<end)addChoir(aq,i,note,Math.max(.11,(end-aq)/4-.04),.73-i*.07)
+  }
+  for(const slot of slots)if(slot.accent&&p.radiance){
+   if(states[slot.q]?.drumSolo)continue;
+   const stop=slots.slice(slot.q+1).find(s=>s.accent||states[s.q]?.drumSolo||states[s.q]?.breakdown)?.q??32;
+   const span=Math.min(slot.accent>.85?1.12:.48,Math.max(.11,(stop-slot.q)/4-.04));
+   slot.organ=[];for(let i=0;i<(slot.accent>.80?3:2);i++)addChoir(slot.q,i,voicing[i],span,.66+.20*slot.accent-i*.09,true)
+  }
+  // A quiet piano answer only in clear pockets (also in reflection).
+  const pianoDrive=clampBand((p.piano??62)/100),phrasePiano=drumRandom(group+0x8216);
+  if(pianoDrive){
+   const patterns=[[3,7,12,19,26],[5,9,14,21,29],[2,6,13,18,27]],pat=patterns[Math.floor(phrasePiano()*patterns.length)];
+   let center=bandChordTone(ch,76+Math.floor(phrasePiano()*5),72,86);
+   for(let i=0;i<pat.length;i++){
+    const q=pat[i],slot=slots[q],s=states[q];if(!s?.extreme||s.roll||s.drumSolo||slot.accent||slot.feature)continue;
+    if(slot.lead.some(e=>e[2]<.45)||slots[Math.max(0,q-1)].lead.length>1||seed()>pianoDrive*(s.breakdown?1.35:role==='harmonic theme'?1.15:.87))continue;
+    const n=bandChordTone(ch,center+(i%3===0?3:i%3===1?5:-3),72,88);
+    slot.piano.push({n,v:(s.breakdown?.84:.63)*(.85+.30*seed()),side:.24+.18*Math.sin(i*1.6),offset:.036});center=n
+   }
+  }
+  bandMemo={bar,slots,role,windows,states};return bandMemo
+ }
+ function performGalactic(t,j,bar,state){
+  const plan=galacticPlan(bar),slot=plan.slots[j];bandRole=state.roll?'drum spotlight':state.breakdown?'reflection':plan.role;
+  if(state.breakdown){
+   leadSlur=null;bandBassSlur=null;
+   if(j===0)sing(t,chordAt(bar).notes[1],2.6*beat,.43);
+   if(j===20&&bar%2===1)sing(t,chordAt(bar).notes[0],1.7*beat,.36);return
+  }
+  if(state.roll)leadSlur=null;
+  else{
+   const expression=state.solo?state.ed*(state.climax?1:.55):0;
+   for(const [n,offset,length,v] of slot.lead)phraseLead(t+offset*beat,n,length*beat,v,expression,!!state.solo)
+  }
+  for(const e of slot.bass){bandBass(t+e.offset*beat,e);bandBassNotes++}
+  if(!slot.clear&&!slot.feature&&!state.roll&&!state.solo)highRun(t,j,bar,bar%2);
+  if(!slot.clear&&!slot.feature&&!state.roll&&j>=runStart&&j<runEnd&&p.activity>0&&slot.lead.length===0&&j%2===0){
+   const idx=j-runStart,n=chordAt(bar).arp[pattern[idx%pattern.length]];
+   sparkle(t,n,idx,.40*Math.sin(Math.PI*(idx+.5)/Math.max(1,runEnd-runStart)))
+  }
+ }
+ function bandKeys(t,slot){
+  for(const e of slot.organ){choirNote(t+beat*e.offset,e.n,e.len,e.v,e.side,e.stab);bandOrganNotes++}
+  for(const e of slot.piano){pianoTwinkle(t+beat*e.offset,e.n,e.v,e.side);bandPianoNotes++}
+ }
+ function bandDrumAccent(t,slot,state,build){
+  if(!percussionAllowed)return;
+  const random=drumRandom(state.age+0x82169),when=t+slot.offset*beat,v=slot.accent;
+  if(state.age!==48)shell(when,58+4*random(),(.077+.031*v)*build,0);
+  const snare=slot.q%4===2||slot.q%4===3;
+  shell(when+beat*.005*(p.kitLoose/100),snare?181+7*random():[92,114,142][slot.q%3],(.048+.030*v)*build,snare?-.13:.26*Math.sin(slot.q),snare);
+  if(v>.83&&state.age!==0&&state.age!==48)cymbal(when,.039*v*build,true)
  }
  function cosmicLayer(t,step,bar,state){
   const {age,k,measure,introFill,major,fill,roll,solo}=state;
+  const slot=state.extreme?galacticPlan(bar).slots[step%32]:null;
   const random=drumRandom(step+0x359),phraseRand=drumRandom(measure+0x6ce);
   const build=age<32?(state.extreme?.89+.11*age/32:.67+.33*age/32):1;
   const human=()=>.89+random()*.22;
   crescendoStatus=state.breakdown?'breakdown':state.drumSolo?'drumSolo':roll?'fill':state.arrival?'peak':age<32?'rising':state.kind==='peak'?'peak':state.kind==='rise'?'rise':state.kind==='theme'?'theme':state.kind==='ease'?'easing':state.kind==='rebuild'?'rebuild':'full';
   if(state.breakdown){
    if(!state.extreme&&(k===0||k===8))cymbal(t,.014);
-   cosmicAtmosphere(t,step,bar,state);return
+   if(slot)bandKeys(t,slot);cosmicAtmosphere(t,step,bar,state);return
   }
   const offset=age===0?0:k;
   if(age===0||age===48||k===0&&measure%4===0)cymbal(t,.048*build,true);
-  if(!roll&&galacticProfile(state).kit>.015)openAcousticGroove(t,step,state,build);
+  if(!roll&&galacticProfile(state).kit>.015){
+   if(slot?.accent){bandDrumAccent(t,slot,state,build);bandAccentCount++}else openAcousticGroove(t,step,state,build)
+  }
   else if(roll){
    // Allow the featured fill to use the whole kit without a repetitive
    // accompaniment underneath. The independent electronic groove runs.
-   if(k%4===0)cymbal(t,.015*build*human(),false,true);
-   if(k===0||k===8)shell(t,60+random()*6,.091*build*human(),0)
+   if(slot?.accent&&!state.drumSolo){bandDrumAccent(t,slot,state,build);bandAccentCount++}
+   else{if(k%4===0)cymbal(t,.015*build*human(),false,true);
+   if(k===0||k===8)shell(t,60+random()*6,.091*build*human(),0)}
   }
   if(state.drumSolo)featuredDrum(t,step,state);
-  else if(roll){
+  else if(roll&&!slot?.accent){
    const i=introFill?age-32:major?k-8:k-12;
    const span=introFill?16:major?8:4;
    const shapes=[[194,178,158,132,112,91,79,67],[184,168,129,111,148,104,82,71],[190,181,194,165,136,112,92,76],[120,160,186,159,114,145,98,70]];
@@ -69762,8 +70657,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(!state.extreme&&state.kind==='lead'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0&&k>=14&&drumRandom(measure+0x239b)()<.38*p.drumDrive/100){
    shell(t,k===14?119:92,.025*build*human(),k===14?-.21:.18)
   }
-  galacticDrills(t,step,state);
-  if(state.extreme&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
+  if(slot?.reply&&!roll&&p.drumDrive>0)shell(t+beat*.045,119,.031*build,-.23);
+  if(!slot?.clear&&!slot?.reply&&!slot?.feature)galacticDrills(t,step,state);
+  if(state.extreme&&!slot?.accent&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
    // A rising orchestral tom figure carries the last bar into the return.
    const accent=[8,12,14,15].indexOf(k);
    if(accent>=0)shell(t,[77,95,116,140][accent],(.025+.009*accent)*state.ed,-.32+.19*accent)
@@ -69773,10 +70669,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
    shell(t,57,.100*state.ed,0)
   }
   if(state.extreme&&age===48){cymbal(t,.063*state.ed,true);shell(t,54,.12*state.ed,0)}
-  extremeHalo(t,bar,state);
-  extremeEnsemble(t,step,bar,state);
-  cosmicOrbit(t,step,bar,state);
-  radiantChord(t,bar,state);
+  if(slot){
+   bandKeys(t,slot);extremeEnsemble(t,step,bar,state,slot);
+   if(!slot.clear&&!slot.feature&&!slot.piano.length)cosmicOrbit(t,step,bar,state)
+  }else{
+   extremeHalo(t,bar,state);extremeEnsemble(t,step,bar,state);
+   cosmicOrbit(t,step,bar,state);radiantChord(t,bar,state)
+  }
   cosmicAtmosphere(t,step,bar,state);
  }
 
@@ -69806,14 +70705,14 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const m=mountMix,r=richMix,e=extremeMix,density=textureDensity();
   // Relative program power, calibrated against the existing Flying mix.
   // A richer arrangement needs less master gain, not an extra boost.
-  const padP=.00052;
+  const padP=.00052*powerOf(p.phasePad);
   const ridingP=powerOf(m)*(.00093*powerOf(lead)+.00112*powerOf(bass)+.00040*powerOf(arp));
   const electroP=.00084*powerOf(drum*level*electronicRhythmGain(r,e))*(.94+.06*drumBlend);
   const kitP=.00490*powerOf(drum*level*r)*(.84+.20*drumSize());
   const atmosphereP=.00140*powerOf(r)*(.53*powerOf(arp*orbit)+.27*powerOf(rad)+.20*powerOf(space));
   const cosmicMelodyP=.00036*powerOf(m*r)*(.5*powerOf(lead)+.5*powerOf(bass));
   const extremeP=powerOf(m*e)*(.0029*(.53*powerOf(lead)+.47*powerOf(bass))+
-    .0117*powerOf(density)*(.49*powerOf(arp*orbit)+.29*powerOf(rad)+.22*powerOf(bass)));
+    .0097*powerOf(density)*(.49*powerOf(arp*orbit)+.29*powerOf(rad)+.22*powerOf(bass))+.00035*powerOf((p.piano??62)/70));
   const target=.0355+.008*m,expected=padP+ridingP+electroP+kitP+atmosphereP+cosmicMelodyP+extremeP;
   const nominal=levelClamp(target/Math.sqrt(expected),.20,1.62);
   // A deliberately stripped-down passage remains softer, but don't let
@@ -69824,7 +70723,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // Measure several seconds of program, rather than chasing every
   // note. Hold this correction through drum features, breakdowns, and
   // pause menus, protecting the actual musical phrasing and drum punch.
-  if(now-levelReadAt>=(preview?.12:.28)){
+  if(!preview?.offline&&now-levelReadAt>=(preview?.12:.28)){
    const elapsed=Math.min(.45,now-levelReadAt);levelReadAt=now;
    if(!menuPaused&&!quietBreak&&!transition&&!roll&&breakMix<.18&&now-start>1.8){
     const raw=weightedScorePower(),estimated=raw*powerOf(nominal);
@@ -69851,6 +70750,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  pad=voiceScope(pad);sing=voiceScope(sing,()=>p.lead>0);
  soloSing=voiceScope(soloSing,()=>p.lead>0);
  low=voiceScope(low,()=>p.bass>0);extremeLow=voiceScope(extremeLow,()=>p.bass>0);
+ newBandBass=voiceScope(newBandBass,()=>p.bass>0);choirNote=voiceScope(choirNote,()=>p.radiance>0);pianoTwinkle=voiceScope(pianoTwinkle,()=> (p.piano??62)>0);
  sparkle=voiceScope(sparkle,()=>p.arp>0);vortexNote=voiceScope(vortexNote,()=>p.arp>0&&p.orbitDrive>0);
  playKitSample=voiceScope(playKitSample,()=>percussionAllowed);
  hiss=voiceScope(hiss,()=>percussionAllowed);
@@ -69890,7 +70790,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   }
   schedule()
  }
- let lastFlight=0,lastValues='',level=0,lastFlowTick=start;
+ let lastFlight=0,lastValues='',lastRes=p.res,level=0,lastFlowTick=start,activePhaseWeights=[1,0,0,0,0];
  function schedule(){
   const begin=performance.now();
   if(!preview&&c.state==='running'&&suiteMode!=='plain'&&lastScheduleWall&&begin-lastScheduleWall>450)pressureUntil=begin+5500;
@@ -69914,11 +70814,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // The progress may only rise during movement. Brief hovering preserves
   // it; a sustained stop releases it without reversing the earned beat.
   const chambersReady=preview||scoreChambersPassed()>=Math.max(0,p.baseChambers??4);
-  const progress=chambersReady?Math.max(0,Math.min(1,(flightStreak-hold)/buildTime)):0;
+  const heldFlying=preview?.holdFlying?.()&&previewMode==='fly';
+  const progress=chambersReady&&!heldFlying?Math.max(0,Math.min(1,(flightStreak-hold)/buildTime)):0;
   const target=extremeWanted||forceCrescendo?1:templeEntered&&mounted?(moving?progress:stillTime<=momentumHold?flowRichness:0):0;
   if((!mounted||!templeEntered)&&!extremeWanted)flowRichness=0;
   else if(!menuPaused||extremeWanted){
    if(extremeWanted)flowRichness=1;
+   else if(heldFlying)flowRichness=Math.max(0,flowRichness-dt/1.35);
    else if(forceCrescendo){
     if(finalDome)flowRichness=Math.max(flowRichness,.72);
     flowRichness=Math.min(1,flowRichness+dt/1.35)
@@ -69928,11 +70830,15 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  function scheduleCore(){
   if(dead||c.state==='closed'){clearInterval(timer);return}
-  if(c.state!=='running')return;
+  if(c.state!=='running'&&!preview?.offline)return;
   const now=c.currentTime,dt=Math.min(.30,Math.max(0,now-lastFlowTick));lastFlowTick=now;quietScore(now);
+  Object.assign(p,baseParams);
   const menuPaused=!preview&&scorePaused();
-  const mounted=preview?labRiding:scoreMounted()||finale.active,boarding=!preview&&scoreBoarding();
-  const templeEntered=preview?labMoving:templeMusic;
+  if(preview?.offline)previewMode=preview.phaseAt(now);
+  const previewRiding=preview?.offline?previewMode!=='landed':labRiding;
+  const previewMoving=preview?.offline?['fly','crescendo','extreme'].includes(previewMode):labMoving;
+  const mounted=preview?previewRiding:scoreMounted()||finale.active,boarding=!preview&&scoreBoarding();
+  const templeEntered=preview?previewMoving:templeMusic;
   const extremeWanted=templeEntered&&(preview?previewMode==='extreme':finale.active);
   // Prepare the muted accompaniment during boarding. No restart of
   // the chord clock, and no audible percussion until temple entry.
@@ -69947,8 +70853,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
    if(!kitRoomWarming){primeStellar();warmStellar(now)}
   }
   const forceCrescendo=templeEntered&&mounted&&(preview?previewMode==='crescendo':finalDome);
-  const airborne=templeEntered&&(extremeWanted||mounted&&(preview?labMoving:scoreFlight()));
-  const moving=mounted&&airborne&&(preview?labMoving:scoreHover()<.20&&scoreVelocity()>.035);
+  const airborne=templeEntered&&(extremeWanted||mounted&&(preview?previewMoving:scoreFlight()));
+  const moving=mounted&&airborne&&(preview?previewMoving:scoreHover()<.20&&scoreVelocity()>.035);
   if(airborne)lastFlight=now;
   const stillTime=extremeWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
   const auditioningFull=preview&&(previewMode==='crescendo'||previewMode==='extreme');
@@ -69957,6 +70863,12 @@ function liveScore(c,out,preview=null,gameOptions=null){
   setMixTarget(earlyMix.gain,1-drumBlend,now,.45);
   setMixTarget(fullMix.gain,drumBlend,now,.45);
   const blend=flowRichness*flowRichness*(3-2*flowRichness);
+  const progress=Math.max(0,Math.min(1,(stillTime-p.hold)/p.fade));
+  level=templeEntered&&mounted?1-progress*progress*(3-2*progress):0;
+  // Direct studio auditions choose the same mix as the corresponding
+  // run state. During uninterrupted flight, interpolate the two presets.
+  activePhaseWeights=phaseWeights(mounted,level,blend,extremeWanted);
+  applyPhaseMix(baseParams,activePhaseWeights,p);
   const wantedSuite=extremeWanted?'extreme':templeEntered&&mounted&&(forceCrescendo||flowRichness>.025)?'crescendo':'plain';
   if(wantedSuite==='plain'&&crescendoStart>=0){
    crescendoStart=-1;suiteMode='plain';richLeadActive=false;crescendoStatus=null
@@ -69967,12 +70879,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const quietBreak=richLeadActive&&!!mixState?.breakdown;
   const extremeActive=suiteMode==='extreme',energy=mixState?.energy??1,profile=galacticProfile(mixState);
   const fullness=extremeWanted?1:blend;
-  const progress=Math.max(0,Math.min(1,(stillTime-p.hold)/p.fade));
-  level=templeEntered&&mounted?1-progress*progress*(3-2*progress):0;
   percussionAllowed=!scoreMuted&&!menuPaused&&level>0&&p.drums>0;
   syncDrumRoom(now,percussionAllowed&&(cosmic||wantedSuite!=='plain'));
   const drumDynamics=extremeActive?profile.kit*Math.min(1.17,energy):quietBreak?.15:1;
-  drumMeter=menuPaused?0:level*Math.min(1,p.drums/80)*Math.min(1,extremeActive?Math.max(profile.electronic,profile.kit)*Math.min(1.17,energy):drumDynamics);
+  if(!preview?.offline)drumMeter=menuPaused?0:level*Math.min(1,p.drums/80)*Math.min(1,extremeActive?Math.max(profile.electronic,profile.kit)*Math.min(1.17,energy):drumDynamics);
   // No abrupt drum buffer restart. Acoustic drums, arps and radiance
   // smoothly blend in over the ordinary running groove and respect hover.
   if(!scoreMuted)matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll:!!mixState?.roll,menuPaused,energy,reflection:profile.reflection,transition:profile.transition,drumBlend});
@@ -70007,14 +70917,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   setMixTarget(shimmerBus.gain,texture*profile.shimmer*p.arp/70,now,.27);
   setMixTarget(counterBassBus.gain,texture*profile.counter*p.bass/70,now,.25);
   setMixTarget(ensembleBus.gain,texture*profile.harmony*p.radiance/90,now,.40);
+  setMixTarget(pianoBus.gain,extremeActive?(p.piano??62)/70*(profile.reflection>.65?.82:.66+.34*profile.space):0,now,.35);
   setMixTarget(leadBus.gain,mounted?p.lead/70*(extremeActive?profile.lead*Math.min(1.13,Math.max(.80,energy)):quietBreak?.36:1):0,now,mounted?.38:.65);
   setMixTarget(stars.gain,mounted?p.arp/62*(extremeActive?profile.stars*Math.min(1.14,energy):quietBreak?.15:1):0,now,mounted?.38:.65);
   setMixTarget(bassBus.gain,mounted?p.bass/70*(extremeActive?profile.bass*Math.min(1.12,Math.max(.70,energy)):quietBreak?.28:1):0,now,mounted?.38:.65);
   setMixTarget(restBass.gain,mounted&&extremeActive?profile.rest*p.bass/70:quietBreak?.48*p.bass/70:mounted?0:.24*p.bass/70,now,.65);
-  const values=JSON.stringify(p);
+  const values=[p.tempo,p.rate,p.vibrato,p.room,p.light,p.pulse,p.phasePad].join('/');
+  if(lastRes!==p.res){for(const q of activeNotes)q.Q.setTargetAtTime(color.q(),now,.05);for(const q of soloNotes)q.Q.setTargetAtTime(soloQ(),now,.05);lastRes=p.res}
   if(lastValues!==values){
-   for(const q of activeNotes)q.Q.setTargetAtTime(color.q(),now,.05);for(const q of soloNotes)q.Q.setTargetAtTime(soloQ(),now,.05);lastValues=values;beat=60/p.tempo;
-   for(const [param,v] of [[lfo.frequency,color.rate()],[sweep.gain,color.depth()],[soloSweep.gain,color.depth()*.21],[trem.frequency,2/beat],[echo.delayTime,.75*beat],[orbitalL.delayTime,.375*beat],[orbitalR.delayTime,.625*beat],[air.gain,p.room/100],[veil.frequency,455+14*p.light],[depth.gain,p.pulse*.003]])param.setTargetAtTime(v,now,.09);
+   lastValues=values;beat=60/p.tempo;
+   for(const [param,v] of [[lfo.frequency,color.rate()],[sweep.gain,color.depth()],[soloSweep.gain,color.depth()*.21],[trem.frequency,2/beat],[echo.delayTime,.75*beat],[orbitalL.delayTime,.375*beat],[orbitalR.delayTime,.625*beat],[air.gain,p.room/100],[veil.frequency,455+14*p.light],[depth.gain,p.pulse*.003*p.phasePad],[pulse.gain,.82*p.phasePad]])setMixTarget(param,v,now,.12);
   }
   const safety=preview?.018:.055;
   function recoverTimeline(){
@@ -70031,7 +70943,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const audible=Math.max(0,step-Math.ceil((at-now)/(beat/4))),bar=Math.floor(audible/32);
    if(step%32!==0){
     const chord=chordAt(bar),notes=(templeEntered&&mounted&&!richLeadActive&&suiteMode!=='extreme'?chord.flightPad:chord.pad).slice(),inversion=trackSeed%4;if(inversion)notes[inversion]+=12;
-    pad(now+safety,notes.sort((a,b)=>a-b));
+    pad(now+safety,phasePadVoicing(notes,p.phaseColor));
     if(!mounted)low(now+safety,chordAt(bar).bass[0],7.85,.058,restBass)
    }
   }
@@ -70041,7 +70953,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // Space can tolerate a much deeper queue because its arrangement never
   // switches back to flight. Ramp it in across ticks instead of allocating
   // several seconds of dense music at the instant of arrival.
-  const horizon=preview?(preview.background?.()?3.2:.22):extremeWanted?Math.min(3.2,Math.max(2.10,at-now)+.20):templeEntered&&mounted?Math.min(cosmic?2.55:2.15,Math.max(1.85,at-now)+.17):1.25;
+  const horizon=preview?(preview.offline?.40:preview.background?.()?3.2:.22):extremeWanted?Math.min(3.2,Math.max(2.10,at-now)+.20):templeEntered&&mounted?Math.min(cosmic?2.55:2.15,Math.max(1.85,at-now)+.17):1.25;
   const deadline=c.currentTime+horizon;
   while(at<deadline){
    recoverTimeline();
@@ -70064,13 +70976,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
    if(!j&&!scoreMuted){
     const chord=chordAt(bar),notes=(templeEntered&&mounted&&!richLeadActive&&suiteMode!=='extreme'?chord.flightPad:chord.pad).slice();
     const inversion=trackSeed%4;if(inversion)notes[inversion]+=12;
-    pad(t,notes.sort((a,b)=>a-b));
+    pad(t,phasePadVoicing(notes,p.phaseColor));
     // Garden-like bass: one quiet root under the pads, no rhythmic figure.
     low(t,chordAt(bar).bass[0],7.85,.058,restBass);
 
    }
    if(inside){
-    scoreStep=step;
+    if(!preview?.offline)scoreStep=step;
     if(preview&&percussionAllowed)drumStepAt(step,t-(step%2?p.swing*.00125*beat:0));
     // The musical grid continues while standing or muted, but the
     // inaudible riding voices need not instantiate their audio graphs.
@@ -70086,7 +70998,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   }
  }
  bus.gain.setTargetAtTime(.76,start,.48);
- const timer=setInterval(schedule,preview?50:75);schedule();renderGroove();
+ const timer=preview?.offline?null:setInterval(schedule,preview?50:75);schedule();if(!preview?.offline)renderGroove();
  const stop=()=>{
   if(dead)return;
   dead=retiring=true;clearInterval(timer);const now=c.currentTime;
@@ -70101,19 +71013,21 @@ function liveScore(c,out,preview=null,gameOptions=null){
    fixedNodes.clear();fixedSources.clear();activeNotes.clear();soloNotes.clear();drumLoops=[];drumBuffers=null;loopStarted=false;
    pools.gain.length=pools.pan.length=0;stellarCache.clear();stellarPending.clear();kitRoomSamples.clear();stellarBytes=0
   };
-  if(c.state==='closed'||c.state==='suspended')dispose();else setTimeout(dispose,520)
+  if(preview?.offline||c.state==='closed'||c.state==='suspended')dispose();else setTimeout(dispose,520)
  };
  stop.handoff=()=>schedule();stop.mute=changeMute;
  stop.renderCap=()=>scoreMuted||retiring||suiteMode==='plain'?0:performance.now()<pressureUntil?30:60;
  stop.previewPhase=()=>suiteMode;
- stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,kitRoomReady,sampleRate:c.sampleRate,baseLatency:c.baseLatency??0,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps});
+ stop.phaseMixInfo=()=>({weights:activePhaseWeights.slice(),effective:{...p,phaseTuning:undefined}});
+ stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,kitRoomReady,sampleRate:c.sampleRate,baseLatency:c.baseLatency??0,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps,bandPlanBuilds,bandAccentCount,bandRuns,bandBassAttacks,bandBassLegato,bandBassNotes,bandOrganNotes,bandPianoNotes,bandRole});
+ stop.bandInfo=()=>({role:bandRole,lastPlan:bandMemo});
  if(preview){
   stop.pump=()=>schedule();
   stop.mode=mode=>{
    if(mode==='fly'&&(previewMode==='crescendo'||previewMode==='extreme')){flowRichness=0;flightStreak=0}
    previewMode=mode
   };
-  stop.arrangementInfo=()=>({blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase:crescendoStart<0?'queued':crescendoStatus,richLead:richLeadActive,groove:grooveMaturity,flightAge:flightStreak,baseRemaining:Math.max(0,(p.baseTime??55)-flightStreak)})
+  stop.arrangementInfo=()=>({blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase:crescendoStart<0?'queued':crescendoStatus,richLead:richLeadActive,groove:grooveMaturity,flightAge:flightStreak,baseRemaining:Math.max(0,(p.baseTime??55)-flightStreak),ensembleRole:suiteMode==='extreme'?bandRole:null})
  }
  return stop
 }
