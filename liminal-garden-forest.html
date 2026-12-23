@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 251</title>
+<title>ForeverWalls · Beta 252</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -116,6 +116,16 @@ SOFTWARE.
 #options.previewing #lighting input.preview-active{filter:drop-shadow(0 1px 3px #000)}
 body.light-preview #hud,body.light-preview #opts,body.light-preview #full-view{visibility:hidden}
 #lighting #light-preset{width:100%;margin:6px 0 14px;padding:10px;border:1px solid #c89b61;background:#19343d;color:#ffdfa5;border-radius:10px;font:16px system-ui}
+#mix-picker{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+#lighting #mix-picker select{min-width:0;flex:1;margin:0}
+#lighting #print-mixer{padding:13px}
+#lighting #print-mixer label{font-size:14px}
+#lighting #print-mixer output{color:var(--ink)}
+#lighting #print-mixer input{accent-color:var(--ink);height:32px}
+#mix-band{display:flex;overflow:hidden;border-radius:6px;height:7px;margin:10px 0 15px}
+#lighting .mix-actions{display:flex;gap:8px;margin-top:6px}
+#options #lighting :is(.mix-actions button,#mix-open){min-height:42px;padding:7px 11px;border-radius:10px;color:#bbecdf;background:#1c4246;border:1px solid #a6ddcb52;font:600 14px system-ui}
+#lighting .mix-actions button{flex:1}
 #lighting small{display:block;margin-bottom:9px;color:#ffdb9f}
 #lighting label{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 #lighting output{color:#ffdb9f;font-variant-numeric:tabular-nums}
@@ -552,19 +562,19 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 }
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 251</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 252</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 <button id="start-cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Cinematic</button>
 </div><div class="start-links"><button id="start-settings">Options</button><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
 <p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 251</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 252</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 251</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 252</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -583,7 +593,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <label class="setting" for="lens">Flight camera<select id="lens">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label></section>
 
-<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder"><span>Room builder</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><select id="light-preset"><option selected>Film</option><option>Classic</option><option>Atrium Print</option></select><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
+<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder"><span>Room builder</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><div id="mix-picker"><select id="light-preset"><option>Revised Atrium Print</option><option>Skye Twilight</option><option>Dreamglass</option><option>Alpha</option><option>Custom Blend</option></select><button type="button" aria-controls="print-mixer" id="mix-open">Blend</button></div><div id="print-mixer" class="light-folder" role="group" aria-label="Preset blend" hidden><small>Adjust any share. The others rebalance to 100%.</small><div id="mix-band" aria-hidden="true"><i style="background:#a2e2cf" id="mix-band-0"></i><i style="background:#85b5ff" id="mix-band-1"></i><i style="background:#e4bdec" id="mix-band-2"></i><i style="background:#ffb363" id="mix-band-3"></i></div><div style="--ink:#a2e2cf"><label for="mix-part-0">Revised Atrium Print<output id="mix-value-0" for="mix-part-0"></output></label><input id="mix-part-0" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#85b5ff"><label for="mix-part-1">Skye Twilight<output id="mix-value-1" for="mix-part-1"></output></label><input id="mix-part-1" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#e4bdec"><label for="mix-part-2">Dreamglass<output id="mix-value-2" for="mix-part-2"></output></label><input id="mix-part-2" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#ffb363"><label for="mix-part-3">Alpha<output id="mix-value-3" for="mix-part-3"></output></label><input id="mix-part-3" type="range" min="0" max="100" step="1" value="0"></div><div class="mix-actions"><button type="button" id="mix-even">Equal shares</button><button type="button" id="mix-reset">Reset blend</button></div></div><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
 <table aria-label="Control bindings"><thead><tr><th>Action</th><th>Xbox</th><th>Play<wbr>Station</th><th>Keyboard<br>&amp; mouse</th></tr></thead><tbody><tr tabindex="-1"><th scope="row">Walk / steer</th><td>Left stick</td><td>Left stick</td><td>WASD / arrows</td></tr><tr tabindex="-1"><th scope="row">Look</th><td>Right stick</td><td>Right stick</td><td>Mouse drag</td></tr><tr tabindex="-1"><th scope="row">Jump</th><td>A</td><td>✕</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Reply</th><td>A</td><td>✕</td><td>Enter</td></tr><tr tabindex="-1"><th scope="row">Light / point</th><td>RT</td><td>R2</td><td>E / right click</td></tr><tr tabindex="-1"><th scope="row">Fly / land</th><td>LT</td><td>L2</td><td>F</td></tr><tr tabindex="-1"><th scope="row">Boost (hold)</th><td>B</td><td>○</td><td>Shift</td></tr><tr tabindex="-1"><th scope="row">Rise</th><td>RB</td><td>R1</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Descend</th><td>LB</td><td>L1</td><td>Ctrl / Q</td></tr><tr tabindex="-1"><th scope="row">Path / Free</th><td>LS click</td><td>L3</td><td>G</td></tr><tr tabindex="-1"><th scope="row">Auto / Manual</th><td>X</td><td>□</td><td>T</td></tr><tr tabindex="-1"><th scope="row">Camera</th><td>Y</td><td>△</td><td>C</td></tr><tr tabindex="-1"><th scope="row">Recenter</th><td>RS click</td><td>R3</td><td>Recenter button</td></tr><tr tabindex="-1"><th scope="row">Pause film</th><td>X</td><td>□</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Options</th><td>Menu</td><td>Options</td><td>Menu button</td></tr><tr tabindex="-1"><th scope="row">Navigate</th><td>D-pad ↑↓</td><td>D-pad ↑↓</td><td>Tab / Shift+Tab</td></tr><tr tabindex="-1"><th scope="row">Adjust</th><td>D-pad ←→</td><td>D-pad ←→</td><td>Arrows</td></tr><tr tabindex="-1"><th scope="row">Select</th><td>A</td><td>✕</td><td>Enter / Space</td></tr><tr tabindex="-1"><th scope="row">Back</th><td>B</td><td>○</td><td>Esc</td></tr></tbody></table>
 <small>Double-click to capture the mouse in the garden. Esc releases it. In flight, WASD moves freely and arrow keys follow the selected navigation mode.</small></section><section id="run-seeds">
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
@@ -53696,6 +53706,10 @@ function setTimeout(fn,ms){
  const job=window.setTimeout(()=>{pendingTimers.delete(job);if(!restarting)fn()},ms);
  pendingTimers.add(job);return job
 }
+function clearTimeout(job){
+ pendingTimers.delete(job);
+ window.clearTimeout(job)
+}
 
 await startupStage('1 / 5 · Starting graphics…');
 const T=THREE,V=T.Vector3,C=T.Color,PI=Math.PI,TAU=2*PI,{sin,cos,pow,exp,sqrt,abs,max,min,hypot}=Math;
@@ -62319,7 +62333,7 @@ const plusOutline=new T.Shape([[-.19,-1],[.19,-1],[.19,-.19],[1,-.19],[1,.19],[.
 const aimForms=[new T.CircleGeometry(1,24),new T.RingGeometry(.69,1,32),new T.ShapeGeometry(plusOutline)];
 const enterHeadset=document.getElementById('enter-headset');
 const startScreen=document.getElementById('start-screen'),startVR=document.getElementById('start-vr'),startMessage=document.getElementById('start-message');
-let gameAudioStarted=!!run;
+let gameAudioStarted=!!run,builderAudioEnabled=false;
 function dismissStart(){
  if(!gameAudioStarted){
   gameAudioStarted=true;
@@ -62602,7 +62616,7 @@ function soundLabel(){
 soundLabel();
 function unlockAudio(explicit=false){
  // Splash interactions and returning from Music Test must not start the garden score.
- if(!gameAudioStarted||!soundOn)return;
+ if((!gameAudioStarted&&!builderAudioEnabled)||!soundOn||testingMusic||restarting)return;
  clearTimeout(audioSuspendTimer);audioSuspendTimer=0;const epoch=++audioEpoch;
  try{
   mixedAudioBox.checked=wantsMixedAudio();if(mixedAudioBox.checked)requestAudioSession('ambient');
@@ -62625,7 +62639,7 @@ function suspendSound(){
  // Let the output fade smoothly; then freeze the actual DSP and song
  // clock. A rapid on/off/on gesture must not leave the context suspended.
  audioSuspendTimer=setTimeout(()=>{
-  if(soundOn||epoch!==audioEpoch||ctx!==audioCtx||ctx.state==='closed'||ctx.state==='suspended')return;
+  if((soundOn&&(gameAudioStarted||builderAudioEnabled))||epoch!==audioEpoch||ctx!==audioCtx||ctx.state==='closed'||ctx.state==='suspended')return;
   ctx.suspend().then(()=>{
    if(soundOn&&ctx===audioCtx&&ctx.state==='suspended')unlockAudio()
   }).catch(()=>{})
@@ -62755,6 +62769,16 @@ soundButton.onclick=()=>{
  if(soundOn)unlockAudio(true);
  else suspendSound();
 };
+// Recover an interrupted game context without starting a second score,
+ // overriding a mute, or competing with the Music Studio.
+function recoverGameAudio(){
+ if(document.hidden||restarting||testingMusic||!soundOn||(!gameAudioStarted&&!builderAudioEnabled))return;
+ if(audioCtx?.state==='suspended'||audioCtx?.state==='interrupted')unlockAudio()
+}
+listen(document,'visibilitychange',recoverGameAudio);
+listen(document,'resume',recoverGameAudio);
+listen(window,'pageshow',recoverGameAudio);
+listen(window,'focus',recoverGameAudio);
 function openSound(e){if(testingMusic||e.composedPath()[0]?.id==='builderMute')return;if(soundOn&&(!audioCtx||audioCtx.state!=='running')&&e.target!==soundButton)unlockAudio()}
 for(const event of ['pointerdown','pointerup','keydown','click'])addEventListener(event,openSound,{capture:true,passive:true});
 const waterVoices=[],roomReturns=[],ambientRooms=[],earPos=new V(),earInv=new T.Quaternion(),soundDelta=new V();
@@ -63763,8 +63787,8 @@ function drawVRMenu(){
  const cinematic=vrCinematic&&autoGlide;
  let body=[];
  vrRows=[];
- const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color'];
- const subtitles=[(roomNameSwitch.checked&&activeTitle)?activeTitle+' · Y to close':'Aim and pull trigger · Y to close','VR lighting is saved separately','Adjust the pointer and crosshair','Music seed · '+seedWords(songSeed),'VR material and color settings'];
+ const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color','Preset blend'];
+ const subtitles=[(roomNameSwitch.checked&&activeTitle)?activeTitle+' · Y to close':'Aim and pull trigger · Y to close','VR lighting is saved separately','Adjust the pointer and crosshair','Music seed · '+seedWords(songSeed),'VR material and color settings','VR color and lighting · no screen effects'];
  function place(row,x,y,w,h){vrRows.push({...row,rect:{x,y,w,h}})}
  function columns(rows,y,h){
   const gap=12,w=(896-gap*(rows.length-1))/rows.length;
@@ -63789,9 +63813,15 @@ function drawVRMenu(){
    action('Invert stick turning',flag(viewSign.x<0),()=>{const input=document.getElementById('invert-x');input.checked=!input.checked;input.onchange()})];
  }else if(vrPage===1){
   body=[back(0),action('VR preset',vrLighting.preset+' ›',()=>resetVRLighting(nextGrade(vrLighting.preset))),
-   action('Copy from flat',copiedLighting?'Copied ✓':activeGrade+' → VR',copyFlatLighting),
+   action('Preset blend','›',()=>vrPage=5),action('Copy from flat',copiedLighting?'Copied ✓':activeGrade+' → VR',copyFlatLighting),
    ...lightRows.slice(0,4),
    action('Surface & color','›',()=>vrPage=4),action('Reset VR lighting','↺',()=>resetVRLighting())];
+ }else if(vrPage===5){
+  const setParts=a=>{vrLighting.parts=a;vrLighting.preset=customGrade;saveVRLighting()};
+  body=[back(1),...gradeNames.map((label,i)=>({label,value:vrLighting.parts[i]+'%',fraction:vrLighting.parts[i]/100,
+   run:u=>setParts(rebalance(vrLighting.parts,i,100*clamp((u-390)/395)))})),
+   action('Apply blend',vrLighting.preset===customGrade?'Active':'›',()=>setParts(vrLighting.parts)),
+   action('Equal shares','',()=>setParts([25,25,25,25])),action('Reset blend','↺',()=>setParts(startingBlend.slice()))];
  }else if(vrPage===4){
   body=[back(1),...lightRows.slice(4),
    action('Tile geometry lighting',flag(vrLighting.tiles),()=>{vrLighting.tiles=!vrLighting.tiles;saveVRLighting()}),
@@ -64913,22 +64943,33 @@ vec3 gardenBounce(vec3 pos){
 `;
 // Apply once on display output. Leave the linear mirror and portrait passes alone.
 const saturationBase=.70;
-const viewGrade={value:new T.Vector2(saturationBase,1)};
+const viewGrade={value:new T.Vector2(saturationBase,1)},xrPrint={value:new T.Vector4()};
 function gradeOutput(shader){
  const output='#include <colorspace_fragment>',fog='#include <fog_fragment>';
  // Three r160 reuses the most recently built uniform table on cached program
  // switches. Keep this binding on linear passes too, even though only the
  // display shader reads it. Otherwise a missing exponent defaults to zero.
- shader.uniforms.gardenGrade=viewGrade;
+ shader.uniforms.gardenGrade=viewGrade;shader.uniforms.xrPrint=xrPrint;
  if(shader.outputColorSpace!==T.SRGBColorSpace||!shader.fragmentShader.includes(output))return;
  const anchor=shader.fragmentShader.includes(fog)?fog:output;
 
- shader.fragmentShader='uniform vec2 gardenGrade;\n'+shader.fragmentShader.replace(anchor,anchor+`
+ shader.fragmentShader='uniform vec4 xrPrint; uniform vec2 gardenGrade;\n'+shader.fragmentShader.replace(anchor,anchor+`
  if(gardenGrade.y>0.0 && (gardenGrade.x!=1.0 || gardenGrade.y!=1.0)){
   vec3 rgb=max(gl_FragColor.rgb,vec3(0.0));
   float gray=dot(rgb,vec3(0.2126,0.7152,0.0722));
   rgb=max(mix(vec3(gray),rgb,gardenGrade.x),vec3(0.0));
   gl_FragColor.rgb=gardenGrade.y==1.0?rgb:pow(rgb,vec3(gardenGrade.y));
+ }
+ // Single-sample headset tint. Avoid screen copies, halos and film grain in stereo.
+ if(xrPrint.w>0.){
+  vec3 col=gl_FragColor.rgb;
+  float y=dot(col,vec3(.2126,.7152,.0722));
+  float dark=(1.-smoothstep(.055,.52,y))*smoothstep(0.,.13,y);
+  float warm=smoothstep(.06,.46,col.r-col.b)*smoothstep(.03,.30,col.r-col.g)*smoothstep(.32,.92,col.r);
+  col+=dark*(xrPrint.x*vec3(-.01,.001,.052)+xrPrint.y*vec3(-.032,.008,.128)+xrPrint.z*vec3(.017,.009,.065));
+  col+=warm*(xrPrint.x*vec3(.046,-.011,-.06)+xrPrint.y*vec3(.16,.012,-.108));
+  col+=xrPrint.z*vec3(.029,.022,.032)-xrPrint.y*(1.-smoothstep(.1,.6,y))*col*.15;
+  gl_FragColor.rgb=clamp(col,0.,1.);
  }`)
 }
 let fieldEnabled=true;
@@ -65376,30 +65417,57 @@ greens.trees.push({m:ceramicTreeMat,tint:ceramicTreeMat.color.clone(),fill:0});
 const toneA={value:new T.Vector4(1,1,0,0)},toneB={value:new T.Vector2(0,0)};
 const toneKeys=['exposure','contrast','black','shadow','compression','temperature'];
 const presetPicker=document.getElementById('light-preset');
-// Film's center matches the previous 135% position: 1.18 + .35 * .82.
-const filmScale={leaf:1.467,chamber:1.04,hallway:.84,grass:.78,trees:.82,water:1.16,hard:1.19,saturation:1.14,gamma:1.04,
- exposure:1.01,contrast:1.13,black:1.035,shadow:1.09,compression:1.38,temperature:1.04,
- grain:.48,grainSize:.88,halation:1.17,softness:1.18,bleed:1.14,fringe:.63,vignette:1.04,
- radius:1.08,feather:1.19,warmth:1.07,spread:1.26,diffusion:1.18,mist:1.035,response:1.24};
+// Alpha keeps the original analog print character with cleaner edges and less yellow spill.
+const alphaScale={leaf:1.32,chamber:1.025,hallway:.87,grass:.85,trees:.87,water:1.24,hard:1.11,saturation:1.14,gamma:1.055,
+ exposure:1,contrast:1.115,black:1.02,shadow:1.065,compression:1.32,temperature:1.02,
+ grain:.43,grainSize:.85,halation:1.12,softness:1.04,bleed:.61,fringe:.26,vignette:.76,
+ radius:1.12,feather:1.24,warmth:.69,spread:1.16,diffusion:1.14,mist:1.025,response:1.19};
 // A late-century architectural color print: less VHS-style processing,
  // restrained diffusion, warm ceramic highlights and cool but readable shadows.
 const atriumScale={leaf:1.17,chamber:1.0,hallway:.92,grass:.91,trees:.93,water:1.3,hard:1.03,saturation:1.10,gamma:1.07,
  exposure:1.0,contrast:1.065,black:.99,shadow:1.02,compression:1.17,temperature:1.012,
  grain:.33,grainSize:.79,halation:.88,softness:1.03,bleed:.19,fringe:.045,vignette:.33,
  radius:1.23,feather:1.33,warmth:.22,spread:.86,diffusion:1.12,mist:1.015,response:1.13};
-const grades=['Film','Classic','Atrium Print'];
+const gradeNames=['Revised Atrium Print','Skye Twilight','Dreamglass','Alpha'];
+const gradeScales=[{...atriumScale,contrast:1.12,saturation:1.14,compression:1.25,halation:1.05,softness:.88,grain:.28,bleed:.12,vignette:.42},
+ {...atriumScale,contrast:1.19,saturation:1.24,compression:1.16,halation:1.44,spread:1.11,softness:.89,grain:.27,bleed:.13,vignette:.56,warmth:.10,response:1.19},
+ {...atriumScale,contrast:1.015,saturation:1.07,compression:1.32,halation:1.19,spread:1.66,diffusion:1.56,mist:1.25,softness:1.42,grain:.16,bleed:.12,fringe:.06,vignette:.22,warmth:.21,response:1.03},alphaScale];
+const customGrade='Custom Blend',grades=[...gradeNames,customGrade];
+const startingBlend=[60,25,15,0],blendKey='fw-grade-mix-252';
+function validMix(v){
+ return Array.isArray(v)&&v.length===4&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=100)&&v.reduce((a,b)=>a+b,0)===100
+}
+let flatMix=startingBlend.slice();
+try{const a=JSON.parse(localStorage.getItem(blendKey));if(validMix(a))flatMix=a}catch{}
+function rebalance(a,i,n){
+ const target=Math.round(clamp(n,0,100)),remaining=100-a[i];
+ const out=[0,0,0,0];out[i]=target;
+ if(!remaining){out[i===0?1:0]=100-target;return out}
+ let sum=0,used=0;
+ for(let j=0;j<4;j++)if(j!==i){
+  sum+=a[j];const upto=Math.round(sum*(100-target)/remaining);out[j]=upto-used;used=upto
+ }
+ return out
+}
+const printWeights={value:new T.Vector4()};
+function refreshPrintWeights(){
+ const n=gradeNames.indexOf(activeGrade);
+ printWeights.value.fromArray(n<0?flatMix.map(x=>x/100):gradeNames.map((_,i)=>+(i===n)))
+}
+
 function nextGrade(name){return grades[(grades.indexOf(name)+1)%grades.length]}
 const gradeStore='foreverwalls-grade-116';
 const labPreview=location.hash.toLowerCase()==='#debug';
 let firstGrade=false;
-let activeGrade='Atrium Print';
-try{const last=localStorage.getItem(gradeStore);if(grades.includes(last))activeGrade=last}catch{}
+function namedGrade(name){return name==='Film'?'Alpha':grades.includes(name)?name:gradeNames[0]}
+let activeGrade=gradeNames[0];
+try{const last=localStorage.getItem(gradeStore);activeGrade=namedGrade(last)}catch{}
 presetPicker.value=activeGrade;
-function calibrated(k,n,preset=activeGrade){
- const base=preset==='Film'?filmScale[k]:preset==='Atrium Print'?atriumScale[k]:1;
+function calibrated(k,n,preset=activeGrade,parts=flatMix){
+ const base=preset===customGrade?parts.reduce((v,p,i)=>v+gradeScales[i][k]*p/100,0):gradeScales[gradeNames.indexOf(preset)][k];
  return n<=100?base*n/100:base+(2-base)*(n-100)/100
 }
-function gradeKey(id){return gradeStore+'-'+activeGrade+'-'+id}
+function gradeKey(id){return gradeStore+'-'+(activeGrade==='Alpha'?'Film':activeGrade===gradeNames[0]?'Atrium Print':activeGrade)+'-'+id}
 function rememberGrade(el){if(labPreview)return;try{localStorage.setItem(gradeKey(el.id),el.value)}catch{}}
 function oldFilmLeaf(n){
  if(n===100||n===135)return 100;
@@ -65506,11 +65574,11 @@ const glowFilter=new T.ShaderMaterial({
 });
 mesh(glowScene,filmPlane,glowFilter,0,0,0,false).frustumCulled=false;
 const emulsion=new T.ShaderMaterial({
- uniforms:{...filmAmounts,toneA,toneB,doFilm:{value:true},doTone:{value:false},atriumLook:{value:false},sourceFrame:{value:null},texel:{value:new T.Vector2()},tick:{value:0},nearGlow:{value:glowSizes[0].texture},farGlow:{value:glowSizes[1].texture}},
+ uniforms:{...filmAmounts,toneA,toneB,printWeights,doFilm:{value:true},doTone:{value:false},atriumLook:{value:false},sourceFrame:{value:null},texel:{value:new T.Vector2()},tick:{value:0},nearGlow:{value:glowSizes[0].texture},farGlow:{value:glowSizes[1].texture}},
  depthTest:false,depthWrite:false,toneMapped:false,vertexShader:filmVertex,
  fragmentShader:`varying vec2 screenUV;
  uniform sampler2D sourceFrame,nearGlow,farGlow;
- uniform vec4 toneA;
+ uniform vec4 toneA,printWeights;
  uniform vec2 toneB;
  uniform bool doFilm,doTone,atriumLook;
  vec3 finalGrade(vec3 c){
@@ -65532,19 +65600,29 @@ const emulsion=new T.ShaderMaterial({
   vec3 col=clamp(rgb,0.,1.);
   float y=clamp(luma(col),0.,1.);
   float shadow=1.-smoothstep(.055,.52,y);
-  float shoulder=smoothstep(.61,1.,y);
   float pearl=smoothstep(.46,.92,y);
   float mid=4.*y*(1.-y);
-  float printY=y+.006*shadow+.018*mid+.13*pearl*(1.-y)-.003*shoulder;
-  vec3 chroma=col-vec3(y);
   float green=smoothstep(.015,.20,col.g-max(col.r,col.b));
-  float cool=smoothstep(.025,.24,max(col.b,col.g)-col.r)*smoothstep(.06,.27,y);
-  chroma*=1.-.10*green-.21*pearl;
-  chroma+=cool*vec3(-.009,.026,-.012)*(1.-.55*pearl);
-  // A mild cyan toe, neutral warm-white paper and no blanket sepia overlay.
-  vec3 split=shadow*smoothstep(0.,.14,y)*vec3(-.009,.007,.038)
-             +pearl*vec3(.009,.004,-.010);
-  return clamp(vec3(printY)+chroma+split,0.,1.);
+  float dark=shadow*smoothstep(.0,.13,y);
+  float warm=smoothstep(.06,.46,col.r-col.b)*smoothstep(.03,.30,col.r-col.g)*smoothstep(.32,.92,col.r);
+  vec3 chrom=(col-vec3(y))*(1.-.04*green-.13*pearl);
+  vec3 result=printWeights.w*col;
+  if(printWeights.x>0.){
+   float v=y+.003*shadow+.012*mid+.10*pearl*(1.-y);
+   vec3 split=dark*vec3(-.010,.001,.052)+pearl*vec3(.009,.004,-.007)+warm*vec3(.046,-.011,-.060);
+   result+=printWeights.x*clamp(vec3(v)+chrom+split,0.,1.);
+  }
+  if(printWeights.y>0.){
+   float v=y*(.81+.21*smoothstep(.09,.63,y))+.006*shadow+.026*pearl;
+   vec3 split=dark*vec3(-.032,.008,.128)+mid*vec3(-.022,.002,.034)+warm*vec3(.16,.012,-.108)+pearl*vec3(.023,.01,-.014);
+   result+=printWeights.y*clamp(vec3(v)+chrom*1.09+split,0.,1.);
+  }
+  if(printWeights.z>0.){
+   float v=.029+.978*y+.051*mid+.015*pearl;
+   vec3 split=dark*vec3(.017,.009,.065)+mid*vec3(.026,.005,.027)+pearl*vec3(.005,.017,.023);
+   result+=printWeights.z*clamp(vec3(v)+chrom*.91+split,0.,1.);
+  }
+  return result;
  }
  vec3 samplePrint(vec2 d){return texture2D(sourceFrame,screenUV+d*texel).rgb;}
  vec3 chroma(vec3 c){return c-vec3(luma(c));}
@@ -65554,10 +65632,10 @@ const emulsion=new T.ShaderMaterial({
   vec3 base=samplePrint(vec2(0.)),c=base;
   if(doFilm){
   float spreadPx=max(.65,unitScale*(.45+1.16*softness));
-  vec2 d=vec2(atriumLook?clamp(spreadPx,.90,1.08+.60*max(0.,softness-1.)):spreadPx,0.);
+  vec2 d=vec2(atriumLook?mix(clamp(spreadPx,.90,1.08+.60*max(0.,softness-1.)),spreadPx,printWeights.w):spreadPx,0.);
   vec3 soft=.25*(samplePrint(d)+samplePrint(-d)+samplePrint(d.yx)+samplePrint(-d.yx));
   float blend=.44*softness;
-  if(atriumLook)blend+=.17*min(1.,softness)*smoothstep(.045,.30,abs(luma(soft)-luma(base)));
+  if(atriumLook)blend+=(1.-printWeights.w)*.17*min(1.,softness)*smoothstep(.045,.30,abs(luma(soft)-luma(base)));
   c=mix(c,soft,blend);
   vec2 shift=p*r*fringe*(1.25+.72*fringe)*unitScale;
   c.r+=(samplePrint(shift).r-base.r)*(1.-.24*softness);
@@ -65625,7 +65703,7 @@ function renderPrint(printTime=time,preserveDepth=false){
  const film=vintageEnabled&&pcMode!=='light';
  // The photographic tone is part of Flat image adjustments. Light mode can
  // retain it without enabling grain or the two optical glow passes.
- const atrium=activeGrade==='Atrium Print'&&lightFolders.image.control.checked;
+ const atrium=printWeights.value.w<1&&lightFolders.image.control.checked;
  if(!film&&!tone&&!atrium)return;
  emulsion.uniforms.doFilm.value=film;emulsion.uniforms.doTone.value=tone;emulsion.uniforms.atriumLook.value=atrium;
  const w=canvas.width,h=canvas.height;if(!w||!h)return;
@@ -65664,7 +65742,7 @@ const vrLightKey='foreverwalls-vr-lighting-v2';
 const sharedZones=[...Object.keys(brightness),'saturation','gamma'];
 const flatLight=k=>document.getElementById(k+'-light');
 function readVRLighting(){
- const profile={preset:'Atrium Print',levels:{}};
+ const profile={preset:gradeNames[0],levels:{},parts:startingBlend.slice()};
  let saved;
  try{
   saved=JSON.parse(localStorage.getItem(vrLightKey));
@@ -65677,7 +65755,7 @@ function readVRLighting(){
   }
  }catch{}
  profile.tiles=saved?.tiles!==false;profile.floorMirrors=saved?.floorMirrors===true;
- if(grades.includes(saved?.preset))profile.preset=saved.preset;
+ profile.preset=namedGrade(saved?.preset);if(validMix(saved?.parts))profile.parts=saved.parts;
  for(const k of sharedZones){
   const n=saved?.levels?.[k];
   profile.levels[k]=Number.isInteger(n)&&n%5===0&&n>=percentFloor(flatLight(k))&&n<=200?n:100
@@ -65688,7 +65766,7 @@ const vrLighting=readVRLighting();
 tileGeometry.value=tileSwitch.checked&&lightFolders.global.control.checked;
 let copiedLighting=false;
 function applySharedLight(zone){
- const v=xrActive?calibrated(zone,vrLighting.levels[zone],vrLighting.preset):lightFolders.global.control.checked?calibrated(zone,readPercent(flatLight(zone))):1;
+ const v=xrActive?calibrated(zone,vrLighting.levels[zone],vrLighting.preset,vrLighting.parts):lightFolders.global.control.checked?calibrated(zone,readPercent(flatLight(zone))):1;
  lightingDirty=true;
  if(zone==='saturation'){viewGrade.value.x=saturationBase*v;return}
  if(zone==='gamma'){viewGrade.value.y=1/(.85*v);return}
@@ -65712,6 +65790,8 @@ function applySharedLight(zone){
  lastLightZ=Infinity
 }
 function syncLightingProfile(){
+ const w=xrActive?(vrLighting.preset===customGrade?vrLighting.parts:gradeNames.map(n=>n===vrLighting.preset?100:0)):[0,0,0,0];
+ xrPrint.value.set(w[0]/100,w[1]/100,w[2]/100,xrActive?1:0);
  tileGeometry.value=xrActive?vrLighting.tiles:tileSwitch.checked&&lightFolders.global.control.checked;
  for(const zone of sharedZones)applySharedLight(zone);
  menuDirty=true;viewDirty=true;copiedLighting=false
@@ -65722,7 +65802,7 @@ function saveVRLighting(zone){
  try{localStorage.setItem(vrLightKey,JSON.stringify(vrLighting))}catch{}
 }
 function copyFlatLighting(){
- vrLighting.tiles=tileSwitch.checked;vrLighting.floorMirrors=liveFloorMirrors;vrLighting.preset=activeGrade;
+ vrLighting.tiles=tileSwitch.checked;vrLighting.floorMirrors=liveFloorMirrors;vrLighting.preset=activeGrade;vrLighting.parts=flatMix.slice();
  for(const zone of sharedZones)vrLighting.levels[zone]=readPercent(flatLight(zone));
  saveVRLighting();copiedLighting=true
 }
@@ -66731,7 +66811,7 @@ function resetLighting(){
 }
 function selectGrade(name){
  finishPreview();
- activeGrade=grades.includes(name)?name:'Atrium Print';presetPicker.value=activeGrade;
+ activeGrade=namedGrade(name);presetPicker.value=activeGrade;blendStart=null;showBlend();
  firstGrade=false;
  let enabled=true;
  try{
@@ -66739,12 +66819,49 @@ function selectGrade(name){
   enabled=localStorage.getItem(gradeKey('enabled'))!=='0'
  }catch{}
  // 100% means the selected preset's calibrated default. Existing custom
- // values for Film and Classic are retained when trying the new print look.
+ // per-preset adjustments are retained separately from the blend.
  for(const id of [...sharedZones,...toneKeys].map(k=>k+'-light').concat(filmKeys.map(k=>'film-'+k))){
   const el=document.getElementById(id);restoreGrade(el);el.oninput()
  }
  filmSwitch(enabled);menuDirty=true;viewDirty=true
 }
+const mixBox=document.getElementById('print-mixer'),blendButton=document.getElementById('mix-open');
+const blendInputs=Array.from(mixBox.querySelectorAll('input'));
+function showBlend(){
+ const open=activeGrade===customGrade;
+ mixBox.hidden=!open;blendButton.hidden=open;
+ refreshPrintWeights();
+ for(const [i,input] of blendInputs.entries()){
+  input.value=flatMix[i];
+  input.setAttribute('aria-valuetext',flatMix[i]+'%');
+  document.getElementById('mix-value-'+i).value=flatMix[i]+'%';
+  document.getElementById('mix-band-'+i).style.width=flatMix[i]+'%'
+ }
+}
+function changeBlend(parts){
+ flatMix=parts;showBlend();
+ if(!labPreview)try{localStorage.setItem(blendKey,JSON.stringify(flatMix))}catch{}
+ // Keep the user's custom calibration offsets. No shader relink or extra render.
+ const val=(k,id)=>calibrated(k,readPercent(document.getElementById(id)));
+ const t=toneKeys.map(k=>val(k,k+'-light'));
+ toneA.value.set(t[0],t[1],(t[2]-1)*.10,(t[3]-1)*1.5);
+ toneB.value.set((t[4]-1)*1.45,(t[5]-1)*.32);
+ for(const k of filmKeys)filmAmounts[k].value=calibrated(k,+document.getElementById('film-'+k).value);
+ if(!xrActive)syncLightingProfile();
+ lightingDirty=viewDirty=menuDirty=true
+}
+let blendStart=null;
+for(const [i,input] of blendInputs.entries()){
+ input.oninput=()=>{
+  if(!blendStart||blendStart.i!==i)blendStart={i,parts:flatMix};
+  changeBlend(rebalance(blendStart.parts,i,+input.value))
+ };
+ input.onchange=input.onblur=()=>{blendStart=null}
+}
+blendButton.onclick=()=>{selectGrade(customGrade);blendInputs[0].focus({preventScroll:true})};
+document.getElementById('mix-reset').onclick=()=>{blendStart=null;changeBlend(startingBlend.slice())};
+document.getElementById('mix-even').onclick=()=>{blendStart=null;changeBlend([25,25,25,25])};
+showBlend();
 presetPicker.onchange=()=>selectGrade(presetPicker.value);
 document.getElementById('reset-lighting').onclick=()=>{tileSwitch.checked=true;tileSwitch.onchange();floorMirrorSwitch.checked=false;floorMirrorSwitch.onchange();resetRanges(sharedZones.map(k=>k+'-light'))};
 document.getElementById('reset-image').onclick=()=>resetRanges(toneKeys.map(k=>k+'-light'));
@@ -66836,10 +66953,10 @@ const baseVisitDeck=[...standardDeck,...omittedDeck],repeatStart=baseVisitDeck.l
 // later visits reuse the existing procedural room regeneration system.
 const repeatableRooms=chambers.flatMap((r,i)=>i>0&&!r.landmark&&!r.hatch?[i]:[]);
 const deckSize=repeatableRooms.length;
-let routeNumber=0,routeZ=28,exitAt=normalExit,extended=false,inExit=false;
+let routeNumber=0,routeZ=28,exitAt=normalExit,inExit=false;
 const musicChambers=new Set();
 function resetRoute(){
- routeNumber=0;routeZ=28;extended=inExit=false;lastVisitedHall=lastVisitedRoom=null;musicChambers.clear();
+ routeNumber=0;routeZ=28;inExit=false;lastVisitedHall=lastVisitedRoom=null;musicChambers.clear();
  exitAt=endless.checked?Infinity:normalExit;routeStatus()
 }
 function deckIndex(n){
@@ -66849,12 +66966,12 @@ function deckIndex(n){
 function routeStatus(){
  endless.disabled=inExit||spaceEntered;
  const here=routeNumber?'Chamber '+routeNumber+' · ':'';
- routeInfo.textContent=inExit?'Exit dome · Chamber '+exitAt:!Number.isFinite(exitAt)?here+(extended?'Endless flight':'Endless extension starts at chamber '+normalExit):
+ routeInfo.textContent=inExit?'Exit dome · Chamber '+exitAt:!Number.isFinite(exitAt)?here+(routeNumber>=normalExit?'Endless flight':'Endless extension starts at chamber '+normalExit):
  'Chamber '+Math.max(0,routeNumber)+' of '+exitAt+' · '+Math.max(0,exitAt-routeNumber)+' until the exit dome'
 }
 endless.onchange=()=>{
- if(endless.checked){exitAt=Infinity;if(routeNumber>=normalExit)extended=true}
- else exitAt=extended?routeNumber+4:normalExit;
+ // Backtracking can return the player to the standard itinerary.
+ exitAt=endless.checked?Infinity:(routeNumber>=normalExit?routeNumber+4:normalExit);
  routeStatus()
 };
 // Reuse physical corridor coordinates, not completed layouts. The seed and
@@ -67066,7 +67183,6 @@ function advanceRoute(){
    if(routeNumber>0&&templeMusic&&ghMounted&&flying&&stage==='ride')musicChambers.add(routeNumber);
    routeNumber=Math.min(exitAt,routeNumber+1);
    inExit=routeNumber>=exitAt;
-   if(endless.checked&&routeNumber>=normalExit)extended=true;
    const dest=destinationFor(routeNumber);
    shiftDoor(entrance,dest);routeStatus()
   }
@@ -67559,7 +67675,7 @@ function debugChamber(){
  @media(max-width:650px),(max-height:500px){#fw-lab small{display:none}#fw-lab button,#fw-lab select{padding:0 7px;height:34px;font-size:12px}#fw-lab header{top:66px}#fw-lab aside{font-size:11px;padding:8px 11px}}
  </style><nav><button aria-label="Previous collection">‹</button><select aria-label="Collection"></select><button aria-label="Next collection">›</button><button>Exit</button></nav>
  <header></header><aside hidden><strong></strong><output></output><article></article></aside>
- <footer><button>All</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button></button><button>Light</button><button>Classic</button><button hidden>Sheen</button><small>Hover to inspect · Click to focus · Drag to turn · Scroll to zoom</small></footer>`;
+ <footer><button>All</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button></button><button>Light</button><button>Preset</button><button hidden>Sheen</button><small>Hover to inspect · Click to focus · Drag to turn · Scroll to zoom</small></footer>`;
  document.body.classList.add('lab-open');
  const $=q=>ui.querySelector(q),sel=$('select'),bubble=$('aside'),buttons=ui.querySelectorAll('button');
  pages.forEach((p,i)=>{const option=document.createElement('option');option.value=i;option.textContent=p.name;sel.append(option)});
@@ -67640,10 +67756,10 @@ function debugChamber(){
  sel.onchange=()=>show(+sel.value);
  buttons[0].onclick=()=>show(index-1);buttons[1].onclick=()=>show(index+1);buttons[2].onclick=()=>{location.hash='';location.reload()};
  buttons[3].onclick=resetView;buttons[4].onclick=()=>magnify(.83);buttons[5].onclick=()=>magnify(1.2);
- function fxLabel(){buttons[6].textContent='Film '+(fx?'on':'off')}
+ function fxLabel(){buttons[6].textContent='FX '+(fx?'on':'off')}
  fx=fx&&!minimalBoot&&pcMode!=='light';
  buttons[6].onclick=()=>{fx=!fx;vintageEnabled=fx;fxLabel();dirty=true};fxLabel();
- if(minimalBoot||pcMode==='light'){buttons[6].disabled=true;buttons[6].textContent='Film N/A'}
+ if(minimalBoot||pcMode==='light'){buttons[6].disabled=true;buttons[6].textContent='FX N/A'}
  let leafTest=0;
  function refreshLeafTest(){
   leafSheen.value=buttons[9].hidden||leafTest===0?(lightFolders.global.control.checked?brightness.leaf:0):leafTest===1?0:2;
@@ -68453,12 +68569,16 @@ function chamberStudio(standalone){
   },{once:true})
  };
  const previousSound=soundOn;
+ // Opening Builder from the title or a link is silent until Unmute.
+ if(!gameAudioStarted)soundOn=false;
  const mute=$('builderMute');
  function updateMute(){
   mute.textContent=soundOn?'Mute':'Unmute';
+  mute.setAttribute('aria-label',mute.textContent+' builder audio');
   mute.setAttribute('aria-pressed',String(!soundOn))
  }
  function setBuilderSound(on){
+  builderAudioEnabled=on&&!gameAudioStarted;
   soundOn=on;
   if(on)unlockAudio(true);
   else suspendSound();
@@ -68766,7 +68886,12 @@ function chamberStudio(standalone){
  $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='Chamber-'+d.detail+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
  function exit(){
   if(dead)return;if(compare){d=edited;compare=false}saveDraft();dead=true;clearTimeout(timer);window.removeEventListener('resize',layout);
-  if(previousSound!==soundOn)setBuilderSound(previousSound);window.removeEventListener('blur',resetKeys);cover.remove();dialog.close();dialog.remove();dispose(model);renderer.toneMappingExposure=oldExposure;indoorWaterMat.uniforms.useMirror.value=oldMirror;
+  if(!gameAudioStarted){
+   builderAudioEnabled=false;
+   if(soundOn)suspendSound();
+   soundOn=previousSound
+  }else if(previousSound!==soundOn)setBuilderSound(previousSound);
+  window.removeEventListener('blur',resetKeys);cover.remove();dialog.close();dialog.remove();dispose(model);renderer.toneMappingExposure=oldExposure;indoorWaterMat.uniforms.useMirror.value=oldMirror;
   seed=oldSeed;hud.style.display=oldHud;engineFrame=oldFrame;clock.getDelta();viewDirty=true;clearKeys();resize();
   if(standalone){location.hash='';location.reload()}else settings.close()
  }
