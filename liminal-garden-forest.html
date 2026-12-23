@@ -59487,6 +59487,13 @@ async function yieldBuild251(){
  await new Promise(resolve=>window.setTimeout(resolve,0));sliceStart251=performance.now()
 }
 function placeholder251(section){
+ // Collision probes can cross a physical doorway before the route rebases.
+ if(section.kind){
+  // The guide samples up to 13 m beyond a portal. Oasis normally sets
+  // the bend direction during mesh construction, too late for a preview.
+  if(section.kind==='river')section.hand=section.detailSeed%2?1:-1;
+  section.obstacles=[];section.volumes=[];section.safeGuide=[];section.lowArches=[]}
+ else{section.frames=[];section.plants=[];section.ponds=[];section.wallPonds=[]}
  section.pending251=true;section.group=group(inside,section.cx||0,0,0);
  section.group.visible=false;section.group.userData.interior=true
 }
@@ -62511,6 +62518,10 @@ function buildWind(c){
 function flightWind(speed,bank,ramp){
  if(!windBus||audioCtx.state!=='running')return;
  const now=audioCtx.currentTime,elapsed=now-lastWindUpdate;if(elapsed<.030)return;lastWindUpdate=now;
+ // Do not let a bad motion sample poison filter/gain automation.
+ if(!Number.isFinite(speed)||!Number.isFinite(bank)||!Number.isFinite(ramp)){
+  speed=bank=ramp=0;windPulse=-10;windStrength=windSide=0;windReady=false
+ }
  const moving=speed>1.2&&mixLevels.wind>0;
  const view=camera.quaternion;
  if(!windView)windView=view.clone();
@@ -62524,7 +62535,7 @@ function flightWind(speed,bank,ramp){
   windPulse=now;windSide=tilt>.34?Math.sign(bank):Math.sin(now*5);
   windStrength=Math.min(1,gesture)*(tilt>.34?1:.69)
  }
- const u=Math.min(1,(now-windPulse)/.92);
+ const u=clamp((now-windPulse)/.92);
  const swell=windStrength*Math.sin(Math.PI*Math.sqrt(u))**2*mixLevels.bank/100;
  const flow=1-Math.exp(-Math.max(0,speed-.12)/18);
  const lean=Math.max(-1,Math.min(1,bank/.36))*mixLevels.bank/100;
@@ -62773,6 +62784,7 @@ function buildSplashes(c){
 function updateSplashVoice(voice,now){
  const p=soundDelta.copy(voice.position).sub(earPos),d=p.length();
  p.applyQuaternion(earInv);
+ if(!Number.isFinite(p.x+p.y+p.z+d+voice.level))return;
  const pan=voice.pan;
  if(pan.positionX){pan.positionX.value=p.x;pan.positionY.value=p.y;pan.positionZ.value=p.z}
  else pan.setPosition(p.x,p.y,p.z);
@@ -62837,6 +62849,7 @@ function updateAudio(){
  const head=xrActive?xrWorldView():camera;
  if(xrActive){earPos.copy(head.position);earInv.copy(head.quaternion)}
  else{camera.getWorldPosition(earPos);camera.getWorldQuaternion(earInv)}
+ if(!Number.isFinite(earPos.x+earPos.y+earPos.z+earInv.x+earInv.y+earInv.z+earInv.w))return;
  earInv.invert();
  for(const voice of activeSplashes)updateSplashVoice(voice,now);
  const room=roomByZ(player.z),indoor=player.z< -23&&!spaceEntered;
@@ -70171,11 +70184,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const adjusted=releaseGain(param,value,releaseMix);
    if(adjusted!==value){value=adjusted;time=Math.min(time,beat*.13)}
   }
+  const when=Math.max(now,phaseAutomationAt);
+  if(!Number.isFinite(value)||!Number.isFinite(when)||!Number.isFinite(time)||time<0)return;
   const last=mixTargets.get(param);
   // Repeating an identical exponential target is inaudible but adds
   // AudioParam commands and main/audio-thread synchronization.
   if(last&&last.time===time&&Math.abs(last.value-value)<.00012)return;
-  mixTargets.set(param,{value,time});param.setTargetAtTime(value,Math.max(now,phaseAutomationAt),time)
+  param.setTargetAtTime(value,when,time);mixTargets.set(param,{value,time})
  }
  const mixGuard=link(c.createDynamicsCompressor(),out);
  mixGuard.threshold.value=-8;mixGuard.knee.value=8;mixGuard.ratio.value=3.5;mixGuard.attack.value=.006;mixGuard.release.value=.20;
