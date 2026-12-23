@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 229</title>
+<title>ForeverWalls · Beta 242</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -470,19 +470,96 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 [data-range-guard]>input[type=range]{display:block;width:100%;margin:0}
 </style>
 
-</head>
+<style>
+#hud #film-bar #film-exit{font-size:11px;line-height:1.12;text-align:center;letter-spacing:0;padding:0 4px;max-width:68px;justify-content:center}
+@media(max-width:365px){
+ body:has(#enter-headset:not([hidden])) #hud #film-bar{gap:2px}
+ body:has(#enter-headset:not([hidden])) #hud #film-bar #film-pause{flex:1.1}
+ #hud #film-bar button{font-size:11px;letter-spacing:0}
+ body:has(#enter-headset:not([hidden])) #hud #film-bar button{font-size:10px;padding:0}
+}
+</style><style>
+#hud #counsel.figure-talk:not([hidden]){
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;
+ transform:none;background:none;border:none;box-shadow:none;backdrop-filter:none;
+ padding:0;overflow:visible;pointer-events:none;touch-action:auto
+}
+#hud #counsel.figure-talk #speech{
+ position:absolute;left:var(--bubble-x);top:var(--bubble-y);margin:0;
+ width:max-content;max-width:min(360px,calc(100% - 32px));padding:10px 16px;
+ font-size:clamp(16px,2.1vw,21px);line-height:1.24;text-align:center;
+ border:1px solid #edc58bba;background:#10232df7;border-radius:17px;
+ box-shadow:0 5px 16px #0004
+}
+#hud #counsel.figure-talk #speech::before{
+ content:"";position:absolute;width:36px;height:25px;left:var(--tip);top:-24px;
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 25'%3E%3Cpath d='M1 24 Q15 18 11 2 Q19 16 35 24' fill='%2310232d' stroke='%23c5ab7f' stroke-width='1'/%3E%3C/svg%3E");
+}
+#hud #counsel.figure-talk #speech{background:#10232d}
+#hud #counsel.figure-talk.short-talk #speech{font-size:16px;padding:7px 12px}
+#hud #counsel.figure-talk.short-talk #agree:not([hidden]){left:var(--answer-x);bottom:auto;top:var(--answer-y);transform:none;min-height:38px;font-size:15px;padding:6px 12px}
+#hud #counsel.figure-talk #agree:not([hidden]){
+ position:absolute;left:50%;transform:translateX(-50%);bottom:var(--caption-bottom);
+ margin:0;pointer-events:auto;min-height:44px
+}
+</style></head>
 <body><section id="cosmic-end" hidden>
 <div><small>Temple seed</small><strong id="temple-phrase"></strong><a id="space-builder" href="#builder">Open Builder</a></div>
 <div><small>Music seed</small><strong id="song-phrase"></strong><a id="space-music" href="#music">Open Music Studio</a></div>
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 229</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<style>
+#start-screen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff9ea;background:transparent;overflow:auto}
+#start-screen::backdrop{background:transparent}
+#start-screen[open]{display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(90deg,transparent 18%,#04141655 43%,#05191cea 77%);padding:24px max(6vw,24px)}
+#start-screen .start-panel{width:min(420px,45vw);text-align:center;margin-block:auto}
+#start-screen h1{font:italic clamp(37px,5.4vw,66px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0;text-shadow:0 2px 18px #0009}
+#start-screen small{display:block;color:#bdd3cb;font:12px ui-monospace,monospace;margin:7px 0 28px}
+#start-screen .start-row{display:grid;grid-template-columns:1.22fr .72fr 1.15fr;gap:8px}
+#start-screen :is(button,a){display:flex;align-items:center;justify-content:center;color:#f0faf5;background:#122d30ed;border:1px solid #72969099;border-radius:14px;min-height:46px;padding:10px 4px;text-decoration:none;font:600 14px system-ui;cursor:pointer;touch-action:manipulation}
+#start-screen .start-row button{flex-direction:column;gap:9px;min-height:86px;background:#b6ead4;color:#0b2b28;border:0}
+#start-screen svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#start-screen #start-vr:disabled{background:#294645;color:#a3bab7;cursor:default}
+#start-screen .start-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#start-settings{grid-column:1/-1}
+#start-screen :is(button,a):focus-visible{outline:3px solid #ffdaa1;outline-offset:2px}
+#start-screen :is(button:enabled,a):hover{filter:brightness(1.14)}
+#start-screen #start-debug{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));padding:5px 9px;font:11px ui-monospace,monospace;min-height:28px;border-radius:16px;color:#ccddd7}
+#start-screen #start-message{font-size:12px;color:#c0d6d0;margin:10px 0 0}
+body:has(#start-screen[open]) :is(#hud,#opts,#toggle-ui,#enter-headset,#quick-camera,#full-view){visibility:hidden!important}
+body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
+@media(max-aspect-ratio:1/1),(max-width:620px) and (min-height:501px){
+ #start-screen[open]{align-items:flex-end;justify-content:center;padding:54px 16px max(22px,env(safe-area-inset-bottom));background:linear-gradient(transparent 16%,#04141944 36%,#05181bf5 76%)}
+ #start-screen .start-panel{width:min(420px,100%);margin: auto 0 0}
+ #start-screen h1{font-size:clamp(38px,11vw,55px)}
+ #start-screen small{margin-bottom:16px}
+}
+@media(max-height:500px){
+ #start-screen[open]{padding:14px 6vw 14px 12px}
+ #start-screen .start-panel{width:min(390px,67vw)}
+ #start-screen small{margin:4px 0 10px}
+ #start-screen .start-row button{min-height:48px;gap:3px}
+ #start-screen svg{height:18px}
+ #start-screen :is(button,a){min-height:36px;padding:6px 2px;font-size:13px}
+ #start-screen #start-debug{right:auto;left:8px}
+}
+@media(max-width:370px){#start-screen .start-row button{font-size:12px}}
+</style>
+<dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
+<h1 id="start-title">ForeverWalls</h1><small>Beta 242</small>
+<div class="start-row" role="group" aria-label="Start">
+<button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
+<button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
+<button id="start-cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Cinematic</button>
+</div><div class="start-links"><button id="start-settings">Options</button><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
+<p role="status" id="start-message"></p></div><a id="start-debug" href="#debug">Debug</a></dialog>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 242</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 229</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 242</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -493,6 +570,7 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 <label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="24"><output>24%</output></label><label class="setting" for="mix-other-audio">Mix with other apps<input id="mix-other-audio" type="checkbox"></label><small id="mix-other-status">Audio focus depends on your browser and device.</small><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><button type="button" id="new-song">New Song</button><small>Current music seed</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details><button id="enter-song">Enter music seed</button><form id="music-form" hidden><input id="music-entry" aria-label="Music seed" placeholder="Seed or m00k.me link" autocomplete="off"><div style="display:flex;gap:8px"><button type="button" id="songCopy">Copy</button><button type="button" id="songPaste">Paste</button></div><button type="submit">Play seed</button></form><small id="song-status" role="status" hidden></small></section>
 <section id="motion"><h2>Flight controls</h2></section>
 <section id="views"><h2>Camera</h2>
+<div style="display:grid;gap:6px;padding:10px 0"><label for="neutral-view" style="display:flex;justify-content:space-between;align-items:center">Neutral viewing angle <output id="neutral-angle" for="neutral-view">−4°</output></label><input type="range" id="neutral-view" min="-12" max="6" step="1" value="-4" style="width:100%;accent-color:#a9ebcc"><small>First person · Lower angles look down.</small></div>
 <label class="setting" for="room-name">Room name<input type="checkbox" role="switch" id="room-name" checked></label>
 <label class="setting" for="tilt-control">Tilt control<input id="tilt-control" type="checkbox" role="switch" aria-describedby="tilt-status"></label><small id="tilt-status" role="status"></small>
 <label class="setting axis">Invert view X<input type="checkbox" id="invert-x"></label>
@@ -507,7 +585,7 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
  <div class="seed-row"><div><small>Music seed</small><b id="menu-music"></b></div><button id="copy-menu-music" type="button" aria-label="Copy music seed">Copy</button></div>
  <small id="menu-seed-status" role="status"></small></section></dialog>
 <div id="hud"><div id="walk-cue" role="status" aria-live="polite" hidden><span class="cue-icon" aria-hidden="true"></span><span class="cue-copy"><span class="cue-context"></span><span class="cue-direction"></span></span></div><button id="quick-tilt" hidden aria-label="Tilt control" aria-pressed="false" aria-controls="tilt-control"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(27 12 12)"><rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M11 17.8h2"/></g><path d="M2 10a10 10 0 0 1 6-7M4.6 2.6 8 3 7 6.3M22 14a10 10 0 0 1-6 7m3.4.4L16 21l1-3.3"/></svg></button><label id="quick-camera" hidden title="Flight camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h2"/></svg><select id="quick-lens" aria-label="Flight camera">
-<option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><small><strong>GHOULITH</strong></small><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit">Exit</button></div><div id="film-text" hidden><span></span></div>
+<option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><small><strong>GHOULITH</strong></small><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit" title="Leave Cinematic mode and take control of this run" aria-label="Exit Cinematic mode and take control"><span>Exit<br>Cinematic</span></button></div><div id="film-text" hidden><span></span></div>
 <header><div id="name"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 30V15a12 12 0 0 1 24 0v15ZM7 30V15a8 8 0 0 1 16 0v15M15 29v-8m-5 0q5 0 5 5-5 0-5-5Zm10-4q-5 0-5 5 5 0 5-5Z"/><circle cx="15" cy="13" r="2"/></svg><div>ForeverWalls<small id="location">Forest sanctuary</small></div></div><div id="top-actions"><input type="checkbox" role="switch" id="film-start"><button id="new-world" title="Generate or revisit a world">✧ World</button><button id="sound" aria-pressed="false" title="Toggle water, splash and ambient sound">♫ Sound</button><button id="fly" aria-pressed="false" title="Toggle flight (F). VR: right stick up/down, right upper face button toggles flight; right lower face button switches Path / Free; left lower face button switches Auto / Manual.">✦ Fly</button><button id="vr" disabled><svg width="18" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/></svg><span>Checking VR</span></button></div></header>
 <div id="reticle" aria-hidden="true"></div><div id="speed-panel"><label for="flight-speed">Flight speed <output id="speed-value" for="flight-speed">16 m/s</output></label><input type="range" id="flight-speed" min="3" max="65" step="1" value="16" aria-label="Flight speed in meters per second"><label for="boost-speed">Boost speed <output id="boost-value" for="boost-speed">32 m/s</output></label><input type="range" id="boost-speed" min="17" max="100" step="1" value="32"><small>Hold B, Circle or Shift to accelerate.</small><small id="actual-speed">0.0 m/s actual</small><div id="guide-actions"><button id="guide-toggle" aria-pressed="true" title="G · Path / Free">Path</button><button id="cruise-toggle" aria-pressed="false" disabled title="Manual / Auto / Cinematic">Manual</button></div><small id="guide-note">Indoors: follow the route freely looking around.</small></div><div id="notice">Growing the garden…</div>
 <div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree">I cannot. They are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><small><strong>GHOULITH</strong></small><p id="question">Where is your home?</p><button id="accept">Meadow Run.</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span></div></footer>
@@ -53597,7 +53675,7 @@ function startupStage(label){
 let sharedRenderer=null,engineFrame=null;
 const isGameUI=node=>node.tagName!=='SCRIPT'&&node.tagName!=='CANVAS'&&node.id!=='launch';
 const originalUI=Array.from(document.body.children||[]).filter(isGameUI).map(el=>el.cloneNode(true));
-async function enterWorld(run=null){templeMusic=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=nextSongSeed(0);
+async function enterWorld(run=null){templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=nextSongSeed(0);
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
@@ -54009,13 +54087,24 @@ function courtPathMask(x,z){
  const w=courtPathWidth(z),d=abs(x-courtPathCenter(z));
  return (1-smooth(d,w-.34,w+.28))*smooth(z,12.85,13.42)*(1-smooth(z,17.65,18.35));
 }
-const groundHeight=(z,x=0)=>smooth(z,12.2,16.1)*.94+.22*courtPathMask(x,z);
+// The landing faces the pool. Grade across the walking direction so both
+// wings of the close formation stand at the same height on the curved approach.
+const courtLow=.54,courtHigh=1.055;
+function groundHeight(z,x=0){
+ const paving=courtPathMask(x,z),base=smooth(z,12.2,16.1)*.94+.06*paving;
+ if(z<=12.24||z>=17.62)return base;
+ const back=(z-cinemaCourtZ)*.78+(x-cinemaCourtX)*.626;
+ const rise=max(back,(z-cinemaCourtZ)*.78-.65);
+ const walk=courtLow+(courtHigh-courtLow)*smooth(rise,.10,1.31);
+ const blend=smooth(z,12.24,13.42)*(1-smooth(z,16.04,17.62))*(1-smooth(abs(x-2.05),3.48,4.55));
+ return mix(base,walk,blend)
+}
 const lawnWeights=[];
 // Concentrate terrain vertices around the gently graded walkway rather
 // than increasing geometry density across the whole exterior.
 const courtX=u=>u<.40?mix(-27,-2,u/.40):u<.68?mix(-2,6.2,(u-.40)/.28):mix(6.2,27,(u-.68)/.32);
 const courtZ=v=>v<.30?mix(33,18.5,v/.30):v<.59?mix(18.5,12.6,(v-.30)/.29):mix(12.6,-14.5,(v-.59)/.41);
-const ground=mesh(out,grid(106,116,(u,v)=>{let x=courtX(u),z=courtZ(v);
+const ground=mesh(out,grid(124,148,(u,v)=>{let x=courtX(u),z=courtZ(v);
  let wide=z< -2.5&&x>0?8.8:z>17.7&&x>0?10.6:5.45,edge0=smooth(abs(x),wide-.7,wide+.6),lx=(x-9.1)*cos(.58)+(z-18.8)*sin(.58),lz=-(x-9.1)*sin(.58)+(z-18.8)*cos(.58),rockGarden=(1-smooth(abs(lx),3.8,6.1))*smooth(lz,1.7,3.2)*(1-smooth(lz,8.1,11.1)),edge=max(edge0,rockGarden*.89),variation=.5+.5*sin(x*2.1+z*.81)*cos(z*1.5-x*.8),color=new C(0xffffff).lerp(new C(0x536e40),edge*.86+.1*variation*edge);
  // Pale warm stone on the raised curve, green shoulders in the adjoining
  // gravel plaza. The paving is an invitation, not a collision boundary.
@@ -54615,7 +54704,62 @@ function trimCourtLanding(){
   }
  }
 }
+// The neon set faces the opening court. Wrap its reverse and the
+// exposed end beside the floral doors, without touching the distant tower.
+{
+ const savedSeed=seed;seed=234781;
+ const greenBack=box(small,shadowGreen,1.29,10.16,-3.05,14.86,23.94,.34,false);
+ greenBack.name='Pool garden hedge backing';
+ const greenEnd=box(out,shadowGreen,5.56,11.91,15.17,.38,23.94,5.0,false);
+ greenEnd.name='Pool garden hedge return';
+ const farReturn=box(small,shadowGreen,3.36,10.16,-1.15,.42,23.94,3.5,false);
+ farReturn.name='Pool garden far return';
+ // Feed both faces into the existing exterior batches. The first planting
+ // row sits above shoulder height on the narrow side by the raised walk.
+ function cascade(width,point,edge){
+  for(let i=0;i<Math.ceil(width/1.25);i++){
+   const u=(i+.5)*width/Math.ceil(width/1.25);
+   for(let j=0;j<16;j++){
+    const y=1.05+j*1.5+rr(-.19,.19);
+    if(edge&&y<3.8)continue;
+    const v=u+rr(-.18,.18),[x,z]=point(v,.05);
+    tuft(out,x,y,z,rr(1.05,1.39),4);
+    if(j%3===0){
+     const [a,b]=point(v,.65);
+     broad(out,a,y-.3,b,rr(.48,.9),4)
+    }
+   }
+   const top=rr(21,24),length=rr(5,16);
+   for(let k=0;k<=length;k+=.48){
+    const [x,z]=point(u+.24*sin(i+1.2*k),.83+.11*cos(k));
+    inst(out,'twig',x,top-k,z,.86,.86,1,.36,rr(-PI,PI),sin(k),choose(palette));
+    if(k<length*.7)broad(out,x,top-k,z,.46,2)
+   }
+  }
+ }
+ cascade(14.86,(u,d)=>[9.1+(u-6.14)*cos(.58)+(3.22+d)*sin(.58),18.8+(u-6.14)*sin(.58)-(3.22+d)*cos(.58)],false);
+ cascade(2.98,(u,d)=>[9.1+(3.15-d)*cos(.58)+(2.6-u)*sin(.58),18.8+(3.15-d)*sin(.58)-(2.6-u)*cos(.58)],true);
+ cascade(5.0,(u,d)=>[5.37-d,12.67+u],true);
+ seed=savedSeed
+}
 trimCourtLanding();
+// Fine foliage on the pool side of the return and the gate jamb.
+{
+ const saved=seed;seed=41739;
+ for(let i=0;i<15;i++)for(let j=0;j<10;j++){
+  const end=i>=10,y=1.25+j*.34+rr(-.1,.1);
+  const x=end?4.53+(i-10)*.31:5.35-rr(.01,.095),z=end?15.69-rr(.02,.10):12.91+i*.30;
+  if(y<2.48&&(end&&x<4.96||!end&&z<15.12)){
+   broad(out,end?x:5.36,y,end?15.68:z,.185,5);
+   continue
+  }
+  const size=rr(.21,.44);
+  broad(out,x,y,z,size,5);
+  if(rand()<.46)tuft(out,x,y,z,size*.85,3);
+  if(y>2.7&&rand()<.09)flower(out,x-(end?0:.23),y,z-(end?.24:0),rr(.058,.10))
+ }
+ seed=saved
+}
 // The tiled hall opens continuously into the conservatory.
 await startupStage('3 / 5 · Building the atriums…');
 const tile=texture((c,w)=>{c.fillStyle='#ffebe9';c.fillRect(0,0,w,w);for(let i=0;i<8;i++)for(let j=0;j<8;j++){let x=i*64,y=j*64;c.fillStyle='hsl(344 68% '+rr(69,78)+'%)';c.fillRect(x,y,62,62);c.fillStyle='#ffffff4d';c.fillRect(x,y,62,2);c.fillStyle='#75354345';c.fillRect(x,y+60,62,2)}});
@@ -54920,7 +55064,39 @@ const ceramicBole=grid(24,26,(u,v)=>{
 },true);
 const ceramicTreeMat=std(0xdad2c7,.23,{metalness:0,emissive:0x000000,emissiveIntensity:0,envMap:courtMap,envMapIntensity:.46});
 
-function placePalm(p,x,z,r,h,mat){drum(p,mat,x,H+.28,z,r,.56,r);drum(p,ivory,x,H+.57,z,r+.055,.095,r+.055);drum(p,mulch,x,H+.615,z,r-.12,.055,r-.12);shadowOval(p,x,z,r+1.1,r+1.1);palm(p,x,H+.64,z,h,min(3.3,h*.70));for(let j=0;j<6;j++){let a=j*TAU/6;tuft(p,x+cos(a)*r*.62,H+.77,z+sin(a)*r*.62,.55,5);broad(p,x+cos(a)*r*.65,H+.64,z+sin(a)*r*.65,.75,4)}}
+// A shared, scalloped island with a taller specimen and a loose group
+// of smaller crowns. Keep the planted area within its reserved ellipse.
+function groveIsland(p,x,z,y,rx,rz,rise,mat,height,freeform=false){
+ const saved=seed,key=(Math.imul(Math.round(x*31),73856093)^Math.imul(Math.round(z*37),19349663)^Math.round(y*131))>>>0;
+ seed=key;
+ try{
+  const phase=TAU*rand(),hand=key&1?1:-1;
+  const outline=Array.from({length:36},(_,i)=>{
+   const a=TAU*i/36,q=freeform?.78+.15*cos(3*a+phase)+.07*sin(2*a-phase):.84+.11*cos(3*a+phase)+.05*sin(2*a-phase);
+   return [x+rx*q*cos(a),z+rz*q*sin(a)]
+  });
+  const top=y+rise;
+  poolRibbon(p,outline,x,z,[[1,top-.085],[1,y]],mat).name='Sculpted grove island';
+  poolRibbon(p,outline,x,z,[[.88,top-.035],[.9,top],[.98,top],[1,top-.085]],ivory);
+  mesh(p,poolSurfaceGeometry(outline,x,z,.9),mulch,x,H+top-.023,z,false);
+  const radius=min(rx,rz),count=radius<1.3||height<2?0:radius>2.35?2+(key%2):2;
+  for(let i=0;i<count;i++){
+   const a=phase+hand*(i===0?0:i===1?2.33:4.18),u=x+rx*.46*cos(a),v=z+rz*.46*sin(a);
+   const h=height*(i===0?.68:i===1?.44:.55),w=min(radius*(i===0?.31:.245),h*.36),base=H+top-.035;
+   inst(p,'trunk',u,base+h*.48,v,w*.15,h*.98,w*.15);
+   tuft(p,u,base+h,v,w,6,true);
+   tuft(p,u+w*.34*cos(a),base+h-w*.46,v+w*.34*sin(a),w*.74,4,true);
+   broad(p,u,base,v,min(.68,w),4);
+  }
+  for(let i=0;i<5;i++){
+   const [u,v]=poolPoint(outline,x,z,(i*7+key%6)%36,.69);
+   const size=min(.58,radius*.26);
+   tuft(p,u,H+top+.09,v,size,4);
+   if(i%2===0)flower(p,u,H+top+size*.64,v,size*.31,0xffb9ca)
+  }
+ }finally{seed=saved}
+}
+function placePalm(p,x,z,r,h,mat){groveIsland(p,x,z,0,r,r,.64,mat,h);shadowOval(p,x,z,r+1.1,r+1.1);palm(p,x,H+.64,z,h,min(3.3,h*.70));for(let j=0;j<6;j++){let a=j*TAU/6;tuft(p,x+cos(a)*r*.62,H+.77,z+sin(a)*r*.62,.55,5);broad(p,x+cos(a)*r*.65,H+.64,z+sin(a)*r*.65,.75,4)}}
 function cypress(p,x,z,r,h,mat){
  if(previewTree!==1){
   const k=previewTree,branch=group(p,x,H*(1-k),z);
@@ -54966,7 +55142,7 @@ function poolCoping(p,outline,x,z,base,top,mat,rim=ivory){
  const bottom=min(base,top-.29);
  poolRibbon(p,outline,x,z,[[1,top-.12],[1,bottom]],mat);
  poolRibbon(p,outline,x,z,[[.81,top-.25],[.81,top-.085],[.83,top],[.96,top],[1,top-.12]],rim);
- poolRibbon(p,outline,x,z,[[.81,bottom],[.81,top-.23]],mat);
+ poolRibbon(p,outline,x,z,[[.81,bottom],[.81,top-.25]],mat);
 }
 function poolRockFall(p,r,x,z,rx,rz,y,top,key){
  const sign=key&1?1:-1,h=top-y,base=z+sign*rz*.19;
@@ -55202,6 +55378,15 @@ function buildSkyGarden(p,r,portalMat,edge){
 // Three distinct multi-storey architecture recipes and denser gardens for the older recipes.
 function volume(r,x,z,rx,rz,bottom,top,deck=false,shape='box',inner=0){let v={x,z,rx,rz,bottom,top,deck,shape,inner};r.volumes.push(v);return v}
 function footprint(v,x,z,pad=0){let dx=abs(x-v.x),dz=abs(z-v.z);
+ if(v.jadeEdges){
+  if(dx>v.rx+pad||dz>v.rz+pad)return false;
+  const m=v.jadeHalf;
+  for(const delta of [0,-.7-pad,.7+pad]){
+   const [a,b]=v.jadeEdges(max(-1,min(1,(z-v.z+delta)/m)));
+   if(x>=a-.8-pad&&x<=b+.8+pad)return true
+  }
+  return false
+ }
  if(v.wallPond){
   const a=v.wallPond,t=(a.z0-z)/(a.z0-a.z1);
   if(t< -pad/(a.z0-a.z1)||t>1+pad/(a.z0-a.z1))return false;
@@ -55260,7 +55445,8 @@ function bridge(p,r,z,width,depth,height,mat,edge){
 }
 function terraceGarden(p,r,x,y,z,rx,rz,mat,tree=1){
  if(y===0)shadowOval(p,x,z,rx*1.65,rz*1.65);
- drum(p,mat,x,H+y+.23,z,rx,.46,rz,false);drum(p,mulch,x,H+y+.49,z,rx-.11,.08,rz-.11,false);
+ if(tree&&min(rx,rz)>=1.3)groveIsland(p,x,z,y,rx,rz,.54,mat,tree>1?5:3.9);
+ else{drum(p,mat,x,H+y+.23,z,rx,.46,rz,false);drum(p,mulch,x,H+y+.49,z,rx-.11,.08,rz-.11,false)}
  volume(r,x,z,rx,rz,y,y+.53,false,'disc');
  for(let k=0;k<5;k++){let a=k*TAU/5;tuft(p,x+cos(a)*rx*.68,H+y+.53,z+sin(a)*rz*.68,.55,5);broad(p,x+cos(a)*rx*.62,H+y+.56,z+sin(a)*rz*.62,.68,4)}
  if(tree){topiary(p,x,H+y+.56,z,tree>1?5.0:3.9,tree>1?1.38:1.18);volume(r,x,z,1.65,1.65,y+.53,y+6.7,false,'disc')}
@@ -55653,7 +55839,11 @@ function bend(l,z){
  return mix(l.x1,l.x2,smooth(t,0,1))+l.swing*q*q*(l.double?1.45*cos(PI*t):1+.19*cos(PI*t))
 }
 function bypass(r,z){
- if(r?.lowCourt||r?.layeredMaze){
+ if(r?.layeredMaze){
+  const u=clamp((r.front-z)/r.len);
+  return min(r.w*.49,15,r.len*.105)*sin(TAU*u)*sin(PI*u)
+ }
+ if(r?.lowCourt){
   const u=clamp((r.front-z)/r.len);
   return min(r.w*.13,3.7)*sin(TAU*u)*sin(PI*u)
  }
@@ -55662,7 +55852,7 @@ function bypass(r,z){
  if(r?.design)return courtPath(r,clamp((r.front-z)/r.len));
  if(r?.kind==='canyon'||r?.kind==='gallery'||r?.kind==='hanging'){
   const u=clamp((r.front-z)/r.len);
-  const span=r.kind==='canyon'?9.1:r.kind==='gallery'?3.7:5.2;
+  const span=r.kind==='canyon'?9.1:r.kind==='gallery'?3.7:3.65;
   return r.hand*span*sin((r.kind==='canyon'?4:2)*PI*u)*sin(PI*u)**2
  }
  if(r?.kind==='river'){let u=clamp((r.front-z)/r.len);return r.hand*8.4*sin(TAU*u)*sin(PI*u)}
@@ -55682,7 +55872,7 @@ function revealBend(r,z){
  return q>=1?0:a.shift*(1-q*q)**2
 }
 function guideRoomBaseX(r,z){
- if(r.secondPass){const t=clamp((r.front-z)/r.len);return -r.hand*(r.kind==='gallery'?13:5.6)*sin(TAU*t)*sin(PI*t)**2}
+ if(r.secondPass){const t=clamp((r.front-z)/r.len);return -r.hand*(r.kind==='gallery'?13:3.85)*sin(TAU*t)*sin(PI*t)**2}
  return bypass(r,z)+revealBend(r,z)
 }
 function guideCorrection(r,z){
@@ -55728,11 +55918,11 @@ function guideRoomClear(r,x,z,y,pad=.64){
 function prepareSafeGuide(r){
  r.safeGuide=[];r.guideUnresolved=0;
  if(r.hatch||r.kind==='original'||!r.volumes||r.len<9||r.preview&&(r.len>280||r.w>65||r.previewSize?.depth>0))return;
- const lo=r.back+.9,hi=r.front-.9,step=.60,n=Math.ceil((hi-lo)/step);
+ const lo=r.back+.9,hi=r.front-.9,step=r.kind==="hanging"?.23:.60,n=Math.ceil((hi-lo)/step);
  const sample=Array.from({length:n+1},(_,i)=>{
   const z=mix(lo,hi,i/n);return {z,x:guideRoomBaseX(r,z),y:revealRailHeight(r,z)}
  });
- const clear=(s,dx=0,dy=0)=>{const c=guideCorrection(r,s.z);return guideRoomClear(r,s.x+c[0]+dx,s.z,s.y+c[1]+dy)};
+ const clear=(s,dx=0,dy=0)=>{const c=guideCorrection(r,s.z);return guideRoomClear(r,s.x+c[0]+dx,s.z,s.y+c[1]+dy,r.kind==="hanging"?1.65:.64)};
  const bad=sample.map((s,i)=>!clear(s)?i:-1).filter(i=>i>=0);
  if(!bad.length)return;
  const regions=[];
@@ -55748,7 +55938,7 @@ function prepareSafeGuide(r){
  for(const region of regions){
   const a=sample[max(0,region.a-2)].z,b=sample[min(n,region.b+2)].z;
   let fix=null;
-  for(const length of [6,9,13,18]){
+  for(const length of (r.kind==="hanging"?[13,10,8,6,18]:[6,9,13,18])){
    const left=max(lo,a-length),right=min(hi,b+length);
    if(left>=a-.5||right<=b+.5)continue;
    const relevant=sample.filter(s=>s.z>=left-.65&&s.z<=right+.65);
@@ -56598,7 +56788,7 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 229 room budget: more distinct planting locations, not more polygons
+// Beta 239 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
@@ -56679,9 +56869,10 @@ function buildCourt(p,r,mat,edge){
   [.57,d.levels==='suspended'?5:crown],[.71,d.exit==='open'?12:5],[.82,3.6],[1,3.2]];
  if(!r.curve)roundEnds(p,r,mat);
  const disk=(x,y,z,a,b)=>{
-  drum(p,ceramic,x,H+y-.58,z,a,1.16,b);
-  drum(p,edge,x,H+y-.17,z,a+.06,.19,b+.06);
-  drum(p,ivory,x,H+y-.04,z,a+.08,.09,b+.08);
+  // Stop each layer at the next trim band. No ceramic cap just below the ivory.
+  drum(p,ceramic,x,H+y-.71,z,a,.90,b);
+  drum(p,edge,x,H+y-.175,z,a+.06,.19,b+.06);
+  drum(p,ivory,x,H+y-.04,z,a+.08,.08,b+.08);
   volume(r,x,z,a+.08,b+.08,y-1.16,y,true,'disc');
   if(y>3)soffit(p,x,y-1.16,z,min(a,b)*.59)
  };
@@ -56716,7 +56907,7 @@ function buildCourt(p,r,mat,edge){
  }
  if(d.focus==='cascade')veil(mid,min(26,r.h*.56),3.64);
  else{
-  disk(0,1.2,mid,4.1,5.1);if(['tree','garden'].includes(d.focus))bed(p,0,H+1.2,mid,3.9,4.9);
+  disk(0,1.2,mid,4.1,5.1);if(['tree','garden'].includes(d.focus))drum(p,mulch,0,H+1.23,mid,3.9,.06,4.9);
   if(d.focus==='tree')tree(0,1.2,mid,r.h*.53,3.95);
   if(d.focus==='garden')for(let i=-1;i<=1;i++)tree(i*1.86,1.2,mid+i*2,i===0?12:6+i,1.65);
   if(d.focus==='spire'){
@@ -56774,7 +56965,8 @@ function buildCourt(p,r,mat,edge){
     const y=1.04+j*step+(d.levels==='suspended'?step*.85:d.levels==='ascending'?t*step*.8:0);
     disk(x,y,z,rad,rad);
     if((leaf||j>0&&rand()<d.foliage)&&y+7<r.h-4){
-     terraceGarden(p,r,x,y,z,rad*.75,rad*.75,mat,0);
+     groveIsland(p,x,z,y,rad*.75,rad*.75,.54,mat,3.32+1.14*fraction);
+     volume(r,x,z,rad*.75,rad*.75,y,y+.54,false,'disc');
      tree(x,y+.54,z,3.32+1.14*fraction,1.36);
     }else if(j===0&&d.levels!=='suspended'){
      drum(p,edge,x,H+y+.21,z,rad*.76,.4,rad*.76);
@@ -57633,24 +57825,51 @@ function lowBotanicalCourt(p,r,wall,edge){
  // Leave the generous centre lane clear; alternating rounded islands create
  // long lateral views to trees, ceramics and small pools.
  for(let i=0;i<n;i++)for(const side of [-1,1]){
-  const z=r.front-(i+.5)*r.len/n,x=side*(r.w*(i%2?.37:.61));
+  const lush=r.kind!=='portal',bay=r.len/n;
+  const z=r.front-(i+.5+(lush?.075*side:0))*bay;
+  const x=side*(lush?min(r.w-radius-1,max(8.6,r.w*(.52+.14*sin(i*2.3+side)))):r.w*(i%2?.37:.61));
   if(i%4===2&&abs(x)>9){basin(p,r,x,z,radius*1.12,radius*1.35,wall,i%2===0);continue}
-  drum(p,wall,x,H+.24,z,radius,.48,radius);
-  drum(p,mulch,x,H+.50,z,radius-.10,.07,radius-.10);
+  const rx= lush?min(radius*1.38,abs(x)-abs(bypass(r,z))-3.8,r.w-abs(x)-.55):radius;
+  const rz= lush?min(.42*bay,radius*(1.62+.24*cos(i+side))):radius;
+  if(rx<.85)continue;
+  groveIsland(p,x,z,0,rx,rz,.55,wall,min(height,r.h-4.1)*.72,lush);
+  if(lush){
+   const sx=side*(abs(x)<r.w*.51?r.w*.77:r.w*.34),sz=z+side*bay*.14;
+   const a=min(radius*.92,abs(sx-x)-rx-.75,r.w-abs(sx)-.8,abs(sx)-abs(bypass(r,sz))-4.1);
+   if(a>1.25){
+    groveIsland(p,sx,sz,0,a,min(bay*.29,a*1.6),.39,wall,height*.6,true);
+    r.obstacles.push({x:sx,z:sz,rx:a+.18,rz:min(bay*.29,a*1.6)+.18,top:height*.65})
+   }
+  }
   const h=min(height, r.h-4.1);clippedTree(p,x,H+.55,z,h*.72,radius*.55,(i+(side>0?1:0))%5===0);
-  for(let j=0;j<6;j++){const a=j*TAU/6; broad(p,x+radius*.68*cos(a),H+.55,z+radius*.68*sin(a),.63,5)}
-  r.obstacles.push({x,z,rx:radius+.20,rz:radius+.20,top:h+2.1})
+  for(let j=0;j<6;j++){const a=j*TAU/6; broad(p,x+rx*.55*cos(a),H+.55,z+rz*.55*sin(a),.63,5)}
+  r.obstacles.push({x,z,rx:rx+.20,rz:rz+.20,top:h+2.1})
  }
  r.routeProfile=[[0,3.2],[.22,3.6],[.45,3.0],[.72,4.7],[1,3.2]]
 }
 function layeredHedgeCourt(p,r,wall,edge){
- // A real upper garden deck with guarded glimpses through to a lower level.
- // The lower level is scenic; the main floor remains a continuous walking grid.
+ // Offset the crosswalks so views through the two garden levels alternate.
  const w=r.w,L=r.len,mid=(r.front+r.back)/2,lower=H-4.7;
- const n=min(15,max(4,Math.floor(L/15))),step=L/n,rx=min(3.7,w*.14),rz=min(3.4,step*.25),holes=[];
- for(let j=1;j<n-1;j++)for(const side of [-1,1]){
-  const z=r.back+(j+.5)*step,x=side*w*.52;
-  holes.push({x,z,rx,rz,outline:apertureOutline(x,z,rx,rz,32)})
+ const n=min(7,max(1,Math.floor(L/43))),holes=[],crossings=[];
+ const aisle=min(w*.38,max(4.9,w*.115)),outside=min(5,w*.15);
+ for(const side of [-1,1]){
+  const count=n+(side>0&&L>95?1:0),step=L/count;
+  const stops=Array.from({length:count+1},(_,i)=>r.back+i*step+(i&&i<count?step*.11*sin(i*4.1+side):0));
+  for(let j=0;j<count;j++){
+   const span=stops[j+1]-stops[j],z=(stops[j]+stops[j+1])/2,rz=span*.5-min(3.8,span*.17);
+   const rx=(w-aisle-outside)*.5,x=side*(aisle+rx),phase=(r.detailSeed%17)*.37+j*2.1+side;
+   const edges=t=>{
+    const q=Math.sqrt(max(0,1-t*t)),half=rx*pow(q,.67)*(.79+.12*sin(6*t+phase)+.06*cos(10*t-phase));
+    const c=x+side*(rx-half)*.72*sin(4.8*t+phase);
+    return [c-half,c+half]
+   };
+   const outline=Array.from({length:96},(_,k)=>{
+    const a=k*TAU/96,t=sin(a);return [edges(t)[cos(a)>0?1:0],z+rz*t]
+   });
+   holes.push({x,z,rx,rz,outline,edges,side,phase});
+   crossings.push([side,stops[j]+(j===0?min(2.1,span*.08):0),span])
+  }
+  crossings.push([side,r.front-min(2.1,step*.08),step])
  }
  const slab=std(0xaf8d91,.68,{side:T.DoubleSide});
  planarCut(p,slab,rectangleOutline(-w,w,r.back,r.front),holes.map(o=>o.outline),(x,z)=>[x,H,z]);
@@ -57661,40 +57880,51 @@ function layeredHedgeCourt(p,r,wall,edge){
  templeCeiling(p,r,wall,edge);
  const lowerGlow=new T.MeshBasicMaterial({color:0xcd8553,side:T.DoubleSide});
  const lowerWater=std(0x365a64,.24,{envMap:courtMap,envMapIntensity:.44});
- for(let k=0;k<4;k++)fixedPoint(p,0xf6a06c,48,14,0,lower+2.5,mix(r.front,r.back,(k+.5)/4));
- for(const {x,z,rx,rz,outline} of holes){
-  if(Math.round((z-r.back)/step)%3!==0){drum(p,wall,x,lower+.21,z,rx*.75,.42,rz*.72,false);drum(p,lowerWater,x,lower+.43,z,rx*.66,.035,rz*.64,false)}
-  // Rim and depth are real. A continuous, low curving artificial hedge is
-  // the guardrail; registered as a ring for traversibility and flight.
-  mesh(p,grid(32,1,(u,v)=>[x+rx*cos(u*TAU),H-mix(.0,.46,v),z+rz*sin(u*TAU)]),wall,0,0,0,false);
-  mesh(p,grid(40,8,(u,v)=>{
-   const a=u*TAU,q=1+.060*cos(TAU*u*3),section=v*TAU;
-   return [x+(rx+.38+.43*cos(section))*q*cos(a),H+.53+.66*sin(section),z+(rz+.38+.43*cos(section))*q*sin(a)]
+ // The same contour cuts the floor, shapes the guard hedge and protects walkers.
+ r.jadeCourts=holes;
+ for(let i=0;i<holes.length;i++){
+  const {x,z,rx,rz,outline,edges,side,phase}=holes[i],N=outline.length;
+  const normals=outline.map((v,k)=>{
+   const a=outline[(k+N-1)%N],b=outline[(k+1)%N],dx=b[0]-a[0],dz=b[1]-a[1],len=max(.001,hypot(dx,dz));
+   return [dz/len,-dx/len]
+  });
+  mesh(p,grid(N,1,(u,v,k)=>{const [xx,zz]=outline[k%N];return [xx,H-.55*v,zz]}),slab,0,0,0,false);
+  mesh(p,grid(N,8,(u,v,k)=>{
+   const [xx,zz]=outline[k%N],[nx,nz]=normals[k%N],q=TAU*v,d=.34+.42*cos(q);
+   return [xx+d*nx,H+.38+.50*sin(q)+.065*cos(u*TAU*5),zz+d*nz]
   },true),mazeWall,0,0,0,false);
-  for(let k=0;k<9;k++){
-   const a=k*TAU/9;const xx=x+(rx+.39)*cos(a),zz=z+(rz+.39)*sin(a);
-   if(k%3===0)broad(p,xx,H+.55,zz,.50,5)
+  const ring=volume(r,x,z,rx+.8,rz+.8,-.6,1.05,false);
+  ring.mazeVoid=true;ring.jadeEdges=edges;ring.jadeHalf=rz;
+  // A tiled reflecting pool sweeps under the rim. Planting rises from
+  // the lower level into the opening, with warm opal lights under the lip.
+  const basinOutline=outline.map(([xx,zz])=>[mix(x,xx,.73),mix(z,zz,.79)]);
+  poolRibbon(p,basinOutline,x,z,[[1,-4.28],[1,-4.7]],wall);
+  poolRibbon(p,basinOutline,x,z,[[.94,-4.28],[1,-4.28]],ivory);
+  mesh(p,poolSurfaceGeometry(basinOutline,x,z,.94),lowerWater,x,lower+.38,z,false);
+  if(i<4)fixedPoint(p,0xff995f,72,17,x,lower+3,z);
+  for(let j=0;j<6;j++){
+   const t=(j%3-1)*.59,[left,right]=edges(t),zz=z+t*rz;
+   const xx=mix(left,right,j<3?.09:.91);
+   drum(p,wall,xx,lower+.41,zz,.71,.82,.71,false);
+   drum(p,lowerGlow,xx,lower+.83,zz,.74,.095,.74,false);
+   broad(p,xx,lower+.92,zz,1.25,6);
+   if((j+i)%3===0)clippedTree(p,xx,lower+.9,zz,3.65+.48*cos(phase+j),min(1.32,rx*.32));
+   else tuft(p,xx,lower+1.28,zz,.74,6);
+   const k=(j*16+5)%N,[a,b]=outline[k];
+   broad(p,a,H+.46,b,.57,4);
+   if(j%2===0)for(let m=0;m<5;m++)inst(p,'twig',a-.16*normals[k][0],H-.35*m,b-.16*normals[k][1],.62,.63,1,0,phase+j,.24*sin(m),choose(palette))
   }
-  const ring=volume(r,x,z,rx+.85,rz+.85,-.6,1.24,false,'disc');
-  // Exclude the entire opening at walking height, including its softly
-  // rounded rim, while allowing the player to fly over it.
-  ring.mazeVoid=true;
-  for(const a of [0,PI]){
-   const xx=x+rx*.80*cos(a);drum(p,wall,xx,lower+1.7,z,.32,3.4,.32,false);
-   drum(p,lowerGlow,xx,lower+3.65,z,.55,.11,.55,false);
-   broad(p,xx,lower+.1,z,.85,7)
-  }
-  box(p,lowerGlow,x,lower+.83,z-rz*.76,rx*.95,.17,.12,false)
  }
- for(let j=0;j<n;j++)for(const side of [-1,1]){
-  const z=r.back+(j+.5)*step,x=side*(w*(j%2?.23:.80)),rad=min(2.6,w*.085);
+ for(const [side,z,span] of crossings){
+  const j=Math.floor((z-r.back)/span),x=side*w*(.51+.17*sin(j*3.2+side)),rad=min(2.45,w*.084,span*.075,abs(x)-4.6);
+  if(rad<1)continue;
   const reach=min(w-1,abs(x)+rad+.4);
-  drum(p,templeTurf,x,H+.22,z,rad,.44,rad);
+  groveIsland(p,x,z,0,rad,rad,.47,templeTurf,min(7,r.h*.44));
   clippedTree(p,x,H+.47,z,min(7,r.h*.44),rad*.57,j%5===0);
   r.obstacles.push({x,z,rx:rad+.15,rz:rad+.15,top:10});
   // Curving strokes of sculpted greenery surround the islands. Each segment
   // has its own registered collision bounds, but no path crosses the clear aisle.
-  if(abs(x)<8.5||reach>=w-.6)continue;
+  if(abs(x)<8.5||reach>=w-.6||rad*1.45+.6>min(3.8,span*.17)||abs(z-mid)>L*.5-5)continue;
   const pts=Array.from({length:17},(_,k)=>{const a=mix(-1.27,1.27,k/16);return [x-side*rad*1.45*cos(a),H+.76,z+rad*1.45*sin(a)]});
   mesh(p,grid(16,8,(u,v,i)=>{
    const [xx,yy,zz]=pts[i],a=mix(-1.27,1.27,u),q=v*TAU;
@@ -57702,7 +57932,7 @@ function layeredHedgeCourt(p,r,wall,edge){
   },true),mazeWall,0,0,0,false);
   for(let k=0;k<pts.length;k+=2){const [xx,,zz]=pts[k];if(abs(xx)>6.1)volume(r,xx,zz,.56,.56,0,1.30,false,'disc')}
  }
- r.routeProfile=[[0,3.2],[.18,4.5],[.45,5.3],[.78,4.5],[1,3.2]]
+ r.routeProfile=[[0,3.2],[.13,4.1],[.31,8.4],[.53,6.8],[.72,9.2],[.9,5],[1,3.2]]
 }
 // The final atrium is constructed from a shell with genuine arched openings
 // and shaded reveals instead of luminous decals applied to a solid wall.
@@ -58062,10 +58292,10 @@ function hallOffset(l,z,x){
 }
 function wallBasinDepth(t,depth,key){
  const q=sin(PI*clamp(t));
- return .44+(depth-.44)*pow(max(0,q),.64)*(1+.10*sin(TAU*t+(key%11)*.43))
+ return .44+(depth-.44)*pow(max(0,q),.42)*(.95+.10*sin(TAU*t+(key%11)*.43)+.07*sin(3*TAU*t+key%7))
 }
 function wallAttachedBasin(p,point,length,depth,base,top,key,mat,trim){
- const n=max(16,Math.ceil(length*2.4)),d=t=>wallBasinDepth(t,depth,key),water=top-.17;
+ const n=max(16,Math.ceil(length*1.65)),d=t=>wallBasinDepth(t,depth,key),water=top-.17;
  mat.side=T.DoubleSide;const edge=trim;
  const section=(t,inset,y)=>point(t,inset,y);
  const strip=(m,fn,waterSurface=false)=>{
@@ -58088,6 +58318,18 @@ function wallAttachedBasin(p,point,length,depth,base,top,key,mat,trim){
   mesh(p,grid(1,1,(u,v)=>{const a=section(t,mix(-.11,d(t),u),mix(base,top,v));return [...a,null,u*d(t)/4,v*(top-base)/4]}),mat,0,0,0,false);
  }
  const surface=strip(indoorWaterMat,(u,t)=>section(t,mix(.11,d(t)-.20,u),water),true);
+ // Plant the wall edge in uneven drifts, leaving the front water clear.
+ const savedSeed=seed;seed=(key^Math.round(length*8191))>>>0;
+ try{
+  const groups=min(8,max(1,Math.floor(length/3.1)));
+  for(let j=0;j<groups;j++){
+   const t=.13+.74*(j+.5)/groups,w=d(t),size=min(.78,w*.32,length*.10);
+   const [x,y,z]=point(t,.24,top);
+   inst(p,'boulder',x,y-.12,z,size*.58,.31,size,0,t*3,0,0xb5b3a3);
+   tuft(p,x,y+.06,z,size,5);broad(p,x,y,z,size*1.08,5);
+   if(j%2===0)flower(p,x,y+size*.45,z,size*.23,0xffbfd3)
+  }
+ }finally{seed=savedSeed}
  // Select a handful of leaves on the broad part of the real water surface.
  for(let i=0;i<min(10,max(3,Math.floor(length/1.3)));i++){
   const t=.20+.60*(i+.5)/min(10,max(3,Math.floor(length/1.3))),w=d(t),inset=mix(.34,w-.34,.28+.47*((i*.618)%1));
@@ -58109,18 +58351,19 @@ function hallWallBasins(p,l){
   // and the recessed water runs. The through lane remains untouched.
   for(let i=0;i<target;i++){
    let placed=false;
-   for(const length of [min(7.2,l.len*.14),min(4.8,l.len*.11),2.8]){
+   for(const length of [min(24,l.len*.36),min(17,l.len*.30),min(11,l.len*.22),7.8,5.4,3.4]){
     if(placed)break;
     for(let j=0;j<40&&!placed;j++){
      const reserved=l.basinStations?.length&&j<l.basinStations.length?l.basinStations[(i+j)%l.basinStations.length]:null;
      const side=reserved?reserved.side:(i+j)%2?1:-1,t=.12+.76*((i*.27+j*.61803398875+key%19/19)%1),z=reserved?reserved.z:mix(l.front,l.back,t),z0=z+length/2,z1=z-length/2;
      if(z0>l.front-2.4||z1<l.back+2.4||l.frames.some(f=>abs(f.z-z)<length/2+.95))continue;
-     const depth=(hallExpansion(l,z)>.5?2.05:1.45)+(key%4)*.12,top=.82+((key>>>6)%4)*.18;
+     const depth=min((hallExpansion(l,z)>.5?2.9:2.24)+(key%4)*.13,(hallHalfWidth(l,z)-max(4.72,(l.runOuter||0)+.37))/1.13),top=1.05+((key>>>6)%4)*.19;
+     if(depth<1.03)continue;
      const point=(u,d,y)=>{const zz=mix(z0,z1,u);return [linkCenter(l,zz)+side*(hallHalfWidth(l,zz)-d),H+y,zz]};
      let minX=Infinity,maxX=-Infinity,clear=true;
      for(let k=0;k<=16;k++){
       const u=k/16,zz=mix(z0,z1,u),w=wallBasinDepth(u,depth,key),inner=point(u,w,top)[0],outer=point(u,-.12,top)[0];
-      if(hallHalfWidth(l,zz)-w<max(4.70,(l.runOuter||0)+.35)){clear=false;break}
+      if(hallHalfWidth(l,zz)-w<max(4.76,(l.runOuter||0)+.41)){clear=false;break}
       minX=min(minX,inner,outer);maxX=max(maxX,inner,outer)
      }
      if(!clear)continue;
@@ -58381,7 +58624,11 @@ function passage(p,l,prev,next){
  }
  for(let j=0;j<n;j++){
   const t=station((j+.5)/n),z=at(t),x=linkCenter(l,z),h=passageHeight(l,z);
-  if(l.destinationPlan&&hallExpansion(l,z)>.12){
+  const gardenBay=(grove||pool)&&!short&&!l.stripedWater&&n>=5&&j>0&&j<n-1&&(j+(l.detail%4))%4===0;
+  if(gardenBay){
+   soffit(p,x,h,z,1.3);
+   for(const side of [-1,1])l.basinStations.push({side,z});
+  }else if(l.destinationPlan&&hallExpansion(l,z)>.12){
    // No ordinary arch may occlude or collide with the widened side court.
    soffit(p,x,h,z,j===l.destinationPlan.j?2.2:1.25);
   }else if(grove||short||pool||mode==='overlook'){
@@ -58404,7 +58651,7 @@ function passage(p,l,prev,next){
   if(short||j%3===1)fixedPoint(p,rose?soft[1]:grove?0xabcaff:0xffd5ac,rose?48:112,20,x,H+h-2.2,z);
   if((grove||pool)&&j+1<n&&(l.orchard===1||j%2===0)){
    const zz=at(station((j+1)/n));
-   if(l.destinationPlan&&hallExpansion(l,zz)>.12)continue;
+   if(gardenBay||(!l.stripedWater&&n>=5&&j+1<n-1&&(j+1+(l.detail%4))%4===0)||l.destinationPlan&&hallExpansion(l,zz)>.12)continue;
    for(const side of [-1,1]){
     if(l.orchard===1&&side!==(j%2?1:-1)*l.hand)continue;
     if(l.orchard===2&&side!==l.hand)continue;
@@ -58868,9 +59115,7 @@ function pineCourt(r){
  const p=r.group,clouds=[],segments=[],n=Math.max(3,Math.floor(r.len/18));
  function tree(x,z,s,dir){
   const y=H+.85;
-  drum(p,potTile,x,H+.43,z,1.68*s,.74,1.17*s);
-  drum(p,ivory,x,H+.78,z,1.75*s,.13,1.23*s);
-  drum(p,mulch,x,y,z,1.58*s,.11,1.07*s);
+  groveIsland(p,x,z,0,1.73*s,1.22*s,.86,potTile,3.5*s);
   mesh(p,dir<0?pineMirror:pineStem,pineWood,x,y,z,false).scale.setScalar(s);
   r.obstacles.push({x,z,rx:1.73*s,rz:s*1.22,top:.9+3.95*s});
   for(let i=0;i<7;i++){
@@ -59521,12 +59766,12 @@ function chamberWallBasins(r){
  try{
   for(let i=0;i<target;i++){
    let placed=false;
-   for(const length of [min(13,r.len*.13),min(9,r.len*.10),4.5,3.2]){
+   for(const length of [min(34,r.len*.34),min(25,r.len*.28),min(17,r.len*.21),min(12,r.len*.16),7.8,4.8]){
     if(placed)break;
     for(let j=0;j<48&&!placed;j++){
      const side=(i+j)%2?1:-1,t=.13+.74*((i*.31+j*.61803398875+key%23/23)%1),z=mix(r.front,r.back,t),z0=z+length/2,z1=z-length/2;
      if(z0>r.front-6||z1<r.back+6||r.lowArches?.some(a=>abs(a.z-z)<length/2+1&&r.w<10.5))continue;
-     const depth=min(r.w*.18,compact?3.15:4.2)*(length<5?.70:1),base=r.kind==='balcony'?balconyProfile(r,(r.cx||0)+side*(r.w-.5),z):floor,top=base+1.02+(key%5)*.25;
+     const depth=min(r.w*.23,compact?4.05:5.3)*(length<5?.70:1),base=r.kind==='balcony'?balconyProfile(r,(r.cx||0)+side*(r.w-.5),z):floor,top=base+1.28+(key%5)*.25;
      if(top>r.h-3)continue;
      // The back contour follows the actual curved wall or rounded corner.
      const point=(u,d,y)=>{const zz=mix(z0,z1,u);return [side*(approachLimit(r,zz,side)-d),H+y,zz]};
@@ -60402,6 +60647,7 @@ function npcClear(x,z){
 }
 const beckonDuration=1.85;
 let speechStart=0,waitingForTurn=false;
+let firstFarewellView=null,firstFarewellTime=0;
 const farewellEye=new V(),farewellRotation=new T.Quaternion(),farewellInverse=new T.Quaternion(),farewellAim=new V();
 const farewellSamples=[new V(0,1.66,.26),new V(0,1.28,.12)];
 function currentSpeaker(){return farewellSpeaker||robes[1]}
@@ -60637,11 +60883,27 @@ function viewingFormation(){
  const dx=player.x,dz=player.z-basins[0][0],d=hypot(dx,dz);
  if(d<1.9)return null;
  const backX=dx/d,backZ=dz/d;
+ // Favor a close, shallow V on the upper shelf before using the general fallback.
+ if(hypot(player.x-cinemaCourtX,player.z-cinemaCourtZ)<1.25){
+  for(const depth of [1.44,1.52,1.62])for(const angle of [0,-.12,.12,-.25,.25,-.38]){
+   const bx=backX*cos(angle)+backZ*sin(angle),bz=backZ*cos(angle)-backX*sin(angle);
+   const slots=[-1,0,1].map(side=>[player.x+bx*(depth+.14*abs(side))+bz*side*.69,player.z+bz*(depth+.14*abs(side))-bx*side*.69]);
+   if(slots.every(([x,z])=>gardenSlotClear(x,z)&&abs(groundHeight(z,x)-courtHigh)<.045))return assignGardenWings(slots)
+  }
+ }
  for(const angle of [0,-.14,.14,-.30,.30,-.46,.46,-.62,.62]){
   const bx=backX*cos(angle)+backZ*sin(angle),bz=backZ*cos(angle)-backX*sin(angle);
   for(const depth of [1.72,1.92,2.15,1.52,2.45,1.38])for(const spread of [.73,.79,.86,.98,1.08]){
    const slots=[-1,0,1].map(side=>[player.x+bx*(depth+.21*abs(side))+bz*side*spread,player.z+bz*(depth+.21*abs(side))-bx*side*spread]);
    if(slots.every(([x,z])=>gardenSlotClear(x,z)&&hypot(x-player.x,z-player.z)>1.12&&(x-player.x)*backX+(z-player.z)*backZ>1.03))return assignGardenWings(slots)
+  }
+ }
+ // When the player stands slightly off the path, keep the group nearby
+ // on the same shelf instead of sending it back to the hedge.
+ if(hypot(player.x-cinemaCourtX,player.z-cinemaCourtZ)<.85){
+  for(const shift of [0,-.18,-.36]){
+   const slots=[-1,0,1].map(side=>[cinemaCourtX+shift+.635*(1.44+.14*abs(side))+.773*side*.69,cinemaCourtZ+.773*(1.44+.14*abs(side))-.635*side*.69]);
+   if(slots.every(([x,z])=>gardenSlotClear(x,z)&&hypot(x-player.x,z-player.z)>1.08&&(x-player.x)*backX+(z-player.z)*backZ>1))return assignGardenWings(slots)
   }
  }
  return null
@@ -60888,10 +61150,10 @@ function setFlight(value,force=false){
 flightButton.onclick=()=>setFlight(!flying);
 for(let [id,dir] of [['rise',1],['sink',-1]]){const el=document.getElementById(id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);touchVertical=dir};el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>touchVertical=0}
 
-function reset(){releaseHands();lastManualLook=-Infinity;templeMusic=false;if(score){score();score=soundOn?newGameScore():null}absoluteFlight=false;resetRoute();setTalk(0);seedReply=null;doors[0].position.x=doors[1].position.x=0;player.copy(introStart);yaw=openingYaw;pitch=openingPitch;vertical=0;gate=jaw=0;spaceEntered=false;indoorFlight=false;resetSmall();resetGhoulith();setFlight(false,true);onGround=true;clearKeys();clearLasers()}
+function reset(){releaseHands();lastManualLook=-Infinity;templeMusic=false;runPhase=null;templeBeatHeard=false;if(score){score();score=soundOn?newGameScore():null}absoluteFlight=false;resetRoute();setTalk(0);seedReply=null;doors[0].position.x=doors[1].position.x=0;player.copy(introStart);yaw=openingYaw;pitch=openingPitch;vertical=0;gate=jaw=0;spaceEntered=false;indoorFlight=false;resetSmall();resetGhoulith();setFlight(false,true);onGround=true;clearKeys();clearLasers()}
 function clearKeys(keepLook=false){boostRamp=0;padBoost=false;pendingLight=null;autoGlide=false;guideVelocity=0;refreshGuide();for(let k in keys)keys[k]=false;if(keepLook!==true)drag=null;touch.x=touch.y=0;touchVertical=0;fireMouse=fireTouch=false}
 addEventListener('blur',clearKeys);
-addEventListener('keydown',e=>{if(settings.open||dlg.open||e.target instanceof HTMLInputElement&&e.target!==speedSlider)return;if(freeHands&&e.code==='KeyE'){keys.KeyE=true;if(!e.repeat)queueLight();return}if(talking()&&!seekingSpeaker()){if(!e.repeat&&['Digit1','Enter'].includes(e.code)){e.preventDefault();reply()}return}if(e.code==='Enter'&&stage==='ask'&&e.target.tagName!=='BUTTON'){board();return}if(e.code==='KeyE'&&!e.repeat)queueLight();keys[e.code]=true;if(e.code==='KeyF'&&!e.repeat)setFlight(!flying);if(e.code==='KeyG'&&!e.repeat)toggleGuide();if(e.code==='KeyT'&&!e.repeat)setCruise(!autoGlide);if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!freeHands&&!flying&&onGround&&!renderer.xr.isPresenting){vertical=5.5;onGround=false}});
+addEventListener('keydown',e=>{if(document.getElementById('start-screen').open||settings.open||dlg.open||e.target instanceof HTMLInputElement&&e.target!==speedSlider)return;if(freeHands&&e.code==='KeyE'){keys.KeyE=true;if(!e.repeat)queueLight();return}if(talking()&&!seekingSpeaker()){if(!e.repeat&&['Digit1','Enter'].includes(e.code)){e.preventDefault();reply()}return}if(e.code==='Enter'&&stage==='ask'&&e.target.tagName!=='BUTTON'){board();return}if(e.code==='KeyE'&&!e.repeat)queueLight();keys[e.code]=true;if(e.code==='KeyF'&&!e.repeat)setFlight(!flying);if(e.code==='KeyG'&&!e.repeat)toggleGuide();if(e.code==='KeyT'&&!e.repeat)setCruise(!autoGlide);if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!freeHands&&!flying&&onGround&&!renderer.xr.isPresenting){vertical=5.5;onGround=false}});
 addEventListener('keyup',e=>keys[e.code]=false);
 // Camera distance is independent of both the flight path and headset pose.
 const zoomTouches=new Map();
@@ -61051,7 +61313,7 @@ const card=document.getElementById('cosmic-end'),choices=[...card.querySelectorA
 const nextRun=card.querySelector('button');
 nextRun.onclick=()=>{endless.checked=choices[1].checked;freshRun(choices[0].checked)};
 function enterCosmos(){
- spaceEntered=true;templeMusic=true;
+ spaceEntered=true;templeMusic=true;runPhase=null;
  if(finale.active)return;
  finale.active=true;finale.until=performance.now()+12000*60/tuning.tempo;
  document.getElementById('new-song').disabled=true;elBy('audio-test').setAttribute('aria-disabled','true');elBy('audio-test').tabIndex=-1;elBy('enter-song').disabled=true;score?.handoff?.()
@@ -61332,7 +61594,13 @@ function saveAimDots(){
 const plusOutline=new T.Shape([[-.19,-1],[.19,-1],[.19,-.19],[1,-.19],[1,.19],[.19,.19],[.19,1],[-.19,1],[-.19,.19],[-1,.19],[-1,-.19],[-.19,-.19]].map(([x,y])=>new T.Vector2(x,y)));
 const aimForms=[new T.CircleGeometry(1,24),new T.RingGeometry(.69,1,32),new T.ShapeGeometry(plusOutline)];
 const enterHeadset=document.getElementById('enter-headset');
+const startScreen=document.getElementById('start-screen'),startVR=document.getElementById('start-vr'),startMessage=document.getElementById('start-message');
+function dismissStart(){
+ if(!startScreen.open)return;
+ startScreen.close();clearKeys();clock.getDelta();viewDirty=true
+}
 function setVR(text,ok=false){
+ startVR.disabled=!ok;startMessage.hidden=ok;startMessage.textContent=ok?'':text;
  label.textContent=text;vr.disabled=!ok;enterHeadset.hidden=!ok||xrActive
 }
 async function detectHeadset(){
@@ -61344,8 +61612,8 @@ enterHeadset.onclick=()=>{releaseMouse();vr.onclick()};
 setVR('Checking VR…');
 detectHeadset();
 listen(navigator.xr,'devicechange',detectHeadset);
-vr.onclick=async()=>{try{if(xrActive)await renderer.xr.getSession().end();else{let session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});await renderer.xr.setSession(session)}}catch(e){setVR('Retry VR',true);notice.textContent=e.message;notice.hidden=false;setTimeout(()=>notice.hidden=true,4300)}};
-function resumeHeadset(){if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
+vr.onclick=async()=>{try{if(xrActive)await renderer.xr.getSession().end();else{let session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});await renderer.xr.setSession(session)}}catch(e){setVR('Retry VR',true);if(startScreen.open){startMessage.hidden=false;startMessage.textContent='Could not enter VR. Check your headset and try again.'}notice.textContent=e.message;notice.hidden=false;setTimeout(()=>notice.hidden=true,4300)}};
+function resumeHeadset(){dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
 listen(renderer.xr,'sessionstart',resumeHeadset);
 listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);for(let c of ctrls){c.mark.visible=c.line.visible=c.dot.visible=c.trigger=c.down=c.firing=c.gripping=false}clearLasers()});
 for(let i=0;i<2;i++){
@@ -61500,7 +61768,8 @@ let audioCtx=null,audioMaster=null,soundOn=true,audioSuspendTimer=0,audioEpoch=0
 try{soundOn=localStorage.getItem('foreverwalls-sound')!=='off'}catch{}
 const soundButton=document.getElementById('sound');
 let musicBus,ambientBus,musicListening;
-// Two independent streams of air. Filter motion follows the rider, never camera yaw.
+// Brief swells reuse the two wind streams, with no extra noise sources.
+let windView=null,windReady=false,windArmed=true,windNext=0,windPulse=-10,windSide=0,windStrength=0;
 let windBus,windVoices=[],lastWindUpdate=-Infinity,lastAmbientUpdate=-Infinity;
 function buildWind(c){
  windBus=c.createGain();windBus.gain.value=mixLevels.wind/100;windBus.connect(audioMaster);
@@ -61519,7 +61788,22 @@ function buildWind(c){
 }
 function flightWind(speed,bank,ramp){
  if(!windBus||audioCtx.state!=='running')return;
- const now=audioCtx.currentTime;if(now-lastWindUpdate<.030)return;lastWindUpdate=now;
+ const now=audioCtx.currentTime,elapsed=now-lastWindUpdate;if(elapsed<.030)return;lastWindUpdate=now;
+ const moving=speed>1.2&&mixLevels.wind>0;
+ const view=camera.quaternion;
+ if(!windView)windView=view.clone();
+ const shift=moving&&windReady&&!xrActive&&elapsed<.18?windView.angleTo(view)/elapsed:0;
+ windView.copy(view);windReady=moving;
+ const tilt=Math.abs(bank)/.36,gesture=Math.max(tilt,shift*.32);
+ if(!moving||elapsed>.25){windPulse=-10;windArmed=true}
+ if(gesture<.21)windArmed=true;
+ if(moving&&windArmed&&gesture>.49&&now>=windNext){
+  windArmed=false;windNext=now+2.8+1.9*Math.random();
+  windPulse=now;windSide=tilt>.34?Math.sign(bank):Math.sin(now*5);
+  windStrength=Math.min(1,gesture)*(tilt>.34?1:.69)
+ }
+ const u=Math.min(1,(now-windPulse)/.92);
+ const swell=windStrength*Math.sin(Math.PI*Math.sqrt(u))**2*mixLevels.bank/100;
  const flow=1-Math.exp(-Math.max(0,speed-.12)/18);
  const lean=Math.max(-1,Math.min(1,bank/.36))*mixLevels.bank/100;
  const push=ramp*mixLevels.rush/100;
@@ -61527,7 +61811,8 @@ function flightWind(speed,bank,ramp){
   const {side,air,gain,pan}=voice;
   const turn=Math.abs(lean)-side*lean*.74;
   const flutter=1+.075*Math.sin(now*2.3+side)+.045*Math.sin(now*4.7-side);
-  const level=flow*(.052+.044*turn+.053*push)*flutter;
+  const gust=swell*(1-.52*side*windSide);
+  const level=flow*(.059+.055*turn+.053*push+.122*gust)*flutter;
   if(level<.00015||mixLevels.wind===0){
    if(voice.lastLevel!==0){gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.16);voice.lastLevel=0;voice.quietSince=now}
    if(voice.linked&&now-voice.quietSince>.85){try{pan.disconnect(windBus)}catch{}voice.linked=false}
@@ -61535,7 +61820,7 @@ function flightWind(speed,bank,ramp){
   }
   if(!voice.linked){pan.connect(windBus);voice.linked=true}
   voice.lastLevel=level;
-  air.frequency.setTargetAtTime(340+flow*(530+620*turn+1320*push)*flutter,now,.115);
+  air.frequency.setTargetAtTime(340+flow*(530+620*turn+1320*push+1040*gust)*flutter,now,.115);
   gain.gain.cancelScheduledValues(now);
   gain.gain.setTargetAtTime(level,now,flow?.115:.22);
   // Let air die away if rendering pauses in a menu or a background tab.
@@ -61647,6 +61932,7 @@ let testingMusic=false;
 function currentMusicPhase(){
  // The pause menu fades percussion but must not change the phase being
  // auditioned. Read the actual ride / flight state and arrangement.
+ if(runPhase?.started&&templeMusic&&(finale.locked||scoreMounted()&&scoreHover()<tuning.hold+tuning.fade))return runPhase.id;
  if(finale.active)return 'extreme';
  const mounted=scoreMounted(),boarding=scoreBoarding();
  if(!mounted&&!boarding)return 'landed';
@@ -61683,12 +61969,13 @@ function openMusicStudio(e){
  holder.append(root);
  const shadow=root.attachShadow({mode:'open'});
  holder.showModal();
- mountMusic(shadow,holder,(chosen,keep,params)=>{
+ mountMusic(shadow,holder,(chosen,keep,params,phase)=>{
   const changedGroove=keep&&['tempo','sync','swing','density','grooveStyle','grooveMix','mood'].some(k=>tuning[k]!==params[k]);
   testingMusic=false;holder.remove();if(keep){rememberMix(songSeed,tuning);Object.assign(tuning,params)}
   // The game pre-renders its percussion loop so loading cannot interrupt
   // it. Rebuild that loop if a kept editor arrangement changes the beat.
   if(keep){rememberMix(chosen,params);if(chosen!==songSeed||changedGroove)chooseSong(chosen,params);if(finale.locked){card.querySelector('#song-phrase').textContent=seedWords(songSeed);card.querySelector('#space-music').href='#music-'+seedWords(songSeed)}}
+  if(keep&&phase)runPhase={...phase,started:false};
   if(soundOn)unlockAudio();
   clock.getDelta();viewDirty=true;
   if(settings.open)settings.close()
@@ -61713,6 +62000,7 @@ elBy('music-form').onsubmit=e=>{
 elBy('new-song').onclick=()=>{const n=nextSongSeed(songSeed);chooseSong(n,songMix(n))};
 function chooseSong(n,mixOverride){
  if(finale.active&&!finale.locked)return;
+ runPhase=null;
  if(!mixOverride||!('tempo' in mixOverride))rememberMix(songSeed,tuning);
  Object.assign(tuning,mixOverride||readSongMix(n));
  rememberMix(n,tuning);
@@ -62367,11 +62655,23 @@ function farewellGatherReady(){
 function advanceDialogue(){
  if(waitingForTurn){
   if(!farewellSpeaker){
-   const candidate=movie&&!xrActive?robes[1]:farewellTarget().figure;
-   if(candidate)selectFarewellSpeaker(candidate)
+   if(movie&&!xrActive)selectFarewellSpeaker(robes[1]);
+   else{
+    const view=farewellTarget();
+    // Remember the first visible speaker through a continuous turn.
+    // Only a centered look at the middle figure can supersede that choice.
+    if(firstFarewellView&&(!firstFarewellView.actor.visible||!firstFarewellView.escaped))firstFarewellView=null;
+    if(!firstFarewellView&&view.figure){firstFarewellView=view.figure;firstFarewellTime=time}
+    if(firstFarewellView){
+     const age=time-firstFarewellTime;
+     const centered=view.figure===robes[1]&&abs(view.dx)<.12&&abs(view.dy)<.28;
+     if(firstFarewellView===robes[1]||age<=.45&&centered)selectFarewellSpeaker(robes[1]);
+     else if(age>=.45)selectFarewellSpeaker(firstFarewellView)
+    }
+   }
   }
   if(farewellSpeaker&&time-speechStart>=.55&&farewellGatherReady()){
-   waitingForTurn=false;speechStart=time-.56;clearKeys(true)
+   waitingForTurn=false;speechStart=time-.56;clearKeys(true);if(movie&&!xrActive)centerFilm()
   }
  }
  updateWalkCue();
@@ -62387,7 +62687,8 @@ function advanceDialogue(){
  if(stage==='summon'&&stageTime>=offeringCue.start)typeLine(linePanel.lastElementChild,orbLine,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)
 }
 function setTalk(n){
- speechStart=time;waitingForTurn=n===6;
+ counsel.classList.remove('figure-talk','short-talk');
+ speechStart=time;waitingForTurn=n===6;firstFarewellView=null;firstFarewellTime=0;
  if(n===0||n===6){
   farewellSpeaker=null;
   tear.visible=false;faceLamp.visible=false;
@@ -62546,9 +62847,11 @@ function farewell(dt){
  if(!xrActive){
  const a=camera.aspect;
  portrait.aspect=a;portrait.updateProjectionMatrix();
- let push=smooth(t,0,2.7),dist=(1.46-.57*push)*max(1,.85/a);
+ // Frame the crown and shoulder folds above the reply box. Only
+ // the tear shot moves into a close-up.
+ const push=smooth(t,0,2.7),dist=mix(max(1.96,1.23/max(.1,a)),.89*max(1,.85/a),push);
  portrait.position.copy(speakerBody.localToWorld(new V(-.1+.15*push,1.66,.32+dist)));
- portrait.lookAt(speakerBody.localToWorld(new V(.025*push,1.56+.063*push,.316)));
+ portrait.lookAt(speakerBody.localToWorld(new V(.025*push,1.51+.113*push,.316)));
  filmView(portrait)}
  if(crying&&t>=4.05){currentSpeaker().grieving=true;endPortrait(true);setTalk(3);if(movie&&!xrActive)beginBoarding();else changeStage('lookBack')}
 }
@@ -62602,8 +62905,13 @@ function speechBubble(){
   bubbleText=full;vrBubble.userData.shown=text;
   const map=vrBubble.material.map,c=map.image.getContext('2d');
   c.clearRect(0,0,1200,438);c.fillStyle='#10232df7';c.strokeStyle='#f7cd92';c.lineWidth=6;
+  const robeTalk=!visitor&&talkStep!==4&&!waitingForTurn;
+  if(robeTalk)c.translate(0,65);
   c.beginPath();c.roundRect(6,6,1188,365,49);c.fill();c.stroke();
-  c.beginPath();c.moveTo(548,365);c.lineTo(600,432);c.lineTo(652,365);c.fill();c.stroke();
+  c.beginPath();if(!visitor&&talkStep!==4&&!waitingForTurn){
+   c.moveTo(546,9);c.quadraticCurveTo(604,-12,587,-61);c.quadraticCurveTo(635,-12,674,9)
+  }else{c.moveTo(548,365);c.lineTo(600,432);c.lineTo(652,365)}
+  c.fill();c.stroke();
   c.textAlign='center';c.fillStyle='#ffd18d';c.font='bold 38px sans-serif';
   if(visitor)c.fillText('GHOULITH',600,75);
   c.fillStyle='#fff4df';c.font='54px Georgia';
@@ -62614,6 +62922,7 @@ function speechBubble(){
    c.globalAlpha=alpha;
    c.fillStyle='#ffe1ab';c.font='39px sans-serif';rich(c,!visitor&&talkStep===4?response:'Trigger · '+response,600,307);c.globalAlpha=1
   }
+  if(robeTalk)c.translate(0,-65);
   map.needsUpdate=true
  }
  const head=xrWorldView(),p=vrBubble.position;
@@ -62640,9 +62949,9 @@ function speechBubble(){
    p.y=visitor?clamp(dy*2.25/range-.80,-1.30,-.87):-1.32;
    p.add(head.position);vrBubble.scale.setScalar(1.44);vrBubble.lookAt(head.position)
   }else{
-   speakerBody.localToWorld(p.set(0,2.18,0));
+   speakerBody.localToWorld(p.set(0,1.29,.24));
    const size=clamp(p.distanceTo(head.position)*.72,1.08,6);
-   p.y+=size*.21;vrBubble.scale.setScalar(size);vrBubble.lookAt(head.position)
+   p.y-=size*.18;vrBubble.scale.setScalar(size);vrBubble.lookAt(head.position)
   }
  }
  vrBubble.visible=true
@@ -62887,6 +63196,36 @@ if(captionObserver){
  cleanups.push(()=>captionObserver.disconnect())
 }
 listen(window,'resize',()=>{captionMeasurePending=true;measureCaptionShelf()});
+const bubbleLabel=document.getElementById('speech');
+function pinFigureCaption(view){
+ const body=currentSpeakerBody(),head=captionFocus;
+ body.localToWorld(head.set(0,1.69,.29));head.project(view);
+ if(head.z>1||head.z< -1||abs(head.x)>1.02||abs(head.y)>1)return false;
+ const w=hud.clientWidth,h=hud.clientHeight;
+ const sx=(1+head.x)*w*.5;
+ // The curved tail grows out of the upper edge and meets the speaking robe.
+ body.localToWorld(head.set(0,1.29,.20));head.project(view);
+ const shoulder=(1-head.y)*h*.5;
+ const short=h<520&&w>540&&talkStep===6;
+ counsel.classList.add('figure-talk');
+ counsel.classList.toggle('short-talk',short);
+ const bw=bubbleLabel.offsetWidth,bh=bubbleLabel.offsetHeight;
+ const limit=h-(short||talkStep===2?12:68)-bh;
+ if(shoulder>limit+22||shoulder<48)return false;
+ const top=min(shoulder+23,limit);
+ let left=clamp(sx-bw/2,16,w-bw-16);
+ if(short){
+  const aw=max(138,agree.offsetWidth),right=sx<w*.55;
+  left=right?min(left,w-aw-bw-24):max(left,aw+24);
+  counsel.style.setProperty('--answer-x',Math.round(right?left+bw+10:left-aw-10)+'px');
+  counsel.style.setProperty('--answer-y',Math.round(top)+'px')
+ }
+ const style=bubbleLabel.style;
+ style.setProperty('--bubble-x',Math.round(left)+'px');
+ style.setProperty('--bubble-y',Math.round(top)+'px');
+ style.setProperty('--tip',Math.round(clamp(sx-left-11,15,bw-51))+'px');
+ return true
+}
 function placeFlatCaption(){
  if(xrActive)return;
  const box=!counsel.hidden?counsel:!invite.hidden?invite:!linePanel.hidden?linePanel:!eyeCaption.hidden?eyeCaption:!filmText.hidden?filmText:null;
@@ -62897,6 +63236,8 @@ function placeFlatCaption(){
  if(box===counsel)counsel.classList.toggle('temple-line',emerge);
  const view=closeScene()?portrait:camera;
  view.updateWorldMatrix(true,false);
+ if(box===counsel&&(talkStep===1||talkStep===2||talkStep===6&&farewellSpeaker)&&pinFigureCaption(view))return;
+ counsel.classList.remove('figure-talk','short-talk');
  if(temple)captionFocus.copy(templeEyes[0].center).setX(0);
  else if(box===invite||box===linePanel)visage.getWorldPosition(captionFocus);
  else currentSpeakerBody().localToWorld(captionFocus.set(0,1.66,.32));
@@ -63314,7 +63655,7 @@ function takeOrb(t){
  ghoulith.position.copy(visitorStart);ghoulith.position.y+=.055*sin(t*2.6);
  ghoulith.rotation.x=.06+reach*.1;
  const arm=sleeves[0].arm;
- arm.rotation.y=-.63*reach-.88*draw;arm.rotation.z=-.14-.52*reach+.28*draw;
+ arm.rotation.y=-.63*reach-.48*draw;arm.rotation.z=-.14-.52*reach+.28*draw;
  let palm=arm.localToWorld(new V(-1.02,-.407,-.22));palm.y+=.215;
  // Lock the arc in world space when the pull starts, so the orb never follows a head turn.
  if(t>=reveal&&!orbAnchored){
@@ -63328,7 +63669,7 @@ function takeOrb(t){
   const top=mask.localToWorld(new V(0,.29,0)).sub(eye);
   const faceDepth=top.dot(orbForward);
   const clearance=faceDepth>.2?top.dot(up)/faceDepth+.225:0;
-  const slope=clamp(max(.61*half,clearance),.27,half-.219);
+  const slope=max(.79*half,clearance);
   orbHeight=depth*slope;
   orbHover.copy(eye).addScaledVector(orbForward,depth).addScaledVector(up,depth*slope);
   orbStart.copy(eye).addScaledVector(up,.88).addScaledVector(orbForward,.12)
@@ -63340,15 +63681,15 @@ function takeOrb(t){
   nightOrb.position.addScaledVector(orbForward,.16*sin(PI*lift));
   nightOrb.position.y+=.011*sin((t-hover)*PI*2)*lift;
   nightOrb.position.lerp(palm,move);
-  nightOrb.position.y+=.38*sin(PI*move);
+  // Keep the handoff high until it has moved sideways toward the palm.
+  nightOrb.position.y+=.48*sin(PI*move);
+  const across=palm.clone().sub(mask.getWorldPosition(new V()));across.y=0;
+  if(across.lengthSq()>.01)nightOrb.position.addScaledVector(across.normalize(),.10*sin(PI*move))
   nightOrb.rotation.set(.13,t*1.1,.24*sin(PI*move));
   const depth=nightOrb.position.clone().sub(eye).dot(new V(0,0,-1).applyQuaternion(q));
   const safe=smooth(depth,.29,.68);
-  const travelDepth=.12+1.26*lift+.16*sin(PI*lift);
-  const height=mix(.88,orbHeight,lift);
-  // Give the sphere and its stars enough room below the top edge before expanding.
-  const edgeMargin=(travelDepth*orbHalfAngle-height)/Math.hypot(1,orbHalfAngle);
-  const appear=smooth(edgeMargin,.078,.255);
+  // Allow the crown of the sphere to crop at the top of a narrow view.
+  const appear=smooth(lift,.36,.94);
   const size=mix(orbHalfAngle<.7?1.88:2.08,1.7,move)*appear*safe*(1-smooth(t,5.72,6.48));
   nightOrb.scale.setScalar(size);
   nightOrb.visible=size>.001
@@ -63363,6 +63704,7 @@ function board(){
 }
 const skipFlight=document.getElementById('skip-flight');
 skipFlight.onclick=()=>{
+ dismissStart();
  if(ghMounted)return;
  reset();centerFilm();paused=false;filmPause.textContent='Ⅱ Pause';
  if(movie)cutTo('boarding');
@@ -63394,6 +63736,16 @@ function jumpPose(t){
 const washInterval=2.60;
 // Let the wrists settle fully between scoops. Keep the arm, dip and water on one clock.
 function washClock(t){return t>=1.1+washInterval?t-washInterval:t}
+// Leave the eye puzzle and leap at their authored angle. While the
+// swimmer is submerged, release the upward look once, unless overridden.
+let poolPitchStart=null;
+function settlePoolView(t){
+ if(movie||xrActive||!trackDive||drag||tiltReady||t<leapTime)return;
+ if(poolPitchStart===null)poolPitchStart=pitch;
+ const range=hypot(player.x,player.z-surfacePoolZ);
+ const target=clamp(Math.atan2(1.26-player.y-1.68,max(2.8,range))+(neutralDegrees+4)*PI/180,-.44,.04);
+ if(poolPitchStart>target)pitch=mix(poolPitchStart,target,smooth(t,leapTime,leapTime+swimTime))
+}
 function encounter(dt){
  const previous=stageTime;stageTime+=dt;let t=stageTime;
  encounterWaterSound(stage,previous,t);
@@ -63411,8 +63763,9 @@ function encounter(dt){
   return
  }
  if(farewellScene()){farewell(dt);return}
- if(stage==='opening'&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');t=0}
+ if(stage==='opening'&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');poolPitchStart=null;t=0}
  if(stage==='dive'){
+  settlePoolView(t);
   ghoulith.visible=t<leapTime;
   if(t>=leapTime){
    const swim=smooth(t,leapTime,leapTime+swimTime);
@@ -63574,7 +63927,7 @@ function cycleTravel(){
  refreshGuide();updateGlideButton()
 }
 function beginMovie(){
- releaseMouse();
+ dismissStart();releaseMouse();
  if(xrActive||movie)return;
  savedSpeed=flightSpeed;savedGuide=guided;
  movie=true;paused=false;guided=true;guideManualTimer=0;guideWasActive=false;
@@ -64290,15 +64643,15 @@ const filmScale={leaf:1.467,chamber:1.04,hallway:.84,grass:.78,trees:.82,water:1
  // restrained diffusion, warm ceramic highlights and cool but readable shadows.
 const atriumScale={leaf:1.36,chamber:1.075,hallway:.94,grass:.91,trees:.93,water:1.24,hard:1.16,saturation:1.24,gamma:1.10,
  exposure:1.025,contrast:1.10,black:.99,shadow:1.00,compression:1.008,temperature:1.012,
- grain:.45,grainSize:.79,halation:.61,softness:.40,bleed:.19,fringe:.045,vignette:.33,
+ grain:.45,grainSize:.79,halation:.61,softness:.87,bleed:.19,fringe:.045,vignette:.33,
  radius:1.23,feather:1.33,warmth:.22,spread:.86,diffusion:1.12,mist:1.015,response:1.13};
 const grades=['Film','Classic','Atrium Print'];
 function nextGrade(name){return grades[(grades.indexOf(name)+1)%grades.length]}
 const gradeStore='foreverwalls-grade-116';
 const labPreview=location.hash.toLowerCase()==='#debug';
-let firstGrade=true;
-let activeGrade='Film';
-try{const last=localStorage.getItem(gradeStore);if(grades.includes(last))activeGrade=last;firstGrade=last===null}catch{}
+let firstGrade=false;
+let activeGrade='Atrium Print';
+try{const last=localStorage.getItem(gradeStore);if(grades.includes(last))activeGrade=last}catch{}
 presetPicker.value=activeGrade;
 function calibrated(k,n,preset=activeGrade){
  const base=preset==='Film'?filmScale[k]:preset==='Atrium Print'?atriumScale[k]:1;
@@ -64458,9 +64811,12 @@ const emulsion=new T.ShaderMaterial({
   float r=dot(p,p),unitScale=1./(720.*max(texel.x,texel.y));
   vec3 base=samplePrint(vec2(0.)),c=base;
   if(doFilm){
-  vec2 d=vec2(max(.65,unitScale*(.45+1.16*softness)),0.);
+  float spreadPx=max(.65,unitScale*(.45+1.16*softness));
+  vec2 d=vec2(atriumLook?clamp(spreadPx,.90,1.08+.60*max(0.,softness-1.)):spreadPx,0.);
   vec3 soft=.25*(samplePrint(d)+samplePrint(-d)+samplePrint(d.yx)+samplePrint(-d.yx));
-  c=mix(c,soft,.44*softness);
+  float blend=.44*softness;
+  if(atriumLook)blend+=.17*min(1.,softness)*smoothstep(.045,.30,abs(luma(soft)-luma(base)));
+  c=mix(c,soft,blend);
   vec2 shift=p*r*fringe*(1.25+.72*fringe)*unitScale;
   c.r+=(samplePrint(shift).r-base.r)*(1.-.24*softness);
   c.b+=(samplePrint(-shift).b-base.b)*(1.-.24*softness);
@@ -64566,7 +64922,7 @@ const vrLightKey='foreverwalls-vr-lighting-v2';
 const sharedZones=[...Object.keys(brightness),'saturation','gamma'];
 const flatLight=k=>document.getElementById(k+'-light');
 function readVRLighting(){
- const profile={preset:'Film',levels:{}};
+ const profile={preset:'Atrium Print',levels:{}};
  let saved;
  try{
   saved=JSON.parse(localStorage.getItem(vrLightKey));
@@ -64650,7 +65006,7 @@ for(const zone of sharedZones){
  };
  slider.oninput()
 }
-if(!labPreview)try{localStorage.setItem(gradeStore,activeGrade)}catch{}
+// Only an explicit preset selection is persisted.
 function streamLights(){
  const z=player.z;
  if(!Number.isFinite(lastLightZ)||abs(z-lastLightZ)>.65){
@@ -65108,7 +65464,7 @@ function freeHandReady(){
 }
 // The player's gaze chooses context; never move the camera to choose it.
 function petMode(){
- return ghMounted&&flying&&stage==='ride'&&pitch<(petContext?-.35:-.52)&&abs(Math.atan2(sin(yaw-ghHeading),cos(yaw-ghHeading)))<(petContext?1.0:.78)
+ return ghMounted&&flying&&stage==='ride'&&flatPitch()<(petContext?-.35:-.52)&&abs(Math.atan2(sin(yaw-ghHeading),cos(yaw-ghHeading)))<(petContext?1.0:.78)
 }
 function syncPetContext(){
  const next=!!petMode();
@@ -65176,7 +65532,7 @@ for(const [button,bit] of [[leftHandButton,1],[rightHandButton,2]]){
 }
 listen(window,'keydown',e=>{
  const bit=e.code==='KeyZ'?1:e.code==='KeyX'?2:0;
- if(bit&&!settings.open&&!dlg.open&&freeHandReady()){e.preventDefault();handKeyMask|=bit;updateHands()}
+ if(bit&&!startScreen.open&&!settings.open&&!dlg.open&&freeHandReady()){e.preventDefault();handKeyMask|=bit;updateHands()}
 },true);
 listen(window,'keyup',e=>{
  const bit=e.code==='KeyZ'?1:e.code==='KeyX'?2:0;
@@ -65253,6 +65609,10 @@ recenter.onclick=()=>{
  zeroPhone();centerFilm();
  if(!movie&&!third()&&talkStep!==2&&!closeScene()){
   if(ghMounted||indoorFlight){yaw=player.z<-20&&!spaceEntered?sightline(player.z):0;pitch=0}
+  else if(['rise','ask','wait','lookBack'].includes(stage)){
+   yaw=Math.atan2(player.x,player.z-surfacePoolZ);
+   pitch=clamp(Math.atan2(ghoulith.position.y-player.y-1.68,max(2.8,hypot(player.x,player.z-surfacePoolZ)))+(neutralDegrees+4)*PI/180,-.44,.04)
+  }
   else{const z=talkStep<2?small.position.z:player.z>gateZ?gateZ:-16;yaw=Math.atan2(player.x-(talkStep<2?small.position.x:0),player.z-z);pitch=.14}
  }
  recenter.blur()
@@ -65392,9 +65752,27 @@ function flightView(dt){
 }
 
 // Centered headset position in the mount frame. Exclude bob and bank.
+const neutralDial=document.getElementById('neutral-view'),neutralLabel=document.getElementById('neutral-angle');
+let neutralDegrees=-4;
+try{const value=localStorage.getItem('fw-neutral-view');if(value!==null&&Number.isFinite(+value))neutralDegrees=clamp(Math.round(+value),-12,6)}catch{}
+function showNeutral(){
+ neutralDial.value=neutralDegrees;
+ neutralLabel.textContent=(neutralDegrees>0?'+':'')+String(neutralDegrees).replace('-','−')+'°'
+}
+showNeutral();
+neutralDial.oninput=()=>{
+ const previous=neutralDegrees;neutralDegrees=+neutralDial.value;showNeutral();
+ if(!movie&&!xrActive&&['rise','ask','wait'].includes(stage)){trackDive=false;pitch=clamp(pitch+(neutralDegrees-previous)*PI/180,-1.48,1.48)}
+ try{localStorage.setItem('fw-neutral-view',String(neutralDegrees))}catch{}
+ viewDirty=true
+};
+function neutralWeight(){
+ return !movie&&!xrActive&&!third()&&!spaceEntered&&!templeRide&&templeMusic?smooth(player.z,-27,-31):0
+}
+function flatPitch(){return clamp(pitch+neutralWeight()*neutralDegrees*PI/180,-1.52,1.52)}
 function flatRiderView(){
  const forward=flatMountForward-riderForward;
- camera.position.set(-sin(ghHeading)*forward,flatMountHeight+riderEyeGap,-cos(ghHeading)*forward)
+ camera.position.set(-sin(ghHeading)*forward,flatMountHeight+riderEyeGap+.12*neutralWeight(),-cos(ghHeading)*forward)
 }
 // Keep the opening lens fixed for the entire garden, including turns, steps,
 // eye activation and dialogue. Widen only during the separate mounting sequence.
@@ -65405,7 +65783,7 @@ function updateViewLens(){
  const target=mix(50,flightFov,smooth(mountedTime,0,3.2));
  if(abs(camera.fov-target)>.025){camera.fov=target;camera.updateProjectionMatrix()}
 }
-function positionView(){updateViewLens();placeRig();rig.rotation.y=xrActive?yaw:0;if(!xrActive){if(ghMounted&&flying&&stage==='ride'&&!third())flatRiderView();else camera.position.set(0,1.68,0);camera.rotation.set(pitch,yaw,0,'YXZ');filmView(camera)}}
+function positionView(){updateViewLens();placeRig();rig.rotation.y=xrActive?yaw:0;if(!xrActive){if(ghMounted&&flying&&stage==='ride'&&!third())flatRiderView();else camera.position.set(0,1.68+.08*neutralWeight(),0);camera.rotation.set(flatPitch(),yaw,0,'YXZ');filmView(camera)}}
 const viewSign={x:1,y:1};
 for(const axis of ['x','y']){
  const input=document.getElementById('invert-'+axis),key='garden-invert-'+axis;
@@ -65556,7 +65934,7 @@ function resetLighting(){
 }
 function selectGrade(name){
  finishPreview();
- activeGrade=grades.includes(name)?name:'Film';presetPicker.value=activeGrade;
+ activeGrade=grades.includes(name)?name:'Atrium Print';presetPicker.value=activeGrade;
  firstGrade=false;
  let enabled=true;
  try{
@@ -66051,7 +66429,7 @@ function pcDone(now,pc){
 function updateTempleMusicCue(){
  const previous=templeMusic;
  if(spaceEntered||ghMounted&&stage==='ride'&&!templeRide&&player.z<=-26.99)templeMusic=true;
- else if(player.z>=-19.4)templeMusic=false;
+ else if(player.z>=-19.4){templeMusic=false;templeBeatHeard=false}
  if(templeMusic&&!previous){
   // The rider's first beat belongs to the instant flight control is
   // handed over, even if the very next frame is a heavy 3D load.
@@ -66059,6 +66437,14 @@ function updateTempleMusicCue(){
  }
 }
 function animate(){
+ if(startScreen.open&&!xrActive){
+  clock.getDelta();
+  if(!testingMusic&&!contextPaused&&!launchFailed&&(firstDraw||viewDirty||lightingDirty)){
+   if(lightingDirty){lightingDirty=false;streamLights()}
+   viewDirty=false;positionView();checkedDraw()
+  }
+  return
+ }
  if(testingMusic)return;checkEnding();
  if(contextPaused||launchFailed)return;
  const twinkleTime=performance.now()*.001;
@@ -66477,7 +66863,7 @@ function chamberStudio(standalone){
  if(settings.open)settings.close();
  const oldFrame=engineFrame,oldSeed=seed,oldExposure=renderer.toneMappingExposure,oldHud=hud.style.display,oldMirror=indoorWaterMat.uniforms.useMirror.value;
  releaseMouse();clearKeys();
- const cover=document.createElement('style');cover.textContent='body>:is(#hud,#opts,#toggle-ui,#enter-headset,#full-view,#launch,#options:not(.studioLights),#quick-camera){visibility:hidden!important}';document.head.append(cover);
+ const cover=document.createElement('style');cover.textContent='body>:is(#hud,#opts,#toggle-ui,#enter-headset,#full-view,#launch,#options:not(.studioLights),#quick-camera,#start-screen){visibility:hidden!important}';document.head.append(cover);
  hud.style.display='none';bootPanel.hidden=true;
  const dialog=document.createElement('dialog');
  dialog.style.cssText='position:fixed;inset:0;background:transparent;border:0;width:100vw;height:100dvh;max-height:none;max-width:none;padding:0;margin:0;overflow:hidden';
@@ -66537,7 +66923,7 @@ function chamberStudio(standalone){
  </style><main><div id="look"><button id="builderMute" type="button" aria-label="Mute builder audio"></button><div id="manualUI"><button id="returnBuilder" style="margin:14px">‹ Return to Builder</button><small style="display:block;margin:0 14px;color:white;text-shadow:0 1px 4px black">Drag to look · Stick or WASD to fly · E/Q rise or dive · Shift boost</small><div id="pad"><div id="knob"></div></div><div style="position:absolute;bottom:26px;right:20px;display:grid;gap:6px"><button id="KeyE">Rise</button><button id="KeyQ">Dive</button><button id="ShiftLeft">Boost</button></div></div><div id="place"><span></span><small>Drag to look · Scroll to fly · Space to pause</small></div>
  <nav><button class="primary" id="play">Fly</button><button id="reverse">Reverse</button><button id="room">Chamber</button><button id="jumpHall">Hallway</button><button id="hide">Hide</button></nav>
  <input type="range" id="seek" aria-label="Position on loop" min="0" max="10000" value="0"></div>
- <aside><header><h1>Chamber studio</h1><button id="shareRoom" title="Copy temple seed link">Share</button><button id="exit">${standalone?'World':'Back to run'}</button></header>
+ <aside><header><h1>Chamber studio</h1><button id="shareRoom" title="Copy temple seed link">Share</button><button id="exit">${standalone?'World':startScreen.open?'Back to menu':'Back to run'}</button></header>
  <section><form id="builderSeedForm"><label for="builderSeed" style="margin:0 0 5px">Temple seed</label><input type="text" id="builderSeed" value="${seedWords(worldSeed)}" placeholder="Seed or m00k.me link" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button type="button" id="builderSeedCopy">Copy</button><button type="button" id="builderSeedPaste">Paste</button><button type="submit" style="margin-left:auto">${standalone?'Load seed':'Open seed'}</button></div><small id="builderSeedStatus" role="status">${standalone?'':'Opens a separate builder preview.'}</small></form><div class="row" style="margin-top:10px"><button id="takeFlight" class="primary">Manual flight</button><label style="justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:40px;margin:0"><input style="margin:0;flex:none" type="checkbox" id="riders"><span>Wizard &amp; Ghoulith</span></label></div><div id="pace"></div><h2>Game chamber</h2><small>Choose a base theme or a curated hybrid from the game. Optional blending adds extra motifs throughout the chamber.</small><label class="switch">Blending <small id="count"></small><input id="blend" type="checkbox" role="switch"></label><div id="layers"></div><small id="hybridInfo" style="display:block;line-height:1.4;margin:4px 0 10px;color:#b9d7d2" hidden></small>
  <div id="shape"></div><details id="roomLights" open><summary>Room lighting</summary><div id="colors"></div></details>
  <details id="roomPalette"><summary>Temple palettes &amp; swatches</summary><div id="tileColors"></div></details>
@@ -67045,7 +67431,8 @@ function chamberStudio(standalone){
     const radial=hypot(x-R,z-clamp(z,0,L));
     const extra=z>=0&&z<=L&&x>R?expanse(PI*R+z):0;
     if((z<0||z>L||x>w)&&abs(radial-R)<half+extra-.65&&y>=H+d.depth+.55&&y<H+d.depth+11.6+(extra?lift(PI*R+z):0)){
-     if(studioWallPonds.some(q=>z>=q.z1-.22&&z<=q.z0+.22&&-q.side*(x-2*R)>=half+expanse(PI*R+z)-wallBasinDepth(clamp((z-q.z1)/(q.z0-q.z1)),q.depth,q.key)-.28&&y<H+d.depth+q.top+.25))return false;
+     const along=z<0?R*Math.atan2(-z,R-x):z>L?L+PI*R+R*Math.atan2(z-L,x-R):PI*R+z;
+     if(studioWallPonds.some(q=>along>=q.start-.22&&along<=q.end+.22&&q.side*(R-radial)>=half+expanse(along)-wallBasinDepth(clamp((along-q.start)/(q.end-q.start)),q.depth,q.key)-.28&&y<H+d.depth+q.top+.25))return false;
      if(courtObjects.some(q=>hypot((x-q.x)/(q.rx+.45),(z-q.z)/(q.rz+.45))<1&&y<H+d.depth+q.top+.4))return false;
      if((abs(z)<.65||abs(z-L)<.65)&&x<R&&(abs(x)>4.5||y>H+d.depth+8))return false;
      return true
@@ -67117,7 +67504,8 @@ function chamberStudio(standalone){
    const t=(i+.5)*S/bays,station=group(root);station.userData.interior=true;
    station.position.copy(hallAt(t,0,0));
    station.rotation.y=-(t<PI*R?t/R:t<PI*R+L?PI:(t-L)/R);
-   if(hallStyle!=='rose'&&expanse(t)<.12){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
+   const pondBay=(hallStyle==='arcade'||hallStyle==='lagoon')&&!waterPath&&half>=5.5&&expanse(t)<.12&&i%2===0&&i>0&&i<bays-1&&abs(t-focusT)>focusSpan+S/bays*.85;
+   if(!pondBay&&hallStyle!=='rose'&&expanse(t)<.12){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
    if(hallStyle==='rose'){
     const z0=i*S/bays,z1=(i+1)*S/bays,holes=[],rw=half-1.6;
     const p=(x,z,delta=0)=>{const v=hallAt(z,x,13+delta);return [v.x,v.y,v.z]};
@@ -67130,7 +67518,7 @@ function chamberStudio(standalone){
     planarCut(root,ceramic,rectangleOutline(-rw,rw,z0,z1,1.3),holes,p)
    }
    else ceilingLight(station,0,12.78+lift(t),0,i===focusBay?2.2:1.45,1.34);
-   if(expanse(t)<.12&&half>=6.4&&bays>=6&&['arcade','rose','lagoon','vault'].includes(hallStyle)&&i%max(5,Math.floor(bays/5))===1){
+   if(!pondBay&&expanse(t)<.12&&half>=6.4&&bays>=6&&['arcade','rose','lagoon','vault'].includes(hallStyle)&&i%max(5,Math.floor(bays/5))===1){
     const bedGroup=group(station,0,-H,-min(2.9,S/bays*.35));bedGroup.userData.interior=true;
     for(const sign of [-1,1])hallRockPocket(bedGroup,sign*(half-1.02),0,.72,min(1.5,S/bays*.23),3.2+(d.detail%4)*.55,ivory,d.detail%3)
    }
@@ -67148,13 +67536,12 @@ function chamberStudio(standalone){
      if(hallStyle==='overlook')clippedTree(bedGroup,sign*half*.44,H-10,0,6.3,1.6);
      else if(hallStyle==='arcade'||hallStyle==='lagoon'){
       const key=((recentHall?.mode===hallStyle?recentHall.detail:d.detail)^Math.imul(i+1,0x6d2b79f5)^(sign>0?0x1dbac33:0))>>>0;
-      if(!waterPath&&half>=5.5&&t>PI*R+3.3&&t<PI*R+L-3.3&&key%5<(hallStyle==='lagoon'?4:2)){
-       const len=min(5.8,S/bays*.64),depth=min(1.8,half*(striped?.19:.25)),top=1.05+key%3*.17;
-       const zc=t-PI*R,z0=zc+len/2,z1=zc-len/2;
-       const point=(u,inset,y)=>{const zz=mix(z1,z0,u),w=half+expanse(PI*R+zz),v=hallAt(PI*R+zz,sign*(w-inset),y);return [v.x,v.y,v.z]};
+      if(pondBay&&(sign===1||key%5<3)){
+       const len=min(23,S/bays*1.60),depth=min(2.55,half*(striped?.18:.27)),top=1.09+key%3*.19;
+       const start=t-len/2,end=t+len/2;
+       const point=(u,inset,y)=>{const at=mix(start,end,u),v=hallAt(at,sign*(half+expanse(at)-inset),y);return [v.x,v.y,v.z]};
        wallAttachedBasin(root,point,len,depth,0,top,key,frame,ivory);
-       // hallAt uses reversed lateral axis on the straight return.
-       studioWallPonds.push({z0,z1,depth,top,key,side:sign});
+       studioWallPonds.push({start,end,depth,top,key,side:sign});
       }else cypress(bedGroup,sign*(half-(striped?.96:2.1)),0,striped?.76:1.12,4.5,frame)
      }
      else flowerIsland(bedGroup,room,sign*(half-2.1),0,1.48,frame)
@@ -67615,6 +68002,13 @@ if(!minimalBoot&&!renderer.xr.isPresenting){
   }
  }
 }
+startScreen.oncancel=e=>e.preventDefault();
+document.getElementById('start-first').onclick=()=>{dismissStart();if(movie)endMovie()};
+document.getElementById('start-cinema').onclick=()=>beginMovie();
+startVR.onclick=()=>{if(!vr.disabled){startVR.disabled=true;enterHeadset.onclick()}};
+document.getElementById('start-settings').onclick=()=>opts.click();
+document.getElementById('start-music').onclick=openMusicStudio;
+document.getElementById('start-builder').onclick=launchBuilder;
 function firstFrame(){
  try{
   if(renderer.xr.isPresenting){
@@ -67630,7 +68024,10 @@ function firstFrame(){
   verifyWorld();if(startCinema)beginMovie();if(run?.skip)skipFlight.onclick();resize();positionView();inside.visible=false;spaceGroup.visible=false;
   updateInterior();renderer.shadowMap.needsUpdate=true;
   checkedDraw();
-  if(!launchFailed)engineFrame=animate
+  if(!launchFailed){
+   engineFrame=animate;
+   if(!run&&!startCinema&&!xrActive&&!firstDraw&&!startScreen.open)startScreen.showModal()
+  }
  }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. '+e.message)}
 }
 engineFrame=firstFrame;
@@ -67854,8 +68251,8 @@ const scorePhaseControls=[
  ['space','Atmosphere','Reverb, spatial echoes and cosmic textures.'],
  ['ensemble','Ensemble coordination','Shared hits and coordinated instrumental answers.'],
  ['piano','Background piano','Quiet chord-tone figures in the spaces between phrases.'],
- ['metric','Rhythmic departures','Short compensated meter changes and cross-accents that fall back onto the main beat.'],
- ['peakPulse','Climax drum pulse','Independent acoustic rhythmic lift in Galactic peaks. The song tempo and melody stay unchanged.']
+ ['metric','Offbeat accents','Add shared offbeat pickups around a steady kick, bass and backbeat.'],
+ ['peakPulse','Peak drive','Open the hats, add ghost notes and push the backbeat at peaks while keeping the same tempo.']
 ];
 const phaseApplicable={
  landed:['intensity','mood','pads','bass','space'],
@@ -67964,7 +68361,7 @@ function songMix(n){
  const values={};
  for(const [k,[a,b]] of Object.entries(songRanges))if(!galacticDials.includes(k))values[k]=a+Math.floor(draw()*(b-a+1));
  // Most visits feel subdued and wistful; a small seeded minority keeps brighter or darker colors.
- values.mood=Math.round(draw()<.13?12+draw()*68:25+(draw()+draw())*17);
+ values.mood=Math.round(draw()<.13?4+draw()*68:8+(2-draw()-draw())*13);
  for(const k of galacticDials){const [a,b]=songRanges[k];values[k]=a+Math.floor(draw()*(b-a+1))}
  values.leadPreset=0;values.phaseTuning={};return values
 }
@@ -68104,7 +68501,7 @@ function songInfoRows(seed,p){
   ['Reference tuning','A4 = 446 Hz'],
   ['Lead timbre',leadPresetNames[safeLeadPreset(p.leadPreset)]],
   ['Arrangement','Flying → Crescendo → Galactic · evolving seeded themes'],
-  ['Galactic ensemble','Shared accents · bass features · voice-led organ'],['Galactic rhythm','Compensated meters · syncopated unison · call and response'],['Climax pulse','Acoustic 3:2 and selective double-time · '+(p.climaxMomentum??73)+'%']
+  ['Galactic ensemble','Shared accents · bass features · voice-led organ'],['Galactic rhythm','Steady 4/4 · locked kick and bass · offbeat answers'],['Peak drive','Backbeat lift and hat accents · '+(p.climaxMomentum??73)+'%']
  ]
 }
 function renderSongInfo(target,seed,params){
@@ -68120,7 +68517,8 @@ function renderSongInfo(target,seed,params){
 
 let songSeed=0,finale={};
 
-let templeMusic=false,score;
+let templeMusic=false,score,runPhase=null,templeBeatHeard=false;
+const mixDurations={landed:9,still:30,crescendo:45,extreme:48};
 const labHash=location.hash;
 const route=labHash.match(/^#(music|builder)(?:-(.+))?$/i);
 const labName=route?.[1].toLowerCase();
@@ -68255,7 +68653,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  ['Tone & space',['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['leadPreset','Lead voice',0,0,4,''],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
  ['Bass & orbit',['bass','Bass level',70],['motion','Bass movement',65],['arp','Astral arpeggios',62],['activity','Flourish frequency',52],['high','High flourishes',70]],
  ['Crescendo & Galactic',['soloDrive','Solo intricacy',88],['orbitDrive','Arpeggio intensity',91],['spaceFx','Psychedelic FX',82],['drumDrive','Drum solo intricacy',89],['radiance','Harmonic radiance',81],['extremeDrive','Galactic dynamics',86],['kitLoose','Acoustic looseness',78],['kitSize','Acoustic kit size',90],['extremeDensity','Galactic ensemble density',94]],
- ['Galactic musicians',['ensembleSync','Ensemble coordination',84],['bassVirtuosity','Virtuoso bass',88],['piano','Background piano',62],['rhythmShifts','Rhythmic departures',70],['electronicFills','Electronic fill accents',20],['climaxMomentum','Climax drum momentum',73]],
+ ['Galactic musicians',['ensembleSync','Ensemble coordination',84],['bassVirtuosity','Virtuoso bass',88],['piano','Background piano',62],['rhythmShifts','Offbeat accents',70],['electronicFills','Electronic fill accents',20],['climaxMomentum','Peak drive',73]],
  ['Flight response',['hold','Hold while still',4,0,15,' s'],['fade','Fade duration',3,1,12,' s'],['baseTime','Minimum base-flight duration',55,0,180,' s'],['baseChambers','Minimum chambers passed (game)',4,0,12,''],['buildTime','Crescendo build-up',65,15,180,' s'],['easeTime','Crescendo ease-down',9,3,24,' s']]];
  const key='fw.score.135',p={phaseTuning:{}},inputs=[],defs=groups.flatMap(g=>g.slice(1));
  function load(reset=false){
@@ -68298,10 +68696,15 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  #studio .studio-background{display:flex;align-items:center;gap:9px;min-height:44px;margin:6px 0 0;color:#e5f6ed;font-weight:600;cursor:pointer;touch-action:manipulation}
  #studio .studio-background input{margin:0;width:19px;height:19px;accent-color:#94dfbe;flex-shrink:0}
  #studio #bgStatus{display:block;color:#9fc2b9;font-size:12px;line-height:1.4;margin-left:28px}
- #studio .studio-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0}
- #studio .studio-modes button{grid-column:span 2;justify-content:center;min-height:44px;padding:10px 4px;white-space:nowrap;font-size:clamp(11px,3.6vw,14px)}
- #studio #crescendo,#studio #extreme{grid-column:span 3}
- @media(min-width:680px){#studio .studio-modes{grid-template-columns:repeat(5,minmax(0,1fr))}#studio .studio-modes button,#studio #crescendo,#studio #extreme{grid-column:auto}}
+ #studio nav{container-type:inline-size;--phase-gap:0px}
+ #studio .studio-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--phase-gap);min-width:0}
+ #studio .studio-modes button{min-width:0;justify-content:center;min-height:44px;padding:8px 1px;line-height:1.12;white-space:normal;overflow-wrap:anywhere;font-size:clamp(9px,2.85cqw,14px);border-radius:0}
+ #studio .studio-transport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #studio .studio-transport button{min-width:0;min-height:44px;padding:8px 7px;font-size:13px}
+ @container(max-width:430px){#studio .studio-transport{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ #studio #progressMix[data-paused=true]{border-color:#ffdaa1;color:#ffdaa1}
+ #studio #stopMix{color:#e5f6ed}
+
  #studio #crescendo[aria-pressed=true]{background:#ffdaa1;color:#302110}
  #studio #extreme[aria-pressed=true]{background:#d9ceff;color:#282047}
  #studio section{background:#112429;border:1px solid #305052;border-radius:18px;padding:18px;min-width:0}
@@ -68349,16 +68752,31 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  #ticks i{height:20px;background:#365655;flex:1;border-radius:3px}
  #ticks i.active{background:#ffd499}
  #studio meter{width:100%;height:20px}
- #studio #phaseProgress{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:32px;min-width:0;background:#1a3437;border:1px solid #436160;border-radius:9px;--phase-progress:0%;--phase-fill:#38665b}
- #studio #phaseProgress::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--phase-progress);background:var(--phase-fill);border-radius:7px;z-index:-1;transition:width .14s linear}
- #studio #phaseProgress[data-phase="crescendo"]{--phase-fill:#6a5233}
- #studio #phaseProgress[data-phase="extreme"]{--phase-fill:#52456e}
+ #studio #phaseProgress{position:relative;display:grid;place-items:center;isolation:isolate;min-height:38px;min-width:0;cursor:pointer;touch-action:pan-y;border-radius:9px;--phase-progress:0%}
+ #studio #phaseProgress:focus-visible{outline:2px solid #a9ebcc;outline-offset:3px}
+ #studio .phase-track{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--phase-gap);z-index:-1;pointer-events:none}
+ #studio .studio-modes button:first-child{border-radius:10px 0 0 10px}
+ #studio .studio-modes button:last-child{border-radius:0 10px 10px 0}
+ #studio #landed[aria-pressed=true]{background:#b9d9fa}
+ #studio #still[aria-pressed=true]{background:#8ae3e5}
+ #studio .phase-track{overflow:hidden;border-radius:9px}
+ #studio .phase-segment{position:relative;overflow:hidden;min-width:0;--segment-fill:0%;background:var(--shade)}
+ #studio .phase-segment:nth-child(1){--phase-color:#41638b;--shade:#1c3149}
+ #studio .phase-segment:nth-child(2){--phase-color:#226975;--shade:#153c42}
+ #studio .phase-segment:nth-child(3){--phase-color:#326958;--shade:#193d33}
+ #studio .phase-segment:nth-child(4){--phase-color:#895a2f;--shade:#463422}
+ #studio .phase-segment:nth-child(5){--phase-color:#675087;--shade:#332844}
+ #studio .phase-segment::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--segment-fill);background:var(--phase-color)}
+ #studio #phaseProgress[data-running=true] .phase-segment::before{transition:width .12s linear}
+ #studio #phaseProgress[data-seeking]::before{content:"";position:absolute;pointer-events:none;z-index:0;left:var(--seek-at);top:-3px;bottom:-3px;width:12px;transform:translateX(-50%);background:linear-gradient(#ffdaa1 0%,#ffdaa1 16%,#ffdaa16b 36%,#ffdaa16b 64%,#ffdaa1 84%);clip-path:polygon(0 0,100% 0,60% 16%,60% 84%,100% 100%,0 100%,40% 84%,40% 16%)}
+ #studio #phaseProgress #status{position:relative;z-index:1;pointer-events:none;text-shadow:0 1px 3px #071517,0 0 4px #071517}
+
  #studio #status{padding:5px 8px;font-size:12px;line-height:1.4;color:#f3f7f1;text-align:center;overflow-wrap:anywhere;font-weight:600;font-variant-numeric:tabular-nums}
  @media(max-height:480px){#studio nav{gap:5px;padding:8px}#studio .studio-modes button{min-height:36px}#studio .studio-listening input{height:24px}#studio #ticks i{height:9px}}
- @media(prefers-reduced-motion:reduce){#studio #phaseProgress::before{transition:none}}
+ @media(prefers-reduced-motion:reduce){#studio #phaseProgress .phase-segment::before{transition:none!important}}
  </style><div id="studio"><main><header>FOREVERWALLS　 /　 ${buildVersion} <a href="#" id="returnGame">Back to world</a></header>
- <h1>Music studio</h1><p>Select a phase to audition. Progress mix continues from that phase through the remaining journey.</p>
- <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button><button id="progressMix" aria-pressed="false" title="Progress through the remaining phases from the current selection">Progress mix</button></div><label class="studio-listening" for="studioVolume">Music volume <output id="studioVolumeValue">36%</output><input type="range" id="studioVolume" min="0" max="100" value="36" aria-label="Music volume"></label><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div><div id="phaseProgress" role="progressbar" aria-label="Musical phase progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="status">Preview stopped</span></div></nav>
+ <h1>Music studio</h1><p>Select a phase to audition. Progress mix plays through the remaining journey; tap the timeline to seek.</p>
+ <nav><div class="studio-transport"><button id="play">Play score</button><button id="newTheme">New Song</button><button id="progressMix" aria-pressed="false" title="Start, pause or resume automatic mix progression">Progress mix</button><button id="stopMix" title="Stop mix progression and return to Standing">Stop mix</button></div><label class="studio-listening" for="studioVolume">Music volume <output id="studioVolumeValue">36%</output><input type="range" id="studioVolume" min="0" max="100" value="36" aria-label="Music volume"></label><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div><div id="phaseProgress" role="slider" tabindex="0" aria-label="Seek song mix timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-running="false" title="Tap a phase or position to seek"><div class="phase-track" aria-hidden="true"><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span></div><span id="status">Preview stopped</span></div></nav>
  <label class="studio-background"><input type="checkbox" id="backgroundPlay" aria-describedby="bgStatus">Background playback</label><small id="bgStatus" role="status">Keep listening when switching apps (browser support varies).</small><label class="studio-background"><input type="checkbox" id="studioMixOther" aria-describedby="studioMixStatus">Mix with other apps</label><small id="studioMixStatus">Shared audio focus where supported by the browser.</small>
  <div id="seedbox"><small>Current music seed</small><strong id="seedDisplay"></strong>
  <form id="seedForm"><input type="text" id="seedField" aria-label="Music seed" placeholder="Seed or m00k.me link" spellcheck="false" autocomplete="off"><button type="submit">Play seed</button><div style="display:flex;gap:6px;width:100%"><button type="button" id="labCopy">Copy</button><button type="button" id="labPaste">Paste</button><button type="button" id="shareMusic">Share</button></div></form>
@@ -68415,7 +68833,8 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   $('studioMixStatus').textContent=supported?(mixOthers?'Requested shared audio focus.':'Using automatic audio focus.'):'Shared audio focus is not controllable in this browser.';
   updateMediaSession();
  };
- let holdFlying=true,progressMix=false,stageSince=0;
+ let holdFlying=true,progressMix=false,mixStarted=false,mixPosition=0,mixPhase='landed',mixElapsed=0,mixLastClock=0,mixSeek=null;
+ const stageDuration=mixDurations;
  const phaseInputs=[];
  for(const phase of scorePhaseKeys)$('phase-choice').add(new Option(scorePhaseNames[phase],phase));
  for(const [id,title,description] of scorePhaseControls){
@@ -68443,11 +68862,14 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   $('reset-phase').disabled=!Object.keys(settings).length;
   for(const phase of scorePhaseKeys){const edited=!!p.phaseTuning?.[phase];$(phase).classList.toggle('phase-edited',edited);$(phase).setAttribute('aria-label',scorePhaseNames[phase]+(edited?' · customized phase':''))}
  }
- $('phase-choice').onchange=()=>selectMode($('phase-choice').value);
+ $('phase-choice').onchange=()=>chooseStudioPhase($('phase-choice').value);
  $('reset-phase').onclick=()=>{
   p.phaseTuning=resetPhaseTuning(p.phaseTuning,studioRequested??studioMode);refreshPhasePanel();save();score?.pump()
  };
- $('holdFlying').onchange=()=>setProgressMix(!$('holdFlying').checked,false);
+ $('holdFlying').onchange=()=>{
+  if($('holdFlying').checked){setProgressMix(false,false);holdFlying=true;refreshPhasePanel();score?.pump()}
+  else setProgressMix(true,false)
+ };
 
  let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
  let sessionOwned=false,sessionType=null;
@@ -68570,16 +68992,51 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   try{mediaDest?.stream.getTracks().forEach(t=>t.stop())}catch{}
  }
  const modes=['landed','still','fly','crescendo','extreme'];
+ const timeline=$('phaseProgress'),segments=[...timeline.querySelectorAll('.phase-segment')];
+ const mixClamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v));
+ const phaseLength=id=>id==='fly'?Math.max(1,(p.baseTime??55)+Math.max(1,p.buildTime??65)):stageDuration[id]||1;
+ const mixActive=()=>progressMix&&wantsMusic&&c?.state==='running';
+ function drawMixTimeline(){
+  const running=mixActive();
+  timeline.dataset.running=String(running);
+  timeline.toggleAttribute('data-seeking',!!mixSeek);
+  if(mixSeek)timeline.style.setProperty('--seek-at',((modes.indexOf(mixSeek.id)+mixSeek.fraction)*20)+'%');
+  else timeline.style.removeProperty('--seek-at');
+  const pos=mixClamp(mixPosition,0,5),percent=Math.round(pos*200)/10;
+  for(let i=0;i<segments.length;i++){
+   const fill=(mixClamp(pos-i)*100).toFixed(2)+'%';
+   if(segments[i].style.getPropertyValue('--segment-fill')!==fill)segments[i].style.setProperty('--segment-fill',fill)
+  }
+  timeline.style.setProperty('--phase-progress',percent+'%');
+  timeline.setAttribute('aria-valuenow',String(percent));
+  const i=Math.min(4,Math.floor(pos));
+  timeline.setAttribute('aria-valuetext',scorePhaseNames[modes[i]]+' · '+Math.round(mixClamp(pos-i)*100)+'% of phase · '+(running?'progressing':mixStarted?'paused':'stopped')+(mixSeek?' · queued '+scorePhaseNames[mixSeek.id]+' at '+Math.round(mixSeek.fraction*100)+'%':''))
+ }
+ function refreshMixTransport(){
+  const button=$('progressMix');
+  button.setAttribute('aria-pressed',String(progressMix));
+  button.dataset.paused=String(mixStarted&&!progressMix);
+  button.textContent=progressMix?'Pause mix':mixStarted?'Resume mix':'Progress mix';
+  drawMixTimeline()
+ }
+ function anchorMix(id,fraction=0,draw=true){
+  mixPhase=id;mixElapsed=mixClamp(fraction)*phaseLength(id);mixLastClock=c?.currentTime??0;
+  if(id==='fly')score?.seekFlightProgress?.(mixElapsed);
+  if(draw){mixPosition=modes.indexOf(id)+mixClamp(fraction);drawMixTimeline()}
+ }
  function highlightPhase(id){for(const k of modes){
   const button=$(k);button.setAttribute('aria-pressed',String(k===id));button.classList.toggle('phase-queued',studioRequested===k&&k!==id)
  }}
- function applyStudioMode(id,since=c?.currentTime??0){
-  studioMode=id;stageSince=since;labMoving=id==='fly'||id==='crescendo'||id==='extreme';labRiding=id!=='landed';
+ function applyStudioMode(id){
+  studioMode=id;labMoving=id==='fly'||id==='crescendo'||id==='extreme';labRiding=id!=='landed';
+  if(mixSeek?.id===id){const seek=mixSeek;mixSeek=null;anchorMix(id,seek.fraction)}
+  else if(mixStarted&&!mixSeek&&mixPhase!==id)anchorMix(id,0,progressMix);
   highlightPhase(id);refreshPhasePanel()
  }
  function selectMode(id,immediate=false){
   if(score&&!immediate){
-   score.requestMode(id);studioRequested=score.arrangementInfo().pendingMode;
+   score.requestMode(id,mixSeek?.id===id?mixSeek.fraction*phaseLength(id):0);studioRequested=score.arrangementInfo().pendingMode;
+   if(mixSeek?.id===id&&!studioRequested&&studioMode===id){const seek=mixSeek;mixSeek=null;anchorMix(id,seek.fraction)}
    highlightPhase(studioMode);refreshPhasePanel();return
   }
   studioRequested=null;score?.mode(id);applyStudioMode(id)
@@ -68588,34 +69045,79 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   if(!info)return;
   const requestChanged=studioRequested!==info.pendingMode;
   studioRequested=info.pendingMode;
-  if(info.audibleMode!==studioMode)applyStudioMode(info.audibleMode,info.audibleModeSince);
+  if(info.audibleMode!==studioMode)applyStudioMode(info.audibleMode);
+  else if(mixSeek?.id===studioMode&&!studioRequested){const seek=mixSeek;mixSeek=null;anchorMix(studioMode,seek.fraction)}
   else if(requestChanged){highlightPhase(studioMode);refreshPhasePanel()}
  }
+ function seekMix(id,fraction){
+  mixStarted=true;holdFlying=false;
+  mixSeek={id,fraction:mixClamp(fraction)};
+  // Keep the live score intact. A different phase waits for the next phrase;
+  // selecting a point inside the audible phase only adjusts the mix clock.
+  if(id===studioMode&&!studioRequested){const seek=mixSeek;mixSeek=null;anchorMix(id,seek.fraction)}
+  else selectMode(id,!score||!wantsMusic||c?.state!=='running');
+  refreshPhasePanel();refreshMixTransport();score?.pump()
+ }
+ function chooseStudioPhase(id){
+  if(mixStarted||progressMix)seekMix(id,0);
+  else selectMode(id)
+ }
  function setProgressMix(value,startPlayback=true){
-  if(!value&&progressMix){
-   score?.cancelRequestedMode?.();studioRequested=score?.arrangementInfo()?.pendingMode??null;
-   if(studioMode==='fly'&&!studioRequested&&(score?.arrangementInfo()?.blend??0)>=.5)selectMode('crescendo');
+  if(value){
+   const wasHeld=holdFlying;
+   progressMix=true;holdFlying=false;
+   if(!mixStarted){
+    mixStarted=true;
+    if(studioRequested)mixSeek={id:studioRequested,fraction:0};
+    else anchorMix(studioMode,0)
+   }else if(wasHeld&&mixPhase==='fly'&&studioMode==='fly')score?.seekFlightProgress?.(mixElapsed);
+   mixLastClock=c?.currentTime??0
+  }else{
+   const wasRunning=progressMix;
+   progressMix=false;
+   // Cancel only an uncommitted automatic next phase. An explicit seek is
+   // still honored even if progression pauses before the phrase ends.
+   if(wasRunning&&!mixSeek){score?.cancelRequestedMode?.();studioRequested=score?.arrangementInfo()?.pendingMode??null}
+   holdFlying=!mixStarted;
+   mixLastClock=c?.currentTime??0;
   }
-  progressMix=!!value;holdFlying=!progressMix;stageSince=c?.currentTime??0;
-  $('progressMix').setAttribute('aria-pressed',String(progressMix));
-  if(progressMix&&studioMode==='fly')score?.beginFlightProgress?.();
-  if(!progressMix)highlightPhase(studioMode);
-  refreshPhasePanel();score?.pump();
+  highlightPhase(studioMode);refreshPhasePanel();refreshMixTransport();score?.pump();
   if(progressMix&&startPlayback)resumeScore()
  }
+ function stopMix(){
+  progressMix=false;mixStarted=false;mixSeek=null;holdFlying=true;
+  mixPosition=0;mixPhase='landed';mixElapsed=0;mixLastClock=c?.currentTime??0;
+  score?.cancelRequestedMode?.();selectMode('landed',!score||!wantsMusic||c?.state!=='running');
+  refreshMixTransport();refreshPhasePanel();score?.pump()
+ }
  $('progressMix').onclick=()=>setProgressMix(!progressMix);
- const stageDuration={landed:9,still:15,crescendo:45};
+ $('stopMix').onclick=stopMix;
+ function seekPosition(pos){
+  pos=mixClamp(pos,0,5);const index=Math.min(4,Math.floor(pos));seekMix(modes[index],pos-index)
+ }
+ timeline.addEventListener('click',e=>{
+  // Use the actual segment bounds so the seek line is aligned even at 320px.
+  const x=e.clientX;let i=segments.findIndex(el=>x<=el.getBoundingClientRect().right);
+  if(i<0)i=4;const r=segments[i].getBoundingClientRect();seekPosition(i+mixClamp((x-r.left)/Math.max(1,r.width)))
+ });
+ timeline.addEventListener('keydown',e=>{
+  const key=e.key,delta=(key==='ArrowRight'||key==='ArrowUp')?.05:(key==='ArrowLeft'||key==='ArrowDown')?-.05:key==='PageUp'?1:key==='PageDown'?-1:0;
+  if(!delta&&key!=='Home'&&key!=='End')return;
+  e.preventDefault();seekPosition(key==='Home'?0:key==='End'?5:mixPosition+delta)
+ });
  function advanceStudioMix(info){
-  if(!progressMix||studioRequested||!wantsMusic||c?.state!=='running')return;
-  const elapsed=c.currentTime-stageSince;
-  if(studioMode==='fly'){
-   const blend=info?.blend??0;
-   // During the handoff, the stronger audible phase gets the active button.
-   highlightPhase(blend>=.5?'crescendo':'fly');
-   if(blend>=.995)selectMode('crescendo');
-  }else if(studioMode!=='extreme'&&elapsed>=stageDuration[studioMode]){
-   // Stay on the same transport and let the arranged envelopes crossfade.
-   selectMode(modes[modes.indexOf(studioMode)+1])
+  const now=c?.currentTime??0,dt=Math.max(0,now-mixLastClock);mixLastClock=now;
+  if(!mixActive()||!mixStarted||mixSeek||studioRequested||studioMode!==mixPhase)return;
+  const length=phaseLength(mixPhase);
+  if(mixPhase==='fly'){
+   // Use the engine's flight clock (base + buildup), not a repeating
+   // phrase or the separately eased amplitude of the crescendo layers.
+   mixElapsed=Math.min(length,Math.max(mixElapsed,info?.flightAge??0));
+   if((info?.blend??0)>=.995){mixElapsed=length;mixPosition=3;selectMode('crescendo')}
+   else mixPosition=2+Math.min(.999,mixElapsed/length)
+  }else{
+   mixElapsed=Math.min(length,mixElapsed+dt);mixPosition=modes.indexOf(mixPhase)+mixElapsed/length;
+   if(mixElapsed>=length&&mixPhase!=='extreme')selectMode(modes[modes.indexOf(mixPhase)+1])
   }
  }
  function queueMood(){
@@ -68630,15 +69132,18 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
    directOut=c.createGain();listening.output.connect(directOut);directOut.connect(c.destination)
   }
   if(score)score();
-  studioRequested=null;highlightPhase(studioMode);refreshPhasePanel();stageSince=c.currentTime;scoreStep=0;drumMeter=0;score=liveScore(c,g,{seed:previewSeed,params:p,mode:studioMode,holdFlying:()=>holdFlying,background:()=>backgroundPlay&&document.hidden})
+  studioRequested=null;highlightPhase(studioMode);refreshPhasePanel();mixLastClock=c.currentTime;scoreStep=0;drumMeter=0;
+  score=liveScore(c,g,{seed:previewSeed,params:p,mode:studioMode,holdFlying:()=>holdFlying,freezeFlightProgress:()=>mixStarted&&!progressMix&&!holdFlying,background:()=>backgroundPlay&&document.hidden});
+  if(mixStarted&&mixPhase==='fly'&&studioMode==='fly'&&!holdFlying)score.seekFlightProgress?.(mixElapsed)
+  if(mixSeek)selectMode(mixSeek.id)
  }
  function resumeScore(){
   if(exportAbort)return;
   if(!c)makeScore();
-  wantsMusic=true;syncPlayback()
+  wantsMusic=true;mixLastClock=c.currentTime;syncPlayback();drawMixTimeline()
  }
  function pauseScore(){
-  wantsMusic=false;syncPlayback()
+  wantsMusic=false;mixLastClock=c?.currentTime??0;syncPlayback();drawMixTimeline()
  }
  $('cancelExport').onclick=()=>exportAbort?.abort();
  $('exportTrack').onclick=async()=>{
@@ -68676,7 +69181,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   else Object.assign(p,readSongMix(n));
   previewSeed=n;inputs.forEach(fn=>fn());displaySeed();save();
   if(!holder)rememberMix(n,p);
-  selectMode('fly',true);makeScore();resumeScore()
+  mixSeek=null;mixStarted=progressMix;holdFlying=!progressMix;mixPosition=progressMix?2:0;mixPhase='fly';mixElapsed=0;selectMode('fly',true);makeScore();refreshMixTransport();resumeScore()
  }
  shareSeed($('shareMusic'),'music',()=>previewSeed);
  seedClipboard($('labCopy'),$('labPaste'),$('seedField'),()=>previewSeed,$('seedInfo'),'music');
@@ -68690,13 +69195,13 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   if(wantsMusic)pauseScore();else resumeScore()
  };
  for(const id of ['landed','still','fly'])$(id).onclick=()=>{
-  selectMode(id)
+  chooseStudioPhase(id)
  };
  for(const id of ['crescendo','extreme'])$(id).onclick=()=>{
-  selectMode(id);resumeScore()
+  chooseStudioPhase(id);resumeScore()
  };
  $('ticks').innerHTML='<i></i>'.repeat(8);
- selectMode(holder?initialPhase:'fly');const meterTimer=setInterval(()=>{
+ selectMode(holder?initialPhase:'fly');refreshMixTransport();const meterTimer=setInterval(()=>{
   const info=score?.arrangementInfo();updateStudioPhase(info);advanceStudioMix(info);
   if(document.hidden)return;
   const active=wantsMusic&&c?.state==='running';
@@ -68711,38 +69216,43 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
    studioMode==='crescendo'?'Crescendo · '+(labels[phase]||'building'):
    studioMode==='fly'?(holdFlying?'Flying · base mix held':built?'Flying · Crescendo · '+(labels[phase]||'full arrangement'):pct>0?'Flying · Crescendo blend '+pct+'%':base?'Flying · base mix · Crescendo in '+Math.ceil(info.baseRemaining)+' s':'Flying · beginning crescendo'):
    !labRiding?'Standing · pads and quiet bass':'Riding · '+ridingLabel+(pct>0?' · Crescendo easing down '+pct+'%':'');
-  // Held phases loop the current phrase; flight first counts the base
-  // duration, then the transition, then the current Crescendo passage.
-  // The two full modes display the actual scheduled musical section.
-  const stageLength=progressMix?stageDuration[studioMode]:null,elapsed=c?Math.max(0,c.currentTime-stageSince):0;
-  if(studioRequested)descriptor+=' · Next: '+scorePhaseNames[studioRequested]+' after phrase';
-  else if(active&&stageLength)descriptor+=' · next phase in '+Math.max(0,Math.ceil(stageLength-elapsed))+' s';
-  const amount=!active?0:studioRequested?(info?.phraseProgress??0):stageLength?Math.min(1,elapsed/stageLength):inFull||studioMode==='fly'&&built&&!holdFlying?(info?.sectionProgress??0):
-   studioMode==='fly'&&!holdFlying?(base?Math.min(1,(info?.flightAge??0)/Math.max(1,p.baseTime??55)):pct/100):(info?.phraseProgress??0);
-  const progress=Math.max(0,Math.min(100,Math.round(amount*100))),bar=$('phaseProgress');
-  bar.dataset.phase=studioMode==='fly'&&built&&!holdFlying&&!studioRequested?'crescendo':studioMode;
-  bar.style.setProperty('--phase-progress',progress+'%');
-  bar.setAttribute('aria-valuenow',String(progress));bar.setAttribute('aria-valuetext',descriptor+' · '+progress+'%');
+  const timed=progressMix&&mixPhase===studioMode&&studioMode!=='fly'&&studioMode!=='extreme';
+  if(mixSeek)descriptor=scorePhaseNames[studioMode]+' → '+scorePhaseNames[mixSeek.id]+' '+Math.round(mixSeek.fraction*100)+'% · after phrase';
+  else if(studioRequested)descriptor+=' · Next: '+scorePhaseNames[studioRequested]+' after phrase';
+  else if(active&&timed)descriptor+=' · next phase in '+Math.max(0,Math.ceil(phaseLength(studioMode)-mixElapsed))+' s';
+  drawMixTimeline();
   if($('status').textContent!==descriptor)$('status').textContent=descriptor;
 
  },60);
  if(holder){
   const back=$('returnGame');
-  back.textContent='Back to run';
+  back.textContent=document.getElementById('start-screen').open?'Back to menu':'Back to run';
   const ask=document.createElement('dialog');
-  ask.style.cssText='border:1px solid #648e84;background:#10272c;color:white;padding:24px;border-radius:18px;font:18px system-ui;max-width:80vw';
-  ask.innerHTML='<h2>Keep this song?</h2><p>Use the previewed music and settings for this run?</p><button id="keep">Keep</button> <button id="discard">Discard</button> <button id="stay">Cancel</button>';
+  ask.style.cssText='box-sizing:border-box;border:1px solid #648e84;background:#10272c;color:white;padding:20px;border-radius:18px;font:16px system-ui;width:min(400px,92vw);max-height:92dvh;overflow:auto';
+  ask.innerHTML=`<h2 style="margin:0 0 10px">Keep this song?</h2><p style="margin:0 0 12px">Use the previewed music and settings for this run?</p>
+   <label style="display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer;font-weight:600"><input id="continue-phase" type="checkbox" style="width:20px;height:20px;flex:none;margin:0;accent-color:#a9ebcc"><span id="continue-label"></span></label>
+   <p id="continue-note" style="margin:3px 0 18px;color:#b9d7cd;font-size:14px"></p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="keep" style="background:#a9ebcc;color:#102320">Keep</button><button id="discard">Discard</button><button id="stay">Cancel</button></div>`;
+  let exitPhase=null;
   $('studio').append(ask);
   function finish(keep){
    if(keep){try{localStorage.setItem(key,JSON.stringify(p))}catch{}}
    clearInterval(meterTimer);closePreviewPlayback();if(score)score();if(c)c.close().catch(()=>{});
    if(ask.open)ask.close();
-   holder.close();leave(previewSeed,keep,p)
+   holder.close();leave(previewSeed,keep,p,keep&&$('continue-phase').checked?exitPhase:null)
   }
   $('keep').onclick=()=>finish(true);$('discard').onclick=()=>finish(false);$('stay').onclick=()=>ask.close();
   function requestBack(e){
    e.preventDefault();
-   if(previewSeed!==songSeed||JSON.stringify(p)!==before)ask.showModal();
+   const id=mixSeek?.id??studioRequested??studioMode;
+   if(previewSeed!==songSeed||JSON.stringify(p)!==before||id!==initialPhase||mixStarted){
+    const elapsed=mixSeek?mixSeek.fraction*phaseLength(id):mixStarted&&mixPhase===id?mixElapsed:0;
+    exitPhase={id,elapsed};
+    $('continue-phase').checked=false;
+    $('continue-label').textContent='Continue from '+scorePhaseNames[id]+' during gameplay';
+    $('continue-note').textContent=templeMusic&&(templeBeatHeard||finale.active)?'Applies when you return to the run.':'The garden keeps its ambience. Your phase begins after the first drum hit in the temple.';
+    ask.showModal()
+   }
    else finish(false)
   }
   back.onclick=requestBack;holder.oncancel=requestBack;
@@ -68761,7 +69271,7 @@ function getSoundAsset(cache,key){
  const value=cache.get(key);cache.delete(key);cache.set(key,value);return value
 }
 function liveScore(c,out,preview=null,gameOptions=null){
- let phaseAutomationAt=-Infinity;
+ let phaseAutomationAt=-Infinity,rewindFlight=null,releaseMix=null;
  const baseParams=preview?.params||tuning,p={...baseParams,phasePad:1,phaseColor:0};let beat=60/p.tempo;const trackSeed=preview?.seed??songSeed;
  if(!preview?.offline)liveScore.lastSeed=trackSeed;
  let r=trackSeed;
@@ -68838,6 +69348,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
  let mixTargets=new WeakMap();
  function setMixTarget(param,value,now,time){
   if(scoreMuted&&graphDetached)return;
+  if(preview&&!preview.offline&&releaseMix){
+   const adjusted=releaseGain(param,value,releaseMix);
+   if(adjusted!==value){value=adjusted;time=Math.min(time,beat*.13)}
+  }
   const last=mixTargets.get(param);
   // Repeating an identical exponential target is inaudible but adds
   // AudioParam commands and main/audio-thread synchronization.
@@ -69187,7 +69701,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  const drumTape=link(c.createWaveShaper(),drums),tapeCurve=new Float32Array(1025);
  for(let i=0;i<tapeCurve.length;i++){const x=2*i/(tapeCurve.length-1)-1;tapeCurve[i]=Math.tanh(x*2.1)/2.1}
  drumTape.curve=tapeCurve;
- const grooveLength=128,metricGrooveBus=amp(1,drumTape),grooveBus=amp(1,metricGrooveBus),entryBus=amp(1,filter('lowpass',5300,drums)),drillBus=amp(1,drums);
+ const grooveLength=128,grooveBus=amp(1,drumTape),entryBus=amp(1,filter('lowpass',5300,drums)),drillBus=amp(1,drums);
  // A one-shot electronic kick and light cymbal mark the first flight beat.
  // The pre-rendered groove remains phase-locked with the existing melody;
  // its attack is briefly ducked so that two coincident kicks cannot stack.
@@ -69298,6 +69812,35 @@ function liveScore(c,out,preview=null,gameOptions=null){
  const bassBus=amp(0,dry),restBass=amp(0,dry),stars=amp(0,dry);
  stars.connect(amp(.68,echo));stars.connect(amp(.55,wash));
  const chordAt=bar=>chords[route[bar%route.length]];
+ // A one-bar call at boarding. Use the current harmony on every attack,
+ // including when a mount straddles the two-measure chord boundary.
+ const rideFigures=[
+  [[0,0],[2,1],[3,3],[5,4],[8,2],[10,3],[13,1]],
+  [[0,1],[3,2],[4,4],[6,3],[9,1],[11,2],[12,3]],
+  [[0,0],[2,2],[4,3],[7,1],[8,2],[10,4],[13,3]]
+ ];
+ const rideFigure=rideFigures[(trackSeed>>>8)%rideFigures.length];
+ let ridingLast=false,rideStart=-1,rideUntil=-Infinity,rideNotes=0;
+ const rideBell=voiceScope((t,n,i)=>{
+  const f=hz(n),side=(trackSeed&1?1:-1)*.56*Math.cos(i*.92);
+  const dest=pan(side,dry);dest.connect(amp(.94,wash));dest.connect(amp(.36,echo));
+  const length=Math.min(2.7,beat*2.65),strength=[1,.57,.74,.92,.66,.53,.47][i];
+  const g=env(dest,t,.024*strength*p.arp/70,.026,.056,length);
+  const end=t+length+.10;
+  osc('sine',f,g,t,end);
+  osc('sine',f*1.004,amp(.28,g),t,end);
+  osc('sine',f*2.002,env(g,t,.19,.015,.018,length*.32),t,end);
+  dest.pan.linearRampToValueAtTime(-side*.48,t+length);
+  rideNotes++
+ });
+ function rideFlourish(t,index,bar){
+  const pos=index-rideStart;
+  if(rideStart<0||pos<0||pos>=16||!p.arp)return;
+  const i=rideFigure.findIndex(q=>q[0]===pos);
+  if(i<0)return;
+  const notes=chordAt(bar).arp;
+  rideBell(t,notes[rideFigure[i][1]%notes.length]+(i===3&&notes[4]<81?12:0),i)
+ }
  const theme=[],answers=[];
  function nearby(pool,n){
   const options=pool.filter(x=>x!==n&&Math.abs(n-x)<=7);
@@ -69445,7 +69988,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
  // A denser singing bass figure supports the long solo, with independent
  // syncopation rather than doubling all of the lead's fast subdivisions.
  function cosmicBassEvent(j,bar,state){
-  if(state.extreme)return extremeBassEvent(j,bar,state);
   const [root,oct,fifth,third]=chordAt(bar).bass;
   if(!p.motion)return j===0?[root,7.85,.078]:null;
   const lastChord=state.measure-state.soloStart>=state.soloLength-2;
@@ -69464,45 +70006,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const duration=anchor&&p.motion<30?1.45:e[2]/4;
   const strength=anchor?.097:(j%4===0?.071:.058)*(e[1]>47?.76:1);
   return [e[1],duration,strength]
- }
- // An octave-aware bass response with its own syncopated melody. A
- // busy lead gets an independent eighth-note pulse; bass runs use
- // melodic gaps and aim specifically for the next tonic.
- function extremeBassEvent(j,bar,state){
-  const [root,oct,fifth,third]=chordAt(bar).bass,motion=Math.max(0,Math.min(1,p.motion/100))*galacticProfile(state).noteMotion;
-  const arrival=state.arrival,remaining=arrival?state.arrivalLimit-state.arrivalPos:Infinity;
-  if(!motion)return (j===0||arrival&&state.arrivalPos===0)?[root,Math.min(7.85,remaining/4-.04),.083]:null;
-  const last=!arrival&&state.measure-state.soloStart>=state.soloLength-2;
-  if(last&&j>=28)return j===28?[root,.72,.10]:null;
-  if(arrival&&state.arrivalPos===0)return [root,Math.max(.13,Math.min(j%8===0?.42:.22,remaining/4-.035)),.108];
-  const random=drumRandom(bar+0xda97),half=j<16?0:1,q=j%16;
-  const figures=[
-   [[0,root,2.7],[3,fifth,1.45],[5,oct,1.2],[7,third,.86],[8,root,2.6],[11,fifth,1.2],[13,oct,1.3],[15,third,.82]],
-   [[0,root,2.4],[3,oct,1.3],[5,third,1.2],[7,fifth,.84],[8,root,1.8],[10,oct,1.6],[12,fifth,1.4],[14,third,1.2],[15,oct,.79]],
-   [[0,root,3.5],[4,fifth,1.4],[6,third,1.2],[8,oct,1.75],[10,fifth,1.5],[12,root,1.2],[14,third,1.3],[15,fifth,.82]],
-   [[0,root,2.5],[3,third,1.25],[5,fifth,1.4],[7,oct,.83],[8,root,2.4],[11,fifth,1.25],[13,third,1.25],[15,oct,.82]],
-   [[0,root,2.0],[2,fifth,1.4],[4,oct,1.4],[6,third,1.25],[8,root,3.1],[12,fifth,1.2],[13,third,.8],[14,oct,1.2],[15,fifth,.83]]
-  ];
-  const f0=Math.floor(random()*figures.length),f1=(f0+1+Math.floor(random()*(figures.length-1)))%figures.length;
-  const figure=figures[half?f1:f0],runHalf=last?0:random()<.48?0:1;
-  const useRun=half===runHalf&&random()<Math.min(1,motion*1.46);
-  const target=chordAt(bar+(half?1:0)).bass[0],ascending=random()>.21;
-  let landing=target<35?target+12:target;
-  let walk=[-4,-3,-2,-1].map(d=>scaleStep(landing,ascending?d:-d));
-  if(Math.min(...walk)<28)walk=walk.map(n=>n+12);
-  if(Math.max(...walk)>52)walk=walk.map(n=>n-12);
-  let event=useRun&&q>=12?[q,walk[q-12],.80+.035*(q-12)]:figure.find(a=>a[0]===q);
-  if(!event)return null;
-  const anchor=q===0,down=q===8,gate=anchor?1:down?.6+.4*motion:Math.min(1,motion*1.75);
-  if(!anchor&&drumRandom(bar*32+j+0x726a)()>gate)return null;
-  const next=useRun&&q>=12?q+1:(figure.find(a=>a[0]>q)?.[0]??16);
-  let duration=Math.min(event[2]/4,(next-q)/4-.025);
-  if(useRun&&q<12)duration=Math.min(duration,(12-q)/4-.025);
-  if(arrival)duration=Math.min(duration,remaining/4-.035);
-  if(last)duration=Math.min(duration,(28-j)/4-.025);
-  duration=Math.max(.12,duration);
-  const strength=anchor?.104:down?.090:useRun&&q>=12?.068+.009*(q-12):(q%2===0?.080:.073);
-  return [event[1],duration,strength*(event[1]>47?.90:1)]
  }
  function cosmicBassLine(t,j,bar,state,pickups){
   const event=cosmicBassEvent(j,bar,state);
@@ -70505,7 +71008,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(!percussionAllowed)return;
   const k=state.k,r=drumRandom(step+0x67c4);
   if(p.density&&k%2===0)acousticHat(t,(k%4===2?.030:.021)*p.density/85,k===14&&r()<.50);
-  if((k===0||k===8||k===11)&&r()<.85)shell(t,57+r()*5,.071,0);
+  if(k===4||k===12)return;
   for(const [offset,f,v,x,snare] of featuredDrumEvents(step,state))shell(t+offset*beat,f,v,x,snare);
   if(state.drumAge===0||state.drumAge===state.drumLength*16-1)cymbal(t,.053,true)
  }
@@ -70552,23 +71055,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
    return
   }
   const pattern=acousticGrooves[(Math.floor(phrase()*acousticGrooves.length)+state.measure%2)%acousticGrooves.length];
-  if(state.extreme){
-   const hatLevel=p.density/85,accentedBass=slot?.bass.some(e=>e.v>.085&&!e.slur);
-   // A closed/open top line whose dynamics establish the subdivided feel.
-   // Extra sixteenths are single syncopations, not streaming ratchets.
-   if(hatLevel>0){
-    const offbeat=k%4===2,open=pattern.open.includes(k)||k===14&&random()<.34;
-    if(k%2===0||pattern.hat.includes(k)||[3,7,11,15].includes(k)&&random()<.34*loose)
-     acousticHat(t+lag(.009,.022),(.019+(offbeat?.011:0)+(open?.009:0)+(k===0?.005:0))*hatLevel*build*human(),open,-.41);
-   }
-   const kicked=pattern.kick.includes(k)||accentedBass&&k%4!==0&&k!==4&&k!==12&&random()<.75;
-   if(kicked)shell(t+lag(.004,.012),58+random()*7,(k===0?.108:accentedBass?.098:.082)*build*human(),0);
-   if(k===4||k===12)shell(t+lag(.023,.024),179+random()*11,.082*build*human(),-.12,true);
-   else if(pattern.ghost.includes(k)||[1,3,7,9,11,15].includes(k)&&random()<.43)
-    shell(t+lag(.011,.025),180+random()*12,(k===3||k===11?.022:.014)*build*human(),-.14,true);
-   if(pattern.ride.includes(k)&&k%8===0&&random()<.55)cymbal(t+lag(.012,.018),.014*build*human(),false,true);
-   return
-  }
   if(pattern.kick.includes(k)&&(k===0||random()<.87+.10*p.sync/100))
    shell(t+lag(.005,.014),60+random()*7,.084*build*human()*(k===0?1.14:.91),0);
   if(pattern.snare.includes(k))shell(t+lag(.031,.035),177+random()*17,.086*build*human(),-.12,true);
@@ -70651,7 +71137,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  // Shared two-measure score: consult actual future drum sections,
  // chord changes and lead attacks before arranging the ensemble.
- const bandPatterns=[[[0,6,12,18,23,28],[0,5,10,16,22,27,30]],[[0,3,10,16,19,26],[0,6,11,16,23,29]],[[0,7,11,16,22,26],[0,5,12,17,24,30]],[[0,5,9,15,21,27],[0,3,8,16,21,28]]];
  const bandRoles=['lead flight','bass foreground','ensemble dialogue','lead flight','bass foreground','ensemble dialogue'];
  const bassContours=[[-5,-3,-4,-2,-3,-2,-1],[-5,-4,-2,-3,-1,1,-1],[5,3,4,2,3,1,2,1],[-4,-2,-3,-1,-2,0,-1],[-5,-3,-2,-1,-2,1,0,-1]];
  const clampBand=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -70726,371 +71211,91 @@ function liveScore(c,out,preview=null,gameOptions=null){
   soloOsc(tineWave,f,q,t,t+life+.012);
   const edge=env(dest,t,.008*v,.003,.006,.11);osc('sine',f*2.004,edge,t,t+.125)
  }
- // A compensated meter uses an eight-beat phrase, independent of
- // the harmony clock. Retiming happens after melodic decisions, never
- // by generating an unrelated scale or changing the pitch sequence.
- const metricPatterns=[
-  {label:'7/8 → 9/8',source:[0,16,32],target:[0,14,32],hits:[0,5,10,14,21,26,30],downs:[0,14],duck:.09},
-  {label:'5/4 → 3/4',source:[0,16,32],target:[0,20,32],hits:[0,6,11,17,20,25,29],downs:[0,20],duck:.10},
-  {label:'3+3+2 eighths',source:[0,16/3,32/3,16,64/3,80/3,32],target:[0,6,12,16,22,28,32],hits:[0,6,12,16,22,28],downs:[0,16],duck:.12},
-  {label:'3 against 2',source:[0,32],target:[0,32],hits:[0,16/3,32/3,16,64/3,80/3],downs:[0,16],duck:.16,pulse:8/3}
- ];
- let metricTarget=1,metricPassages=0,metricCues=0,metricResolves=0,metricPitchErrors=0,metricStyleSet=new Set();
- function metricGate(t,value){
-  if(value===metricTarget)return;
-  const g=metricGrooveBus.gain,when=Math.max(c.currentTime+.003,t);
-  g.setValueAtTime(metricTarget,Math.max(c.currentTime+.001,when-.018));g.linearRampToValueAtTime(value,when);
-  if(value===1)metricResolves++;
-  metricTarget=value
- }
- function selectMetric(bar,states){
-  const strength=(p.rhythmShifts??70)/100;
-  if(!strength||!p.drums||states.slice(0,32).some(s=>!s?.extreme||s.roll||s.breakdown||s.arrival||!['peak','lead','theme'].includes(s.kind)))return null;
-  const first=Math.ceil((crescendoStart+48)/32),i=bar-first;
-  if(i<0)return null;
-  const r=drumRandom(Math.floor(i/3)+0x651ad),offset=i<3?0:Math.floor(r()*2);
-  if(i%3!==offset||(!(i===0&&strength>=.45)&&r()>strength))return null;
-  return metricPatterns[Math.floor(r()*metricPatterns.length)]
- }
- function retimeMetric(slots,m){
-  const out=Array.from({length:32},(_,q)=>({q,accent:0,offset:0,reply:false,feature:false,bass:[],organ:[],piano:[],lead:[],clear:true,metric:true,metricPulses:[]}));
-  const warp=x=>{
-   x=Math.max(0,Math.min(32,x));let j=0;
-   while(j<m.source.length-2&&x>m.source[j+1])j++;
-   return m.target[j]+(m.target[j+1]-m.target[j])*(x-m.source[j])/(m.source[j+1]-m.source[j])
-  };
-  const swing=q=>q%2?p.swing*.00125:0,place=pos=>{
-   pos=Math.max(0,Math.min(31.94,pos));const q=Math.min(31,Math.floor(pos+.000001));return [out[q],(pos-q)/4-swing(q)]
-  };
-  for(const pos of m.hits){
-   const [slot,offset]=place(pos);slot.accent=m.downs.includes(pos)?1:.78;slot.metricDown=m.downs.includes(pos);slot.offset=offset
-  }
-  for(let pos=0;pos<31.99;pos+=m.pulse||2){const [slot,offset]=place(pos);slot.metricPulses.push({offset,strong:m.hits.some(a=>Math.abs(a-pos)<.01)})}
-  for(const key of ['lead','bass','organ','piano']){
-   const events=slots.flatMap(slot=>slot[key].map(e=>{
-    const lead=key==='lead',offset=lead?e[1]:e.offset,duration=lead?e[2]:key==='piano'?.25:e.len;
-    const start=slot.q+4*(offset+swing(slot.q));
-    return {e,pos:warp(start),end:warp(start+4*duration)}
-   })).sort((a,b)=>a.pos-b.pos);
-   const before=key==='lead'?events.map(a=>a.e[0]).join(','):null;
-   for(let i=0;i<events.length;i++){
-    const a=events[i],prev=events[i-1],next=events[i+1];
-    const cue=m.hits.find(x=>Math.abs(x-a.pos)<.73&&(!prev||x>prev.pos+.22)&&(!next||x<next.pos-.22));
-    if(cue!==undefined){a.end+=cue-a.pos;a.pos=cue}
-    const [slot,offset]=place(a.pos),emphasis=slot.accent&&Math.abs(offset-slot.offset)<.018?1.10:1;
-    const len=Math.max(.035,(Math.min(32,a.end,(key==='lead'||key==='bass')?(next?.pos??32)-.028:32)-a.pos)/4);
-    if(key==='lead')slot.lead.push([a.e[0],offset,len,a.e[3]*emphasis]);
-    else if(key==='piano')slot.piano.push({...a.e,offset,v:a.e.v*emphasis});
-    else slot[key].push({...a.e,offset,len,v:a.e.v*emphasis})
-   }
-   if(key==='lead'&&out.flatMap(slot=>slot.lead.map(e=>e[0])).join(',')!==before)metricPitchErrors++
-  }
-  metricPassages++;metricStyleSet.add(m.label);return out
- }
- function metricDrums(t,slot,state,build){
-  if(!percussionAllowed)return;
-  const r=drumRandom(state.age+0x5937);
-  for(const pulse of slot.metricPulses)acousticHat(t+beat*pulse.offset,(pulse.strong?.031:.017)*build,!pulse.strong&&r()<.20);
-  if(!slot.accent)return;
-  metricCues++;
-  const when=t+slot.offset*beat,v=slot.accent,down=slot.metricDown;
-  shell(when,down?55:65,.102*build*v,0);
-  const n=slot.q%3===1?121:186,snare=!down&&n===186;
-  if(!down)shell(when+.004,n,.073*build*v,snare?-.12:.22,snare);
-  if(down)cymbal(when,.045*build,true);
-  const voice=drumVoices(c,drillBus,r);
-  voice.hit(when,down?148:125,.117*v,.26);
-  if(snare)voice.rustle(when+.01,true,.027*v)
- }
- // Shared score for a break: the drummer can see the same cue sheet as
- // the bass and lead. A chord-derived motive is punched together, then
- // individual players take short answers in the gaps. The main song,
- // tempo, harmony clock and the other bars remain untouched.
- let dialoguePassages=0,unisonCues=0,replyCues=0,dialogueHatNotes=0,dialogueGhostNotes=0,dialogueKickNotes=0;
- function arrangeDialogue(slots,bar,phrase,from=0){
-  const cohesion=clampBand((p.ensembleSync??84)/100);
-  if(cohesion<.20||!p.drums)return false;
-  const ch=chordAt(bar),voicing=choirVoicing(bar),rng=drumRandom(bar+0x7ca29);
-  const swing=q=>q%2?p.swing*.00125:0;
-  const place=pos=>{
-   pos=Math.max(from,Math.min(31.94,pos));const q=Math.min(31,Math.floor(pos+.000001));
-   return [slots[q],(pos-q)/4-swing(q)]
-  };
-  const original=slots.flatMap(slot=>slot.lead.map(e=>({n:e[0],pos:slot.q+4*(e[1]+swing(slot.q))}))).filter(e=>e.pos>=from-.01).sort((a,b)=>a.pos-b.pos);
-  const near=pos=>original.length?original.reduce((a,b)=>Math.abs(a.pos-pos)<=Math.abs(b.pos-pos)?a:b).n:theme[bar%8];
-  const hitList=phrase.hits.filter(pos=>pos>=from&&pos<32);
-  // Preserve the first measure of ordinary 4/4 breaks, including its
-  // melodic feature; close its sustain at the break's entrance.
+ // Build one two-measure groove for the whole rhythm section. A recurring
+ // pickup answers beat two or four, leaving beats one and three intact.
+ const pocketPairs=[[6,14],[6,10],[10,6],[14,6],[6,6],[10,14]];
+ let grooveKicks=0,grooveBackbeats=0,grooveFillSteps=0,peakLiftBars=0;
+ function planPocket(slots,states,bar){
+  const feel=clampBand((p.rhythmShifts??70)/100),motion=clampBand(p.motion/100);
+  const pair=pocketPairs[Math.floor(drumRandom(0x5931)()*pocketPairs.length)];
+  const style=grooveStyleAt(bar*32,p),voices=grooveProfiles[style];
   for(const slot of slots){
-   if(slot.q<from){
-    for(const e of slot.lead)e[2]=Math.max(.035,Math.min(e[2],(from-slot.q)/4-e[1]-swing(slot.q)-.012));
-    for(const key of ['bass','organ'])for(const e of slot[key])e.len=Math.max(.035,Math.min(e.len,(from-slot.q)/4-e.offset-swing(slot.q)-.012));
-    continue
-   }
-   Object.assign(slot,{accent:0,offset:0,reply:false,feature:false,clear:true,lead:[],bass:[],organ:[],piano:[],dialogue:true,breakRole:null,breakDrums:[]})
-  }
-  const drum=(pos,kind,v,open=false)=>{
-   const [slot,offset]=place(pos);slot.breakDrums.push({kind,offset,v,open})
-  };
-  const addLead=(pos,n,len,v)=>{
-   if(!p.lead)return;const [slot,offset]=place(pos);slot.lead.push([n,offset,len,v])
-  };
-  const addBass=(pos,n,len,v,slur=false)=>{
-   if(!p.bass)return;const [slot,offset]=place(pos);slot.bass.push({n,offset,len,v,slur})
-  };
-  const answerStyles=[['bass','kit','lead'],['lead','bass','kit'],['kit','lead','bass']];
-  const style=answerStyles[Math.floor(rng()*answerStyles.length)];
-  const weakIndices=hitList.length>=7?[2,5]:hitList.length>=6?[2,4]:[2];
-  let previous=bandChordTone(ch,near(from),60,80),replyIndex=0;
-  for(let i=0;i<hitList.length;i++){
-   const pos=hitList[i],next=hitList[i+1]??32,gap=(next-pos)/4;
-   const down=phrase.downs.includes(pos),isReply=!down&&i!==hitList.length-1&&weakIndices.includes(i);
-   const role=isReply?style[replyIndex++%style.length]:'unison';
-   const [slot,offset]=place(pos);slot.breakRole=role;slot.accent=role==='unison'?(down?1:.86):.54;slot.offset=offset;
-   slot.metricDown=down;
-   const n=bandChordTone(ch,near(pos),60,80),pitch=Math.abs(n-previous)>10?bandNote(n,previous,60,80):n;
-   const bassNote=bandNote(pitch,ch.bass[0]+3,28,52);
-   // Chord tones on shared accents; same pitch class in bass, lead and
-   // upper organ voice. Short gates create audible space between stabs.
-   if(role==='unison'){
-    const duration=Math.min(down?.42:.29,Math.max(.075,gap*.47));
-    addLead(pos,pitch,duration,down?1.11:1.02);
-    addBass(pos,bassNote,duration*.91,.116,false);
-    if(p.radiance){
-     const upper=bandNote(pitch,voicing[2],65,84);
-     [voicing[0],upper].forEach((tone,j)=>slot.organ.push({n:tone,len:duration*.83,v:j?.95:.83,side:j?.27:-.27,stab:true,offset}))
-    }
-    drum(pos,'kick',down?.118:.102);
-    if(down||i===hitList.length-1)drum(pos,'snare',down?.075:.079);
-    else if(i%2===1)drum(pos,'snare',.057);
-    if(pos===from||down&&rng()<.55)drum(pos,'hat',.037,true);
-    previous=pitch;unisonCues++
-   }else{
-    replyCues++;
-    // No competing wash of notes. A drummer or bassist gets a brief
-    // foreground answer, and all players know where the next hit lands.
-    if(role==='kit'){
-     drum(pos,'snare',.068);
-     if(next-pos>3){drum(pos+1.5,'ghost',.025);drum(next-1,'tom',.048)}
-    }else if(role==='bass'){
-     addBass(pos,bassNote,Math.max(.075,Math.min(.24,gap*.34)),.105,false);drum(pos,'kick',.096);
-     if(p.motion>0&&next-pos>=4){
-      const target=bandNote(bandChordTone(ch,near(next),60,80),bassNote,28,52);
-      const pickup=scaleStep(target,rng()<.75?-1:1);
-      addBass(next-1.5,Math.max(28,Math.min(55,pickup)),.20,.088,true);drum(next-1.5,'ghost',.022)
-     }
-    }else{
-     const target=soloRegister(near(pos),60,80);
-     addLead(pos,target,Math.max(.08,Math.min(.28,gap*.36)),.94);
-     if(next-pos>=4){
-      const landing=soloRegister(near(next),60,80),pickup=scaleStep(landing,landing>=target?-1:1);
-      addLead(next-1.5,Math.max(60,Math.min(82,pickup)),.20,.76);drum(next-1.5,'ghost',.019)
-     }
-     drum(pos,'hat',.029,true)
-    }
-   }
-   // A ghost before the next band stab, with space left between them.
-   if(next<32&&next-pos>=3&&rng()<.62+.25*cohesion)drum(next-1,'ghost',.016+.011*rng())
-  }
-  // The hi-hat outlines the displaced pulse while the kick only strikes
-  // ensemble accents and selected bass replies. Let dynamics, not speed,
-  // make the hat feel intricate. Occasional open accents answer the gaps.
-  if(p.density>0)for(let pos=from;pos<31.99;pos+=phrase.pulse||2){
-   const [slot,offset]=place(pos),onCue=hitList.some(x=>Math.abs(pos-x)<.12);
-   if(slot.breakDrums.some(e=>e.kind==='hat'&&Math.abs(e.offset-offset)<.018))continue;
-   const off=!onCue&&Math.round((pos-from)*2)%8===4,open=off&&rng()<.42;
-   drum(pos,'hat',(onCue?.031:off?.030:.020)*(p.density/85),open)
-  }
-  for(const slot of slots)if(slot.dialogue){
-   slot.breakDrums.sort((a,b)=>a.offset-b.offset);slot.lead.sort((a,b)=>a[1]-b[1]);slot.bass.sort((a,b)=>a.offset-b.offset)
-  }
-  dialoguePassages++;return true
- }
- function selectStopTime(bar,states){
-  // The last ordinary measure of some lead/theme sections punctuates
-  // the transition into the next solo. Dedicated drum solos are spared.
-  const cohesion=clampBand((p.ensembleSync??84)/100),end=states[31],r=drumRandom(bar+0xd175);
-  if(cohesion<.30||!p.drums||!end?.extreme||end.sectionLocal!==end.sectionLength-1||
-   states.slice(16,32).some(s=>!s?.extreme||s.breakdown||s.roll||s.arrival||!['peak','lead','theme'].includes(s.kind))||r()>cohesion*.89)return null;
-  const shapes=[[16,19,22,27,30],[16,21,24,27,30],[16,19,23,26,28,30],[16,18,23,27,29]];
-  return {label:'ensemble break',hits:shapes[Math.floor(r()*shapes.length)],downs:[16],duck:.09}
- }
- function playDialogueDrums(t,slot,state,build){
-  if(!percussionAllowed)return;
-  const random=drumRandom(state.age+0x86fca);
-  for(const e of slot.breakDrums){
-   const when=t+beat*e.offset,v=e.v*build;
-   if(e.kind==='kick'){shell(when,56+random()*5,v,0);dialogueKickNotes++}
-   else if(e.kind==='hat'){if(p.density){acousticHat(when,v,e.open,-.41);dialogueHatNotes++}}
-   else if(e.kind==='snare')shell(when,182+random()*9,v,-.12,true);
-   else if(e.kind==='ghost'){shell(when,179+random()*13,v,-.16,true);dialogueGhostNotes++}
-   else shell(when,105+random()*21,v,.24);
-  }
-  if(slot.breakRole&&slot.metric)metricCues++
- }
- // Galactic's peak drummer can reinterpret the underlying pulse.
- // Six felt beats over a four-beat bar = 3:2; eight = double-time.
- // The score clock, harmonic durations and synth articulation do not
- // change. These grooves replace the usual acoustic pattern rather than
- // stacking another fast drummer on top of it.
- let peakPulseBars=0,peakPulseNotes=0,peakPulseKicks=0,peakPulseHats=0,peakPulseGhosts=0,peakPulseStyles=new Set();
- const peakClamp=x=>Math.max(0,Math.min(1,x)),peakSmooth=x=>{x=peakClamp(x);return x*x*(3-2*x)};
- function peakPulseProfile(state){
-  const drive=peakClamp((p.climaxMomentum??73)/100);
-  if(!drive||!p.drums||!state?.extreme||state.roll||state.breakdown)return null;
-  let lift=0,crest=false,seedIndex=state.measure;
-  if(state.arrival){
-   // Begin the space arrival with forward motion, then give the big kit
-   // fill the whole foreground. The reveal can surge again after it.
-   lift=state.age<32?(state.age<16?.70:.94):.68;crest=state.age>=16&&state.age<32;
-   seedIndex=Math.floor(state.age/32)+0x230
-  }else if(state.kind==='peak'){
-   const arc=(state.sectionLocal+.5)/Math.max(1,state.sectionLength);
-   // A two- to four-measure surge within an actual peak, not a
-   // metronomic increase throughout Galactic's long solo sections.
-   lift=peakSmooth((arc-.10)/.25)*peakSmooth((1-arc)/.23);
-   crest=arc>.45&&arc<.82;
-   seedIndex=state.soloStart*11+Math.floor(state.sectionLocal/2)
-  }else if(state.kind==='rebuild'){
-   const arc=(state.sectionLocal+.5)/Math.max(1,state.sectionLength);
-   if(arc<.74)return null;
-   lift=.70*peakSmooth((arc-.74)/.20);
-   seedIndex=state.soloStart*7+0x301
-  }else return null;
-  const strength=drive*lift;
-  if(strength<.25)return null;
-  const rng=drumRandom(seedIndex+0x381ad);
-  // Denser ticks are not an appropriate solution to an already fast
-  // song. At high BPM keep the quarter pulse and move its accents.
-  const maxFelt=192,bpm=p.tempo;
-  let mode=bpm*1.5<=maxFelt?1.5:1;
-  if(bpm*2<=maxFelt&&crest&&strength>=.51&&rng()<.42+.37*drive)mode=2;
-  return {mode,strength,label:mode===2?'double-time flight':mode===1.5?'3:2 drum surge':'driving backbeat',
-   duck:mode===2?.30:mode===1.5?.20:.52}
- }
- function arrangePeakPulse(slots,states,bar){
-  for(const from of [0,16]){
-   const segment=slots.slice(from,from+16),ss=states.slice(from,from+16);
-   if(segment.some(a=>a.metric||a.dialogue)||ss.some(x=>!x?.extreme||x.roll||x.breakdown))continue;
-   const profile=peakPulseProfile(ss[0]);if(!profile)continue;
-   const {mode,strength}=profile,r=drumRandom(bar*2+from/16+0x611f),pulseCount=Math.round(4*mode),spacing=16/pulseCount;
-   const events=[],human=()=>.93+.14*r();
-   const hatLevel=p.density/85,loose=p.kitLoose/100;
-   const add=(pos,kind,v,open=false,priority=0)=>{
-    if(pos<from||pos>=from+16-.005)return;
-    if(kind==='kick'){
-     // Replace a nearby pulse kick with the actual shared band accent;
-     // never flam or double the kick within one sixteenth.
-     const i=events.findIndex(e=>e.kind==='kick'&&Math.abs(e.pos-pos)<.85);
-     if(i>=0){if(priority>=events[i].priority)events[i]={pos,kind,v,open,priority};return}
-    }else if(kind==='hat'&&events.some(e=>e.kind==='hat'&&Math.abs(e.pos-pos)<.45))return;
-    else if((kind==='snare'||kind==='ghost')&&events.some(e=>(e.kind==='snare'||e.kind==='ghost')&&Math.abs(e.pos-pos)<.32))return;
-    events.push({pos,kind,v,open,priority})
-   };
-   // The kit plays a recognizable kick/snare pocket in the new frame.
-   // Ride/hat strokes make the 3:2 or double-time pulse audible even
-   // while the sustained organ and solo retain their original phrases.
-   for(let i=0;i<pulseCount;i++){
-    const pos=from+i*spacing,off=i%2===1,down=i===0;
-    const open=off&&r()<.18+.35*strength;
-    if(hatLevel>0){
-     add(pos,'hat',(.020+(off?.011:0)+(open?.006:0)+.004*strength)*hatLevel*human(),open);
-     // A quieter intervening stroke, never a 32nd-note roll.
-     if((i%2===0||r()<.42)&&r()<.30+.60*strength&&p.tempo<=145)
-      add(pos+spacing*.5,'hat',(.009+.007*strength)*hatLevel*human())
-    }
-    if(down||!off&&(i%4===0||r()<.74+.16*strength))
-     add(pos,'kick',(down?.109:.081+.015*strength)*human(),false,down?2:1);
-    if(off){
-     add(pos,'snare',(.061+.013*strength+(i%4===3?.009:0))*human());
-     if(r()<.30+.48*strength)add(pos-spacing*.5,'ghost',(.013+.010*strength)*human())
-    }
-   }
-   // Exact shared kick cues are higher priority than the pocket kick.
-   // Use the current band's accent timing, then occasionally acknowledge
-   // an articulated bass pickup. This doesn't add or alter pitched notes.
-   const candidates=[];
-   for(const slot of segment){
-    const swing=slot.q%2?p.swing*.00125:0;
-    if(slot.accent){
-     const pos=slot.q+4*(slot.offset+swing);
-     add(pos,'kick',(.095+.018*slot.accent)*human(),false,4);
-     if(hatLevel>0)add(pos,'hat',.031*hatLevel*human(),slot.accent>.82);
-     if(slot.accent>.88&&!events.some(e=>e.kind==='snare'&&Math.abs(e.pos-pos)<1.25))
-      add(pos,'tom',.042*human());
-    }else for(const note of slot.bass){
-     if(note.slur||note.v<.083)continue;
-     const pos=slot.q+4*(note.offset+swing);
-     if(pos>=from&&pos<from+16&&events.every(e=>e.kind!=='kick'||Math.abs(e.pos-pos)>1.4))candidates.push({pos,v:note.v})
-    }
-   }
-   candidates.sort((a,b)=>b.v-a.v);
-   for(const e of candidates.slice(0,strength>.65?2:1))add(e.pos,'kick',.070+.012*strength,false,3);
-   // One anticipatory ghost at the phrase end, not a machine-gun fill.
-   if(strength>.55&&r()<.62)add(from+15,'ghost',.016*human());
-   // Allocate exact score-grid offsets, including straight fractional
-   // pulses. Swing has already been applied to the main scheduler.
-   for(const slot of segment){slot.surge={...profile,events:[]}}
-   events.sort((a,b)=>a.pos-b.pos||b.priority-a.priority);
-   for(const e of events){
-    const q=Math.min(from+15,Math.max(from,Math.floor(e.pos+.000001))),swing=q%2?p.swing*.00125:0;
-    slots[q].surge.events.push({...e,offset:(e.pos-q)/4-swing})
-   }
-   peakPulseBars++;peakPulseStyles.add(profile.mode)
+   const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown)continue;
+   const k=s.k,half=q>>4,anchor=k===0||k===8,back=k===4||k===12;
+   const pattern=drumRandom(0x7d51+half+2*(Math.floor(bar/2)%2));
+   const pick=pair[half],sustain=s.kind==='ease'||s.kind==='rebuild'&&s.sectionProgress<.45;
+   const pickup=k===pick&&!sustain&&pattern()<feel;
+   const answer=k===(pick===6?12:4);
+   const variation=(k===14&&pick===6||k===6&&pick!==6)&&!sustain&&!s.roll&&pattern()<feel*.48;
+   const lift=clampBand((p.climaxMomentum??73)/100)*(s.arrival?.76:s.kind==='peak'?.45+.55*Math.sin(Math.PI*s.sectionProgress):s.kind==='rebuild'?clampBand((s.sectionProgress-.68)/.32)*.82:0);
+   const kick=anchor||pickup||back&&voices?.kick[half].includes(k)&&lift>.42;
+   const bass=motion>0?(anchor||s.age===0||pickup||answer&&motion>.34&&!sustain||variation&&motion>.66):q===0||s.age===0;
+   slot.pocket={anchor,back,kick,bass,lift,pickup,variation};
   }
  }
- function playPeakPulse(t,slot,state,build){
-  if(!percussionAllowed)return;
-  const rng=drumRandom(state.age+0x20bba);
-  for(const e of slot.surge.events){
-   const when=t+e.offset*beat,v=e.v*build;peakPulseNotes++;
-   if(e.kind==='hat'){if(p.density){acousticHat(when,v,e.open,-.41);peakPulseHats++}}
-   else if(e.kind==='kick'){shell(when,57+rng()*6,v,0);peakPulseKicks++}
-   else if(e.kind==='snare')shell(when,181+rng()*10,v,-.12,true);
-   else if(e.kind==='ghost'){shell(when,179+rng()*12,v,-.16,true);peakPulseGhosts++}
-   else shell(when,110+rng()*24,v,.23)
+ function playPocket(t,slot,state,build){
+  if(!percussionAllowed||!slot.pocket)return;
+  const {anchor,kick,back,lift,pickup}=slot.pocket,k=state.k;
+  const loose=clampBand((p.kitLoose??78)/100),r=drumRandom(state.age+0x962a);
+  const weight=build*(.96+.08*r()),accent=slot.accent;
+  if(lift&&k===0)peakLiftBars++;
+  if(state.roll)grooveFillSteps++;
+  if(kick){
+   shell(t+beat*.004*loose,57+4*r(),(anchor?.105:pickup?.083:.067)*weight*(1+.08*lift+.06*accent),0);
+   grooveKicks++
   }
-  if(slot.accent)bandAccentCount++
+  if(back){
+   shell(t+beat*loose*(.015+.009*r()),181+8*r(),(.087+.012*lift)*weight,-.12,true);
+   grooveBackbeats++
+  }
+  if(state.roll)return;
+  const extra=(k===7||k===15)&&lift>.35&&r()<lift*(p.tempo>115?.46:.88);
+  if(p.density&&(k%2===0||extra)){
+   const open=k===14&&lift>.35||pickup&&r()<.32;
+   const level=(extra?.011:k%4===2?.026:.018)+(open?.007:0)+.004*lift;
+   acousticHat(t+beat*.011*loose,level*weight*p.density/85,open,-.41)
+  }
+  if(!extra&&(k===3||k===11)&&r()<.23+.53*lift)
+   shell(t+.01*beat*loose,180+10*r(),(.013+.007*lift)*weight,-.15,true);
+  if(accent){
+   bandAccentCount++;
+   if(!back&&!anchor)shell(t+slot.offset*beat,111+18*r(),.042*weight*accent,.22)
+  }
  }
  let bandMemo=null,bandKey='',bandPlanBuilds=0,bandAccentCount=0,bandRuns=0,bandPianoNotes=0,bandOrganNotes=0,bandBassNotes=0,bandRole='lead flight';
  function galacticPlan(bar){
-  const key=[bar,crescendoStart,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive,p.extremeDensity,p.ensembleSync,p.bassVirtuosity,p.piano,p.arp,p.radiance,p.bass,p.lead,p.rhythmShifts,p.swing,p.density,p.climaxMomentum,p.tempo,p.kitLoose].join('/');
+  const key=[bar,crescendoStart,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive,p.extremeDensity,p.ensembleSync,p.bassVirtuosity,p.piano,p.arp,p.radiance,p.bass,p.lead,p.rhythmShifts,p.grooveMix,p.grooveStyle,p.swing,p.density,p.climaxMomentum,p.tempo,p.kitLoose].join('/');
   if(key===bandKey&&bandMemo)return bandMemo;
   bandKey=key;bandPlanBuilds++;
   const start=bar*32,ch=chordAt(bar),next=chordAt(bar+1),states=Array.from({length:33},(_,q)=>ensembleStateAt(start+q));
   const planned=pickupPlan(bar).articulation.map(row=>row.map(e=>e.slice()));
   const slots=Array.from({length:32},(_,q)=>({q,accent:0,offset:0,reply:false,feature:false,bass:[],organ:[],piano:[],clear:false,lead:planned[q]}));
   const seed=drumRandom(bar+0x44239),group=Math.floor((start-crescendoStart)/64),groupR=drumRandom(group+0x5f42a);
-  const shape=bandPatterns[Math.floor(groupR()*bandPatterns.length)][(bar+group)%2];
+  planPocket(slots,states,bar);
   const cohesion=clampBand((p.ensembleSync??84)/100),virtuosity=clampBand((p.bassVirtuosity??88)/100),motion=clampBand(p.motion/100);
   let role=bandRoles[Math.floor(groupR()*bandRoles.length)];
   const representative=states.find(s=>s?.extreme&&!s.roll&&!s.breakdown);
   if(representative?.arrival)role='takeoff';else if(representative?.kind==='theme')role='harmonic theme';else if(!representative)role=states.some(s=>s?.drumSolo||s?.roll)?'drum spotlight':'reflection';
   for(const slot of slots){
    const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown||!cohesion||s.drumSolo)continue;
-   const takeoff=[0,6,11,16,22,27,32,40,46,48].includes(s.age);
-   const closing=s.kind==='rebuild'&&s.sectionLocal===s.sectionLength-1&&[8,14].includes(s.k);
-   const normal=!s.arrival&&!s.roll&&s.kind!=='ease'&&(s.kind!=='rebuild'||s.sectionProgress>.55)&&shape.includes(q)&&
-      (role==='ensemble dialogue'||closing||seed()<cohesion*(role==='bass foreground'?.72:role==='harmonic theme'?.37:.55));
-   if(takeoff||closing||normal){
-    if(!takeoff&&seed()>cohesion*.95+.05)continue;
-    slot.accent=takeoff&&(s.age===0||s.age===48)?1:q%16===0?.87:.68+.24*seed();
-    slot.offset=.003+.011*seed();slot.clear=true
+   if(s.roll||s.kind==='ease'||s.kind==='rebuild'&&s.sectionProgress<.55)continue;
+   const {pickup}=slot.pocket;
+   const down=s.age===0||s.age===48||s.k===0&&(s.sectionLocal===0||s.measure%4===0);
+   if((down||pickup)&&seed()<cohesion*(down?1:role==='ensemble dialogue'?.94:.65)){
+    slot.accent=down?.93:.74+.11*seed();slot.offset=.004;slot.clear=true
    }
-  }
-  for(let q=1;q<32;q++){
-   const s=states[q];if(!s?.extreme||s.roll||s.breakdown||slots[q].accent)continue;
-   if(q+1<32&&slots[q+1].accent>.77&&q%4!==0&&seed()<cohesion*.76)slots[q].reply=true
   }
   // Reserve a quiet part of the prepared lead for a bass phrase which
   // knows its next accent or chord before its first note is played.
   const candidates=[];
   if(p.bass>0&&motion>0&&virtuosity>0){
-   const ends=[...slots.filter(s=>s.accent&&s.q>=7).map(s=>s.q),16,28,32];
-   for(const end of [...new Set(ends)])for(const span of [6,8,10]){
-    const a=end-span;if(a<1||end>32||!states[end]?.extreme||states[end]?.roll||states[end]?.breakdown)continue;
+   // Bass answers occupy beat four only. Keep both strong beats,
+   // skip drum fills and never crowd a shared ensemble accent.
+   for(const end of [16,32])for(const span of [3,4]){
+    const a=end-span;
+    if(!states[end]?.extreme||states[end].breakdown||states[end].roll)continue;
     if(states.slice(a,end).some(s=>!s?.extreme||s.roll||s.breakdown||s.kind==='ease'||s.kind==='rebuild'&&s.sectionProgress<.48))continue;
-    if(slots.slice(a+1,end).some(s=>s.accent>.81))continue;
+    if(slots.slice(a,end).some(s=>s.accent||s.pocket.pickup))continue;
     const leadAttacks=slots.slice(a,end).reduce((n,s)=>n+s.lead.length,0);
     if(role==='lead flight'&&leadAttacks>3)continue;
     const spare=role==='bass foreground'?1:1/(1+.42*leadAttacks),boundary=end===32?1.35:end===16?1.10:1.17;
@@ -71098,12 +71303,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
    }
   }
   candidates.sort((a,b)=>b.score-a.score);
-  const windows=[],chance=motion*virtuosity*(role==='bass foreground'?1.65:role==='lead flight'?.95:1.25);
-  if(candidates.length&&(role==='bass foreground'&&chance>.35||seed()<chance)){
-   windows.push(candidates[0]);
-   const another=candidates.find(v=>windows.every(w=>v.end+3<w.a||v.a>w.end+3));
-   if(another&&role==='bass foreground'&&seed()<chance*.65)windows.push(another)
-  }
+  const windows=[],chance=motion*virtuosity*(role==='bass foreground'?1.06:role==='lead flight'?.35:.65);
+  if(candidates.length&&seed()<chance)windows.push(candidates[0]);
   for(const w of windows)if(role==='bass foreground'||role==='ensemble dialogue'){
    for(let q=w.a;q<w.end;q++){
     slots[q].feature=true;
@@ -71134,20 +71335,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const addBass=(q,n,o,len,v,slur=false)=>{if(q>=0&&q<32)slots[q].bass.push({n,offset:o,len,v,slur})};
   for(const slot of slots){
    const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown||!p.bass)continue;
-   let e=s.roll?(q%8===0||s.age===32?[ch.bass[0],.62,.074]:null):extremeBassEvent(q,bar,s);
-   if(!motion)e=(q===0||s.age===0)?[ch.bass[0],7.6,.077]:null;
-   if(slot.accent&&motion>0){const pitch=q%16===0||s.age===48?ch.bass[0]:bandChordTone(ch,lastBass,30,51);e=[pitch,slot.accent>.85?.65:.35,.093+.019*slot.accent]}
-   if(!e)continue;
-   const anchor=slot.accent>.85||q%16===0,pitch=anchor?e[0]:bandNote(e[0],lastBass,29,54);
-   addBass(q,pitch,slot.accent?slot.offset:0,e[1],e[2],!anchor);lastBass=pitch
+   const {anchor,bass,pickup}=slot.pocket;if(!bass)continue;
+   const [root,oct,fifth,third]=ch.bass;
+   const pitch=anchor||s.age===0?root:pickup?(q<16?fifth:oct):s.k===12?fifth:third;
+   const note=anchor||s.age===0||pitch===oct?pitch:bandNote(pitch,lastBass,29,51);
+   addBass(q,note,.004,0,anchor||s.age===0?.104:pickup?.089:.078,!anchor&&!pickup);lastBass=note
   }
   for(const w of windows){
    const targetChord=w.end===32?next:ch,land=w.end===32?targetChord.bass[0]:slots[w.end]?.bass[0]?.n??targetChord.bass[0];
    const center=bandNote(land,land<32?land+12:land,32,49),contour=bassContours[Math.floor(seed()*bassContours.length)],positions=[];
-   for(let q=w.a;q<w.end;q++){
-    if(w.span>=8&&q===w.a+2&&seed()<.45&&!slots[q].accent)continue;
-    positions.push(q);if(virtuosity>.60&&q===w.end-3&&seed()<.62)positions.push(q+.5)
-   }
+   for(let q=w.a;q<w.end;q++)positions.push(q);
    const offsets=positions.map((_,i)=>contour[((contour.length-positions.length+i)%contour.length+contour.length)%contour.length]);
    offsets[offsets.length-1]=seed()<.76?-1:1;
    const notes=offsets.map(d=>scaleStep(center,d));
@@ -71159,13 +71356,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
     const gap=((positions[i+1]??w.end)-pos)/4,accent=i===0||i%3===2;
     addBass(q,notes[i],(pos-q)/4,Math.max(.058,gap*(accent?.85:.96)),.071+.019*i/Math.max(1,positions.length-1)+(accent?.009:0),!accent)
    }
-   if(w.end<32){const slot=slots[w.end];slot.bass=[];addBass(w.end,center,slot.offset,.59,.108,false)}
    bandRuns++
   }
   const events=slots.flatMap(s=>s.bass.map(e=>({q:s.q,e,pos:s.q/4+e.offset}))).sort((a,b)=>a.pos-b.pos);
   for(let i=0;i<events.length;i++){
    const a=events[i],b=events[i+1],stop=slots.slice(a.q+1).find(s=>states[s.q]?.breakdown)?.q??32;
-   a.e.len=Math.max(.052,Math.min(a.e.len,(b?.pos??8)-a.pos-.008,stop/4-a.pos-.013))
+   // Include swing in the actual time between attacks. Release just
+   // before the next onset, including across a drummer's entire fill.
+   const swing=q=>q%2?p.swing*.00125:0;
+   const gap=Math.min(stop/4,b?b.pos+swing(b.q):8)-a.pos-swing(a.q);
+   a.e.len=Math.max(.052,gap-Math.min(b?.e.slur?.018:.047,gap*.10))
   }
   // Organ harmonies build one voice at a time, then answer together.
   const voicing=choirVoicing(bar),nextVoice=choirVoicing(bar+1),starts=role==='harmonic theme'?[0,3,6]:[0,2,5];
@@ -71185,6 +71385,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const span=Math.min(slot.accent>.85?1.12:.48,Math.max(.11,(stop-slot.q)/4-.04));
    slot.organ=[];for(let i=0;i<(slot.accent>.80?3:2);i++)addChoir(slot.q,i,voicing[i],span,.66+.20*slot.accent-i*.09,true)
   }
+  // Quiet organ dyads hold the harmony through the drummer's turns.
+  // Rearticulate on quarter notes while the bass marks the strong beats.
+  if(p.radiance)for(const slot of slots){
+   const q=slot.q,s=states[q];
+   if(!s?.extreme||!s.roll||s.k%4!==0)continue;
+   const beats=slots.slice(q+1,q+4).find(x=>!states[x.q]?.roll)?.q??Math.min(q+4,32);
+   for(const i of [0,s.k%8===0?1:2]){
+    slot.organ.push({n:voicing[i],len:(beats-q)/4-.045,v:i===0?.71:.57,side:(i-1)*.30,stab:true,offset:.004})
+   }
+  }
   // A quiet piano answer only in clear pockets (also in reflection).
   const pianoDrive=clampBand((p.piano??62)/100),phrasePiano=drumRandom(group+0x8216);
   if(pianoDrive){
@@ -71197,15 +71407,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
     slot.piano.push({n,v:(s.breakdown?.84:.63)*(.85+.30*seed()),side:.24+.18*Math.sin(i*1.6),offset:.036});center=n
    }
   }
-  const metric=selectMetric(bar,states),plannedSlots=metric?retimeMetric(slots,metric):slots;
-  const stopTime=metric?null:selectStopTime(bar,states);
-  if(metric)arrangeDialogue(plannedSlots,bar,metric);
-  else if(stopTime)arrangeDialogue(plannedSlots,bar,stopTime,16);
-  arrangePeakPulse(plannedSlots,states,bar);
-  bandMemo={bar,slots:plannedSlots,role:metric?metric.label:stopTime?'ensemble break':role,windows,states,metric,stopTime};return bandMemo
+  bandMemo={bar,slots,role,windows,states};return bandMemo
  }
  function performGalactic(t,j,bar,state){
-  const plan=galacticPlan(bar),slot=plan.slots[j];bandRole=state.roll?'drum spotlight':state.breakdown?'reflection':slot.dialogue?(slot.breakRole==='unison'?'ensemble unison':slot.breakRole?slot.breakRole+' answer':plan.metric?.label||'ensemble break'):slot.surge?slot.surge.label:plan.role;
+  const plan=galacticPlan(bar),slot=plan.slots[j];bandRole=state.roll?'drum spotlight':state.breakdown?'reflection':plan.role;
   if(state.breakdown){
    leadSlur=null;bandBassSlur=null;
    if(j===0)sing(t,chordAt(bar).notes[1],2.6*beat,.43);
@@ -71217,7 +71422,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    for(const [n,offset,length,v] of slot.lead)phraseLead(t+offset*beat,n,length*beat,v,expression,!!state.solo)
   }
   for(const e of slot.bass){bandBass(t+e.offset*beat,e);bandBassNotes++}
-  if(!slot.metric&&!slot.clear&&!slot.feature&&!state.roll&&!state.solo)highRun(t,j,bar,bar%2);
+  if(!slot.clear&&!slot.feature&&!state.roll&&!state.solo)highRun(t,j,bar,bar%2);
   if(!slot.clear&&!slot.feature&&!state.roll&&j>=runStart&&j<runEnd&&p.activity>0&&slot.lead.length===0&&j%2===0){
    const idx=j-runStart,n=chordAt(bar).arp[pattern[idx%pattern.length]];
    sparkle(t,n,idx,.40*Math.sin(Math.PI*(idx+.5)/Math.max(1,runEnd-runStart)))
@@ -71227,15 +71432,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
   for(const e of slot.organ){choirNote(t+beat*e.offset,e.n,e.len,e.v,e.side,e.stab);bandOrganNotes++}
   for(const e of slot.piano){pianoTwinkle(t+beat*e.offset,e.n,e.v,e.side);bandPianoNotes++}
  }
- function bandDrumAccent(t,slot,state,build){
-  if(!percussionAllowed)return;
-  const random=drumRandom(state.age+0x82169),when=t+slot.offset*beat,v=slot.accent;
-  if(state.age!==48)shell(when,58+4*random(),(.077+.031*v)*build,0);
-  const snare=slot.q%4===2||slot.q%4===3;
-  shell(when+beat*.005*(p.kitLoose/100),snare?181+7*random():[92,114,142][slot.q%3],(.048+.030*v)*build,snare?-.13:.26*Math.sin(slot.q),snare);
-  if(p.density)acousticHat(when,.029*build*v*p.density/85,slot.q%4!==0);
-  if(v>.91&&slot.q%16===0&&state.age!==0&&state.age!==48)cymbal(when,.033*v*build,true)
- }
  function cosmicLayer(t,step,bar,state){
   const {age,k,measure,introFill,major,fill,roll,solo}=state;
   const plan=state.extreme?galacticPlan(bar):null,slot=plan?.slots[step%32]??null;
@@ -71243,27 +71439,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const build=age<32?(state.extreme?.89+.11*age/32:.67+.33*age/32):1;
   const human=()=>.89+random()*.22;
   crescendoStatus=state.breakdown?'breakdown':state.drumSolo?'drumSolo':roll?'fill':state.arrival?'peak':age<32?'rising':state.kind==='peak'?'peak':state.kind==='rise'?'rise':state.kind==='theme'?'theme':state.kind==='ease'?'easing':state.kind==='rebuild'?'rebuild':'full';
-  if(slot?.dialogue){playDialogueDrums(t,slot,state,build);bandKeys(t,slot);cosmicAtmosphere(t,step,bar,state);return}
-  if(slot?.metric){metricDrums(t,slot,state,build);bandKeys(t,slot);cosmicAtmosphere(t,step,bar,state);return}
   if(state.breakdown){
    if(!state.extreme&&(k===0||k===8))cymbal(t,.014);
    if(slot)bandKeys(t,slot);cosmicAtmosphere(t,step,bar,state);return
   }
   const offset=age===0?0:k;
   if(age===0||age===48||k===0&&measure%4===0)cymbal(t,.048*build,true);
-  if(!roll&&galacticProfile(state).kit>.015){
-   if(slot?.surge)playPeakPulse(t,slot,state,build);
-   else if(slot?.accent){bandDrumAccent(t,slot,state,build);bandAccentCount++}else openAcousticGroove(t,step,state,build,slot)
-  }
-  else if(roll){
-   // Allow the featured fill to use the whole kit without a repetitive
-   // accompaniment underneath. The independent electronic groove runs.
-   if(slot?.accent&&!state.drumSolo){bandDrumAccent(t,slot,state,build);bandAccentCount++}
-   else{if(k%4===0)cymbal(t,.015*build*human(),false,true);
-   if(k===0||k===8)shell(t,60+random()*6,.091*build*human(),0)}
-  }
+  if(slot)playPocket(t,slot,state,build);
+  else if(!roll)openAcousticGroove(t,step,state,build);
   if(state.drumSolo)featuredDrum(t,step,state);
-  else if(roll&&!slot?.accent){
+  else if(roll&&k!==4&&k!==12){
    const i=introFill?age-32:major?k-8:k-12;
    const span=introFill?16:major?8:4;
    const shapes=[[194,178,158,132,112,91,79,67],[184,168,129,111,148,104,82,71],[190,181,194,165,136,112,92,76],[120,160,186,159,114,145,98,70]];
@@ -71278,18 +71463,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(!state.extreme&&state.kind==='lead'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0&&k>=14&&drumRandom(measure+0x239b)()<.38*p.drumDrive/100){
    shell(t,k===14?119:92,.025*build*human(),k===14?-.21:.18)
   }
-  if(slot?.reply&&!slot?.surge&&!roll&&p.drumDrive>0)shell(t+beat*.045,119,.031*build,-.23);
-  if(!slot?.surge&&!slot?.clear&&!slot?.reply&&!slot?.feature)galacticDrills(t,step,state);
-  if(state.extreme&&!slot?.surge&&!slot?.accent&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
+  if(!slot?.clear&&!slot?.feature)galacticDrills(t,step,state);
+  if(state.extreme&&!slot?.accent&&state.kind==='rebuild'&&state.sectionLocal===state.sectionLength-1&&p.drumDrive>0){
    // A rising orchestral tom figure carries the last bar into the return.
    const accent=[8,12,14,15].indexOf(k);
    if(accent>=0)shell(t,[77,95,116,140][accent],(.025+.009*accent)*state.ed,-.32+.19*accent)
   }
   if(state.extreme&&state.kind==='peak'&&state.measure===state.soloStart&&k===0&&cosmicRhythm(step-1).kind==='rebuild'){
    if(measure%4!==0)cymbal(t,.055*state.ed,true);
-   if(!slot?.surge)shell(t,57,.100*state.ed,0)
   }
-  if(state.extreme&&age===48){cymbal(t,.063*state.ed,true);if(!slot?.surge)shell(t,54,.12*state.ed,0)}
+  if(state.extreme&&age===48){cymbal(t,.063*state.ed,true);}
   if(slot){
    bandKeys(t,slot);extremeEnsemble(t,step,bar,state,slot);
    if(!slot.clear&&!slot.feature&&!slot.piano.length)cosmicOrbit(t,step,bar,state)
@@ -71315,7 +71498,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  let mountMix=0,richMix=0,extremeMix=0,breakMix=0,meanPower=.0435**2,levelTrim=1,levelReadAt=start,levelMeasured=false;
  let levelMatchInfo={gain:.76,trim:1,target:.0355};
  function matchScoreLevel(now,dt,{mounted,cosmic,extremeActive,fullness,level,quietBreak,roll,menuPaused,energy,reflection,transition,drumBlend}){
-  const approach=(v,target,seconds)=>v+(target-v)*(1-Math.exp(-dt/seconds));
+  const approach=(v,target,seconds,interval=dt)=>v+(target-v)*(1-Math.exp(-interval/seconds));
   mountMix=approach(mountMix,mounted?1:0,mounted?.36:.62);
   richMix=approach(richMix,cosmic?fullness:0,.40);
   extremeMix=approach(extremeMix,extremeActive?1:0,.38);
@@ -71335,7 +71518,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const extremeP=powerOf(m*e)*(.0029*(.53*powerOf(lead)+.47*powerOf(bass))+
     .0097*powerOf(density)*(.49*powerOf(arp*orbit)+.29*powerOf(rad)+.22*powerOf(bass))+.00035*powerOf((p.piano??62)/70));
   const target=.0355+.008*m,expected=padP+ridingP+electroP+kitP+atmosphereP+cosmicMelodyP+extremeP;
-  const nominal=levelClamp(target/Math.sqrt(expected),.20,1.62);
+  // Weighted output measurements across the five phases, including exports.
+  const calibration=1+m*(-.265+.19*level)+.105*r-.035*e;
+  const nominal=levelClamp(calibration*target/Math.sqrt(expected),.20,1.62);
   // A deliberately stripped-down passage remains softer, but don't let
   // the absence of the dense layers make the following beat a shock.
   const gentleTarget=target*.68;
@@ -71350,9 +71535,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
     const raw=weightedScorePower(),estimated=raw*powerOf(nominal);
     if(raw>.000002&&Number.isFinite(raw)){
      if(!levelMeasured){meanPower=powerOf(target);levelMeasured=true}
-     meanPower=approach(meanPower,estimated,4.5);
+     meanPower=approach(meanPower,estimated,4.5,elapsed);
      const desired=levelClamp(target/Math.sqrt(Math.max(.000001,meanPower)),.72,1.30);
-     levelTrim=approach(levelTrim,desired,2.7)
+     levelTrim=approach(levelTrim,desired,2.7,elapsed)
     }
    }
   }
@@ -71394,12 +71579,50 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const e=modeEvents.shift();audiblePreviewMode=e.mode;audibleModeSince=e.at
   }
  }
- function queuePreviewMode(mode){
+
+ // Let the outgoing phrase resolve. The beat stays intact until the
+ // final beat, even when several phase buttons are skipped.
+ function releaseForPhrase(now){
+  const e=queuedPreviewPhase;
+  if(!e?.back)return null;
+  const left=(at-now)/beat+(e.step-step)/4;
+  if(left>=4)return null;
+  const ease=(a,b)=>{const x=Math.max(0,Math.min(1,(a-left)/(a-b)));return x*x*(3-2*x)};
+  const rich=e.mode==='crescendo'?1:e.mode==='fly'?Math.max(0,Math.min(1,(e.seconds-(p.baseTime??55))/Math.max(1,p.buildTime??65))):0;
+  const fall=1-rich*rich*(3-2*rich);
+  return {upper:ease(4,.85),orbit:fall*ease(3.5,.45),kit:fall*ease(2.6,.15),
+   rest:e.mode==='landed'?ease(3,.25):0,drums:e.rank<2?ease(1,0):0}
+ }
+ function releaseGain(param,v,r){
+  if(param===threadBus.gain||param===shimmerBus.gain||param===pianoBus.gain||param===counterBassBus.gain||param===ensembleBus.gain)return v*(1-r.upper);
+  if(param===vortexBus.gain||param===spaceBus.gain||param===radiantBus.gain)return v*(1-r.orbit);
+  if(param===kit.gain||param===kitRoomLive.gain||param===kitRoomBaked.gain||param===snareSend.gain)return v*(1-r.kit);
+  if(param===stars.gain||param===leadBus.gain)return v*(1-r.rest);
+  if(param===bassBus.gain)return v*(1-r.rest*r.rest*.92);
+  if(param===restBass.gain)return v+(.24*p.bass/70-v)*r.rest;
+  if(param===drums.gain)return v*(1-r.drums*.90);
+  return v
+ }
+  function placeFlight(seconds,smooth=true){
+   const previous=flightStreak,rich=flowRichness,groove=grooveMaturity;
+   const hold=Math.max(0,baseParams.baseTime??55),build=Math.max(1,baseParams.buildTime??65);
+   flightStreak=Math.max(0,Math.min(hold+build,Number(seconds)||0));
+   flowRichness=Math.max(0,Math.min(1,(flightStreak-hold)/build));
+   earnedFlightAge=flightStreak;
+   const m=Math.max(0,Math.min(1,(flightStreak-14.4)/34.8));
+   grooveMaturity=m*m*(3-2*m);
+   rewindFlight=smooth&&flightStreak<previous&&c.state==='running'?
+    {at:c.currentTime,rich,groove,goal:flowRichness,maturity:grooveMaturity}:null;
+   if(rewindFlight){flowRichness=rich;grooveMaturity=groove}
+  }
+ function queuePreviewMode(mode,seconds=0){
   refreshAudiblePhase();
   if(mode===previewMode){queuedPreviewPhase=null;return}
   // Never overwrite notes already scheduled for the current phrase.
   // A new request replaces an uncommitted one at the same boundary.
-  queuedPreviewPhase={mode,step:Math.ceil(step/32)*32}
+  const rank=scorePhaseKeys.indexOf(mode),back=rank<scorePhaseKeys.indexOf(previewMode);
+  const boundary=queuedPreviewPhase?.back&&back?queuedPreviewPhase.step:Math.ceil((step+(back?8:0))/32)*32;
+  queuedPreviewPhase={mode,step:boundary,rank,back,seconds}
  }
  function commitPreviewMode(){
   if(!queuedPreviewPhase||step<queuedPreviewPhase.step)return;
@@ -71407,7 +71630,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
   at=Math.max(at,c.currentTime+.018);
   phaseAutomationAt=at;modeEvents.push({mode:event.mode,at,step});
   lastPhaseSwitchStep=step;phaseSwitchCount++;
-  setPreviewMode(event.mode)
+  rewindFlight=null;
+  setPreviewMode(event.mode);
+  if(event.mode==='fly')placeFlight(event.seconds,false)
  }
  function stopGroove(now){
   for(const loop of drumLoops){stopSource(loop,now);safeDisconnect(loop);fixedSources.delete(loop);fixedNodes.delete(loop)}
@@ -71445,6 +71670,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  function advanceFlightMix(dt,{moving,mounted,templeEntered,menuPaused,stillTime,forceCrescendo,finalDome,extremeWanted,auditioningFull}){
   const hold=Math.max(0,p.baseTime??55),buildTime=Math.max(1,p.buildTime??65),momentumHold=Math.max(6,p.hold+2);
+  if(rewindFlight&&previewMode==='fly'){
+   flowRichness=rewindFlight.goal;grooveMaturity=rewindFlight.maturity
+  }
+  if(previewMode==='fly'&&preview?.freezeFlightProgress?.())return;
   // Electronic groove maturation retains the prior timing. It must not
   // become a weaker beat merely because the acoustic crescendo is delayed.
   if(!menuPaused){
@@ -71481,31 +71710,65 @@ function liveScore(c,out,preview=null,gameOptions=null){
   Object.assign(p,baseParams);
   const menuPaused=!preview&&scorePaused();
   if(preview?.offline)previewMode=preview.phaseAt(now);
-  else if(preview){refreshAudiblePhase();commitPreviewMode()}
+  else if(preview){
+   refreshAudiblePhase();commitPreviewMode();releaseMix=releaseForPhrase(now)
+  }
   const previewRiding=previewMode!=='landed';
   const previewMoving=['fly','crescendo','extreme'].includes(previewMode);
-  const mounted=preview?previewRiding:scoreMounted()||finale.active,boarding=!preview&&scoreBoarding();
-  const templeEntered=preview?previewMoving:templeMusic;
-  const extremeWanted=templeEntered&&(preview?previewMode==='extreme':finale.active);
+  // A studio choice belongs to this run. Keep the actual temple gate and
+  // space movement timer independent from the selected musical phase.
+  const ridingNow=!preview&&(scoreMounted()||finale.active);
+  let chosen=null;
+  if(!preview&&templeMusic){
+   if(entryPlayed&&Number.isFinite(entryAt)&&now>=entryAt)templeBeatHeard=true;
+   if(runPhase&&(templeBeatHeard||finale.locked)&&ridingNow&&(!finale.active||finale.locked)){
+    const r=runPhase;
+    if(!r.started&&!menuPaused&&!scoreMuted){
+     r.started=true;
+     if(r.id==='fly')placeFlight(r.elapsed,false);
+     else if(r.id==='crescendo'||r.id==='extreme')flowRichness=1;
+     else placeFlight(0,false)
+    }
+    if(r.started){
+     if(!menuPaused&&!scoreMuted)r.elapsed+=dt;
+     if((r.id==='landed'||r.id==='still')&&r.elapsed>=mixDurations[r.id]&&step>=(r.nextStep??=Math.ceil(step/32)*32)){
+      r.nextStep=null;
+      r.id=r.id==='landed'?'still':'fly';r.elapsed=0;
+      if(r.id==='fly')placeFlight(0,false)
+     }
+     if(r.id==='fly'&&!finale.locked)runPhase=null;
+     else if(finale.locked||!scoreFinalChamber()||r.id==='extreme')chosen=r.id
+    }
+   }
+  }
+  const mounted=preview?previewRiding:ridingNow&&chosen!=='landed',boarding=!preview&&scoreBoarding();
+  const templeEntered=preview?previewMoving:templeMusic&&chosen!=='landed'&&chosen!=='still';
+  const extremeWanted=templeEntered&&(preview?previewMode==='extreme':chosen?chosen==='extreme':finale.active);
   // Prepare the muted accompaniment during boarding. No restart of
   // the chord clock, and no audible percussion until temple entry.
   if((preview||mounted||templeEntered||boarding)&&!inside){
    inside=true;lastFlight=now;drumAt=at;drumStep=step
   }
-  const finalDome=templeEntered&&mounted&&!preview&&scoreFinalChamber();
+  const finalDome=templeEntered&&mounted&&!preview&&scoreFinalChamber()&&!finale.locked;
   // Prewarm during the garden too, rather than compete with the first
   // Crescendo chamber. Never run two offline renderers at once.
   if(!preview&&!scoreMuted&&(drumBuffers||now-start>6)){
    if(!kitRoomReady&&!kitRoomFailed&&!kitRoomWarming&&!stellarWarming&&stellarOffline)prepareKitRoom();
    if(!kitRoomWarming){primeStellar();warmStellar(now)}
   }
-  const forceCrescendo=templeEntered&&mounted&&(preview?previewMode==='crescendo':finalDome);
-  const airborne=templeEntered&&(extremeWanted||mounted&&(preview?previewMoving:scoreFlight()));
+  const forceCrescendo=templeEntered&&mounted&&(preview?previewMode==='crescendo':finalDome||chosen==='crescendo');
+  const airborne=templeEntered&&(finale.active&&!preview||extremeWanted||mounted&&(preview?previewMoving:scoreFlight()));
   const moving=mounted&&airborne&&(preview?previewMoving:scoreHover()<.20&&scoreVelocity()>.035);
   if(airborne)lastFlight=now;
-  const stillTime=extremeWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
+  const stillTime=finale.active||preview&&extremeWanted?0:airborne&&!preview?scoreHover():now-lastFlight;
   const auditioningFull=preview&&(previewMode==='crescendo'||previewMode==='extreme');
   advanceFlightMix(dt,{moving,mounted,templeEntered,menuPaused,stillTime,forceCrescendo,finalDome,extremeWanted,auditioningFull});
+  if(rewindFlight&&previewMode==='fly'){
+   const x=Math.max(0,Math.min(1,(now-rewindFlight.at)/(4*beat))),w=1-x*x*(3-2*x);
+   flowRichness=Math.max(flowRichness,rewindFlight.rich*w);
+   grooveMaturity=Math.max(grooveMaturity,rewindFlight.groove*w);
+   if(x>=1)rewindFlight=null
+  }
   const drumBlend=auditioningFull||forceCrescendo||extremeWanted?1:grooveMaturity;
   setMixTarget(earlyMix.gain,1-drumBlend,now,.45);
   setMixTarget(fullMix.gain,drumBlend,now,.45);
@@ -71516,6 +71779,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // run state. During uninterrupted flight, interpolate the two presets.
   activePhaseWeights=phaseWeights(mounted,level,blend,extremeWanted);
   applyPhaseMix(baseParams,activePhaseWeights,p);
+  const ridingNowOnly=!templeEntered&&(mounted||boarding);
+  if(!ridingNowOnly){rideStart=-1;rideUntil=-Infinity;ridingLast=false}
+  else if(!ridingLast&&!scoreMuted&&!menuPaused){
+   ridingLast=true;
+   if(p.arp>0){rideStart=step;rideUntil=Math.max(at,now+.018)+4*beat}
+  }
+  const prelude=ridingNowOnly&&Math.max(now,phaseAutomationAt)<rideUntil;
   const wantedSuite=extremeWanted?'extreme':templeEntered&&mounted&&(forceCrescendo||flowRichness>.025)?'crescendo':'plain';
   if(wantedSuite==='plain'&&crescendoStart>=0){
    crescendoStart=-1;suiteMode='plain';richLeadActive=false;crescendoStatus=null
@@ -71543,8 +71813,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(templeEntered&&!wasInTemple){entryArmed=!extremeWanted&&!forceCrescendo;entryPlayed=false}
   if(!templeEntered){entryArmed=false;entryPlayed=false}
   wasInTemple=templeEntered;
-  if(entryArmed&&!entryPlayed&&mounted&&!menuPaused&&drumTarget>0){
-   entryArmed=false;if(!scoreMuted)flightDownbeat(now,drumTarget,phaseAutomationAt>now?phaseAutomationAt:null);else entryPlayed=true
+  if(entryArmed&&!entryPlayed&&mounted&&!menuPaused&&!scoreMuted&&drumTarget>0){
+   entryArmed=false;flightDownbeat(now,drumTarget,phaseAutomationAt>now?phaseAutomationAt:null)
   }else if(now>=entryAt||!templeEntered||menuPaused||!mounted){
    if(now<entryAt){drums.gain.cancelScheduledValues(now);mixTargets.delete(drums.gain);entryAt=-Infinity}
    setMixTarget(drums.gain,drumTarget,now,menuPaused?.16:(!templeEntered||!mounted)?.18:level===1?.085:.028)
@@ -71565,8 +71835,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   setMixTarget(counterBassBus.gain,texture*profile.counter*p.bass/70,now,.25);
   setMixTarget(ensembleBus.gain,texture*profile.harmony*p.radiance/90,now,.40);
   setMixTarget(pianoBus.gain,extremeActive?(p.piano??62)/70*(profile.reflection>.65?.82:.66+.34*profile.space):0,now,.35);
-  setMixTarget(leadBus.gain,mounted?p.lead/70*(extremeActive?profile.lead*Math.min(1.13,Math.max(.80,energy)):quietBreak?.36:1):0,now,mounted?.38:.65);
-  setMixTarget(stars.gain,mounted?p.arp/62*(extremeActive?profile.stars*Math.min(1.14,energy):quietBreak?.15:1):0,now,mounted?.38:.65);
+  setMixTarget(leadBus.gain,mounted&&!prelude?p.lead/70*(extremeActive?profile.lead*Math.min(1.13,Math.max(.80,energy)):quietBreak?.36:1):0,now,mounted?.38:.65);
+  setMixTarget(stars.gain,mounted&&!prelude?p.arp/62*(extremeActive?profile.stars*Math.min(1.14,energy):quietBreak?.15:1):0,now,mounted?.38:.65);
   setMixTarget(bassBus.gain,mounted?p.bass/70*(extremeActive?profile.bass*Math.min(1.12,Math.max(.70,energy)):quietBreak?.28:1):0,now,mounted?.38:.65);
   setMixTarget(restBass.gain,mounted&&extremeActive?profile.rest*p.bass/70:quietBreak?.48*p.bass/70:mounted?0:.24*p.bass/70,now,.65);
   const values=[p.tempo,p.rate,p.vibrato,p.room,p.light,p.pulse,p.phasePad,selectedLeadPreset()].join('/');
@@ -71612,7 +71882,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    if(wantedSuite!=='plain'&&wantedSuite!==suiteMode&&step%4===0){
     suiteMode=wantedSuite;crescendoStart=step;
     richLeadActive=suiteMode==='extreme'||forceCrescendo||flowRichness>=.55;
-    if(suiteMode==='extreme'&&!preview){
+    if(suiteMode==='extreme'&&!preview&&finale.active&&!finale.locked){
      // The final movement lock still follows the original twelve beats.
      // It is only started when Galactic begins, never by adaptive flight.
      finale.ctx=c;finale.end=at+beat*12;
@@ -71623,10 +71893,6 @@ function liveScore(c,out,preview=null,gameOptions=null){
     if(forceCrescendo||flowRichness>=.55)richLeadActive=true;
     else if(flowRichness<=.36)richLeadActive=false
    }
-   if(suiteMode==='extreme'&&!scoreMuted){
-    const plan=galacticPlan(bar),state=plan.states[j],slot=plan.slots[j];
-    metricGate(at,plan.metric?.duck??(slot.dialogue?plan.stopTime?.duck??.10:slot.surge?slot.surge.duck:state?.drumSolo?.38:state?.roll?.66:1));
-   }else metricGate(at,1);
    if(!j&&!scoreMuted){
     const chord=chordAt(bar),notes=(templeEntered&&mounted&&!richLeadActive&&suiteMode!=='extreme'?chord.flightPad:chord.pad).slice();
     const inversion=trackSeed%4;if(inversion)notes[inversion]+=12;
@@ -71644,6 +71910,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
     if(!scoreMuted&&(mounted||boarding)){
      r=(trackSeed^Math.imul(step+1,0x85ebca6b))>>>0;
      const cosmicState=crescendoStart>=0?cosmicRhythm(step):null;
+     if(rideStart>=0)rideFlourish(t,step,bar);
      ensemble(t,j,bar,alt,ensembleStateAt(step));
      if(cosmicState)cosmicLayer(t,step,bar,cosmicState)
     }
@@ -71673,16 +71940,17 @@ function liveScore(c,out,preview=null,gameOptions=null){
  stop.renderCap=()=>scoreMuted||retiring||suiteMode==='plain'?0:performance.now()<pressureUntil?30:60;
  stop.previewPhase=()=>suiteMode;
  stop.phaseMixInfo=()=>({weights:activePhaseWeights.slice(),effective:{...p,phaseTuning:undefined}});
- stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,kitRoomReady,sampleRate:c.sampleRate,baseLatency:c.baseLatency??0,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps,bandPlanBuilds,bandAccentCount,bandRuns,bandBassAttacks,bandBassLegato,bandBassNotes,bandOrganNotes,bandPianoNotes,bandRole,metricPassages,metricCues,metricResolves,metricPitchErrors,metricStyles:[...metricStyleSet],electronicFillNotes,dialoguePassages,unisonCues,replyCues,dialogueHatNotes,dialogueGhostNotes,dialogueKickNotes,peakPulseBars,peakPulseNotes,peakPulseKicks,peakPulseHats,peakPulseGhosts,peakPulseStyles:[...peakPulseStyles]});
+ stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,kitRoomReady,sampleRate:c.sampleRate,baseLatency:c.baseLatency??0,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps,bandPlanBuilds,bandAccentCount,bandRuns,bandBassAttacks,bandBassLegato,bandBassNotes,bandOrganNotes,bandPianoNotes,bandRole,rideNotes,rideUntil,electronicFillNotes,grooveKicks,grooveBackbeats,grooveFillSteps,peakLiftBars});
  stop.bandInfo=()=>({role:bandRole,lastPlan:bandMemo});
  if(preview){
   stop.pump=()=>schedule();
   stop.beginFlightProgress=()=>{flightStreak=0};
+  stop.seekFlightProgress=placeFlight;
   stop.mode=mode=>{
-   queuedPreviewPhase=null;modeEvents=[];phaseAutomationAt=-Infinity;
+   queuedPreviewPhase=null;modeEvents=[];phaseAutomationAt=-Infinity;releaseMix=rewindFlight=null;
    setPreviewMode(mode);audiblePreviewMode=mode;audibleModeSince=c.currentTime
   };
-  stop.requestMode=mode=>{queuePreviewMode(mode);schedule()};
+  stop.requestMode=(mode,seconds)=>{queuePreviewMode(mode,seconds);schedule()};
   stop.cancelRequestedMode=()=>{queuedPreviewPhase=null};
   stop.arrangementInfo=()=>{
    refreshAudiblePhase();
