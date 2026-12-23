@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 198</title>
+<title>ForeverWalls · Beta 202</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -149,7 +149,10 @@ body.light-preview #hud,body.light-preview #opts,body.light-preview #full-view{v
 /* One safe-area inset for the room title and both groups of actions. */
 body{--bar-y:calc(8px + env(safe-area-inset-top));--edge-l:calc(8px + env(safe-area-inset-left));--edge-r:calc(8px + env(safe-area-inset-right))}
 body.in-court{--bar-y:calc(35px + env(safe-area-inset-top))}
+@media(max-width:340px){body.in-court.hybrid-court{--bar-y:calc(48px + env(safe-area-inset-top))}}
 #court-title{position:fixed;left:var(--edge-l);right:var(--edge-r);top:calc(env(safe-area-inset-top) + 3px);height:29px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#court-title.hybrid-title{height:auto;min-height:29px;align-items:flex-start}
+#court-title.hybrid-title span{white-space:normal;text-align:center;max-width:min(90vw,720px);font-size:clamp(13px,3.3vw,17px);line-height:1.22;overflow-wrap:normal}
 #court-title[hidden]{display:none}
 #court-title span{padding:3px 15px 4px;border-radius:20px;font:italic 17px/20px Georgia,serif;letter-spacing:.025em;white-space:nowrap;color:#fff0d1;background:linear-gradient(90deg,transparent,#0c1726cf 13%,#0c1726cf 87%,transparent);text-shadow:0 1px 5px #000}
 #hud #ride-tools,#hud #film-bar,#full-view,#opts{top:var(--bar-y)}
@@ -417,12 +420,12 @@ body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidde
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 198</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 202</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 198</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 202</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -53642,10 +53645,59 @@ crownSkin.onBeforeCompile=function(shader,gl){
 let lowerFace;
 const mouthVoid=new T.MeshBasicMaterial({color:0x000000,side:T.DoubleSide,fog:false,toneMapped:false});
 const figureHeight=1.35,processionSill=1.122,processionGap=figureHeight+.15;
-const littleSkin=skin.clone();littleSkin.name='Soft molded latex';littleSkin.roughness=.175;littleSkin.clearcoat=.90;littleSkin.clearcoatRoughness=.085;littleSkin.envMapIntensity=.66;
+// The opening sculpture suggests old, airless molded rubber rather than
+// polished ceramic. Small pores are baked once, not animated or seeded.
+const maskReliefMap=texture((ctx,w,h)=>{
+ const im=ctx.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const u=i/w,v=j/h;
+  const grain=9*sin(TAU*(41*u+17*v)+2.6*sin(TAU*(9*v-7*u)))+
+   7*cos(TAU*(29*u-37*v)+1.9*cos(TAU*(5*u+11*v)))+
+   4*sin(TAU*(67*u+59*v)+cos(TAU*(18*v+23*u)));
+  const p=(j*w+i)*4;im.data[p]=im.data[p+1]=im.data[p+2]=128+grain;im.data[p+3]=255
+ }
+ ctx.putImageData(im,0,0)
+},256);
+maskReliefMap.colorSpace=T.NoColorSpace;
+const littleSkin=skin.clone();littleSkin.name='Aged molded latex';littleSkin.roughness=.32;littleSkin.clearcoat=.54;littleSkin.clearcoatRoughness=.24;littleSkin.envMapIntensity=.49;
+littleSkin.bumpMap=maskReliefMap;littleSkin.bumpScale=.021;
+// Paired compression ridges and sunken creases; their paths are curved and
+// deliberately unequal from side to side, tapering out into the smooth skin.
+function oldMaskFolds(x,y){
+ const a=abs(x),left=x<0;
+ const mask=smooth(y,.54,.62)*(1-smooth(y,.965,1))*(1-smooth(a,.83,.995));
+ const fold=(dist,width,strength,weight)=>strength*weight*(
+  .66*gauss((dist-width*.76)/(width*1.2),0)-gauss(dist/(width*.68),0)+.41*gauss((dist+width*.90)/(width*1.2),0));
+ const wave=.009*sin(8*x+1.3)+.006*sin(15*x-.8);
+ let f=0;
+ // Forehead: three interrupted, sagging folds, crowded toward one brow.
+ f+=fold(y-(.863+.039*a*a+.014*x+wave),.022,.161,gauss((x+.13)/.52,0));
+ f+=fold(y-(.913+.016*a+.018*x+wave*.67),.020,.126,gauss((x+.22)/.43,0));
+ f+=fold(y-(.946-.025*a+.009*sin(10*x)),.015,.087,gauss((x-.18)/.32,0));
+ // The lower eyelid collapses into a broad pouch and two curved creases.
+ f+=fold(y-(.719+.095*(a-.34)**2+.024*(a-.34)+(left?-.012:.010)+.007*sin(a*15)),.020,left?.165:.107,gauss((a-.34)/.235,0));
+ f+=fold(y-(.675+.10*(a-.32)**2+(left?-.014:.016)+.012*sin(a*10)),.020,left?.102:.070,gauss((a-.43)/.17,0));
+ // Diagonal nasal and outer cheek folds pull toward the drooping mouth.
+ f+=fold(a-(.16+.215*smooth(.76-y,0,.23)+(left?.025:-.018)+.018*sin(y*24)),.033,left?.135:.093,gauss((y-.623)/.093,0));
+ f+=fold(a-(.68-.22*smooth(.73-y,0,.24)+.022*sin(y*22)+(left?.02:-.022)),.042,left?.104:.123,gauss((y-.635)/.15,0));
+ f+=fold(a-(.83-.14*smooth(.78-y,0,.28)+.018*sin(y*25)),.030,.070,gauss((y-.66)/.16,0));
+ return f*mask
+}
+// Long folds in the loose sides of the mask continue beneath the mouth.
+// The central stretch band and both lip corners are deliberately excluded.
+function oldMaskDrape(x,y){
+ const a=abs(x),left=x<0;
+ const weight=smooth(a,.395,.535)*(1-smooth(a,.84,.995))*smooth(y,.045,.17)*(1-smooth(y,.51,.69));
+ const line=.57+.13*(1-smooth(y,.16,.59))+.028*sin(y*16)+(left?.025:-.018);
+ const dist=a-line;
+ const long=.058*gauss((dist-.053)/.077,0)-.054*gauss(dist/.045,0)+.032*gauss((dist+.061)/.070,0);
+ const sag=-.080*gauss((a-.66)/.22,(y-.30)/.24)+.064*gauss((a-.52)/.14,(y-.38)/.16);
+ const diagonal=.034*gauss((y-.252-.18*(a-.65)-.022*sin(a*12))/.049,0)-.028*gauss((y-.209-.18*(a-.65)-.022*sin(a*12))/.035,0);
+ return weight*(long+sag+diagonal*(left?1:.58))
+}
 const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  const w=little?1.62:11.3,h=little?4.95:14.2,d=little?2.35:6.5,mw=little?.355:.322,mouth=little?.456:.202,eye=little?.778:.492,eyeX=little?.35:.31,eyeW=little?.177:.118;
- const faceY=y=>y*h+(little?0:2.74*smooth(y,.38,1));const hue=new C(little?0xe89cba:0xed8d87),lip=new C(little?0xe74425:0xbd3932),seam=new C(0x3a070c);
+ const faceY=(y,x=0)=>y*h+(little?-.18*smooth(y,.55,1)-.17*gauss((y-.78)/.18,0)*smooth(y,.54,.65)*(1-smooth(y,.94,1))*sin(x*2.1+.65)*(1-smooth(abs(x),.83,1)):2.74*smooth(y,.38,1));const hue=new C(little?0xe7a0b7:0xed8d87),lip=new C(little?0xe74425:0xbd3932),seam=new C(0x3a070c);
  function aperture(x,sign,t){let r=min(1,abs(x)/mw),q=sqrt(max(0,1-r*r));if(little){
  // Both rims share stationary corners. Most of the opening comes from lowering the jaw.
  const closed=mouth-.067*r*r+.006*gauss((r-.32)/.19,0);
@@ -53665,16 +53717,27 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
   // Uneven soft folds in a sculpted latex mask. Keep the mouth zone
   // unchanged so the lower lip still aligns with the existing stairs.
   const upper=smooth(y,.49,.64);
-  f+=upper*(.055*g(.57,.65,.23,.11)+.045*g(.19,.84,.18,.092)
+  let original=f+upper*(.055*g(.57,.65,.23,.11)+.045*g(.19,.84,.18,.092)
     +(x<0?.092:.026)*g(eyeX,eye+.071+.30*b,.22,.048)
     -(x<0?.035:.016)*g(.62,.77,.14,.075));
+  if(x<0)original+=-.125*g(eyeX,eye-.006,.165,.067)+.085*g(eyeX+.035,eye+.087+.36*b,.22,.034)+.046*g(eyeX+.11,eye-.080,.114,.051);
+  else original-=.029*g(eyeX,eye,.148,.060);
+  // Most air has escaped from the forehead and temples. The nose and
+  // cheek pads still push outward under the loose, sagging rubber.
+  f+=upper*(-.17*g(.28,.91,.47,.15)-.135*g(.69,.815,.21,.16)
+    +.125*g(.48,.625,.25,.12)+.052*g(.13,.695,.16,.11)
+    +(x<0?.142:.074)*g(eyeX,eye+.064+.25*b,.23,.046)
+    -(x<0?.072:.042)*g(.62,.775,.17,.082)
+    +(x<0?.055:.022)*g(.66,.564,.19,.105));
   if(x<0){
-   // A continuous drooping latex ridge hangs over the sunken eye,
-   // with a soft crease below the eye socket and a heavy outer cheek.
-   f-=.125*g(eyeX,eye-.006,.165,.067);
-   f+=.085*g(eyeX+.035,eye+.087+.36*b,.22,.034);
-   f+=.046*g(eyeX+.11,eye-.080,.114,.051)
-  }else f-=.029*g(eyeX,eye,.148,.060);
+   f-=.152*g(eyeX,eye-.010,.165,.074);
+   f+=.108*g(eyeX+.03,eye+.070+.30*b,.21,.035);
+   f+=.086*g(eyeX+.095,eye-.075,.15,.058)
+  }else{
+   f-=.081*g(eyeX,eye,.148,.066);
+   f+=.064*g(eyeX+.075,eye-.071,.15,.052)
+  }
+  f=mix(original,f+oldMaskFolds(x,y),smooth(y,.54,.64))+oldMaskDrape(x,y);
  }else{
   f=1+.256*g(.427,.304,.251,.158)+.095*g(0,.212,.285,.127)+.063*g(.53,.17,.305,.14)
    -.064*g(eyeX,eye,.173,.086)+.058*g(eyeX,eye+.105-.65*b*b,.18,.052)
@@ -53683,7 +53746,7 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
    -.037*g(.057,.345,.021,.013)+.158*g(0,.076,.226,.069)
    -.030*g(mw+.016,.239,.036,.03);
  }
- return [w*x*s*(little?1+smooth(y,.52,.77)*(.045*sin(2.6*x+1.1)+.022*sin(y*9)):1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25))),d*r*s*f]
+ return [w*x*s*(little?1+smooth(y,.52,.77)*mix(.045*sin(2.6*x+1.1)+.022*sin(y*9),.065*sin(2.6*x+1.1)+.038*sin(y*12+2*x)-.034*smooth(y,.78,.96),smooth(y,.54,.64)):1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25))),d*r*s*f]
  }
  function surface(x,y,sign,t){const a=abs(x),r=a/mw,edge=aperture(x,sign,t),v=abs(y-edge),fall=smooth(r,1.12,.75),thick=(sign===1?.054:.044)*(little?1.45:1)*(1-.49*min(1,r*r));
  const p=profile(x,y);let z=p[1]+fall*d*(.10*gauss((v-thick*.36)/thick,0)-.031*gauss(v/.009,0));let col=hue.clone().lerp(lip,fall*smooth(v,thick*1.26,thick*.57)).lerp(seam,fall*smooth(v,.0095,.002));let shade=1-.18*gauss((a-eyeX)/.18,(y-eye)/.085)-.68*gauss((a-.069)/.028,(y-eye+.181)/.016)-.18*gauss(a/.13,(y-eye+.197)/.031);if(!little){
@@ -53696,12 +53759,16 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
   z=p[1]+lipMask*(.075*gauss((v-.38*band)/band,0)-.019*gauss(v/.005,0));
   col=hue.clone().lerp(lip,lipMask*smooth(v,band*1.32,band*.65)).lerp(seam,lipMask*smooth(v,.006,.001));
   if(x<0)shade*=1-.18*gauss((a-eyeX)/.18,(y-eye+.012)/.065)-.075*gauss((a-eyeX-.1)/.12,(y-eye+.073)/.045);
+  const age=smooth(y,.52,.67);
+  col.lerp(new C(0x97656c),age*(.060+.060*gauss((a-.65)/.22,(y-.83)/.13)));
+  shade*=1-.15*max(0,-oldMaskDrape(x,y));
+  shade*=1-age*(.50*max(0,-oldMaskFolds(x,y))+.022*(.5+.5*sin(32*x+11*y)*cos(29*y-6*x)));
  }
- return [p[0],faceY(y),z,col.multiplyScalar(shade)]}
+ return [p[0],faceY(y,x),z,col.multiplyScalar(shade)]}
  function morph(nx,ny,calc,mat,flip,cast=true){const build=t=>grid(nx,ny,(u,v)=>calc(u,v,t),flip);const g=build(0),o=build(1);for(let attr of ['position','normal'])g.morphAttributes[attr]=[o.attributes[attr]];let obj=mesh(parent,g,mat,0,0,0,cast);(little?smallJawParts:jawParts).push(obj);return obj}
  for(const sign of [-1,1]){
  const extend=little&&sign<0;
- const shell=morph(148,extend?136:sign>0?86:32,(u,v,t)=>{
+ const shell=morph(148,extend?136:sign>0?(little?156:86):32,(u,v,t)=>{
  if(extend){
   const row=v*136;
   v=row<=24?row/32:row<=132?.75+(row-24)*.22/108:.97+(row-132)*.03/4
@@ -53728,15 +53795,15 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  }
  for(const side of [-1,1]){
  const eyeMat=glaze(little?0x5541c2:0xb8d1db,.21);eyeMat.side=T.DoubleSide;
- function lid(u,v){let r=u*2-1,x=side*(eyeX+eyeW*r),y=eye+(little?.016:.007)*r+(2*v-1)*sqrt(max(0,1-r*r))*(little?.045:.041);if(!little)y+=.012*(1-r*r)*(1-v);else if(side<0)y-=.018*(1-r*r)*v+.010*r;else y+=.005*(1-r*r)*(v-.5);let p=profile(x,y);return [p[0],faceY(y),p[1]+d*.014+d*(little&&side<0?.031:.055)*(1-r*r)*4*v*(1-v)]}
+ function lid(u,v){let r=u*2-1,x=side*(eyeX+eyeW*r),y=eye+(little?.016:.007)*r+(2*v-1)*sqrt(max(0,1-r*r))*(little?.045:.041);if(!little)y+=.012*(1-r*r)*(1-v);else if(side<0)y-=.027*(1-r*r)*v+.014*r;else y+=.004*(1-r*r)*(v-.5)-.005*r;let p=profile(x,y);return [p[0],faceY(y,x),p[1]+d*.014+d*(little&&side<0?.025:.055)*(1-r*r)*4*v*(1-v)]}
  mesh(parent,grid(48,24,lid,side<0),eyeMat);
  if(!little){let local=new V(...lid(.5,.5));templeEyes.push({mat:eyeMat,local,center:parent.localToWorld(local.clone()),lit:false})}
- for(let v of [0,1]){let points=Array.from({length:21},(_,i)=>lid(i/20,v));pipe(parent,glaze(little?0xe195b1:0xe3817d,.32),points,(little?.034:.136)*(v?1:.75),9)}
+ for(let v of [0,1]){let points=Array.from({length:21},(_,i)=>lid(i/20,v));pipe(parent,glaze(little?0xc9879c:0xe3817d,little?.38:.32),points,(little?.028:.136)*(v?1:.75),9)}
  if(little){const [sx,sy,sz]=lid(.42,.66);ball(parent,basic(0xfff6ea),sx,sy,sz+.024,w*.017,w*.017,w*.012)}
- const nostrilY=little?eye-.181:.345,p=profile(little?.069:.057,nostrilY);ball(parent,lam(0x632221),side*p[0],faceY(nostrilY),p[1]+d*(little?.027:.029),w*(little?.037:.016),h*.014,d*.031).rotation.z=-side*.42
+ const nostrilY=little?eye-.181:.345,p=profile(little?.069:.057,nostrilY);ball(parent,lam(0x632221),side*p[0],faceY(nostrilY,side*(little?.069:.057)),p[1]+d*(little?.027:.029),w*(little?.037:.016),h*.014,d*.031).rotation.z=-side*.42
  }
  // Side returns connect the sculpted front to the window wall.
- for(let s of [-1,1])mesh(parent,grid(2,32,(u,v)=>[s*profile(1,v)[0],faceY(v),-3*u]),glaze(little?0xd58dac:0xdf8078,.4),s<0);
+ for(let s of [-1,1])mesh(parent,grid(2,32,(u,v)=>[s*profile(1,v)[0],faceY(v,s),-3*u]),glaze(little?0xd58dac:0xdf8078,.4),s<0);
 }
 face(large,false);face(small,true);
 const neonWall=std(0x161b40,.63),neonCore=new T.MeshBasicMaterial({color:0xff8150,toneMapped:false}),neonHalo=new T.MeshBasicMaterial({color:0xff431f,toneMapped:false,transparent:true,opacity:.20,blending:T.AdditiveBlending,depthWrite:false});
@@ -54463,9 +54530,39 @@ function applyDesign(r,d){
   pattern:['bands','waves','checks','circles','sunburst'][d.ordinal%5],fixture:'court',extended:true,
   hand:d.hand,overlook:true,landscape:true,monumental:d.h>67});
 }
+// A curated hybrid has one coherent architectural shell and a distinct
+// secondary vocabulary. It uses an existing design slot, not an extra room.
+const hybridDefs={
+ 'hybrid-canyon':{title:'Hanging Canyon Falls',primary:'canyon',sources:['Canyon Falls','Hanging Gardens'],motif:'hanging'},
+ 'hybrid-cascade':{title:'Cascade Mezzanine',primary:'cascade',sources:['Cascade Steps','Mezzanine'],motif:'mezzanine'},
+ 'hybrid-fountain':{title:'Porcelain Fountain Court',primary:'fountain',sources:['Fountain Court','Porcelain Spirals'],motif:'spiral'},
+ 'hybrid-gold':{title:'Mirror Sculpture Gallery',primary:'sculpture',sources:['Sculpture Court','Mirror Gallery'],motif:'mirror',monument:'gold-starburst'},
+ 'hybrid-obelisk':{title:'Ceramic Sculpture Court',primary:'sculpture',sources:['Sculpture Court','Ceramic Arches'],motif:'arcade',monument:'twisted-obelisk'},
+ 'hybrid-lagoon':{title:'Cypress Lagoon',primary:'lagoon',sources:['Sunken Lagoon','Cypress Canopy'],motif:'canopy',forest:true},
+ 'hybrid-sky':{title:'Hanging Sky Terraces',primary:'stack',sources:['Sky Terraces','Hanging Gardens'],motif:'hanging'},
+ 'hybrid-grove':{title:'Cypress Labyrinth',primary:'grove',sources:['Cypress Canopy','Hedge Maze'],motif:'maze',forest:true}
+};
+function hybridOrder(cycle=0){
+ const saved=seed;seed=(worldSeed^Math.imul(cycle+1,0x3cff4e79))>>>0;
+ const order=shuffle(Object.keys(hybridDefs));seed=saved;return order
+}
+function hybridName(r){
+ const d=hybridDefs[r.hybrid],palette=palettes.find(a=>a[1]===r.color);
+ return (palette?palette[0]+' ':'')+d.title
+}
+function applyHybrid(r,id,detail,palette){
+ const d=hybridDefs[id];if(!d)return;
+ const k=d.primary;
+ Object.assign(r,{hybrid:id,kind:k,detailSeed:detail>>>0,w:30+(detail%4),h:k==='grove'?48:38+(detail%5),
+  color:palette[1],accent:palette[2],light:palette[3],fill:palette[4],fixture:'lanterns',
+  pattern:['waves','bands','circles','checks'][detail%4],plantCount:9,extended:true,
+  overlook:k==='grove',china:null,tiledMaze:false,design:undefined});
+ r.name=hybridName(r)
+}
+const curatedOrder=hybridOrder();
 for(const [n,index] of [2,7,15,20,24].entries()){
  const d=designFor(n),r={len:d.length,cx:(chambers[index-1].cx+chambers[index].cx)/2};
- applyDesign(r,d);chambers.splice(index,0,r)
+ if(n%2===0)applyHybrid(r,curatedOrder[n/2],d.detail,d.color);else applyDesign(r,d);chambers.splice(index,0,r)
 }
 {
  const at=choose([5,9,12,14]),palette=choose(palettes);
@@ -54475,7 +54572,7 @@ for(const [at,form] of [[17,'round'],[24,'zig']]){
  const palette=choose(palettes);
  chambers.splice(at,0,{kind:'terrace',china:form,w:32,h:45,len:rr(171,199),cx:(chambers[at-1].cx+chambers[at].cx)/2,color:palette[1],accent:palette[2],light:palette[3],fill:palette[4],pattern:'waves',fixture:'lanterns',plantCount:6,detailSeed:seed,extended:true,overlook:true})
 }
-for(const r of chambers)if(r.returnVisit)r.returnTo=chambers.findIndex(o=>o.kind===r.kind&&!o.returnVisit);
+for(const r of chambers)if(r.returnVisit)r.returnTo=chambers.findIndex(o=>o.kind===r.kind&&!o.returnVisit&&!o.hybrid);
 
 const linkCenter=bend;
 const localX=(r,x)=>x-(r.cx||0);
@@ -54837,9 +54934,9 @@ function footprint(v,x,z,pad=0){let dx=abs(x-v.x),dz=abs(z-v.z);
 }if(v.shape==='ring'){let q=hypot(dx/v.rx,dz/v.rz),p=pad/min(v.rx,v.rz);return q<=1+p&&q>=v.inner-p}if(v.shape==='disc')return hypot(dx/(v.rx+pad),dz/(v.rz+pad))<=1;return dx<=v.rx+pad&&dz<=v.rz+pad}
 // Terrain shares its actual radial profile with the mesh, rather than a
 // flat collision cap at the crest of each landscaped hill.
-function volumeTop(v,x,z){if(v.walkSpan){const [a,b]=v.walkSpan;return mix(a.y,b.y,clamp((z-a.z)/(b.z-a.z)))}return v.mallHill?v.mallHill.base+v.mallHill.height*hillProfile(hypot((x-v.x)/v.mallHill.rx,(z-v.z)/v.mallHill.rz)):v.top}
-function volumeBlocked(r,x,z,y,pad=.28){if(!r?.volumes?.length)return false;let foot=y-H;for(let v of r.volumes){if(foot<volumeTop(v,x,z)-.035&&foot+1.83>(v.walkSpan?volumeTop(v,x,z)-v.walkDepth:v.bottom)+.035&&footprint(v,x,z,v.mallHill||v.lakeWalk?0:pad))return true}return false}
-function deckSurface(r,x,z,y){if(!r?.volumes?.length)return H;let h=H-(r.drop||0);if(r.shelves&&z<r.front-r.len*.06&&z>r.back+r.len*.06)for(const a of r.shelves){let d=(x-bypass(r,z))*a.side;if(d>=a.lip&&d<=17&&y>=H+a.y-.18)h=max(h,H+a.y)}for(let v of r.volumes)if(v.deck&&footprint(v,x,z,v.mallHill?0:.04)){const top=volumeTop(v,x,z);if(v.mallHill||y>=H+top-.18)h=max(h,H+top)}return h}
+function volumeTop(v,x,z){if(v.walkSpan){const [a,b]=v.walkSpan,t=clamp((z-a.z)/(b.z-a.z));if(v.portalStair)return a.y+(b.y-a.y)*min(v.portalStair,max(1,Math.floor(t*v.portalStair+1e-7)+1))/v.portalStair;return mix(a.y,b.y,t)}return v.mallHill?v.mallHill.base+v.mallHill.height*hillProfile(hypot((x-v.x)/v.mallHill.rx,(z-v.z)/v.mallHill.rz)):v.top}
+function volumeBlocked(r,x,z,y,pad=.28){if(!r?.volumes?.length)return false;let foot=y-H;for(let v of r.volumes){if(foot<volumeTop(v,x,z)-.035&&foot+1.83>(v.walkSpan?volumeTop(v,x,z)-v.walkDepth:v.bottom)+.035&&footprint(v,x,z,v.mallHill||v.lakeWalk||v.portalWalk?0:pad))return true}return false}
+function deckSurface(r,x,z,y){if(!r?.volumes?.length)return H;let h=H-(r.drop||0);for(const q of r.wellCuts||[])if(abs(x-q.x)<q.rx+.001&&abs(z-q.z)<q.rz+.001)h=H+q.y;if(r.shelves&&z<r.front-r.len*.06&&z>r.back+r.len*.06)for(const a of r.shelves){let d=(x-bypass(r,z))*a.side;if(d>=a.lip&&d<=17&&y>=H+a.y-.18)h=max(h,H+a.y)}for(let v of r.volumes)if(v.deck&&footprint(v,x,z,v.mallHill||v.portalWalk?0:.04)){const top=volumeTop(v,x,z);if(v.mallHill||y>=H+top-.18)h=max(h,H+top)}return h}
 function levelRail(p,r,a,b,height,mat,collide=true){
  // Slender handrail with evenly spaced supports and a lower gold bar.
  let dx=b[0]-a[0],dz=b[1]-a[1],len=hypot(dx,dz);if(len<.01)return;
@@ -55772,6 +55869,13 @@ function betaCourt(p,r,mat,edge){
     for(let j=0;j<n;j++){
      const z=at(.1+.8*j/(n-1)),x=bypass(r,z)+side*(lip+2.68);
      if(i<4||(j+i)%3===1)terraceGarden(p,r,x,y,z,1.74,2.5,mat,(i+j)%3===0?1:0);
+     if(r.hybrid==='hybrid-canyon'&&(i+j)%3===1&&i>0){
+      const xx=bypass(r,z)+side*(lip+.24);
+      const length=2.15+(j%3)*.45;
+      for(let k=0;k<8;k++){const t=k/7,px=xx+sin(t*7.6)*.20,yy=H+y-.08-length*t,pz=z+cos(t*5.4)*.13;
+       inst(p,'twig',px,yy,pz,.65,.48,1,.14,side*PI/2,sin(t*9)*.22);broad(p,px,yy,pz,.32,3)
+      }
+     }
      if(i>3&&j%4===0)shine(x-side*3,y+2,z,i);
      if((j+i)%3===1)soffit(p,x,y-1.17,z,1.16)
     }
@@ -55803,13 +55907,14 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 198 room budget: more distinct planting locations, not more polygons
+// Beta 202 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
 function roomConstructionBudget(r){
  if(r.hatch||r.landmark||r.kind==='original'||r.kind==='rotunda'||
     r.preview&&(r.len>260||r.w>50||r.h>140))return {ground:1,vertical:1,structure:1};
+ if(r.hybrid)return {ground:1.4,vertical:1.3,structure:1.1};
  const spacious=!r.design&&!r.monumental&&
     ['rose','promenade','sculpture','portal','arcade','ring','balcony'].includes(r.kind)&&
     r.w>=24&&r.len>=130&&r.h>=28;
@@ -56159,8 +56264,9 @@ function scenicTheme(r){
  return {grove:'canopy',terrace:'maze',gallery:'mirror',hanging:'hanging',river:'river',lagoon:'lagoon',lilies:'lily',fountain:'fountain',portal:'arcade',rose:'arcade',arcade:'arcade',stack:'mezzanine',balcony:'mezzanine',ring:'orbit',promenade:'orbit',sculpture:'lantern'}[r.kind]
 }
 function scenicVistas(r,mat,edge){
- if(r.hatch||r.landmark||r.kind==='cascade'||r.kind==='canyon')return;
- const theme=scenicTheme(r);if(!theme)return;
+ const hybrid=hybridDefs[r.hybrid],main=scenicTheme(r);
+ if(r.hatch||r.landmark||!hybrid&&(r.kind==='cascade'||r.kind==='canyon'))return;
+ if(!main&&!hybrid)return;
  const p=r.group,saved=seed;seed=(r.detailSeed^0xa23ebf49)>>>0;
  const floor=-(r.drop||0),at=t=>mix(r.front,r.back,t),hand=(r.detailSeed&1)?1:-1;
  const featured=r.scenicVistas=[],reservations=[];
@@ -56179,6 +56285,8 @@ function scenicVistas(r,mat,edge){
    }
    if(r.corners?.some(c=>{const a=(x-c.x)*c.side+rx,b=(zz-c.z)*c.end;return a>0&&b>0&&hypot(a,b)>c.radius-.85}))return false
   }
+  if(r.shelves?.some(v=>lo<v.y+.28&&hi>v.y-1.22&&
+   [z-rz,z,z+rz].some(zz=>{const a=v.side*(x-bypass(r,zz));return a+rx>v.lip-.28&&a-rx<17.28})))return false;
   const overlap=v=>abs(v.x-x)<v.rx+rx+.45&&abs(v.z-z)<v.rz+rz+.45&&lo<v.top+.45&&hi>v.bottom-.45;
   if(r.volumes.some(overlap)||reservations.some(overlap))return false;
   if(r.obstacles.some(o=>abs(o.x-x)<o.rx+rx+.42&&abs(o.z-z)<o.rz+rz+.42&&lo<o.top+.42))return false;
@@ -56209,11 +56317,13 @@ function scenicVistas(r,mat,edge){
   arcade:{rx:3.15,rz:4.5,h:15.6,y:[0,4.4,0],n:5},
   mezzanine:{rx:5.1,rz:7.9,h:9.0,y:[3.6,12.4,18.5],n:5},
   orbit:{rx:5.5,rz:6.7,h:9.4,y:[4.8,13.3,20],n:4},
-  lantern:{rx:4.3,rz:5.0,h:16.5,y:[0,4,9],n:4}
+  lantern:{rx:4.3,rz:5.0,h:16.5,y:[0,4,9],n:4},
+  spiral:{rx:4.4,rz:5.1,h:3.6,y:[0,5,10],n:5}
  };
- const spec=recipes[theme],lightIndex=r.detailSeed%3,vistaCount=constructionCount(r,spec.n,'structure');
+ const lightIndex=r.detailSeed%3;
+ const vistaCount=hybrid?(main?6:4):constructionCount(r,recipes[main].n,'structure');
  // High and low galleries alternate rather than repeating a symmetrical row.
- const located=(j)=>{
+ const located=(j,spec)=>{
   const t=.16+.68*j/max(1,vistaCount-1),sign=j%2?-hand:hand;
   const preferred=spec.y[j%spec.y.length];
   const levels=[floor+preferred,preferred,preferred+7,preferred+13,preferred+20,floor+preferred+4,1,8,16,24,32,40];
@@ -56228,7 +56338,10 @@ function scenicVistas(r,mat,edge){
   return null
  };
  for(let j=0;j<vistaCount;j++){
-  const a=located(j);if(!a)continue;
+  // Alternate feature types in a single shared layout. The primary
+  // architecture dominates, while the secondary has at least two slots.
+  const theme=hybrid&&(!main||j%2===1)?hybrid.motif:main;
+  const spec=recipes[theme],a=located(j,spec);if(!a)continue;
   const {x,y,z,rx,rz,h,scale,side}=a;
   const top=y+h,mid=y+h*.5;
   // A raised island often grows out of a tapered ceramic pedestal. Where
@@ -56264,6 +56377,23 @@ function scenicVistas(r,mat,edge){
     if(stem&&y<=floor+.1){drum(p,edge,x,H+y+.08,z,rx*.28,.16,rz*.28)}
     break
    }
+   case 'spiral':{
+    // Glazed porcelain whirl on an accessible low circular plinth.
+    // Individual kerbs, not a continuous solid enclosing the whole courtyard.
+    const deck=y+.42*scale;
+    shape('shell',mat,x,y,z,rx,.42*scale,rz);rim(x,deck,z,rx,rz);
+    solid(x,z,rx,rz,y,deck,true);
+    const pts=Array.from({length:49},(_,i)=>{
+     const t=i/48,a=TAU*1.48*t+side*.8,rad=mix(.86,.16,t);
+     return [x+cos(a)*rx*rad,H+deck+.21*scale,z+sin(a)*rz*rad]
+    });
+    pipe(p,mat,pts,.22*scale,8);
+    pipe(p,edge,pts.map(([xx,yy,zz])=>[xx,yy+.23*scale,zz]),.12*scale,8);
+    for(let i=0;i<pts.length;i+=2){const [xx,yy,zz]=pts[i];solid(xx,zz,.30*scale,.30*scale,deck,deck+.56*scale)}
+    drum(p,ivory,x,H+deck+.10,z,.62*scale,.2,.62*scale);
+    broad(p,x,H+deck+.21,z,.82*scale,8);
+    break
+   }
    case 'maze':{
     // Viewing platforms have a clipped, illuminated parapet with design-specific
     // planting or ceramic zigzags. The labyrinth remains visible below.
@@ -56281,7 +56411,25 @@ function scenicVistas(r,mat,edge){
    case 'mirror':case 'arcade':case 'lantern':{
     // Monumental fluted piers, stepped capital and milk-glass lamp. All the
     // highlights sit behind a glazed surround, not a second set of gates.
+    if(theme==='arcade'&&r.hybrid==='hybrid-obelisk'){
+     const deck=y+.33*scale;
+     shape('shell',mat,x,y,z,rx,.33*scale,rz);solid(x,z,rx,rz,y,deck,true);
+     const arch=mesh(p,narrowArch,mat,x,H+deck,z,false),sx=rx*.88/8.05,sy=h*.88/12.35;
+     arch.scale.set(sx,sy,1.15);
+     const pierRX=2.0*sx,pierX=6.0*sx,opening=8.6*sy;
+     for(const sign of [-1,1])solid(x+sign*pierX,z,pierRX,.67,deck,deck+opening);
+     volume(r,x,z,rx*.90,.67,deck+opening,deck+12.35*sy,false);
+     rim(x,deck,z,rx,rz);
+     break
+    }
     const body=theme==='arcade'?rx*.63:rx*.48,cap=theme==='mirror'?rx*.91:rx*.78;
+    if(theme==='mirror'&&r.hybrid==='hybrid-gold'){
+     const outline=mallPoolOutline(x,z,rx*.89,rz*.86,r.detailSeed^j);
+     drum(p,mat,x,H+y+.08,z,rx*.90,.16,rz*.87);
+     poolCoping(p,outline,x,z,y,y+.34,mat);
+     poolWater(p,outline,x,z,y+.21,.84);
+     solid(x,z,rx*.91,rz*.88,y,y+.34)
+    }
     shape('spindle',mat,x,y,z,body,h*.8,body);
     solid(x,z,body,body,y,y+h*.80);
     for(let k=0;k<3;k++){const yy=y+h*(.11+k*.045),rad=body*(1.08-k*.1);rim(x,yy,z,rad,rad)}
@@ -56372,6 +56520,7 @@ function addRoom(r,index){
   const palette=palettes.find(a=>a[1]===r.color);
   r.name=(palette?palette[0]+' ':'')+(theme[r.kind]||titles[r.kind]||'Atrium')
  }
+ if(r.hybrid)r.name=hybridName(r);
  if(r.preview){
  // Apply the designer dimensions after theme defaults, before constructing any geometry.
  if(r.previewSize)Object.assign(r,r.previewSize);
@@ -56384,7 +56533,7 @@ function addRoom(r,index){
  buildRoom(r,index,edge);
  if(r.lakeBasins?.length)lakeWalkways(r,r.featureTile,edge);
  else if(['cascade','canyon','fountain'].includes(r.kind)||r.design?.focus==='cascade')stoneViewingTerrace(r,r.featureTile,edge);
- if(!r.hatch&&!r.landmark&&scenicTheme(r))scenicVistas(r,r.featureTile,edge);
+ if(!r.hatch&&!r.landmark&&(r.hybrid||scenicTheme(r)))scenicVistas(r,r.featureTile,edge);
  delete r.featureTile;
  if(!r.design)upperGardens(r,edge);
  wallGardens(r,edge);
@@ -56409,7 +56558,8 @@ function addRoom(r,index){
 // A pedestrian circulation plan over the large reflecting lakes. All surfaces
 // are in the same room-local coordinates as collision and section rebasing.
 function lakeWalkConflict(r,x,z,rx,rz,lo,hi){
- return !!r.lakeWalks?.some(v=>abs(v.x-x)<v.rx+rx+.28&&abs(v.z-z)<v.rz+rz+.28&&lo<v.top+2.35&&hi>v.bottom-.20)
+ return !!r.lakeWalks?.some(v=>abs(v.x-x)<v.rx+rx+.28&&abs(v.z-z)<v.rz+rz+.28&&lo<v.top+2.35&&hi>v.bottom-.20)||
+        !!r.walkReservations?.some(v=>abs(v.x-x)<v.rx+rx+.32&&abs(v.z-z)<v.rz+rz+.32&&lo<v.top+.3&&hi>v.bottom-.15)
 }
 function lakeWalkSurface(r,x,z,y){
  let h=-Infinity;
@@ -56531,11 +56681,12 @@ function lakeIsland(r,q,half,mat,edge,key){
   const island=lakeWalkVolume(r,x,z,radius+.07,rZ+.07,y-body,y+.05,'disc');
   r.lakeIslands.push({x,z,y:y+.05,side:sign,rx:radius,rz:rZ,walk:island});
   (r.mallLawns??=[]).push(island);
-  const bx=x+sign*radius*.53,plantR=min(.95,radius*.25),ht=min(3.0,radius*.76);
+  const bx=x+sign*radius*.53,plantR=min(.95,radius*.25),ht=min(r.hybrid==='hybrid-lagoon'?4.1:3.0,radius*(r.hybrid==='hybrid-lagoon'?1.0:.76));
   if(lakeClearWalk(r,bx,z,y,plantR,ht+1.2)){
    drum(p,mat,bx,H+y+.16,z,plantR,.28,plantR);drum(p,mallGravel,bx,H+y+.32,z,plantR*.87,.04,plantR*.87);
    const k=previewTree,scale=previewScale;previewTree=min(k,1.15);previewScale=min(scale,1.12);
-   palm(p,bx,H+y+.34,z,ht,.85);
+   if(r.hybrid==='hybrid-lagoon')clippedTree(p,bx,H+y+.34,z,ht,.76);
+   else palm(p,bx,H+y+.34,z,ht,.85);
    for(let i=0;i<5;i++){const a=i*TAU/5;broad(p,bx+plantR*.58*cos(a),H+y+.34,z+plantR*.58*sin(a),.37,4)}
    previewTree=k;previewScale=scale;
    volume(r,bx,z,plantR+.13,plantR+.13,y,y+ht*1.15+1.3,false,'disc')
@@ -57061,9 +57212,8 @@ function hallRockPocket(p,x,z,rx,rz,height,mat,key){
  // Use the wall planter's own tile and ivory aggregate as the foundation.
  box(p,mat,x,H+.14,z,rx*2,.28,rz*2,false);
  box(p,hallQuartz,x,H+.285,z,rx*1.83,.045,rz*1.85,false);
- for(let row=0;row<3;row++)for(let j=-1;j<=1;j++){
-  const h=height/3;
-  mallStonePart(p,x+.10*sin(row+j),z+j*rz*.52,.30+row*h,rx*(.73-.075*row),h*.98,rz*.30,(row+j+3)%2?PI:0,[0xfff1df,0xece1d1,0xd4c9bc][(row+j+key+3)%3])
+ for(const [j,a,b,w,h,d,base] of [[0,-.12,-.19,.78,.95,.69,0],[1,.15,.22,.64,.64,.66,0],[2,-.14,-.48,.62,.35,.41,0],[3,.10,.08,.51,.49,.52,.39]]){
+  mallStonePart(p,x+rx*a,z+rz*b,.30+height*base,rx*w,height*min(h,1-base),rz*d,(j+key)%2?PI:0,[0xfff1df,0xece1d1,0xd4c9bc][(j+key)%3])
  }
  broad(p,x,H+.35,z-rz*.72,min(.31,rx*.35),4);broad(p,x,H+.35,z+rz*.72,min(.31,rx*.35),4)
 }
@@ -57297,6 +57447,7 @@ function syncRoomName(){
  const visible=roomNameSwitch.checked&&!!activeTitle;
  titleBar.hidden=!visible;
  document.body.classList.toggle('in-court',visible);
+ document.body.classList.toggle('hybrid-court',visible&&titleBar.classList.contains('hybrid-title'));
  menuDirty=true
 }
 roomNameSwitch.onchange=()=>{
@@ -57304,8 +57455,10 @@ roomNameSwitch.onchange=()=>{
  try{localStorage.setItem('everhalls-room-name',roomNameSwitch.checked?'1':'0')}catch{}
 };
 function showChamber(r,l){
- const current=spaceEntered?'Outer Space':r?.name|| (l?chambers[links.indexOf(l)]?.name:'') || '';
+ const record=r||(l?chambers[links.indexOf(l)]:null);
+ const current=spaceEntered?'Outer Space':record?.name||'';
  if(activeTitle===current)return;
+ titleBar.classList.toggle('hybrid-title',!spaceEntered&&!!record?.hybrid);
  activeTitle=current;chamberLabel.textContent=current;syncRoomName()
 }
 // Keep the first connecting gallery in the same visibility and light set as the entrance.
@@ -57528,7 +57681,7 @@ function freeGardenSpace(r,x,z,rx,rz,lo,hi,ignore=null){
 // space before drawing; keep water themes on raised dry decks or rock bays.
 function mallEligible(r){return !!r.group&&!!r.volumes&&!r.landmark&&!r.hatch&&r.kind!=='original'&&r.kind!=='rotunda'&&r.h>=15}
 function mallWet(r){return r.design?r.design.water!=='dry':['river','lagoon','lilies','cascade','canyon','fountain'].includes(r.kind)}
-function mallForest(r){return r.kind==='grove'||r.kind==='terrace'&&!r.landmark&&!r.tiledMaze&&!r.china&&r.detailSeed%2===0||r.design?.water==='dry'&&['tree','garden'].includes(r.design.focus)}
+function mallForest(r){return hybridDefs[r.hybrid]?.forest||r.kind==='grove'||r.kind==='terrace'&&!r.landmark&&!r.tiledMaze&&!r.china&&r.detailSeed%2===0||r.design?.water==='dry'&&['tree','garden'].includes(r.design.focus)}
 function mallStats(r){return r.mallStats??={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0}}
 function mallFlowerRibbon(r,x,z,y,rx,rz,start=.18,span=.64,clusters=6){
  const p=r.group,colors=[[0xffe4cf,0xf7a4af],[0xfff0d9,0xd3a8e8],[0xffd6cc,0xef7595],[0xffe4a4,0xf1c6e4]],set=colors[(r.detailSeed>>>4)%colors.length];
@@ -57615,6 +57768,174 @@ function approachFree(r,x,z,rx,rz,lo,hi,upper=false){
  if(r.bridges?.some(b=>abs(b.z-z)<b.half+rz+.3&&(!Number.isFinite(b.y)||lo<b.y+1&&hi>b.y-1.1)))return false;
  return true
 }
+// Mezzanines are genuine circulation destinations, with three alternating
+// flights, two cross-landings, and a gallery that looks back into the atrium.
+// The central portal stays entirely open below, including the flight envelope.
+function portalWalkSurface(r,x,z,y){
+ let h=-Infinity;
+ for(const v of r?.portalWalks||[]){
+  if(footprint(v,x,z,0)){
+   const top=H+volumeTop(v,x,z);if(y>=top-.20)h=max(h,top)
+  }
+ }
+ return h
+}
+function portalMezzanine(r,end,trim,colors){
+ if(r.drop||r.h<22||r.w<19||r.len<72||r.hatch||r.kind==='oval'||r.kind==='rose')return false;
+ const p=r.group,door=end>0?r.front:r.back,Z=d=>door-end*d;
+ const base=r.previewSize?.depth||0,top=base+14.0,landing=2.30,half=1.05,gap=.38,deckStart=.52,deckEnd=4.66;
+ if(base>.01||top+2.25>r.h)return false;
+ const steps=Math.ceil((top-base)/3/.164),rise=(top-base)/(steps*3),tread=.365,run=tread*steps;
+ const drx=min(7.90,approachLimit(r,Z(deckStart),1)-.48,approachLimit(r,Z(deckStart),-1)-.48);
+ if(drx<5.8)return false;
+ function freeRect(x,d0,d1,rx,lo,hi,upper=false){
+  return approachFree(r,x,Z((d0+d1)/2),rx,(d1-d0)/2,lo,hi,upper)
+ }
+ if(!freeRect(0,deckStart,deckEnd,drx,top-.80,top+1.8,true))return false;
+ // Choose a clear side plaza and fit switchbacks alongside the wall. Align
+ // the top landing with a side gallery leading to the balcony over the door.
+ let plan=null;
+ const preferred=(r.detailSeed&1?1:-1)*end;
+ for(const side of [preferred,-preferred]){
+  for(const near of [7.1,9.0,11.7,14.2]){
+   if(plan)break;
+   const far=near+run;
+   if(far+landing+1.6>r.len*.36||near-landing<.85)continue;
+   for(const inner of [8.45,9.8,11.5,13.5,15.5,17.2]){
+    const x1=side*(inner+half),x2=side*(inner+3*half+gap),mx=(x1+x2)/2,rx=2*half+gap/2;
+    const reach=min(approachLimit(r,Z(near-landing),side),approachLimit(r,Z(far+landing),side));
+    if(abs(mx)+rx+.35>reach)continue;
+    // Keep the stair footprint, both landings, and low headroom clear.
+    if(!freeRect(mx,near-landing,far+landing,rx,base,top+1.6))continue;
+    const crossLo=near-landing,crossHi=near;
+    const bridgeStart=side*(drx-2.25),bridgeEnd=x1+side*half;
+    const bridgeX=(bridgeStart+bridgeEnd)/2,bridgeRX=abs(bridgeEnd-bridgeStart)/2;
+    if(!freeRect(bridgeX,crossLo,crossHi,bridgeRX,top-.46,top+1.35,true))continue;
+    // When the switchback begins further inside a chamber, a small gallery
+    // projects from the balcony along its flank to meet the landing.
+    const spineX=side*(drx-1.13),spineNear=min(deckEnd,crossLo),spineFar=max(deckEnd,crossHi);
+    if(spineFar-spineNear>.08&&!freeRect(spineX,spineNear,spineFar,1.13,top-.46,top+1.35,true))continue;
+    // Floor at the foot must allow a person to approach from the room.
+    if(!freeRect(x1,far+landing,far+landing+1.2,half,base,base+2.2))continue;
+    plan={side,near,far,x1,x2,mx,rx,crossLo,crossHi,bridgeX,bridgeRX,spineX,spineNear,spineFar};break
+   }
+  }
+  if(plan)break
+ }
+ if(!plan)return false;
+ const {side,near,far,x1,x2,mx,rx,crossLo,crossHi,bridgeX,bridgeRX,spineX,spineNear,spineFar}=plan;
+ const walks=r.portalWalks??=([]),rects=[],path=[];
+ function walkRect(x,d0,d1,rx,y,under=.36){
+  if(d1-d0<.005)return;
+  const z=Z((d0+d1)/2),rz=(d1-d0)/2;
+  box(p,trim,x,H+y-under*.5,z,2*rx,under,2*rz,false);
+  box(p,ivory,x,H+y-.028,z,2*rx,.056,2*rz,false);
+  const v=volume(r,x,z,rx,rz,y-under,y,true);v.portalWalk=v.approach=true;walks.push(v);rects.push({x,d0,d1,rx,y})
+ }
+ function rail(x0,d0,x1,d1,y){
+  if(hypot(x1-x0,d1-d0)<.05)return;
+  levelRail(p,r,[x0,Z(d0)],[x1,Z(d1)],y,trim)
+ }
+ function point(x,d,y){path.push({x,z:Z(d),y})}
+ // Three separate sloped stair slabs modeled as physical stepped treads. The
+ // walk surface returns the exact tread elevation from a single collision volume.
+ function stairs(x,d0,d1,low){
+  const direction=Math.sign(d1-d0),high=low+steps*rise;
+  for(let j=0;j<steps;j++){
+   const d=d0+(j+.5)*tread*direction,y=low+(j+1)*rise;
+   box(p,mallStone,x,H+y-.19,Z(d),2*half,.38,tread+.002,false);
+   box(p,ivory,x,H+y-.025,Z(d),2*half+.025,.05,tread+.006,false)
+  }
+  const v=volume(r,x,Z((d0+d1)/2),half,run*.5,low-.38,high,true);v.portalWalk=v.approach=true;
+  v.walkSpan=[{x,z:Z(d0),y:low},{x,z:Z(d1),y:high}];v.walkWidth=half;v.walkDepth=.39;v.portalStair=steps;walks.push(v);
+  for(const sign of [-1,1]){
+   const xx=x+sign*(half-.02),a=[xx,H+low+1.07,Z(d0)],b=[xx,H+high+1.07,Z(d1)];
+   pipe(p,bronze,[a,b],.052,5);
+   pipe(p,mallStone,[[xx,H+low-.28,Z(d0)],[xx,H+high-.28,Z(d1)]],.115,5);
+   for(let j=0;j<=steps;j+=7){const d=mix(d0,d1,j/steps),y=low+j*rise;
+    box(p,bronze,xx,H+y+.53,Z(d),.075,1.04,.075,false)
+   }
+   // Thin sloping rail collision. The tread itself has no expanded collision
+   // padding, so the next riser doesn't create an invisible barrier.
+   const rv=volume(r,xx,Z((d0+d1)/2),.075,run*.5,low,high+1.10,false);rv.walkSpan=[{x:xx,z:Z(d0),y:low+1.10},{x:xx,z:Z(d1),y:high+1.10}];rv.walkWidth=.075;rv.walkDepth=1.10;rv.approach=true;
+  }
+  // Sample stations at every tread, including the reversed flights.
+  for(let j=0;j<=steps;j++)point(x,mix(d0,d1,j/steps),low+j*rise)
+ }
+ const a=base+steps*rise,b=base+steps*rise*2;
+ // Flight 1: toward the door, 2: back into the room, 3: doorward again.
+ point(x1,far+.75,base);stairs(x1,far,near,base);
+ walkRect(mx,near-landing,near,rx,a);
+ rail(mx-side*rx,near-landing,mx+side*rx,near-landing,a);
+ rail(mx-side*rx,near-landing,mx-side*rx,near,a);rail(mx+side*rx,near-landing,mx+side*rx,near,a);
+ point(x1,near-landing*.52,a);point(x2,near-landing*.52,a);point(x2,near,a);stairs(x2,near,far,a);
+ walkRect(mx,far,far+landing,rx,b);
+ rail(mx-side*rx,far+landing,mx+side*rx,far+landing,b);
+ rail(mx-side*rx,far,mx-side*rx,far+landing,b);rail(mx+side*rx,far,mx+side*rx,far+landing,b);
+ point(x2,far+landing*.52,b);point(x1,far+landing*.52,b);point(x1,far,b);stairs(x1,far,near,b);
+ // Flush high landing connects to the door balcony. Union overlapping coplanar
+ // surfaces only along the edges to avoid flickering tile faces.
+ walkRect(bridgeX,crossLo,crossHi,bridgeRX,top,.42);
+ if(spineFar-spineNear>.02){
+  // Only build the continuation not already covered by the balcony or landing.
+  if(crossLo>deckEnd+.005)walkRect(spineX,deckEnd,crossLo,1.13,top,.42)
+ }
+ // Front balcony, with a slight overlap in plan only if the near landing
+ // overlaps it. Use separate rectangles at those depths.
+ walkRect(0,deckStart,deckEnd,drx,top,.50);
+ // Top landing rectangle must not overlap the center gallery at the same
+ // height. Its inner end is along the side of the gallery; the gallery wins.
+ rail(side*drx,crossLo,bridgeX+side*bridgeRX,crossLo,top);
+ rail(bridgeX-side*bridgeRX,crossLo,bridgeX-side*bridgeRX,crossHi,top);
+ rail(bridgeX+side*bridgeRX,crossLo,bridgeX+side*bridgeRX,crossHi,top);
+ // Leave the lane at x1 open into the uppermost stairs.
+ const bridgeInner=bridgeX-side*bridgeRX;
+ rail(bridgeInner,crossHi,x1-side*half,crossHi,top);
+ if(crossLo>deckEnd+.005){
+  rail(spineX-side*1.13,deckEnd,spineX-side*1.13,crossLo,top);
+  rail(spineX+side*1.13,deckEnd,spineX+side*1.13,crossLo,top)
+ }
+ rail(-drx,deckStart,drx,deckStart,top);
+ rail(-side*drx,deckStart,-side*drx,deckEnd,top);
+ // The side connecting aisle is left unobstructed, not fenced off.
+ rail(-side*drx,deckEnd,side*(drx-2.26),deckEnd,top);
+ if(crossLo>deckEnd+.005)rail(side*drx,deckStart,side*drx,deckEnd,top);
+ // Wall-backed brackets keep the deck visually built into the door surround.
+ box(p,trim,0,H+top-.68,Z(.66),drx*2,.34,.32,false);
+ for(const sign of [-1,1]){
+  const x=sign*(drx-.45);
+  mallStonePart(p,x,Z(1.10),top-1.34,.36,1.24,.53,sign>0?PI:0,colors[1]);
+ }
+ // Low decorative railing planters echo the entrance garden, but vines trail
+ // ONLY off the side landing, never across the arch or its flight corridor.
+ for(const sign of [-1,1]){
+  const x=sign*drx*.48,d=deckEnd-.40,z=Z(d);
+  box(p,trim,x,H+top+.23,z,2.18,.46,.62,false);
+  box(p,hallQuartz,x,H+top+.47,z,2.04,.045,.53,false);
+  for(let i=0;i<3;i++){let xx=x+(i-1)*.58;broad(p,xx,H+top+.50,z,.39,6);tuft(p,xx,H+top+.58,z,.29,4);flower(p,xx,H+top+.73,z,.14,sign>0?0xffadc5:0xfff2d0)}
+  const vv=volume(r,x,z,1.11,.33,top,top+.54,false);vv.approach=true;
+ }
+ // A leafy planter on the outer edge of the staircase landing is well away
+ // from the passage. Its trailing ivy hangs down beside the rock buttress.
+ const ix=bridgeX+side*(bridgeRX-.30),id=crossLo+.43;
+ if(abs(ix)>8.8){
+  box(p,trim,ix,H+top+.22,Z(id),.56,.44,.78,false);box(p,mallTurf,ix,H+top+.445,Z(id),.48,.035,.70,false);
+  broad(p,ix,H+top+.46,Z(id),.36,5);tuft(p,ix,H+top+.48,Z(id),.31,4);
+  ivy(p,ix+side*.32,H+top+.43,Z(id),1.35+rand()*.9,.18);
+  const vv=volume(r,ix,Z(id),.30,.40,top,top+.50,false);vv.approach=true;
+ }
+ // Record the complete centerline for pedestrian validation and allow
+ // approach landscaping to reserve the existing structure.
+ point(x1,near-landing*.52,top);
+ point(spineX,crossLo+.5*landing,top);
+ point(spineX,min(deckEnd-.95,crossLo+.5*landing),top);
+ point(0,deckEnd-1.35,top);
+ const record={end,side,top,base,steps,rise,tread,near,far,path,rects};
+ (r.portalMezzanines??=[]).push(record);
+ (r.walkReservations??=[]).push({x:x1,z:Z(far+1.75),rx:half+.38,rz:1.75,bottom:base,top:base+2.4});
+ for(const v of walks)r.walkReservations.push({x:v.x,z:v.z,rx:v.rx+.12,rz:v.rz+.12,bottom:v.bottom,top:v.top+2.25});
+ return true
+}
 function portalLandscaping(r,trim){
  if(!r.group||!r.volumes||r.h<17||r.w<10||r.len<25)return;
  const density=r.preview?clamp((previewDensity??50)/50,0,1.4):1;
@@ -57623,97 +57944,95 @@ function portalLandscaping(r,trim){
  seed=(r.detailSeed^0x744d9b63)>>>0;previewScale=min(previewScale,1.06);previewTree=min(previewTree,1.0);
  const wet=mallWet(r),forest=mallForest(r),formal=!wet&&!forest&&['gallery','portal','promenade','ring','oval','sculpture','arcade','rose'].includes(r.kind);
  const colors=[0xf6ede0,0xe9decf,0xd6cbbd,0xfff8e8].map(c=>new C(c).lerp(new C(r.color),formal?.15:.065).getHex());
- const floor=-(r.drop||0),lift=r.previewSize?.depth||0;
- const records=r.approachFeatures=[];
- function reserve(x,z,rx,rz,lo,hi,type,end){
+ const floor=-(r.drop||0),records=r.approachFeatures=[];
+ r.portalWalks=[];r.portalMezzanines=[];r.walkReservations=[];
+ function reserve(x,z,rx,rz,lo,hi,end){
   const v=volume(r,x,z,rx,rz,lo,hi,false);v.approach=true;
-  records.push({x,z,rx,rz,lo,hi,type,end})
- }
- // Small pebble pockets and ceramic lips genuinely support the vegetation.
- function pocket(x,z,y,rx,rz,end,turf){
-  box(p,trim,x,H+y-.10,z,rx*2,.20,rz*2,false);
-  box(p,turf?mallTurf:hallQuartz,x,H+y+.012,z,rx*1.84,.036,rz*1.83,false);
-  box(p,ivory,x,H+y+.045,z-end*(rz-.055),rx*2+.04,.09,.14,false);
-  const n=rx>1.4?3:2;
-  for(let i=0;i<n;i++){
-   const xx=x+rx*.59*(2*(i+.5)/n-1),ss=min(.36,rz*.30,rx*.20);
-   broad(p,xx,H+y+.06,z,ss,4);
-   if(turf||i%2===0)tuft(p,xx,H+y+.13,z,ss*.78,3);
-   if(i%2===0)flower(p,xx,H+y+.31,z-end*rz*.27,ss*.38,formal?0xfff1cf:0xffa9c3)
-  }
+  records.push({x,z,rx,rz,lo,hi,type:'rockery',end})
  }
  try{
+  // One gallery per suitable chamber, never a repeated grid above both doors.
+  // Prefer alternate entrances/exits; if the selected side cannot fit, try
+  // the other end. Landmark and lake routes stay untouched when constrained.
+  if((r.detailSeed>>>5)%4!==0&&density>.32){
+   const first=r.detailSeed&2?1:-1;
+   if(!portalMezzanine(r,first,trim,colors))portalMezzanine(r,-first,trim,colors)
+  }
   for(const end of [1,-1]){
    const door=end>0?r.front:r.back;
-   // A high, shallow, wall-backed landscape above the arch breaks up the
-   // vertical blank space even where the curved neck has no room for wings.
-   // It never crosses a door opening, including elevated builder doorways.
-   const lo=entryH+lift+2.05;
-   const span=min(r.curve?.neck??min(approachLimit(r,door-end*.5,-1),approachLimit(r,door-end*.5,1)),r.w);
-   const z=door-end*.87,rz=.58;
-   if(r.h-lo>4.2){
-    for(const sz of [1,.85,.68,.52]){
-     let rx=min(span-.55,formal?8.3:9.3)*sz,high=min(r.h-1.1,lo+(r.h-lo)*(.67+.13*density)),top=high-.65;
-     if(rx<3||top-lo<2.9||!approachFree(r,0,z,rx,rz,lo,high,true))continue;
-     // An asymmetrical segmented relief with stepped stone blocks, several
-     // inset bands of glazed tile, and planted horizontal shelves.
-     box(p,trim,0,H+(lo+top)*.5,door-end*.39,2*rx,.98*(top-lo),.26,false);
-     const tiers=min(7,max(2,Math.round((top-lo)/(wet?4.6:formal?6.3:5.2)))),h=(top-lo)/tiers;
-     for(let row=0;row<tiers;row++){
-      const y=lo+row*h,t=row/max(1,tiers-1),f=formal?1-.20*t:forest?1-.40*t:1-.29*t+.035*sin(2.6*row),width=rx*min(1,f);
-      const sway=(r.detailSeed&1?1:-1)*rx*.075*sin(row*1.7+end);
-      const cols=width>5.0?4:3;
-      for(let j=0;j<cols;j++){
-       const xx=sway+width*(2*(j+.5)/cols-1),w=width/cols*(.88+.12*rand());
-       const height=h*(.83+.13*rand());
-       mallStonePart(p,xx,z+end*.055,y+.12,w,height,.37+.085*rand(),j%2?PI:0,colors[(row+j+(end>0?1:0))%4])
-      }
-      if(row===0||row===tiers-1||row%2===1){
-       const xx=sway+width*(end>0?.28:-.28),pw=min(width*.45,2.95);
-       pocket(xx,z-end*.07,y+h-.02,pw,.40,end,forest||wet)
-      }
-      // A slender luminous ceramic datum catches light across the stone.
-      box(p,row%2?bronze:ivory,sway,H+y+.035,z-end*.44,width*1.88,.105,.09,false)
-     }
-     reserve(0,z,rx,rz,lo,high,'relief',end);
-     break
-    }
-   }
-   // Grounded, stepped rock buttresses at the sides of the entrance or exit.
-   // Search inward if a curved corner, existing terrace or lake ramp needs space.
+   // No rock panels above the opening. Use irregular overlapping monoliths,
+   // outcrops and low boulders grounded in an ivory gravel planter instead.
    for(const side of [-1,1]){
     let placed=false;
-    for(const d of [3.5,5.4,7.7,10.5,13.5]){
-     if(placed||d>r.len*.21)break;
+    for(const d of [3.5,5.4,7.7,10.5,13.5,17.0]){
+     if(placed||d>r.len*.24)break;
      for(const size of [1,.78,.56,.40]){
-      const rz=min(2.8,r.len*.06)*size,zz=door-end*(d+rz*.24);
+      const rz=min(4.1,r.len*.07)*size,zz=door-end*(d+rz*.35);
       const reach=min(approachLimit(r,zz-rz,side),approachLimit(r,zz+rz,side));
-      const rx=min(3.35,(reach-8.65)*.49)*size;
+      const rx=min(4.75,(reach-8.65)*.49)*size;
       if(rx<.82)continue;
       const xx=side*(reach-rx-.38);
-      const nominal=(r.h-floor)*(wet||forest?.54:formal?.39:.46),h=min(r.h-floor-1.6,nominal*(.83+.17*rand()),r.landmark?20:52);
+      const nominal=(r.h-floor)*(wet||forest?.47:formal?.36:.43),h=min(r.h-floor-1.6,nominal*(.73+.27*rand()),r.landmark?17:33);
       for(const k of [1,.76,.53]){
-       const height=h*k,top=floor+height,cap=top+min(.72,rz*.30);
+       const height=h*k,top=floor+height,cap=top+.58;
        if(height<3.1||!approachFree(r,xx,zz,rx,rz,floor,cap))continue;
-       box(p,trim,xx,H+floor+.16,zz,2*rx,.32,2*rz,false);
-       const rows=min(8,max(2,Math.round(height/(wet?4.1:formal?6.4:4.8)))),step=(height-.32)/rows;
-       for(let row=0;row<rows;row++){
-        const y=floor+.32+step*row,t=row/max(1,rows-1);
-        const width=rx*(.93-.24*t),depth=rz*(.89-.23*t);
-        const x0=xx+side*rx*.13*t,z0=zz+end*rz*.10*t;
-        const cols=rx>2.1?3:2;
-        for(let j=0;j<cols;j++){
-         const x=x0+width*(2*(j+.5)/cols-1);
-         mallStonePart(p,x,z0,y,width/cols*(.98+.08*rand()),step*(.96+.075*rand()),depth*(.83+.10*rand()),(row+j)%2?PI:0,colors[(row+j+(side>0?1:0))%4])
+       // An organic shaped base contrasts with the hard square ceramic room.
+       const falling=wet&&height>7.4&&rx>2.0&&rz>1.9&&rand()<.64;
+       if(falling){
+        const outline=mallPoolOutline(xx,zz,rx,rz,r.detailSeed^Math.round(zz*7));
+        poolCoping(p,outline,xx,zz,floor,floor+.66,trim);
+        poolWater(p,outline,xx,zz,floor+.43,.85)
+       }else{
+        drum(p,trim,xx,H+floor+.17,zz,rx,.34,rz);
+        drum(p,ivory,xx,H+floor+.34,zz,rx+.035,.07,rz+.035);
+        drum(p,hallQuartz,xx,H+floor+.38,zz,rx*.94,.04,rz*.94)
+       }
+       const hand=rand()<.5?1:-1,y=floor+.40;
+       // Overlap asymmetric, irregularly sized masses from the same shared
+       // faceted rock geometry. There is deliberately no repeating row/grid.
+       const boulders=[
+        [-.19*hand,.10,.73,.77,.69,0],
+        [.21*hand,-.12,.66,.97,.71,0],
+        [-.41*hand,-.25,.51,.42,.53,0],
+        [.43*hand,.28,.43,.33,.44,0],
+        [-.10*hand,.09,.48,.41,.50,.48],
+        [.11*hand,-.14,.39,.33,.45,.64]
+       ];
+       for(let i=0;i<boulders.length;i++){
+        const [dx,dz,w,hh,dd,base]=boulders[i],variation=.90+.10*rand();
+        const bottom=y+base*(height-.40),bh=min(height-.40-base*(height-.40),hh*(height-.40)*variation);
+        mallStonePart(p,xx+dx*rx,zz+dz*rz,bottom,w*rx,bh,dd*rz,(i+(hand>0?1:0))%2?PI:0,colors[(i+(r.detailSeed>>>3))%4])
+       }
+       // Low clipping plants at the gravel foot and a discreet planted shelf
+       // attached to a real rock ledge. Ivy spills off the front Garden-style.
+       const lz=zz-end*(rz*.78),rad=min(rx*.19,rz*.17,.58);
+       for(let j=0;j<3;j++){
+        const x=xx+(j-1)*rx*.48;
+        broad(p,x,H+y+.06,lz,rad,6);tuft(p,x,H+y+.20,lz,rad*.82,4);
+        if(j!==1)flower(p,x,H+y+.38,lz,.16,j?0xffe5c4:0xffa2c1)
+       }
+       if(height>6.0&&rx>1.45&&rz>1.2){
+        const layers=height>16?[.20,.39,.61,.78]:height>10?[.25,.51,.72]:[.33,.63];
+        for(let l=0;l<layers.length;l++){
+         const shelfY=y+(height-.4)*layers[l],shelfX=xx+rx*.26*(l%2?1:-1),sw=rx*(l%2?.37:.46),sd=min(.67,rz*.22),shelfZ=zz-end*(rz-sd-.10);
+         box(p,ivory,shelfX,H+shelfY-.16,shelfZ,2*sw,.32,2*sd,false);
+         box(p,mallTurf,shelfX,H+shelfY+.025,shelfZ,1.84*sw,.05,1.86*sd,false);
+         const clumps=sw>1.3?3:2;
+         for(let i=0;i<clumps;i++){
+          const x=shelfX+(2*(i+.5)/clumps-1)*sw*.73,s=min(.48,sd*.72);
+          broad(p,x,H+shelfY+.10,shelfZ,s,7);tuft(p,x,H+shelfY+.18,shelfZ,s*.76,5);
+          if(i!==1||!falling)ivy(p,x,H+shelfY+.08,shelfZ-end*(sd+.06),min(height*.17,2.6),.18);
+          if((i+l)%2===0)flower(p,x,H+shelfY+.36,shelfZ,.14,0xffc7c0)
+         }
         }
-        // Smaller pruned plants on real projecting tiled ledges, not on
-        // hanging wires or through the steps.
-        if(row===rows-1||row%2===0){
-         const shelf= min(width*.73,1.65),sd=min(rz*.25,.59),pz=zz-end*(rz-sd-.07);
-         pocket(x0,pz,y+step-.02,shelf,sd,end,forest||wet||row===0);
+        if(falling){
+         const fx=xx+side*rx*.24,fz=zz-end*rz*.76,hi=floor+height*.58;
+         box(p,trim,fx,H+hi-.10,fz+end*.20,rx*.42,.20,.48,false);
+         waterfall(p,floor+.46,hi-.04,.15,(u,d)=>[fx+(u-.5)*rx*.32,fz-end*d]);
+         waterSoundPositions.push({room:r,x:fx+(r.cx||0),z:fz,y:hi+(r.drop||0)-.2,fall:true})
         }
        }
-       reserve(xx,zz,rx,rz,floor,cap,'rockery',end);mallStats(r).facings++;
+       reserve(xx,zz,rx,rz,floor,cap,end);mallStats(r).facings++;
        placed=true;break
       }
       if(placed)break
@@ -57754,10 +58073,10 @@ function mallFacing(r,x,z,y,rx,rz,height){
  if(!mallFree(r,x,z,rx,rz,y,y+height))return false;
  // One composed faceted limestone relief, assembled from identical shared
  // low-poly rocks. It stays inside the chamber instead of invading the wall.
- const p=r.group,shades=[0xf8eee1,0xe9ddce,0xd4cbbb],rows=height>6.5?3:2;
- for(let row=0;row<rows;row++)for(let j=-1;j<=1;j++){
-  const h=height/rows,zz=z+j*rz*.54+(row%2?.08:-.08)*rz;
-  mallStonePart(p,x+(row%2?.07:-.06)*rx,zz,y+row*h,rx*.69,h,rz*.34,(row+j+3)%2?PI:0,shades[(row+j+3)%3])
+ const p=r.group,shades=[0xf8eee1,0xe9ddce,0xd4cbbb];
+ const layout=[[0,-.24,.88,.89,.66,0],[.14,.25,.72,.66,.62,0],[-.19,-.52,.66,.41,.42,0],[.02,.51,.63,.38,.43,0],[0,-.11,.69,.44,.51,.54]];
+ for(let j=0;j<layout.length;j++){
+  const [a,b,w,h,d,base]=layout[j];mallStonePart(p,x+a*rx,z+b*rz,y+base*height,rx*w,min(h,1-base)*height,rz*d,j%2?PI:0,shades[j%3])
  }
  // The capped base makes these read as an installed artificial stone feature.
  drum(p,ivory,x,H+y+.08,z,rx*.94,.16,rz*.98);
@@ -57881,6 +58200,198 @@ function mallPonds(r){
   cutMallFloor(r);
  }finally{seed=saved}
 }
+// Restrained stone and aggregate finishes: independent RNG, one shared map per finish.
+function architecturalFinish(kind){
+ let state=kind==='travertine'?27693:kind==='terrazzo'?98021:43271;
+ const next=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ const map=texture((c,w,h)=>{
+  const a=kind==='travertine'?[231,217,194]:kind==='terrazzo'?[220,210,194]:[188,142,137],im=c.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=4*(x+y*w),n=next(),wave=kind==='travertine'?7*sin(y*.14+2.4*sin(x*.018))+3*sin(y*.60+x*.011):0;
+   const v=kind==='granite'?30*(n-.50):12*(n-.5);
+   for(let k=0;k<3;k++)im.data[i+k]=a[k]+v+wave;im.data[i+3]=255
+  }
+  c.putImageData(im,0,0);
+  const tones=kind==='travertine'?['#d2bea2','#f7ead4','#bbab91']:kind==='terrazzo'?['#a88380','#beb3a0','#a6aaa3','#e9e4de','#c3a4a4']:['#925d5b','#d6b2a4','#f2d2c0','#604f51','#bfa2a0'];
+  for(let j=0;j<(kind==='granite'?2100:kind==='terrazzo'?490:350);j++){
+   const x=next()*w,y=next()*h,r=kind==='travertine'?.65+next()*1.75:kind==='terrazzo'?1.3+next()*4.6:.6+next()*2.1;
+   c.fillStyle=tones[Math.floor(next()*tones.length)];c.globalAlpha=kind==='travertine'?.48:.68;c.beginPath();
+   if(kind==='terrazzo'){for(let k=0;k<5;k++){let a=k*TAU/5,d=r*(.55+.45*next());k?c.lineTo(x+cos(a)*d,y+sin(a)*d):c.moveTo(x+cos(a)*d,y+sin(a)*d)}c.closePath()}
+   else c.ellipse(x,y,r*(kind==='travertine'?2.3:1),r*.65,next()*PI,0,TAU);
+   c.fill()
+  }
+  c.globalAlpha=1
+ },256);map.repeat.set(3,3);
+ const m=std(0xffffff,kind==='granite'?.29:kind==='terrazzo'?.57:.73,{map,bumpMap:map,bumpScale:kind==='travertine'?.036:.012,envMap:courtMap,envMapIntensity:kind==='granite'?.29:.12});
+ m.name=kind==='travertine'?'Ivory travertine':kind==='terrazzo'?'Pastel aggregate terrazzo':'Muted rose granite';return m
+}
+const mallTravertine=architecturalFinish('travertine'),mallTerrazzo=architecturalFinish('terrazzo'),mallGranite=architecturalFinish('granite');
+const monumentGold=std(0xf4b83f,.21,{metalness:.87,envMap:courtMap,envMapIntensity:.78,emissive:0x98611b,emissiveIntensity:.042});
+const monumentCream=std(0xece4d6,.25,{envMap:courtMap,envMapIntensity:.34}),monumentBlue=std(0x829ba5,.27,{envMap:courtMap,envMapIntensity:.32});
+const monumentSpike=new T.ConeGeometry(1,1,5,1),monumentCore=new T.IcosahedronGeometry(1,1);
+function twistMonumentGeometry(){
+ const vertices=[],uv=[],indices=[],rows=28,corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ for(let f=0;f<4;f++){
+  const offset=vertices.length/3;
+  for(let j=0;j<=rows;j++){
+   const t=j/rows,a=t*PI*.67,b=1/(abs(cos(a))+abs(sin(a)));
+   for(const [u,k] of [[0,f],[1,(f+1)%4]]){
+    const [x,z]=corners[k];
+    vertices.push((x*cos(a)-z*sin(a))*b,t,(x*sin(a)+z*cos(a))*b);uv.push(u,t)
+   }
+  }
+  for(let j=0;j<rows;j++){let a=offset+j*2,b=a+1,c=b+2,d=a+2;indices.push(a,c,b,a,d,c)}
+ }
+ for(const t of [0,1]){
+  const i=vertices.length/3,a=t*PI*.67,b=1/(abs(cos(a))+abs(sin(a)));
+  for(const [x,z] of corners){vertices.push((x*cos(a)-z*sin(a))*b,t,(x*sin(a)+z*cos(a))*b);uv.push((x+1)/2,(z+1)/2)}
+  if(t)indices.push(i,i+2,i+1,i,i+3,i+2);else indices.push(i,i+1,i+2,i,i+2,i+3)
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();return g
+}
+const twistMonumentGeo=twistMonumentGeometry();
+function mallMonumentClear(r,x,z,rad,low,high,pond=null){
+ if(low<-(r.drop||0)-.02||high>r.h-.8||z-rad<r.back+7||z+rad>r.front-7||lakeWalkConflict(r,x,z,rad,rad,low,high))return false;
+ for(const zz of [z-rad,z,z+rad]){
+  if(abs(x)+rad>approachLimit(r,zz,x<0?-1:1)-.62||abs(x-bypass(r,zz))<rad+5.6)return false;
+  if(['gallery','hanging'].includes(r.kind)){const u=(r.front-zz)/r.len,alt=-(r.hand||1)*(r.kind==='gallery'?13:5.6)*sin(TAU*u)*sin(PI*u)**2;if(abs(x-alt)<rad+4.6)return false}
+ }
+ if(r.kind==='balcony'&&abs(x)+rad>r.w-balconyWidth-.5)return false;
+ const collision=v=>abs(v.x-x)<v.rx+rad+.24&&abs(v.z-z)<v.rz+rad+.24&&low<v.top+.18&&high>(v.bottom??-(r.drop||0))-.18;
+ if(r.volumes.some(collision))return false;
+ if(r.obstacles.some(v=>!(pond&&abs(v.x-pond.x)<.12&&abs(v.z-pond.z)<.12&&v.rx>pond.rx*.75&&v.rz>pond.rz*.75)&&collision(v)))return false;
+ if(r.gates?.some(g=>abs(g.z-z)<rad+g.rz+.3&&abs(g.x-x)<rad+g.rx+.3))return false;
+ if(r.bridges?.some(b=>abs(b.z-z)<b.half+rad+.4&&(!Number.isFinite(b.y)||low<b.y+1&&high>b.y-1)))return false;
+ return true
+}
+function sculptureInCourt(r,x,z,y,size,type,pond=null){
+ const p=r.group,rad=type==='gold-starburst'?size*1.36:size*.96,height=type==='gold-starburst'?size*3.18:size*4.24;
+ if(!mallMonumentClear(r,x,z,rad,y,y+height,pond))return false;
+ const foot=y+.57,baseMat=type==='gold-starburst'?mallTravertine:mallGranite;
+ let installedPool=!!pond;
+ if(pond){
+  const floor=-(r.drop||0),h=y-floor;
+  if(h>.025)drum(p,baseMat,x,H+(floor+y)/2,z,size*.58,h,size*.58);
+ }else if((r.detailSeed>>>17)%3!==0&&(mallWet(r)||type==='gold-starburst')&&mallMonumentClear(r,x,z,rad+.68,y,y+height)){
+  const reach=rad+.60,outline=Array.from({length:8},(_,i)=>{const a=PI/8+TAU*i/8;return [x+reach*cos(a),z+reach*sin(a)]});
+  poolCoping(p,outline,x,z,y,y+.50,baseMat,ivory);poolWater(p,outline,x,z,y+.29,.90);
+  volume(r,x,z,reach,reach,y,y+.54,false);
+  (r.mallPools??=[]).push({x,z,rx:reach,rz:reach,kind:'monument',outline,water:y+.29});installedPool=true;
+ }
+ if(type==='gold-starburst'){
+  drum(p,baseMat,x,H+y+.24,z,size*.66,.48,size*.66);drum(p,ivory,x,H+y+.51,z,size*.69,.075,size*.69);
+  drum(p,monumentGold,x,H+foot+size*.50,z,size*.20,size,size*.20);
+  const cy=H+y+size*1.73,hub=mesh(p,monumentCore,monumentGold,x,cy,z,false);hub.scale.setScalar(size*.41);
+  for(let j=0;j<24;j++){
+   const t=(j+.5)/24,dy=1-2*t,a=j*2.399963,dx=cos(a)*sqrt(1-dy*dy),dz=sin(a)*sqrt(1-dy*dy),dir=new V(dx,dy,dz);
+   const length=size*(.77+.34*(.5+.5*sin(j*4.37))),start=size*.22;
+   const spike=mesh(p,monumentSpike,monumentGold,x+dx*(start+length*.5),cy+dy*(start+length*.5),z+dz*(start+length*.5),false);
+   spike.scale.set(size*(.092+.060*(.5+.5*cos(j*3.6))),length,size*.095);spike.quaternion.setFromUnitVectors(new V(0,1,0),dir)
+  }
+ }else{
+  const w=size*1.52;box(p,baseMat,x,H+y+.20,z,w+.25,.40,w+.25,false);box(p,mallTravertine,x,H+y+.49,z,w,.18,w,false);
+  const stone=mesh(p,twistMonumentGeo,(r.detailSeed>>>9)%3===0?monumentBlue:monumentCream,x,H+foot,z,false);stone.scale.set(size*.67,size*3.84,size*.67)
+ }
+ volume(r,x,z,rad,rad,y,y+height,false);(r.mallMonuments??=[]).push({type,x,z,y,size,rad,top:y+height,pool:installedPool});return true
+}
+function mallMonuments(r){
+ if(!mallEligible(r)||r.w<14||r.h<21||r.len<45)return;
+ const formal=['sculpture','gallery','portal','rose','promenade','ring','fountain','cascade'].includes(r.kind)||r.design&&['oculus','spire','cascade'].includes(r.design.focus);
+ if(!formal&&(r.detailSeed>>>13)%4!==0)return;
+ if(r.preview&&previewDensity===0)return;
+ const saved=seed;seed=(r.detailSeed^0x294ac83d)>>>0;
+ const y=-(r.drop||0),type=hybridDefs[r.hybrid]?.monument||((r.detailSeed>>>3)%2?'gold-starburst':'twisted-obelisk');
+ try{
+  for(const pond of (r.mallPools||[]).filter(q=>q.kind==='low'&&q.rx>2.3&&q.rz>2.3)){
+   const size=min(type==='gold-starburst'?3.9:3.5,min(pond.rx,pond.rz)*.52);
+   if(size>1.45&&sculptureInCourt(r,pond.x,pond.z,pond.water+.03,size,type,pond))return
+  }
+  const target=min(4.45,r.w*.16,r.h*.21);
+  for(const k of [1,.81,.64,.49]){
+   const size=target*k;if(size<1.45)continue;
+   for(let a=0;a<54;a++){
+    const t=.13+.74*((a*.61803398875+(r.detailSeed%31)/31)%1),z=r.front-r.len*t,s=a%2?1:-1,rad=type==='gold-starburst'?size*1.36:size*.96;
+    const reach=min(approachLimit(r,z-rad,s),approachLimit(r,z+rad,s));
+    const x=s*(reach-rad-.95)*[.97,.80,.63][Math.floor(a/2)%3];
+    if(sculptureInCourt(r,x,z,y,size,type))return
+   }
+  }
+ }finally{seed=saved}
+}
+// Geometric wishing-well courts. Both the step surfaces and the floor hole
+// are physical geometry; the entire circulation envelope is reserved.
+function mallWells(r){
+ if(!mallEligible(r)||!r.mallFloor||r.len<55||r.w<18||r.kind==='oval'||r.kind==='rose')return;
+ const preferred=mallWet(r)||['terrace','balcony','promenade','ring','portal'].includes(r.kind);
+ if(!preferred&&(r.detailSeed>>>11)%3!==0||r.preview&&previewDensity===0)return;
+ const y=-(r.drop||0),saved=seed;seed=(r.detailSeed^0x1afeb427)>>>0;
+ const p=r.group,mat=r.featureTile||mallTravertine,steps=8,rise=.16,run=steps*.36,half=1.06;
+ const down=!r.drop&&r.mallFloor.geometry===unit&&(r.detailSeed>>>6)%2===0&&abs(r.mallFloor.position.y+r.mallFloor.scale.y*.5-H-y)<.04;
+ const lower=down?y-steps*rise:y+steps*rise,walk=r.portalWalks??=[];
+ function wellWalk(x,z,rx,rz,lo,hi){
+  const v=volume(r,x,z,rx,rz,lo,hi,true);v.portalWalk=v.approach=true;walk.push(v)
+ }
+ try{
+  for(const R of [2.6,2.15,1.75]){
+   const wx=R+1.42+run*.55,wz=R+1.38;
+   for(let a=0;a<72;a++){
+    const sign=a%2?1:-1,t=.14+.72*((a*.61803398875+(r.detailSeed%17)/17)%1),z=r.front-t*r.len,
+     reach=min(approachLimit(r,z-wz,sign),approachLimit(r,z+wz,sign)),x=sign*(reach-wx-.85)*[.99,.86,.72][Math.floor(a/2)%3];
+    if(!mallFree(r,x,z,wx+.22,wz+.24,y,y+3.15))continue;
+    const X=u=>x+sign*u,poolX=X(run*.45),start=-wx,stairEnd=start+run;
+    if(!mallFree(r,X(start-.65),z,.64,half+.20,y,y+2.05))continue;
+    const poolRadius=R,poolZ=R*.87,walkX=X((stairEnd+wx)/2),walkRX=(wx-stairEnd)/2;
+    if(down){
+     r.mallFloorHoles.push([[x-wx,z-wz],[x-wx,z+wz],[x+wx,z+wz],[x+wx,z-wz]]);
+     (r.wellCuts??=[]).push({x,z,rx:wx,rz:wz,y:lower});
+     box(p,mallTerrazzo,x,H+lower-.16,z,wx*2,.32,wz*2,false);wellWalk(x,z,wx,wz,lower-.32,lower);
+     for(const q of [-1,1]){
+      box(p,mat,x,H+(y+lower)/2,z+q*(wz-.07),wx*2,y-lower,.14,false);
+      volume(r,x,z+q*(wz-.07),wx,.07,lower,y,false)
+     }
+     box(p,mat,X(wx-.07),H+(y+lower)/2,z,.14,y-lower,wz*2,false);
+     volume(r,X(wx-.07),z,.07,wz,lower,y,false);
+     for(const q of [-1,1]){
+      box(p,mat,X(-wx+.07),H+(y+lower)/2,z+q*(wz+half)/2,.14,y-lower,wz-half,false);
+      volume(r,X(-wx+.07),z+q*(wz+half)/2,.07,(wz-half)/2,lower,y,false)
+     }
+    }else{
+     box(p,mallTravertine,walkX,H+(y+lower)/2,z,walkRX*2,lower-y,wz*2,false);
+     box(p,mallTerrazzo,walkX,H+lower-.045,z,walkRX*2,.09,wz*2,false);
+     for(const q of [-1,1])box(p,mallGranite,walkX,H+lower-.19,z+q*wz,walkRX*2,.18,.06,false);
+     wellWalk(walkX,z,walkRX,wz,y,lower)
+    }
+    const stations=[{x:X(start-.40),z,y}];
+    for(let j=0;j<steps;j++){
+     const u=start+(j+.5)*run/steps,top=down?y-(j+1)*rise:y+(j+1)*rise,bottom=down?lower-.04:y-.04,height=max(.08,top-bottom);
+     box(p,mallTravertine,X(u),H+top-height*.5,z,run/steps+.002,height,half*2,false);
+     box(p,ivory,X(u),H+top-.023,z,run/steps+.006,.046,half*2,false);
+     wellWalk(X(u),z,run/(steps*2),half,bottom,top);
+     for(const q of [-1,1]){const v=volume(r,X(u),z+q*half,run/(steps*2),.055,top,top+1.08,false);v.approach=true}
+     stations.push({x:X(u),z,y:top});
+    }
+    const edgeY=down?y:lower,front=down?start:stairEnd;
+    for(const q of [-1,1]){
+     levelRail(p,r,[X(front),z+q*wz],[X(wx),z+q*wz],edgeY,ivory);
+     levelRail(p,r,[X(front),z+q*half],[X(front),z+q*wz],edgeY,ivory);
+     const a=[X(start),H+y+1.04,z+q*half],b=[X(stairEnd),H+lower+1.04,z+q*half];pipe(p,ivory,[a,b],.055,5);
+     for(const t of [0,.5,1])box(p,ivory,X(mix(start,stairEnd,t)),H+mix(y,lower,t)+.52,z+q*half,.07,1.04,.07,false)
+    }
+    levelRail(p,r,[X(wx),z-wz],[X(wx),z+wz],edgeY,ivory);
+    const count=(r.detailSeed>>>7)%2?8:4,rotation=count===4?PI/4:PI/8,
+     outline=Array.from({length:count},(_,i)=>{const a=rotation+TAU*i/count;return [poolX+poolRadius*cos(a)/cos(PI/count),z+poolZ*sin(a)/cos(PI/count)]});
+    poolCoping(p,outline,poolX,z,lower,lower+.60,mat,mallGranite);poolWater(p,outline,poolX,z,lower+.40,.81);
+    if(r.detailSeed&1){const h=.77,rad=.29;drum(p,mallTravertine,poolX,H+lower+h*.42,z,rad,h*.84,rad);drum(p,ivory,poolX,H+lower+h-.07,z,.51,.13,.51)}
+    volume(r,poolX,z,poolRadius+.10,poolZ+.10,lower,lower+.66,false);
+    stations.push({x:X(stairEnd+.64),z,y:lower});
+    (r.mallWells??=[]).push({x,z,rx:wx,rz:wz,poolX,poolZ:z,lower,down,stations,steps});
+    (r.walkReservations??=[]).push({x,z,rx:wx+.2,rz:wz+.2,bottom:min(y,lower),top:max(y,lower)+2.5},{x:X(start-.72),z,rx:.72,rz:half+.20,bottom:y,top:y+2.15});
+    return
+   }
+  }
+ }finally{seed=saved}
+}
+
 function mallLandscape(r){
  if(!mallEligible(r))return;
  const saved=seed;seed=(r.detailSeed^0x5af63b11)>>>0;
@@ -57890,7 +58401,7 @@ function mallLandscape(r){
  const factor=r.preview?clamp((previewDensity??50)/50,0,1.5):1;
  const count=min(12,Math.round(max(3,r.len/24)*factor));
  if(factor<=0){seed=saved;return}
- if(forest&&r.kind!=='grove')forestLawns(r);
+ if(forest&&!wet&&r.kind!=='grove')forestLawns(r);
  // Freestanding islands on dry tile, or on genuinely dry elevated decks.
  // Do not put turf at the bottom of water-filled gardens.
  for(let j=0;j<count;j++){
@@ -58060,7 +58571,9 @@ function richerChamber(r){
  seed=previous
 }
 
+chambers.forEach(mallWells);
 chambers.forEach(mallPonds);
+chambers.forEach(mallMonuments);
 chambers.forEach(mallLandscape);
 chambers.forEach(richerChamber);
 chambers.forEach(mallFinishBeds);
@@ -58593,7 +59106,7 @@ function floorHeight(x,z,atY=player.y){
  if(z>-23&&z<stairZ+3)return max(floor,stairLevel(x,z-2.65))+1.06;
  return floor+.92
 }
-function surfaceHeight(x,z,atY){let r=roomByZ(z);if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01)return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval'){let lx=localX(r,x);if(abs(lx)<4.6)for(let k=1;k<=(r.archCount||5);k++){let d=abs(z-ovalZ(r,k));if(d<1.18)return H+.316*(1-smooth(d,.72,1.18))}}if(z<-34&&(r||linkByZ(z)))return H-(r?.drop||0);if(onSideStair(x,z))return stairLevel(x,z);if(z<=-9.4&&z>=-34&&abs(x)<1.15)return H+throatRise(z);if(z<=-14.8&&z>=-34)return H;if(z<=-13.1&&abs(x)<11.5)return 2.3;if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z)}
+function surfaceHeight(x,z,atY){let r=roomByZ(z);if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01||r.wellCuts?.some(q=>abs(localX(r,x)-q.x)<q.rx+.001&&abs(z-q.z)<q.rz+.001))return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval'){let lx=localX(r,x);if(abs(lx)<4.6)for(let k=1;k<=(r.archCount||5);k++){let d=abs(z-ovalZ(r,k));if(d<1.18)return H+.316*(1-smooth(d,.72,1.18))}}if(z<-34&&(r||linkByZ(z)))return H-(r?.drop||0);if(onSideStair(x,z))return stairLevel(x,z);if(z<=-9.4&&z>=-34&&abs(x)<1.15)return H+throatRise(z);if(z<=-14.8&&z>=-34)return H;if(z<=-13.1&&abs(x)<11.5)return 2.3;if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z)}
 function doorwayCap(x,w=entryW,h=entryH,r=entryR){let a=abs(x),limit=w-.46;if(a>limit)return -99;let q=max(0,(a-(w-r))/r);return H+h-r+r*sqrt(max(0,1-q*q))-2.1}
 function airCap(x,z){
  if(spaceEntered)return spaceRoof+47;if(hatchAt(x,z))return spaceRoof+47;
@@ -58653,7 +59166,7 @@ function blocked(x,z,y=0,air=false){
   for(let o of r.obstacles){
    if(hypot((lx-o.x)/(o.rx+.38),(z-o.z)/(o.rz+.38))>=1)continue;
    if(o.lake&&!air&&lakeWalkSurface(r,lx,z,foot)>=H+o.top+.02)continue;
-   if(!air&&r.lakeWalks?.length&&foot>=H+o.top+.06)continue;
+   if(!air&&foot>=H+o.top+.06&&(r.lakeWalks?.length||portalWalkSurface(r,lx,z,foot)>-Infinity))continue;
    if(!air||y<H+o.top+.16)return true
   }
   return false;
@@ -58715,7 +59228,8 @@ function climb(d){
 function walkableStep(x,z){
  if(blocked(x,z))return false;
  const from=floorHeight(player.x,player.z),to=floorHeight(x,z),r=roomByZ(player.z);
- if(r?.lakeWalks?.length&&lakeWalkSurface(r,localX(r,player.x),player.z,from)>-Infinity&&from-to>.55)return false;
+ if(r&&from-to>.55&&(lakeWalkSurface(r,localX(r,player.x),player.z,from)>-Infinity||portalWalkSurface(r,localX(r,player.x),player.z,from)>-Infinity))return false;
+ if(r&&from-to>.55&&r.wellCuts?.some(q=>abs(localX(r,x)-q.x)<q.rx+.001&&abs(z-q.z)<q.rz+.001))return false;
  return to-from<.45
 }
 function flyStep(x,z,step){
@@ -63157,11 +63671,13 @@ function standardItinerary(catalog,seed){
  catalog.forEach((r,i)=>{if(r.landmark&&i!==final)kept.add(i)});
  // The clipped, rolling mall forest is an important landmark of the normal
  // journey, but its exact room position and all other choices stay seeded.
- const forest=catalog.findIndex(r=>r.kind==='grove'&&!r.landmark&&!r.hatch);
+ const forest=catalog.findIndex(r=>r.kind==='grove'&&!r.landmark&&!r.hatch&&!r.hybrid);
  if(forest>=0&&kept.size<wanted)kept.add(forest);
  const returns=catalog.flatMap((r,i)=>r.returnVisit&&r.returnTo>=1?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
  if(returns.length&&kept.size+2<=wanted){kept.add(returns[0]);kept.add(catalog[returns[0]].returnTo)}
- const type=r=>r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
+ // Preserve the curated slots as well as the base landmarks and planned return.
+ catalog.forEach((r,i)=>{if(r.hybrid&&kept.size<wanted)kept.add(i)});
+ const type=r=>r.hybrid?r.hybrid:r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
  const represented=new Set([...kept].map(i=>type(catalog[i])));
  const candidates=catalog.flatMap((r,i)=>i!==final&&i!==0&&!r.returnVisit&&!kept.has(i)?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
  for(const i of candidates){if(kept.size>=wanted)break;const k=type(catalog[i]);if(!represented.has(k)){represented.add(k);kept.add(i)}}
@@ -63209,10 +63725,10 @@ function visitAssets(group,fn){
  })
 }
 visitAssets(scene,o=>sharedAssets.add(o));
-for(const m of [...plantSurfaces.values(),shaftMat,moteMat,...Object.values(materials),...Object.values(interiorPlantMats),mallTurf,mallGravel,mallStone,hallQuartz,softShade,opalWash,pineWood,pineLeaf,inlay,ivory,bronze,indoorWaterMat,fallsMat,ceramicTreeMat]){
+for(const m of [...plantSurfaces.values(),shaftMat,moteMat,...Object.values(materials),...Object.values(interiorPlantMats),mallTurf,mallGravel,mallStone,hallQuartz,mallTravertine,mallTerrazzo,mallGranite,monumentGold,monumentCream,monumentBlue,softShade,opalWash,pineWood,pineLeaf,inlay,ivory,bronze,indoorWaterMat,fallsMat,ceramicTreeMat]){
  sharedAssets.add(m);if(m.map)sharedAssets.add(m.map)
 }
-for(const g of [...Object.values(scenicForms),pedestalGate,shaftGeo,mallHillGeo,...Object.values(geo),...echoForms,tileTrim,ceramicBole,pineStem,pineMirror,cloudGeo,pineBough,narrowArch])sharedAssets.add(g);
+for(const g of [...Object.values(scenicForms),pedestalGate,shaftGeo,mallHillGeo,monumentSpike,monumentCore,twistMonumentGeo,...Object.values(geo),...echoForms,tileTrim,ceramicBole,pineStem,pineMirror,cloudGeo,pineBough,narrowArch])sharedAssets.add(g);
 function detachRoom(r){
  const root=r.group,under=o=>{while(o){if(o===root)return true;o=o.parent}return false};
  const lists=[];
@@ -63287,10 +63803,13 @@ function realizeRoom(n){
    w:overlook?rr(29,33):kind==='portal'?rr(20,24):rr(26,33),h:kind==='grove'?rr(46,51):kind==='terrace'?rr(35,40):rr(32,40),
    name:palette[0]+' '+titles[kind]+' · '+n,color:palette[1],accent:palette[2],light:palette[3],fill:palette[4],
    pattern:choose(['waves','sunburst','bands','checks','circles']),fixture:choose(['lanterns','skylight','circles']),plantCount:Math.floor(rr(6,13)),extended:true,overlook});
-  if((n-repeatStart)%4===1)applyDesign(r,designFor(5+Math.floor((n-repeatStart)/4)));
+  if((n-repeatStart)%8===3){
+   const ordinal=Math.floor((n-repeatStart)/8),order=hybridOrder(1+Math.floor(ordinal/8));
+   applyHybrid(r,order[ordinal%order.length],detailSeed,palette)
+  }else if((n-repeatStart)%4===1)applyDesign(r,designFor(5+Math.floor((n-repeatStart)/4)));
   const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
-  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);mallPonds(r);mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);bake();
+  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);mallWells(r);mallPonds(r);mallMonuments(r);mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
   for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
   r.group.updateMatrixWorld(true);
@@ -64006,7 +64525,7 @@ function chamberStudio(standalone){
  <nav><button class="primary" id="play">Fly</button><button id="reverse">Reverse</button><button id="room">Chamber</button><button id="jumpHall">Hallway</button><button id="hide">Hide</button></nav>
  <input type="range" id="seek" aria-label="Position on loop" min="0" max="10000" value="0"></div>
  <aside><header><h1>Chamber studio</h1><button id="shareRoom" title="Copy temple seed link">Share</button><button id="exit">${standalone?'World':'Back to run'}</button></header>
- <section><form id="builderSeedForm"><label for="builderSeed" style="margin:0 0 5px">Temple seed</label><input type="text" id="builderSeed" value="${seedWords(worldSeed)}" placeholder="Seed or m00k.me link" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button type="button" id="builderSeedCopy">Copy</button><button type="button" id="builderSeedPaste">Paste</button><button type="submit" style="margin-left:auto">${standalone?'Load seed':'Open seed'}</button></div><small id="builderSeedStatus" role="status">${standalone?'':'Opens a separate builder preview.'}</small></form><div class="row" style="margin-top:10px"><button id="takeFlight" class="primary">Manual flight</button><label style="justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:40px;margin:0"><input style="margin:0;flex:none" type="checkbox" id="riders"><span>Wizard &amp; Ghoulith</span></label></div><div id="pace"></div><h2>Game chamber</h2><small>First theme sets the architecture. Optional weights mix features throughout the room.</small><label class="switch">Blending <small id="count"></small><input id="blend" type="checkbox" role="switch"></label><div id="layers"></div>
+ <section><form id="builderSeedForm"><label for="builderSeed" style="margin:0 0 5px">Temple seed</label><input type="text" id="builderSeed" value="${seedWords(worldSeed)}" placeholder="Seed or m00k.me link" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button type="button" id="builderSeedCopy">Copy</button><button type="button" id="builderSeedPaste">Paste</button><button type="submit" style="margin-left:auto">${standalone?'Load seed':'Open seed'}</button></div><small id="builderSeedStatus" role="status">${standalone?'':'Opens a separate builder preview.'}</small></form><div class="row" style="margin-top:10px"><button id="takeFlight" class="primary">Manual flight</button><label style="justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:40px;margin:0"><input style="margin:0;flex:none" type="checkbox" id="riders"><span>Wizard &amp; Ghoulith</span></label></div><div id="pace"></div><h2>Game chamber</h2><small>Choose a base theme or a curated hybrid from the game. Optional blending adds extra motifs throughout the chamber.</small><label class="switch">Blending <small id="count"></small><input id="blend" type="checkbox" role="switch"></label><div id="layers"></div><small id="hybridInfo" style="display:block;line-height:1.4;margin:4px 0 10px;color:#b9d7d2" hidden></small>
  <div id="shape"></div><details id="roomLights" open><summary>Room lighting</summary><div id="colors"></div></details>
  <details id="roomPalette"><summary>Temple palettes &amp; swatches</summary><div id="tileColors"></div></details>
  <details open><summary>Connecting hallway</summary><div id="passage"></div></details>
@@ -64036,7 +64555,8 @@ function chamberStudio(standalone){
   }
  };
  const types={cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court',rotunda:'Amber Rotunda',original:'Rose Palm Atrium'};
- const sourceFor=a=>a.landmark||a.china||(a.tiledMaze?'tile':a.design?({cascade:'waterveil',oculus:'halo'}[a.design.focus]||a.design.focus):a.kind);
+ for(const [id,h] of Object.entries(hybridDefs))types[id]=h.title;
+ const sourceFor=a=>a.hybrid||a.landmark||a.china||(a.tiledMaze?'tile':a.design?({cascade:'waterveil',oculus:'halo'}[a.design.focus]||a.design.focus):a.kind);
  const sources=new Map();
  for(const entry of roomRecipes){
   const kind=sourceFor(entry.raw);
@@ -64047,7 +64567,18 @@ function chamberStudio(standalone){
  if(currentKind&&types[currentKind])sources.set(currentKind,currentRoom);
  function signature(kind){
   const ref=sources.get(kind);
-  return ref||{raw:{kind,w:30,h:32,len:172,color:'#86a680',accent:0xe7af77,light:0xffca99,fill:0xa3caff,detailSeed:417321,extended:true,fixture:'circles',pattern:'bands'},index:2,w:30,h:40}
+  if(ref)return ref;
+  if(hybridDefs[kind]){
+   const id=Object.keys(hybridDefs).indexOf(kind),detail=(worldSeed^Math.imul(id+1,0x376bc951))>>>0;
+   const raw={len:170+(detail%28),cx:0};applyHybrid(raw,kind,detail,palettes[detail%palettes.length]);
+   let w=raw.w,h=raw.h;
+   if(betaStyles.includes(raw.kind)){w=29+detail%5;h=39+((detail>>>4)%5)}
+   if(raw.kind==='stack')h=max(35,h);
+   h=min(56,max(32+detail%7,h*1.23));
+   if(raw.kind==='canyon')h=80+detail%17;
+   return {raw,index:2,w,h,name:raw.name,decorationIndex:2}
+  }
+  return {raw:{kind,w:30,h:32,len:172,color:'#86a680',accent:0xe7af77,light:0xffca99,fill:0xa3caff,detailSeed:417321,extended:true,fixture:'circles',pattern:'bands'},index:2,w:30,h:40}
  }
  const cssColor=x=>'#'+new C(x).getHexString();
  function gameDefaults(kind){
@@ -64102,23 +64633,34 @@ function chamberStudio(standalone){
  function layers(){
   $('blend').checked=!!d.blend;
   const root=$('layers');root.replaceChildren();
+  // Curated hybrids already include their secondary theme. Only the
+  // architecture selector can choose a curated recipe.
+  for(let i=1;i<d.layers.length;i++)if(hybridDefs[d.layers[i][0]])d.layers[i][0]='';
   d.layers.forEach(([kind,weight],i)=>{
    const off=i>0&&!d.blend;
    const row=document.createElement('div');row.classList.toggle('ghost',off);
    row.innerHTML='<div class="row"><select aria-label="Theme '+(i+1)+'"></select><output></output></div><input type="range" min="1" max="100" aria-label="Theme '+(i+1)+' weight">';
    const sel=row.querySelector('select'),input=row.querySelector('input');
    if(i)sel.add(new Option('None',''));
-   for(const [k,v] of Object.entries(types))sel.add(new Option(v,k));
+   const baseGroup=document.createElement('optgroup');baseGroup.label='Base chambers';
+   for(const [k,v] of Object.entries(types))if(!hybridDefs[k])baseGroup.append(new Option(v,k));
+   sel.append(baseGroup);
+   if(!i){const hybridGroup=document.createElement('optgroup');hybridGroup.label='Curated hybrids';
+    for(const [k,h] of Object.entries(hybridDefs))hybridGroup.append(new Option(h.title,k));sel.append(hybridGroup)}
+
    sel.value=kind;sel.disabled=off;
    sel.onchange=()=>{
     const other=d.layers.findIndex(([k])=>k===sel.value);
-    if(sel.value&&other>=0&&other!==i)d.layers[other][0]=kind;
+    if(sel.value&&other>=0&&other!==i)d.layers[other][0]=other>0&&hybridDefs[kind]?'':kind;
     d.layers[i][0]=sel.value;
     if(i===0||other===0){Object.assign(d,gameDefaults(d.layers[0][0]));controls()}else layers();
     queue()
    };
    input.disabled=!d.blend||!kind;input.value=weight;input.oninput=()=>{d.layers[i][1]=+input.value;percentages();queue()};root.append(row);guardRange(input)
   });
+  const recipe=hybridDefs[d.layers[0][0]],info=$('hybridInfo');
+  info.hidden=!recipe;info.style.display=recipe?'block':'none';
+  info.textContent=recipe?recipe.title+' · Parents: '+recipe.sources.join(' + ')+'. First theme sets the architecture; the second adds features. Extra blending is optional.':'';
   percentages()
  }
  function percentages(){
@@ -64307,7 +64849,7 @@ function chamberStudio(standalone){
     }
    }
   }else addRoom(room,src.index);
-  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallPonds(room);mallLandscape(room);clearSupportCables(room);
+  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallWells(room);mallPonds(room);mallMonuments(room);mallLandscape(room);clearSupportCables(room);
   if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&(L<=260&&w<=50||src===currentRoom&&L===initial.length&&w===initial.width/2)){
    const oldDensity=previewDensity;previewDensity=null;richerChamber(room);previewDensity=oldDensity
   }
@@ -64340,7 +64882,7 @@ function chamberStudio(standalone){
    const k=best(counts.map((n,j)=>used[j]>=n?-1e5:(i+1)*n/slots-used[j]));
    used[k]++;mixNames.push(active[k][0])
   }
-  $('count').textContent=single?'Game layout':slots+' mixed features';
+  $('count').textContent=single?(room.hybrid?'Curated hybrid':'Game layout'):slots+' mixed features';
   $('layers').querySelectorAll('output').forEach((o,i)=>o.title=(counts[active.indexOf(d.layers[i])]||0)+' mixed features');
   const savedDensitySeed=seed;
   let placed=0;
@@ -64366,7 +64908,7 @@ function chamberStudio(standalone){
     drum(platform,tile,x,H-.39,z,6.1*size,.72,5.98*size);
     drum(platform,trim,x,H-.09,z,6.2*size,.16,6*size)
    }
-   feature(platform,{h:height-y},kind,x,z,side,size,tile,trim);
+   feature(platform,{h:height-y},hybridDefs[kind]?.primary||kind,x,z,side,size,tile,trim);
    volume(room,x,z,size*6.5,size*6.5,y-.5,y+size*14,false,'disc');
    features[features.length-1].y+=y;placed++
   }
@@ -64812,7 +65354,7 @@ function chamberStudio(standalone){
  }
  function summary(){
   const ref=sourceSettings(d),sum=activeLayers().reduce((n,a)=>n+a[1],0);
-  const report=['ForeverWalls · Chamber test','Temple seed: '+worldSeed+' ('+seedWords(worldSeed)+')','Base chamber: '+types[d.layers[0][0]],'Layout seed: '+d.detail,
+  const report=['ForeverWalls · Chamber test','Temple seed: '+worldSeed+' ('+seedWords(worldSeed)+')','Base chamber: '+types[d.layers[0][0]],'Layout seed: '+d.detail,...(hybridDefs[d.layers[0][0]]?['Curated recipe: '+hybridDefs[d.layers[0][0]].title+' · '+hybridDefs[d.layers[0][0]].sources.join(' + ')]:[]),
    'Feature mix: '+activeLayers().map(([k,n])=>types[k]+' '+(100*n/sum).toFixed(1)+'%').join(' / '),
    'Size: '+d.width+' × '+d.length+' m, above/below entrance '+d.height+' / '+d.depth+' m',
    'Density: '+d.density+'% · Plant scale: '+d.scale+'%',
@@ -64850,7 +65392,7 @@ function chamberStudio(standalone){
   const next={...initial,detail,blend:draw()<.75};
   const pool=Object.keys(types);
   next.layers=[0,1,2].map(i=>{
-   const kind=pick(pool.filter(k=>k!==d.layers[i][0]));
+   const kind=pick(pool.filter(k=>k!==d.layers[i][0]&&(!i||!hybridDefs[k])));
    pool.splice(pool.indexOf(kind),1);
    return [kind,roll(10,100)]
   });
