@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 203</title>
+<title>ForeverWalls · Beta 205</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -420,12 +420,12 @@ body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidde
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 203</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 205</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 203</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 205</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -53660,27 +53660,28 @@ const maskReliefMap=texture((ctx,w,h)=>{
 },256);
 maskReliefMap.colorSpace=T.NoColorSpace;
 const littleSkin=skin.clone();littleSkin.name='Aged molded latex';littleSkin.roughness=.32;littleSkin.clearcoat=.54;littleSkin.clearcoatRoughness=.24;littleSkin.envMapIntensity=.49;
-littleSkin.bumpMap=maskReliefMap;littleSkin.bumpScale=.021;
+littleSkin.bumpMap=maskReliefMap;littleSkin.bumpScale=.013;
+littleSkin.roughness=.25;littleSkin.clearcoat=.72;littleSkin.clearcoatRoughness=.17;littleSkin.envMapIntensity=.60;
+// A modest warm ambient lift keeps the dark folds readable under the dusk key.
+littleSkin.emissive.setHex(0x9c6275);littleSkin.emissiveIntensity=.13;
 // Paired compression ridges and sunken creases; their paths are curved and
 // deliberately unequal from side to side, tapering out into the smooth skin.
 function oldMaskFolds(x,y){
  const a=abs(x),left=x<0;
- const mask=smooth(y,.54,.62)*(1-smooth(y,.965,1))*(1-smooth(a,.83,.995));
+ const mask=smooth(y,.49,.58)*(1-smooth(y,.965,1))*(1-smooth(a,.84,.995));
  const fold=(dist,width,strength,weight)=>strength*weight*(
-  .66*gauss((dist-width*.76)/(width*1.2),0)-gauss(dist/(width*.68),0)+.41*gauss((dist+width*.90)/(width*1.2),0));
- const wave=.009*sin(8*x+1.3)+.006*sin(15*x-.8);
+  .64*gauss((dist-width*.76)/(width*1.2),0)-gauss(dist/(width*.81),0)+.36*gauss((dist+width*.90)/(width*1.25),0));
  let f=0;
- // Forehead: three interrupted, sagging folds, crowded toward one brow.
- f+=fold(y-(.863+.039*a*a+.014*x+wave),.022,.161,gauss((x+.13)/.52,0));
- f+=fold(y-(.913+.016*a+.018*x+wave*.67),.020,.126,gauss((x+.22)/.43,0));
- f+=fold(y-(.946-.025*a+.009*sin(10*x)),.015,.087,gauss((x-.18)/.32,0));
- // The lower eyelid collapses into a broad pouch and two curved creases.
- f+=fold(y-(.719+.095*(a-.34)**2+.024*(a-.34)+(left?-.012:.010)+.007*sin(a*15)),.020,left?.165:.107,gauss((a-.34)/.235,0));
- f+=fold(y-(.675+.10*(a-.32)**2+(left?-.014:.016)+.012*sin(a*10)),.020,left?.102:.070,gauss((a-.43)/.17,0));
- // Diagonal nasal and outer cheek folds pull toward the drooping mouth.
- f+=fold(a-(.16+.215*smooth(.76-y,0,.23)+(left?.025:-.018)+.018*sin(y*24)),.033,left?.135:.093,gauss((y-.623)/.093,0));
- f+=fold(a-(.68-.22*smooth(.73-y,0,.24)+.022*sin(y*22)+(left?.02:-.022)),.042,left?.104:.123,gauss((y-.635)/.15,0));
- f+=fold(a-(.83-.14*smooth(.78-y,0,.28)+.018*sin(y*25)),.030,.070,gauss((y-.66)/.16,0));
+ // A broad, interrupted fold above the near brow, rather than a deeply
+ // furrowed forehead. The crown above this line is deliberately bald.
+ f+=fold(y-(.742+.14*(a-.32)+.014*sin(7*x)),.036,left?.086:.025,gauss((a-.42)/.24,0));
+ f+=fold(y-(.839+.056*(a-.4)+.012*sin(9*x)),.029,left?.043:.014,gauss((a-.61)/.19,0));
+ // The near socket has a relaxed, heavy lower pouch and slanted brow.
+ f+=fold(y-(.603+.105*(a-.34)**2+.026*(a-.34)+(left?-.012:.010)+.006*sin(a*15)),.043,left?.060:.031,gauss((a-.34)/.23,0));
+ f+=fold(y-(.557+.11*(a-.32)**2+(left?-.010:.013)+.011*sin(a*10)),.033,left?.049:.026,gauss((a-.44)/.16,0));
+ // Loose material creases across the near cheek, but never cuts into it.
+ f+=fold(a-(.21+.19*smooth(.65-y,0,.17)+(left?.025:-.018)+.014*sin(y*24)),.068,left?.041:.029,gauss((y-.567)/.08,0));
+ f+=fold(a-(.67-.19*smooth(.66-y,0,.20)+.021*sin(y*22)+(left?.02:-.022)),.059,left?.077:.045,gauss((y-.59)/.16,0));
  return f*mask
 }
 // Long folds in the loose sides of the mask continue beneath the mouth.
@@ -53695,53 +53696,50 @@ function oldMaskDrape(x,y){
  const diagonal=.034*gauss((y-.252-.18*(a-.65)-.022*sin(a*12))/.049,0)-.028*gauss((y-.209-.18*(a-.65)-.022*sin(a*12))/.035,0);
  return weight*(long+sag+diagonal*(left?1:.58))
 }
-const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
- const w=little?1.62:11.3,h=little?4.95:14.2,d=little?2.35:6.5,mw=little?.355:.322,mouth=little?.456:.202,eye=little?.778:.492,eyeX=little?.35:.31,eyeW=little?.177:.118;
- const faceY=(y,x=0)=>y*h+(little?-.18*smooth(y,.55,1)-.17*gauss((y-.78)/.18,0)*smooth(y,.54,.65)*(1-smooth(y,.94,1))*sin(x*2.1+.65)*(1-smooth(abs(x),.83,1)):2.74*smooth(y,.38,1));const hue=new C(little?0xe7a0b7:0xed8d87),lip=new C(little?0xe74425:0xbd3932),seam=new C(0x3a070c);
+const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(parent,little){
+ const w=little?1.62:11.3,h=little?4.95:14.2,d=little?2.35:6.5,mw=little?.355:.322,mouth=little?.425:.202,eye=little?.665:.492,eyeX=little?.35:.31,eyeW=little?.177:.118;
+ const eyeAt=x=>eye+(little?(x<0?-.009:.006):0);
+ const faceY=(y,x=0)=>y*h+(little?-.18*smooth(y,.55,1)-.17*gauss((y-.78)/.18,0)*smooth(y,.54,.65)*(1-smooth(y,.94,1))*sin(x*2.1+.65)*(1-smooth(abs(x),.83,1)):2.74*smooth(y,.38,1));const hue=new C(little?0xe7a0b7:0xed8d87),lip=new C(little?0xe74425:0xbd3932),seam=new C(little?0x752c2b:0x3a070c);
  function aperture(x,sign,t){let r=min(1,abs(x)/mw),q=sqrt(max(0,1-r*r));if(little){
  // Both rims share stationary corners. Most of the opening comes from lowering the jaw.
- const closed=mouth-.067*r*r+.006*gauss((r-.32)/.19,0);
+ // A pursed, softly asymmetric expression instead of a deep sad frown.
+ const closed=mouth-.034*r*r+.009*gauss((r-.28)/.18,0)-.006*gauss(r/.19,0)+.006*x/mw;
  const middle=(processionSill+.5*processionGap)/h;
  const open=middle+sign*.5*processionGap/h*sqrt(max(0,1-r**2.6));
  return mix(closed,open,t)
  }return mouth+(.032-.002*t)*r*r+(sign>0?.009*gauss((r-.28)/.17,0):0)*q*t+sign*q*t*(sign>0?.121:.141)}
- function profile(x,y){
- let a=abs(x),b=a-eyeX,k=little?.755:.31,s=pow(max(.0001,1-pow(max(0,(y-k)/(1-k)),little?2.45:2)),little?.48:.5),r=pow(max(.0001,1-x*x),little?.38:.5);
+ function profile(x,y,t=0){
+ const e=eyeAt(x),noseEye=eye+(little?.082*t:0),eyeBase=eyeX-(little&&x>0?.045:0);
+ let a=abs(x),b=a-eyeBase,k=little?.755:.31,s=pow(max(.0001,1-pow(max(0,(y-k)/(1-k)),little?2.45:2)),little?.48:.5),r=pow(max(.0001,1-x*x),little?.38:.5);
  const g=(cx,cy,sx,sy)=>gauss((a-cx)/sx,(y-cy)/sy);
- let f=1+.041*g(.49,.54,.25,.17)-.049*g(eyeX,eye,.19,.084)
-  +.052*g(eyeX,eye+.06+.13*b,.235,.052)+.017*g(eyeX,eye-.053,.17,.026)
-  +.081*g(0,eye-.08,.113,.135)+.091*g(0,eye-.15,.107,.047)
-  +.043*g(.099,eye-.162,.062,.03)-.042*g(.069,eye-.181,.03,.014)
+ let f=1+.041*g(.49,.54,.25,.17)-.049*g(eyeBase,e,.19,.084)
+  +.052*g(eyeBase,e+.06+.13*b,.235,.052)+.017*g(eyeBase,e-.053,.17,.026)
+  +.081*g(0,noseEye-.08,.113,.135)+.091*g(0,noseEye-.15,.107,.047)
+  +.043*g(.099,noseEye-.162,.062,.03)-.042*g(.069,noseEye-.181,.03,.014)
   +.03*g(0,.18,.31,.106);
  if(little){
-  // Uneven soft folds in a sculpted latex mask. Keep the mouth zone
-  // unchanged so the lower lip still aligns with the existing stairs.
-  const upper=smooth(y,.49,.64);
-  let original=f+upper*(.055*g(.57,.65,.23,.11)+.045*g(.19,.84,.18,.092)
-    +(x<0?.092:.026)*g(eyeX,eye+.071+.30*b,.22,.048)
-    -(x<0?.035:.016)*g(.62,.77,.14,.075));
-  if(x<0)original+=-.125*g(eyeX,eye-.006,.165,.067)+.085*g(eyeX+.035,eye+.087+.36*b,.22,.034)+.046*g(eyeX+.11,eye-.080,.114,.051);
-  else original-=.029*g(eyeX,eye,.148,.060);
-  // Most air has escaped from the forehead and temples. The nose and
-  // cheek pads still push outward under the loose, sagging rubber.
-  f+=upper*(-.17*g(.28,.91,.47,.15)-.135*g(.69,.815,.21,.16)
-    +.125*g(.48,.625,.25,.12)+.052*g(.13,.695,.16,.11)
-    +(x<0?.142:.074)*g(eyeX,eye+.064+.25*b,.23,.046)
-    -(x<0?.072:.042)*g(.62,.775,.17,.082)
-    +(x<0?.055:.022)*g(.66,.564,.19,.105));
+  const upper=smooth(y,.47,.60);
+  // The broad crown is smooth. Deflation is concentrated on the nearer
+  // temple, with a heavy eyebrow and relaxed under-eye pouch.
+  const base=f;
+  f+=upper*(-.065*g(.24,.91,.48,.15)-.070*g(.72,.78,.24,.22)
+    +.078*g(.48,.52,.25,.13)+.036*g(.13,.60,.16,.11)
+    +(x<0?.124:.047)*g(eyeBase+.025,e+.071+.32*b,.235,.057)
+    -(x<0?.036:.014)*g(.64,.74,.18,.10)
+    +(x<0?.034:.018)*g(.66,.50,.19,.12));
   if(x<0){
-   f-=.152*g(eyeX,eye-.010,.165,.074);
-   f+=.108*g(eyeX+.03,eye+.070+.30*b,.21,.035);
-   f+=.086*g(eyeX+.095,eye-.075,.15,.058)
+   f-=.078*g(eyeBase,e-.010,.165,.070);
+   f+=.062*g(eyeBase+.03,e+.077+.30*b,.23,.05);
+   f+=.061*g(eyeBase+.095,e-.066,.16,.068)
   }else{
-   f-=.081*g(eyeX,eye,.148,.066);
-   f+=.064*g(eyeX+.075,eye-.071,.15,.052)
+   f-=.035*g(eyeBase,e,.148,.066);
+   f+=.035*g(eyeBase+.075,e-.06,.15,.053)
   }
-  f=mix(original,f+oldMaskFolds(x,y),smooth(y,.54,.64))+oldMaskDrape(x,y);
+  f=mix(base,f+oldMaskFolds(x,y),smooth(y,.48,.59))+oldMaskDrape(x,y);
  }else{
   f=1+.256*g(.427,.304,.251,.158)+.095*g(0,.212,.285,.127)+.063*g(.53,.17,.305,.14)
-   -.064*g(eyeX,eye,.173,.086)+.058*g(eyeX,eye+.105-.65*b*b,.18,.052)
-   +.079*g(eyeX,eye-.063,.145,.038)+.063*g(0,.448,.082,.112)
+   -.064*g(eyeBase,eye,.173,.086)+.058*g(eyeBase,eye+.105-.65*b*b,.18,.052)
+   +.079*g(eyeBase,eye-.063,.145,.038)+.063*g(0,.448,.082,.112)
    +.142*g(0,.376,.102,.052)+.054*g(.08,.36,.044,.033)
    -.037*g(.057,.345,.021,.013)+.158*g(0,.076,.226,.069)
    -.030*g(mw+.016,.239,.036,.03);
@@ -53749,20 +53747,23 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  return [w*x*s*(little?1+smooth(y,.52,.77)*mix(.045*sin(2.6*x+1.1)+.022*sin(y*9),.065*sin(2.6*x+1.1)+.038*sin(y*12+2*x)-.034*smooth(y,.78,.96),smooth(y,.54,.64)):1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25))),d*r*s*f]
  }
  function surface(x,y,sign,t){const a=abs(x),r=a/mw,edge=aperture(x,sign,t),v=abs(y-edge),fall=smooth(r,1.12,.75),thick=(sign===1?.054:.044)*(little?1.45:1)*(1-.49*min(1,r*r));
- const p=profile(x,y);let z=p[1]+fall*d*(.10*gauss((v-thick*.36)/thick,0)-.031*gauss(v/.009,0));let col=hue.clone().lerp(lip,fall*smooth(v,thick*1.26,thick*.57)).lerp(seam,fall*smooth(v,.0095,.002));let shade=1-.18*gauss((a-eyeX)/.18,(y-eye)/.085)-.68*gauss((a-.069)/.028,(y-eye+.181)/.016)-.18*gauss(a/.13,(y-eye+.197)/.031);if(!little){
+ const p=profile(x,y,t);let z=p[1]+fall*d*(.10*gauss((v-thick*.36)/thick,0)-.031*gauss(v/.009,0));let col=hue.clone().lerp(lip,fall*smooth(v,thick*1.26,thick*.57)).lerp(seam,fall*smooth(v,.0095,.002));let shade=1-.18*gauss((a-eyeX)/.18,(y-eye)/.085)-.68*gauss((a-.069)/.028,(y-eye+.181)/.016)-.18*gauss(a/.13,(y-eye+.197)/.031);if(!little){
   col.lerp(new C(0xed6676),.31*gauss((a-.48)/.184,(y-.337)/.099));
   shade=1-.12*gauss((a-eyeX)/.15,(y-eye)/.084)-.42*gauss((a-.057)/.023,(y-.345)/.014)-.115*gauss((a-.38)/.03,(y-.239)/.024)
  }
  if(little){
   // The enamel follows the face at a fixed width and shallow relief.
-  const band=(sign>0?.031:.037)*(1-.42*min(1,r*r)),lipMask=smooth(r,1.17,.9);
-  z=p[1]+lipMask*(.075*gauss((v-.38*band)/band,0)-.019*gauss(v/.005,0));
-  col=hue.clone().lerp(lip,lipMask*smooth(v,band*1.32,band*.65)).lerp(seam,lipMask*smooth(v,.006,.001));
-  if(x<0)shade*=1-.18*gauss((a-eyeX)/.18,(y-eye+.012)/.065)-.075*gauss((a-eyeX-.1)/.12,(y-eye+.073)/.045);
-  const age=smooth(y,.52,.67);
-  col.lerp(new C(0x97656c),age*(.060+.060*gauss((a-.65)/.22,(y-.83)/.13)));
-  shade*=1-.15*max(0,-oldMaskDrape(x,y));
-  shade*=1-age*(.50*max(0,-oldMaskFolds(x,y))+.022*(.5+.5*sin(32*x+11*y)*cos(29*y-6*x)));
+  const band=(sign>0?mix(.039,.031,t):mix(.060,.037,t))*(1-mix(.61,.42,t)*min(1,r*r)),lipMask=smooth(r,1.17,.9);
+  const purse=.075+(1-t)*(sign>0?.021:.047)*(1-.55*r*r);
+  z=p[1]+lipMask*(purse*gauss((v-.38*band)/band,0)-.014*gauss(v/.006,0));
+  col=hue.clone().lerp(lip,lipMask*smooth(v,band*1.32,band*mix(.79,.65,t))).lerp(seam,lipMask*smooth(v,.006,.001));
+  const e=eyeAt(x),noseEye=eye+.082*t,eyeBase=eyeX-(x>0?.045:0);
+  shade=1-.085*gauss((a-eyeBase)/.18,(y-e)/.087)-.26*gauss((a-.069)/.028,(y-noseEye+.181)/.018)-.055*gauss(a/.13,(y-noseEye+.197)/.039);
+  if(x<0)shade*=1-.045*gauss((a-eyeX)/.19,(y-e+.012)/.074);
+  const age=smooth(y,.48,.67);
+  col.lerp(new C(0xa67b87),age*(.022+.025*gauss((a-.65)/.22,(y-.78)/.19)));
+  shade*=1-.085*max(0,-oldMaskDrape(x,y));
+  shade*=1-age*(.12*max(0,-oldMaskFolds(x,y))+.008*(.5+.5*sin(32*x+11*y)*cos(29*y-6*x)));
  }
  return [p[0],faceY(y,x),z,col.multiplyScalar(shade)]}
  function morph(nx,ny,calc,mat,flip,cast=true){const build=t=>grid(nx,ny,(u,v)=>calc(u,v,t),flip);const g=build(0),o=build(1);for(let attr of ['position','normal'])g.morphAttributes[attr]=[o.attributes[attr]];let obj=mesh(parent,g,mat,0,0,0,cast);(little?smallJawParts:jawParts).push(obj);return obj}
@@ -53795,12 +53796,26 @@ const templeEyes=[],jawParts=[],smallJawParts=[];function face(parent,little){
  }
  for(const side of [-1,1]){
  const eyeMat=glaze(little?0x5541c2:0xb8d1db,.21);eyeMat.side=T.DoubleSide;
- function lid(u,v){let r=u*2-1,x=side*(eyeX+eyeW*r),y=eye+(little?.016:.007)*r+(2*v-1)*sqrt(max(0,1-r*r))*(little?.045:.041);if(!little)y+=.012*(1-r*r)*(1-v);else if(side<0)y-=.027*(1-r*r)*v+.014*r;else y+=.004*(1-r*r)*(v-.5)-.005*r;let p=profile(x,y);return [p[0],faceY(y,x),p[1]+d*.014+d*(little&&side<0?.025:.055)*(1-r*r)*4*v*(1-v)]}
+ function lid(u,v){
+  const r=u*2-1,q=sqrt(max(0,1-r*r)),x=side*(eyeX-(little&&side>0?.045:0)+eyeW*(little&&side>0?1.18:1)*r);
+  let y=eye+(little?0:.007)*r+(2*v-1)*q*(little?.040:.041);
+  if(!little)y+=.012*(1-r*r)*(1-v);
+  else if(side<0)y=eyeAt(x)-.020*r+mix(-.052*q,.027*q,v);
+  else y=eyeAt(x)+.004*r+mix(-.033*q,.041*q,v);
+  const p=profile(x,y);return [p[0],faceY(y,x),p[1]+d*.014+d*(little&&side<0?.025:.055)*(1-r*r)*4*v*(1-v)]
+ }
  mesh(parent,grid(48,24,lid,side<0),eyeMat);
  if(!little){let local=new V(...lid(.5,.5));templeEyes.push({mat:eyeMat,local,center:parent.localToWorld(local.clone()),lit:false})}
  for(let v of [0,1]){let points=Array.from({length:21},(_,i)=>lid(i/20,v));pipe(parent,glaze(little?0xc9879c:0xe3817d,little?.38:.32),points,(little?.028:.136)*(v?1:.75),9)}
  if(little){const [sx,sy,sz]=lid(.42,.66);ball(parent,basic(0xfff6ea),sx,sy,sz+.024,w*.017,w*.017,w*.012)}
- const nostrilY=little?eye-.181:.345,p=profile(little?.069:.057,nostrilY);ball(parent,lam(0x632221),side*p[0],faceY(nostrilY,side*(little?.069:.057)),p[1]+d*(little?.027:.029),w*(little?.037:.016),h*.014,d*.031).rotation.z=-side*.42
+ const nostrilY=little?eye-.181:.345,p=profile(little?side*.069:.057,nostrilY);
+ const nostril=ball(parent,lam(little?0x96606a:0x632221),little?p[0]:side*p[0],faceY(nostrilY,side*(little?.069:.057)),p[1]+d*(little?.020:.029),w*(little?.033:.016),h*.0125,d*.026);
+ if(!little){nostril.scale.y=h*.014;nostril.scale.z=d*.031}
+ nostril.rotation.z=-side*.42;
+ if(little){
+  const yy=nostrilY+.082,open=profile(side*.069,yy,1);
+  smallNostrils.push({obj:nostril,rest:nostril.position.clone(),open:new V(open[0],faceY(yy,side*.069),open[1]+d*.020)})
+ }
  }
  // Side returns connect the sculpted front to the window wall.
  for(let s of [-1,1])mesh(parent,grid(2,32,(u,v)=>[s*profile(1,v)[0],faceY(v,s),-3*u]),glaze(little?0xd58dac:0xdf8078,.4),s<0);
@@ -54236,7 +54251,7 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
 // Intimate stage garden: layers of low moss, trailing ivy and overhanging glossy leaves frame sightlines.
 {
  const previousSeed=seed;seed=702312;
- const dressing=group(out),mossMat=lam(0x3f6543,{map:soilTex,flatShading:true});
+ const dressing=group(out),nearIvyDiscard=new T.Group(),mossMat=lam(0x3f6543,{map:soilTex,flatShading:true});
  geo.moss=new T.IcosahedronGeometry(1,1);materials.moss=mossMat;
  function moss(p,x,y,z,r){inst(p,'moss',x,y,z,r,.14*r,r*.72,0,rand()*TAU,0,choose([0x70935a,0x4b774a,0x649052,0x517c46]));for(let n=0;n<4;n++)inst(p,'twig',x+rr(-.6,.6)*r,y+rr(.045,.22)*r,z+rr(-.5,.5)*r,r*.65,r*.47,1,rr(-1.2,1.2),rand()*TAU,rr(-1.6,1.6),choose(palette))}
  for(let side of [-1,1]){
@@ -54252,9 +54267,9 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
     for(let k=.42;k<y+.75;k+=1.08)tuft(dressing,xx,k,zz,1.12,5)
    }
   }
-  for(let i=0;i<smallSteps;i++){let z=smallFront-(i+.48)*smallTread,y=.94+smallRise*(i+1)-1.75,x=side*(1.43+rr(.04,.25));moss(small,x,y+.025,z,rr(.25,.48));broad(small,x+side*.31,y+.03,z,rr(.3,.65),4);if(i%2===0)ivy(small,x+side*.52,y+.76,z+.05,rr(.42,.94),.16)}
+  for(let i=0;i<smallSteps;i++){let z=smallFront-(i+.48)*smallTread,y=.94+smallRise*(i+1)-1.75,x=side*(1.43+rr(.04,.25));moss(small,x,y+.025,z,rr(.25,.48));broad(small,x+side*.31,y+.03,z,rr(.3,.65),4);if(i%2===0)ivy(side<0?nearIvyDiscard:small,x+side*.52,y+.76,z+.05,rr(.42,.94),.16)}
   // Vegetation curls around ceramic face edges, not the eyes, nose or mouth.
-  for(let j=0;j<10;j++){let y=.14+j*.323,x=side*(1.60+rr(-.1,.18));ivy(small,x,y+.39,1.61,rr(.55,.95),.2)}
+  for(let j=0;j<10;j++){let y=.14+j*.323,x=side*(1.60+rr(-.1,.18));ivy(side<0?nearIvyDiscard:small,x,y+.39,1.61,rr(.55,.95),.2)}
   for(let k=0;k<5;k++){let z=20.4+k*2.1,x=side<0?-5.9:11.7,y=.94;palm(dressing,x,y,z,rr(6.5,8.8),rr(3.0,4.4));tuft(dressing,x,y+.7,z,rr(1.15,1.8),8);moss(dressing,x-side*.45,y+.065,z,rr(.6,1.05))}
   for(let k=0;k<9;k++){let z=25.5+k*.64,x=side<0?-5.05-rr(0,.35):10.9+rr(0,.4);moss(dressing,x,.96,z,rr(.58,1.0));broad(dressing,x,1.02,z,rr(.65,1.05),6)}
   const door=doors[side===-1?0:1];for(let k=0;k<16;k++){let y=.35+k*.4,x=side*(.12+rr(0,.36));broad(door,x,y,1.12,rr(.55,.94),5);if(k%3===0)flower(door,x+side*.23,y,1.32,rr(.105,.16))}
@@ -54271,6 +54286,7 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
    batch[type]=batch[type].filter(row=>{
     const pt=new V(row[0],row[1],row[2]).applyMatrix4(parent.matrixWorld),[x,z]=templeLocal(pt.x,pt.z);
     const close=abs(x)<5.9&&z> -3.5&&z<8.0;
+    if(x< -1.25&&x> -4.8&&z>-.9&&z<2.4&&pt.y>1.65)return false;
     if(!close)return true;
     return type!=='trunk'&&type!=='frond'&&pt.y<2.3&&row[4]<1.05
    })
@@ -54287,7 +54303,7 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
  geo.cliffstone=cliff;materials.cliffstone=rockMat;geo.mallstone=cliff;materials.mallstone=mallStone;
  // Keep the physical walking lane wider than the orange figures' formation.
  const rockSet=[
-  [-3.18,1.62,.12,1.47,2.47,1.54,.13,0xb8babf],
+  [-3.06,1.78,.04,1.55,2.70,1.52,.13,0xb8babf],
   [3.26,1.42,.36,1.55,2.18,1.42,-.28,0xbfc2c7],
   [-4.34,.44,2.05,1.53,1.35,1.34,-.39,0xb7b9be],
   [4.27,.44,2.15,1.31,1.47,1.14,.33,0xaaaeb3],
@@ -54314,11 +54330,11 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
     const zz=d*sqrt(max(.07,1-pow(xx/w,2)-pow((yy-y)/h,2)))+.06;
     const X=x+xx*cos(rot)+zz*sin(rot),Z=z-xx*sin(rot)+zz*cos(rot);
     const size=rr(.20,.36)*(h>1.4?1.18:1);
-    inst(small,'twig',X,yy,Z,size,size*.95,1,0,rot+rr(-.48,.48),rr(-.65,.65),choose([0x477341,0x537b46,0x60824e,0x3a6641]));
-    if(j%4===0)broad(small,X,yy-.12,Z+.035,size*.68,3)
+    inst(x<0?nearIvyDiscard:small,'twig',X,yy,Z,size,size*.95,1,0,rot+rr(-.48,.48),rr(-.65,.65),choose([0x477341,0x537b46,0x60824e,0x3a6641]));
+    if(j%4===0)broad(x<0?nearIvyDiscard:small,X,yy-.12,Z+.035,size*.68,3)
    }
   }
-  moss(small,x,y+h*.81,z,.36*max(w,d));moss(small,x,-.79,z+d*.79,.43*max(w,d))
+  moss(x<0?nearIvyDiscard:small,x,y+h*.81,z,.36*max(w,d));moss(small,x,-.79,z+d*.79,.43*max(w,d))
  }
  for(let i=0;i<18;i++){
   let x=(i%2?-1:1)*rr(1.8,3.7),z=rr(6.3,8.7);
@@ -54333,6 +54349,16 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
  for(const [x,y,z,r] of [[-4.2,.05,-5.2,1.33],[-4.9,.82,-7.25,1.62],[-4.1,1.7,-9.5,1.23],[3.92,0,-4.6,1.12],[5.2,.36,-5.8,1.51],[6.5,1.65,-5.9,1.21],[8.25,.2,-5.1,1.58],[-6.6,0,3.3,1.44],[6.7,.12,3.8,1.55]]){
   rock(dressing,x,y,z,r);broad(dressing,x,y+.17,z+.6,1.08,7)
  }
+ // Clear the remaining near-side face-edge leaves, including the original
+ // broadleaf dressing, while keeping low plantings in front of the steps.
+ patches.delete(nearIvyDiscard);
+ const nearBatch=patches.get(small);
+ if(nearBatch)for(const type of ['broad','twig','bush','moss']){
+  if(nearBatch[type])nearBatch[type]=nearBatch[type].filter(row=>!(row[0]<-1.15&&row[1]>-.10&&row[2]<2.70))
+ }
+ const shrubSeed=seed;seed=192018;
+ tuft(small,-2.14,-.54,3.66,.53,8);broad(small,-2.10,-.44,3.74,.47,5);
+ seed=shrubSeed;
  seed=previousSeed
 }
 // Preserve the view of the large face after the hedge parts, without clearing
@@ -54923,6 +54949,15 @@ function buildSkyGarden(p,r,portalMat,edge){
 // Three distinct multi-storey architecture recipes and denser gardens for the older recipes.
 function volume(r,x,z,rx,rz,bottom,top,deck=false,shape='box',inner=0){let v={x,z,rx,rz,bottom,top,deck,shape,inner};r.volumes.push(v);return v}
 function footprint(v,x,z,pad=0){let dx=abs(x-v.x),dz=abs(z-v.z);
+ if(v.stairPoly){
+  if(dx>v.rx+pad+1e-6||dz>v.rz+pad+1e-6)return false;
+  const q=v.stairPoly;
+  for(let i=0;i<q.length;i++){
+   const a=q[i],b=q[(i+1)%q.length],ex=b[0]-a[0],ez=b[1]-a[1];
+   if(ex*(z-a[1])-ez*(x-a[0])>pad*hypot(ex,ez)+1e-6)return false
+  }
+  return true
+ }
  if(v.walkSpan){
   const a=v.walkSpan[0],b=v.walkSpan[1],lo=min(a.z,b.z),hi=max(a.z,b.z);
   if(z<lo-pad||z>hi+pad)return false;
@@ -54964,8 +54999,235 @@ function fernShelf(p,r,x,y,z,w,h,mat){
  drum(p,mat,x,H+y+.32,z,1.18,.64,w*.55,false);bed(p,x,H+y+.64,z,1.06,w*.55-.1);
  for(let i=0;i<6;i++)broad(p,x,H+y+.65,z+(i-2.5)*w*.13,h*.62,7)
 }
+// Mid-gallery circulation. A stair is a sequence of true stepped convex
+// treads, with level landings at both ends and a protected open balcony gate.
+const galleryStairStyles=['straight','curved','switchback'];
+const galleryStairRails=['simple','ceramic','ornate'];
+const galleryRailPost=new T.CylinderGeometry(1,1,1,12),galleryRailBall=new T.SphereGeometry(1,10,7);
+function galleryBalconyRail(p,r,x,z0,z1,y,mat,extra=[]){
+ const lo=min(z0,z1),hi=max(z0,z1);
+ const gaps=[...extra,...(r.middleStairLandings||[]).filter(q=>abs(q.x-x)<.08&&abs(q.y-y)<.03).map(q=>[q.z-q.half-.06,q.z+q.half+.06])].sort((a,b)=>a[0]-b[0]);
+ let start=lo;
+ for(const [a,b] of gaps){if(b<=start||a>=hi)continue;if(a>start+.03)levelRail(p,r,[x,start],[x,min(a,hi)],y,mat);start=max(start,b)}
+ if(start<hi-.03)levelRail(p,r,[x,start],[x,hi],y,mat)
+}
+function galleryLandingNear(r,x,z,y,rx=1.6,rz=1.6){
+ return (r.middleStairLandings||[]).some(a=>abs(a.y-y)<.08&&abs(x-a.x)<rx+2.7&&abs(z-a.z)<rz+a.half+.25)
+}
+function galleryStair(r,p,mat,edge,opts){
+ const {side,outer=false,lower,upper,style,railStyle,center,fixedZ=null,avoidZ=[]}=opts;
+ const rise=upper.y-lower.y;if(rise<2.3||rise>10.5)return false;
+ const outward=outer?side:-side,lip=outer?max(lower.x*side,upper.x*side):min(lower.x*side,upper.x*side);
+ const x0=side*lip+outward*1.65,x2=x0+outward*2.52;
+ const half=1.04,landing=2.45,n=Math.ceil(rise/.162),stepsA=Math.ceil(n/2),stepsB=n-stepsA,stepRise=rise/n;
+ const run=(style==='switchback'?stepsA:n)*.375;
+ const points=[],flights=[],landings=[];
+ let zStart,zEnd,midY;
+ const xCross=(x,y,z)=>({x,y,z});
+ function flight(startX,endX,zA,zB,low,high,count,bow=0){
+  const nodes=[];
+  for(let j=0;j<=count;j++){
+   const t=j/count,x=mix(startX,endX,t)+outward*bow*sin(PI*t)**2,z=mix(zA,zB,t);
+   // Ends meet rectangular landings at right angles.
+   const tx=endX-startX+outward*bow*PI*sin(2*PI*t),tz=zB-zA,len=hypot(tx,tz),nx=-tz/len,nz=tx/len;
+   nodes.push({x,z,y:mix(low,high,t),a:[x+half*nx,z+half*nz],b:[x-half*nx,z-half*nz]})
+  }
+  flights.push({nodes,low,high});return nodes
+ }
+ if(style==='switchback'){
+  zStart=fixedZ!==null?fixedZ-landing*.5:center+run*.5;zEnd=zStart-run;
+  midY=lower.y+stepRise*stepsA;
+  flight(x0,x0,zStart,zEnd,lower.y,midY,stepsA);
+  flight(x2,x2,zEnd,zStart,midY,upper.y,stepsB);
+  landings.push({xa:min(x0,x2)-half,xb:max(x0,x2)+half,za:zEnd-landing,zb:zEnd,y:midY,turn:true});
+ }else{
+  zStart=center+run*.5;zEnd=center-run*.5;
+  flight(x0,x0,zStart,zEnd,lower.y,upper.y,n,style==='curved'?2.0:0)
+ }
+ const startX=x0,endX=style==='switchback'?x2:x0;
+ const join=(x,z,y,deckX,high,reverse=false)=>{
+  const inward=x-outward*half,outerEdge=x+outward*half;
+  const joinX=deckX+(outer?-side:side)*.015;
+  const za=reverse?z-landing:z,zb=reverse?z:z+landing;
+  return {xa:min(outerEdge,joinX),xb:max(outerEdge,joinX),za,zb,y,joinX,stairX:x,z,reverse,high}
+ };
+ const a=join(startX,zStart,lower.y,lower.x,false);
+ const b=join(endX,style==='switchback'?zStart:zEnd,upper.y,upper.x,true,style!=='switchback');
+ landings.push(a,b);
+ const gapA={x:lower.x,z:(a.za+a.zb)/2,y:lower.y,half:landing*.5},gapB={x:upper.x,z:(b.za+b.zb)/2,y:upper.y,half:landing*.5};
+ // Fit the actual swept shape inside the chamber, away from existing
+ // columns, crossing bridges, automatic routes and occupied upper decks.
+ const rect=(poly,lo,hi)=>{
+  const xs=poly.map(a=>a[0]),zs=poly.map(a=>a[1]),mnX=min(...xs),mxX=max(...xs),mnZ=min(...zs),mxZ=max(...zs);
+  return {x:(mxX+mnX)*.5,z:(mxZ+mnZ)*.5,rx:(mxX-mnX)*.5,rz:(mxZ-mnZ)*.5,bottom:lo,top:hi}
+ };
+ const quad=(a,b)=>[a.a,b.a,b.b,a.b],landPoly=l=>[[l.xa,l.za],[l.xa,l.zb],[l.xb,l.zb],[l.xb,l.za]];
+ const spans=[];
+ for(const f of flights)for(let i=1;i<f.nodes.length;i++)spans.push(rect(quad(f.nodes[i-1],f.nodes[i]),f.nodes[i].y-.30,f.nodes[i].y+2.05));
+ for(const l of landings)spans.push(rect(landPoly(l),l.y-.30,l.y+2.05));
+ const overlaps=(a,b)=>abs(a.x-b.x)<a.rx+b.rx+.04&&abs(a.z-b.z)<a.rz+b.rz+.04&&a.bottom<b.top-.025&&a.top>b.bottom+.025;
+ for(const v of spans){
+  if(v.z-v.rz<r.back+r.len*.12||v.z+v.rz>r.front-r.len*.12||v.top>r.h-.35)return false;
+  if(abs(v.x)+v.rx>min(wallReach(r,v.z-v.rz),wallReach(r,v.z+v.rz))-.65)return false;
+  if(avoidZ.some(q=>abs(q.z-v.z)<q.half+v.rz+.23))return false;
+  const safe=abs(v.x-bypass(r,v.z))-v.rx;
+  if(safe<5.0)return false;
+  if(['hanging','gallery'].includes(r.kind)){
+   const t=clamp((r.front-v.z)/r.len),second=-(r.hand||1)*(r.kind==='gallery'?13:5.6)*sin(TAU*t)*sin(PI*t)**2;
+   if(abs(v.x-second)-v.rx<4.6)return false
+  }
+  if(r.volumes.some(q=>overlaps(v,q))||r.obstacles.some(q=>overlaps(v,{...q,bottom:q.bottom??-(r.drop||0)}))||
+     r.walkReservations?.some(q=>overlaps(v,q)))return false
+ }
+ // Only the endpoint openings need cuts in the existing balcony rail.
+ (r.middleStairLandings??=[]).push(gapA,gapB);
+ const walk=r.portalWalks??=[],body=[],railBuffers=new Map(),record={style,railStyle,side,outer,lower:gapA,upper:gapB,path:[],treads:0};
+ function polyVolume(q,lo,hi,deck){
+  // Canonical clockwise x/z winding for upward normals and footprint tests.
+  const area=q.reduce((n,a,i)=>{const b=q[(i+1)%q.length];return n+a[0]*b[1]-a[1]*b[0]},0);
+  if(area>0)q=[...q].reverse();
+  const v=rect(q,lo,hi),solid=volume(r,v.x,v.z,v.rx,v.rz,lo,hi,deck);solid.stairPoly=q;solid.portalWalk=true;solid.approach=true;
+  if(deck)walk.push(solid);
+  return q
+ }
+ function prism(q,lo,hi,list=body){
+  const at=(i,y)=>[q[i][0],H+y,q[i][1]];
+  const face=(a,b,c,d)=>{list.push(...a,...b,...c,...a,...c,...d)};
+  face(at(0,hi),at(1,hi),at(2,hi),at(3,hi));
+  face(at(3,lo),at(2,lo),at(1,lo),at(0,lo));
+  for(let i=0;i<4;i++){const j=(i+1)%4;face(at(i,lo),at(j,lo),at(j,hi),at(i,hi))}
+ }
+ function deck(q,y){q=polyVolume(q,y-.30,y,true);prism(q,y-.30,y)}
+ // Short rail tubes share just a few indexed buffers per staircase.
+ function railTube(material,path,radius,sides){
+  const geo=new T.TubeGeometry(new T.CatmullRomCurve3(path.map(a=>new V(...a))),path.length===2?1:max(2,path.length*2),radius,sides);
+  let buf=railBuffers.get(material);
+  if(!buf){buf={pos:[],normal:[],uv:[],idx:[]};railBuffers.set(material,buf)}
+  const offset=buf.pos.length/3;
+  for(const [key,attr] of [['pos','position'],['normal','normal'],['uv','uv']]){
+   const v=geo.getAttribute(attr).array;for(let i=0;i<v.length;i++)buf[key].push(v[i])
+  }
+  const indices=geo.index.array;for(let i=0;i<indices.length;i++)buf.idx.push(indices[i]+offset);
+  geo.dispose()
+ }
+ function baluster(geo,material,x,y,z,w,h,d){const obj=mesh(p,geo,material,x,y,z,false);obj.scale.set(w,h,d)}
+ function railSection(a,b,y0,y1,posts=true){
+  const dx=b[0]-a[0],dz=b[1]-a[1],l=hypot(dx,dz);if(l<.025)return;
+  const nx=-dz/l*.060,nz=dx/l*.060;
+  const q=[[a[0]+nx,a[1]+nz],[b[0]+nx,b[1]+nz],[b[0]-nx,b[1]-nz],[a[0]-nx,a[1]-nz]];
+  polyVolume(q,min(y0,y1),max(y0,y1)+1.06,false);
+  if(posts){
+   const yy=mix(y0,y1,.5),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
+   if(railStyle==='ceramic'){
+    baluster(galleryRailPost,ivory,x,H+yy+.47,z,.14,.88,.14);baluster(galleryRailBall,edge,x,H+yy+.47,z,.19,.22,.19);
+   }else if(railStyle==='ornate'){
+    box(p,edge,x,H+yy+.47,z,.10,.94,.10,false);baluster(galleryRailBall,ivory,x,H+yy+.79,z,.105,.115,.105);
+   }else box(p,bronze,x,H+yy+.47,z,.075,.94,.075,false)
+  }
+ }
+ function flatRail(a,b,y){
+  if(hypot(b[0]-a[0],b[1]-a[1])<.04)return;
+  railTube(railStyle==='ceramic'?ivory:bronze,[[a[0],H+y+1.03,a[1]],[b[0],H+y+1.03,b[1]]],.055,6);
+  if(railStyle!=='simple')railTube(edge,[[a[0],H+y+.35,a[1]],[b[0],H+y+.35,b[1]]],.04,5);
+  const n=max(1,Math.ceil(hypot(b[0]-a[0],b[1]-a[1])/.85));
+  for(let i=0;i<n;i++)railSection([mix(a[0],b[0],i/n),mix(a[1],b[1],i/n)],[mix(a[0],b[0],(i+1)/n),mix(a[1],b[1],(i+1)/n)],y,y)
+ }
+ for(const f of flights){
+  for(let j=1;j<f.nodes.length;j++){
+   const a=f.nodes[j-1],b=f.nodes[j];deck(quad(a,b),b.y);record.treads++;
+  }
+  for(const k of ['a','b']){
+   const nodes=f.nodes,pts=[];
+   for(let i=0;i<nodes.length;i++){
+    const n=nodes[i],v=n[k];
+    if(i%3===0||i===nodes.length-1)pts.push([v[0],H+n.y+1.03,v[1]]);
+    if(i)railSection(nodes[i-1][k],v,nodes[i-1].y,n.y,i%3===0||i===1);
+   }
+   railTube(railStyle==='ceramic'?ivory:bronze,pts,.055,6);
+   if(railStyle!=='simple')railTube(edge,pts.map(([x,y,z])=>[x,y-.67,z]),.038,5);
+   if(railStyle==='ornate'){
+    // Art-deco crossed infill, sparsely spaced to keep the geometry budget modest.
+    for(let i=1;i<nodes.length-3;i+=6){
+     const a=nodes[i],b=nodes[i+3],va=a[k],vb=b[k];
+     railTube(edge,[[va[0],H+a.y+.28,va[1]],[vb[0],H+b.y+.76,vb[1]]],.033,5)
+    }
+   }
+  }
+ }
+ // Rail only the exposed boundaries of the landings. The deck and stair
+ // openings themselves have no invisible railing collision.
+ for(const l of landings){
+  deck(landPoly(l),l.y);
+  if(l.turn){
+   flatRail([l.xa,l.za],[l.xb,l.za],l.y);flatRail([l.xa,l.za],[l.xa,l.zb],l.y);flatRail([l.xb,l.za],[l.xb,l.zb],l.y);
+   const left=min(x0,x2)+half,right=max(x0,x2)-half;if(right-left>.04)flatRail([left,l.zb],[right,l.zb],l.y);
+  }else{
+   const outX=outward>0?l.xb:l.xa,backZ=l.reverse?l.za:l.zb,stepZ=l.reverse?l.zb:l.za;
+   flatRail([outX,l.za],[outX,l.zb],l.y);flatRail([outX,backZ],[l.joinX,backZ],l.y);
+   flatRail([l.stairX-outward*half,stepZ],[l.joinX,stepZ],l.y)
+  }
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(body,3));
+ const uv=[];
+ // Preserve equal-size tiles on the horizontal treads and vertical risers.
+ for(let i=0;i<body.length;i+=18){
+  const dx=body[i+3]-body[i],dy=body[i+4]-body[i+1],dz=body[i+5]-body[i+2];
+  const ex=body[i+6]-body[i],ey=body[i+7]-body[i+1],ez=body[i+8]-body[i+2];
+  const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex,hLen=hypot(nx,nz);
+  for(let j=i;j<i+18;j+=3){
+   if(abs(ny)>hLen)uv.push(body[j]*.48,body[j+2]*.48);
+   else uv.push((body[j]*nz-body[j+2]*nx)/max(hLen,1e-9)*.48,body[j+1]*.48);
+  }
+ }
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();mesh(p,g,mat,0,0,0,false).name='Mid-atrium '+style+' staircase';
+ for(const [material,buf] of railBuffers){
+  const rg=new T.BufferGeometry();
+  rg.setAttribute('position',new T.Float32BufferAttribute(buf.pos,3));rg.setAttribute('normal',new T.Float32BufferAttribute(buf.normal,3));
+  rg.setAttribute('uv',new T.Float32BufferAttribute(buf.uv,2));rg.setIndex(buf.idx);
+  mesh(p,rg,material,0,0,0,false).name='Mid-atrium railing'
+ }
+ // Preserve the entire headroom envelope for subsequent scenery/lighting.
+ for(const v of spans)(r.walkReservations??=[]).push(v);
+ const aMid=(a.za+a.zb)/2,bMid=(b.za+b.zb)/2,path=record.path;
+ path.push(xCross(lower.x+(outer?-side:side)*.35,lower.y,aMid),xCross(startX,lower.y,aMid));
+ for(let j=0;j<flights.length;j++){
+  const f=flights[j];if(j){path.push(xCross(x0,midY,zEnd-landing*.55),xCross(x2,midY,zEnd-landing*.55))}
+  for(const n of f.nodes)path.push(xCross(n.x,n.y,n.z))
+ }
+ path.push(xCross(endX,upper.y,bMid),xCross(upper.x+(outer?-side:side)*.35,upper.y,bMid));
+ (r.middleStairs??=[]).push(record);
+ return true
+}
+function planGalleryStairs(p,r,mat,edge,kind){
+ if(r.len<80||r.w<20||r.preview&&previewDensity<15)return;
+ const order=galleryStairStyles,hand=r.detailSeed&1?1:-1,styleFor=i=>order[(r.detailSeed+i)%3],railFor=i=>galleryStairRails[((r.detailSeed>>>5)+i)%3];
+ const tryConnect=(side,low,high,ordinal,limits,avoidZ=[])=>{
+  const styles=[styleFor(ordinal),...order.filter(q=>q!==styleFor(ordinal))];
+  for(const style of styles)for(const t of [.28,.72,.37,.63,.46,.54,.22,.78]){
+   const center=mix(r.front,r.back,t),delta=high.y-low.y,run=Math.ceil(delta/.162)*.375*(style==='switchback'?.52:1),radius=run*.5+2.6;
+   if(center-radius<limits[0]||center+radius>limits[1])continue;
+   if(galleryStair(r,p,mat,edge,{side,lower:low,upper:high,style,railStyle:railFor(ordinal),center,avoidZ}))return true
+  }return false
+ };
+ if(kind==='stack'){
+  const middle=(r.front+r.back)/2,lip=r.w-5.45,highLip=r.w-7.25;
+  const avoid=[{z:middle+5.6,half:3.25},{z:middle-13,half:3.05}],limits=[r.back+8,r.front-8];
+  for(const [i,side,lo,hi,xa,xb] of [[0,hand,3.5,8.65,lip,lip],[1,-hand,8.65,13.8,lip,lip],[2,hand,13.8,19,lip,highLip]]){
+   const range=i===2?[middle+side*.08*r.len-r.len*.34,middle+side*.08*r.len+r.len*.34]:limits;
+   tryConnect(side,{x:xa*side,y:lo},{x:xb*side,y:hi},i,range,avoid)
+  }
+ }else if(kind==='gallery'){
+  const lip=19.6,limits=[mix(r.back,r.front,.13),mix(r.back,r.front,.87)];
+  const top=Math.floor((r.h-12)/9.4);
+  for(const [i,side,tier] of [[0,hand,1],[1,-hand,2],[2,hand,Math.min(top-1,4)]]){
+   if(tier+1>top)continue;
+   tryConnect(side,{x:side*lip,y:9.4*tier},{x:side*lip,y:9.4*(tier+1)},i,limits)
+  }
+ }
+}
 function buildStackedGallery(p,r,mat,edge){
  const z0=(r.front+r.back)/2,deckW=5.2,depth=r.len-9.5;
+ planGalleryStairs(p,r,mat,edge,'stack');
  for(const side of [-1,1])for(let i=0;i<7;i++){
   const x=side*(r.w-2.7),z=mix(r.front,r.back,(i+.65)/7.3);
   for(const y of [3.5,8.65,13.8])soffit(p,x,y-.58,z,1.36)
@@ -54974,11 +55236,11 @@ function buildStackedGallery(p,r,mat,edge){
   const y=19+i*5.8,x=side*(r.w-3.8),z=z0+side*(i?-.08:.08)*r.len,l=r.len*.68;
   box(p,mat,x,H+y-.58,z,6.9,1.16,l,false);
   volume(r,x,z,3.45,l*.5,y-1.16,y,true);
-  levelRail(p,r,[x-side*3.45,z-l/2],[x-side*3.45,z+l/2],y,edge);
+  galleryBalconyRail(p,r,x-side*3.45,z-l/2,z+l/2,y,edge);
   for(let j=0;j<8;j++){
    const zz=z+l*((j+.5)/8-.5);
    soffit(p,x,y-1.18,zz,1.22);
-   terraceGarden(p,r,x,y,zz,2.3,3.2,mat,i&&j%2?1:0)
+   if(!galleryLandingNear(r,x,zz,y,2.3,3.2))terraceGarden(p,r,x,y,zz,2.3,3.2,mat,i&&j%2?1:0)
   }
  }
  for(let level=0;level<3;level++){
@@ -54988,11 +55250,8 @@ function buildStackedGallery(p,r,mat,edge){
    box(p,mat,x,H+h-.28,z0,deckW,.56,depth,false);volume(r,x,z0,deckW/2,depth/2,h-.56,h,true);
    box(p,edge,x,H+h-.53,z0,deckW+.09,.10,depth,false);box(p,amberLine,inX,H+h-.55,z0,.06,.065,depth,false);
    const landing=z0+(level===0?5.6:-13),gap=level===0?3:2.8;
-   if(level<2){
-    levelRail(p,r,[inX,r.front-4.75],[inX,landing+gap],h,edge);
-    levelRail(p,r,[inX,landing-gap],[inX,r.back+4.75],h,edge);
-   }else levelRail(p,r,[inX,r.front-4.75],[inX,r.back+4.75],h,edge);
-   for(let k=0;k<8;k++){let z=mix(r.front-8,r.back+8,(k+.5)/8);if(level<2&&abs(z-landing)<gap+1.7)continue;if(k%2===level%2)terraceGarden(p,r,x,h,z,1.35,1.45,mat,level===2?1:0);
+   galleryBalconyRail(p,r,inX,r.front-4.75,r.back+4.75,h,edge,level<2?[[landing-gap,landing+gap]]:[]);
+   for(let k=0;k<8;k++){let z=mix(r.front-8,r.back+8,(k+.5)/8);if(level<2&&abs(z-landing)<gap+1.7||galleryLandingNear(r,x,z,h,1.65,1.6))continue;if(k%2===level%2)terraceGarden(p,r,x,h,z,1.35,1.45,mat,level===2?1:0);
      else {fernShelf(p,r,side*(r.w-.7),h,z,2.8,2.25,mat,k+level);box(p,ivory,x,H+h+.28,z,1.7,.56,.8,false);volume(r,x,z,.85,.4,h,h+.56)}
    }
   }
@@ -55738,15 +55997,16 @@ function betaCourt(p,r,mat,edge){
     if(j%2)shine(side*10,4,z,j)
    }
   }
+  planGalleryStairs(p,r,band,edge,'gallery');
   for(const side of [-1,1])for(let tier=1;tier<=Math.floor((r.h-12)/9.4);tier++){
    const y=tier*9.4,lip=19.6,w=r.w-lip-.4,z1=at(.13),z2=at(.87);
    box(p,band,side*(lip+w/2),H+y-.6,mid,w,1.2,z1-z2,false);
    volume(r,side*(lip+w/2),mid,w/2,(z1-z2)/2,y-1.2,y,true);
-   levelRail(p,r,[side*lip,z1],[side*lip,z2],y,edge);
+   galleryBalconyRail(p,r,side*lip,z1,z2,y,edge);
    // The side courts are visible above, below and behind the rider.
    for(let b=0;b<3;b++){
     const zz=at(.24+.25*b+.027*side),xx=side*(lip+3.1);
-    if((tier+b+(side>0?1:0))%3===0){
+    if((tier+b+(side>0?1:0))%3===0&&!galleryLandingNear(r,xx,zz,y,2.15,3.25)){
      terraceGarden(p,r,xx,y,zz,2.15,3.25,mat,1);
      shine(xx-side*2,y+3.2,zz,b)
     }else if(b===1)soffit(p,xx,y-1.2,zz,1.94)
@@ -55756,6 +56016,14 @@ function betaCourt(p,r,mat,edge){
  }else if(kind==='hanging'){
   r.routeProfile=[[0,3.2],[.13,6],[.32,20],[.49,24],[.68,7],[.83,4],[1,3.2]];
   const tiers=[7,16,25];
+  if(r.len>=100&&r.w>=26&&(!r.preview||previewDensity>=20)){
+   for(const [ordinal,side,low] of [[0,s,0],[1,-s,1]]){
+    for(const j of [1,2]){
+     const z=at(.14+.229*j),x=15+2.2*sin(j+phase),rad=5.4+.65*side*s,lip=side*(x+rad-.24);
+     if(galleryStair(r,p,band,edge,{side,outer:true,lower:{x:lip,y:tiers[low]},upper:{x:lip,y:tiers[low+1]},style:'switchback',railStyle:galleryStairRails[((r.detailSeed>>>7)+ordinal)%3],fixedZ:z,center:z}))break
+    }
+   }
+  }
   basin(p,r,0,mid,10,r.len*.46,band);
   for(let i=0;i<3;i++)for(const side of [-1,1]){
    const y=tiers[i],k=side*s;
@@ -55908,7 +56176,7 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 203 room budget: more distinct planting locations, not more polygons
+// Beta 205 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
@@ -57946,7 +58214,7 @@ function portalLandscaping(r,trim){
  const wet=mallWet(r),forest=mallForest(r),formal=!wet&&!forest&&['gallery','portal','promenade','ring','oval','sculpture','arcade','rose'].includes(r.kind);
  const colors=[0xf6ede0,0xe9decf,0xd6cbbd,0xfff8e8].map(c=>new C(c).lerp(new C(r.color),formal?.15:.065).getHex());
  const floor=-(r.drop||0),records=r.approachFeatures=[];
- r.portalWalks=[];r.portalMezzanines=[];r.walkReservations=[];
+ r.portalWalks??=[];r.portalMezzanines=[];r.walkReservations??=[];
  function reserve(x,z,rx,rz,lo,hi,end){
   const v=volume(r,x,z,rx,rz,lo,hi,false);v.approach=true;
   records.push({x,z,rx,rz,lo,hi,type:'rockery',end})
@@ -58724,11 +58992,15 @@ function wizardScale(){
  for(const r of robes)r.actor.scale.setScalar(robeScale);
  faceLamp.intensity=.16*(robeScale/.89)**2;
 }
+function updateSmallJaw(t){
+ for(const part of smallJawParts)part.morphTargetInfluences[0]=t;
+ for(const n of smallNostrils)n.obj.position.lerpVectors(n.rest,n.open,t)
+}
 function resetSmall(){
  const speaker=robes[1];speaker.grieving=false;
  speaker.body.rotation.set(0,0,0);speaker.body.position.y=0;
  introSettle=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
- for(let part of smallJawParts)part.morphTargetInfluences[0]=0;
+ updateSmallJaw(0);
  stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.stride=0;r.actor.rotation.set(0,0,0);r.actor.scale.setScalar(robeScale);r.pose=0;poseArms(r,0)}
 }
 const companionGateZ=gateZ+.35;
@@ -58920,7 +59192,7 @@ function process(dt){
   else smallJaw=clamp(smallJaw-dt*.7);
  }
  if(processionStarted&&player.z<gateZ+1.5)gateGathered=true;
- for(let part of smallJawParts)part.morphTargetInfluences[0]=smooth(smallJaw);
+ updateSmallJaw(smooth(smallJaw));
  stretchLip(lipReach);
  for(let [i,r] of robes.entries()){
    if(r.escaped){
