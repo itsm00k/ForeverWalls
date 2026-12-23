@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 214</title>
+<title>ForeverWalls · Beta 218</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -309,7 +309,34 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 }
 #hud :is(#counsel,#invite).caption-scroll{pointer-events:auto;touch-action:pan-y}
 #hud #walk-cue:not([hidden]){bottom:max(calc(16px + env(safe-area-inset-bottom)),calc(var(--caption-shelf) + 10px))}
-#hud:has(:is(#counsel,#invite):not([hidden])) #stick{display:none!important}
+/* During an actual exchange, make the lower edge available for the
+   dialogue rather than lifting it into the character or architecture.
+   The eye captions are different: the light button must remain usable. */
+#hud:has(:is(#counsel,#invite,#orb-line):not([hidden])) :is(#stick,#flight-touch,#beam-standalone,#hand-controls),
+#hud.movie:has(#film-text:not([hidden])) :is(#stick,#flight-touch,#beam-standalone,#hand-controls){display:none!important}
+#hud:has(:is(#counsel,#invite,#orb-line):not([hidden])),
+#hud.movie:has(#film-text:not([hidden])){--caption-bottom:calc(12px + env(safe-area-inset-bottom))}
+#hud :is(#counsel,#invite):not([hidden]){padding:16px 22px}
+#hud :is(#orb-line,#eye-caption,#film-text):not([hidden]){padding:12px 18px}
+#hud :is(#counsel,#invite) p{margin:6px 0 12px}
+#hud :is(#counsel,#invite) button:not([hidden]){min-height:40px;padding:8px 16px}
+#hud #counsel.temple-line:not([hidden]){
+ top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;gap:12px;
+ width:max-content;max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+ padding:10px 16px;overflow:visible
+}
+#hud #counsel.temple-line p{margin:0}
+#hud #counsel.temple-line button:not([hidden]){margin:0;min-height:40px;height:auto;padding:8px 14px}
+@media(orientation:landscape) and (min-width:640px){
+ #hud #counsel.temple-line:not([hidden]){left:auto;right:calc(16px + env(safe-area-inset-right));transform:none}
+ #hud #counsel.temple-line.temple-left:not([hidden]){right:auto;left:calc(16px + env(safe-area-inset-left))}
+}
+@media(max-height:480px){
+ #hud :is(#counsel,#invite):not([hidden]){padding:10px 15px}
+ #hud :is(#orb-line,#eye-caption,#film-text):not([hidden]){padding:9px 14px}
+ #hud :is(#counsel,#invite) p{margin:4px 0 8px}
+ #hud #counsel.temple-line p{margin:0}
+}
 @media(max-height:465px){
  #hud #hand-hint{font-size:10px;line-height:1.2;padding:4px 6px}
  #hud :is(#eye-caption,#orb-line,#film-text){font-size:17px}
@@ -441,12 +468,12 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 214</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 218</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 214</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 218</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -54942,7 +54969,14 @@ function floorFor(r,p){
   }
   c.globalAlpha=.82;c.fillRect(w*.075,0,w*.014,h);c.fillRect(w*.911,0,w*.014,h)
  }
- if(r.pattern==='sunburst'){for(let y of [.24,.5,.76]){for(let j=0;j<12;j++){let a=j*TAU/12,b=a+.22;c.beginPath();c.moveTo(w*.5,h*y);c.lineTo(w*(.5+.28*cos(a)),h*(y+.115*sin(a)));c.lineTo(w*(.5+.28*cos(b)),h*(y+.115*sin(b)));c.closePath();c.fill()}c.beginPath();c.ellipse(w*.5,h*y,w*.066,h*.035,0,0,TAU);c.fill()}}
+ if(r.compositionPlan&&dry&&['monument','clearing','radial'].includes(r.compositionPlan.type)){
+  // One oversized geometric floor medallion, echoing the material of the
+  // room instead of spraying a repeating motif from end to end.
+  const q=r.compositionPlan,cx=w*.5,cy=h*.5,rx=w*.29,ry=min(h*.28,rx/max(.8,aspect));
+  c.lineWidth=w*.018;c.strokeStyle=accent;c.globalAlpha=.72;
+  for(const f of [.55,.94,1.06]){c.beginPath();c.ellipse(cx,cy,rx*f,ry*f,0,0,TAU);c.stroke()}
+  for(let i=0;i<8;i++){const a=TAU*i/8;c.beginPath();c.moveTo(cx+rx*.60*cos(a),cy+ry*.60*sin(a));c.lineTo(cx+rx*.93*cos(a),cy+ry*.93*sin(a));c.stroke()}
+ }else if(r.pattern==='sunburst'){for(let y of [.24,.5,.76]){for(let j=0;j<12;j++){let a=j*TAU/12,b=a+.22;c.beginPath();c.moveTo(w*.5,h*y);c.lineTo(w*(.5+.28*cos(a)),h*(y+.115*sin(a)));c.lineTo(w*(.5+.28*cos(b)),h*(y+.115*sin(b)));c.closePath();c.fill()}c.beginPath();c.ellipse(w*.5,h*y,w*.066,h*.035,0,0,TAU);c.fill()}}
  else if(r.pattern==='bands'){for(let i=0;i<10;i++)c.fillRect(w*.12,i*h/10+h*.035,w*.76,h*.017);c.fillRect(w*.46,0,w*.08,h)}
  else if(r.pattern==='checks'){const rows=2*Math.max(1,Math.round(aspect/.19));for(let j=0;j<rows;j++)for(let i=0;i<8;i++)if((i+j)%2===0)c.fillRect(w*.12+i*w*.095,j*h/rows,w*.095,h/rows)}
  else if(r.pattern==='waves'){c.strokeStyle=accent;c.lineWidth=w*.035;for(let q of [.22,.5,.78]){c.beginPath();for(let t=0;t<=1.001;t+=.01)c.lineTo(w*(q+.09*sin(t*TAU*2)),h*t);c.stroke()}}
@@ -55038,7 +55072,8 @@ function lightRoom(p,r){
  const z=mix(r.front,r.back,.31),z2=mix(r.front,r.back,.72),side=(r.detailSeed%2?1:-1),strength=r.landmark?1.04:r.kind==='rotunda'?1.12:1;
  fixedPoint(p,r.light||0xffba83,170*strength,22,-side*r.w*.54,H+4.6,z);
  fixedPoint(p,r.fill||0x9aaff1,122*strength,23,side*r.w*.61,H+5.6,z2);
- fixedPoint(p,r.light||0xffd2a1,95*strength,29,0,H+min(11,r.h*.54),(r.front+r.back)/2);
+ const c=r.compositionPlan;
+ fixedPoint(p,r.light||0xffd2a1,(c?128:95)*strength,29,c&&['monument','waterfront','ascending','overlook'].includes(c.type)?c.side*r.w*.30:0,H+min(11,r.h*.54),mix(r.front,r.back,c?.t??.5));
 }
 const ovalInnerW=7.8,ovalInnerH=11.4,ovalLip=.22,ovalRadius=2.95,ovalOuterW=9.25,ovalOuterH=13.1;
 function roundedPath(w,h,r,b=0){let pts=[],bot=b,top=h;for(let [cx,cy,start] of [[w-r,bot+r,-PI/2],[w-r,top-r,0],[-w+r,top-r,PI/2],[-w+r,bot+r,PI]])for(let j=0;j<=14;j++){let a=start+j*PI/28;pts.push(new T.Vector2(cx+r*cos(a),cy+r*sin(a)))}return pts}
@@ -55513,8 +55548,8 @@ function enrichProcedural(p,r,mat,edge){
    for(let side of [-1,1])for(let k=0;k<3;k++)terraceGarden(p,r,side*r.w*.30,0,zmid+(k-1)*r.len*.25,1.75,1.85,mat,1);
    r.routeProfile=[[0,3.2],[.21,7.8],[.51,11.5],[.77,8.2],[1,3.2]];
  }else{
-   for(let side of [-1,1])for(let k=0;k<8;k++){let z=mix(r.front,r.back,(k+.5)/8),x=side*(r.w*(k%2?.28:.40));terraceGarden(p,r,x,0,z,rr(1.65,2.25),rr(1.6,2.4),mat,k%3===0?2:1)}
-   if(r.kind==='sculpture'){for(let side of [-1,1]){let x=side*r.w*.26,z=zmid-8;let o=group(p,x,H+3,z);let a=mesh(o,new T.TorusGeometry(2.1,.19,12,48),edge,0,1.9,0,false);a.rotation.set(.78,0,.56);ball(o,ivory,0,1.9,0,.6,.6,.6);volume(r,x,z,2.1,1.7,0,7.1);crystals.push({obj:o,angle:rr(0,TAU)})}}
+   for(let side of [-1,1])for(let k=0;k<8;k++){let z=mix(r.front,r.back,(k+.5)/8),x=side*(r.w*(k%2?.28:.40));if(compositionQuiet(r,z))continue;terraceGarden(p,r,x,0,z,rr(1.65,2.25),rr(1.6,2.4),mat,k%3===0?2:1)}
+   if(r.kind==='sculpture'){for(let side of [-(r.compositionPlan?.side||1)]){let x=side*r.w*.26,z=zmid-8;let o=group(p,x,H+3,z);let a=mesh(o,new T.TorusGeometry(2.1,.19,12,48),edge,0,1.9,0,false);a.rotation.set(.78,0,.56);ball(o,ivory,0,1.9,0,.6,.6,.6);volume(r,x,z,2.1,1.7,0,7.1);crystals.push({obj:o,angle:rr(0,TAU)})}}
    r.routeProfile=[[0,3.1],[.25,7.0],[.55,4.8],[.84,7],[1,3.1]];
  }
 }
@@ -55552,6 +55587,17 @@ function bypass(r,z){
  if(!r?.detour)return 0;
  let t=(r.front-z)/r.len;
  return r.detour*smooth(t,.19,.48)*(1-smooth(t,.52,.81))
+}
+function revealRailHeight(r,z){
+ const t=clamp((r.front-z)/r.len),p=r.routeProfile||[[0,3.2],[1,3.2]];
+ let h=p[p.length-1][1];
+ for(let i=1;i<p.length;i++)if(t<=p[i][0]){h=mix(p[i-1][1],p[i][1],smooth(t,p[i-1][0],p[i][0]));break}
+ return lakeFlightClearance(r,z,H+h)-H
+}
+function revealBend(r,z){
+ const a=r.revealPath;if(!a)return 0;
+ const t=(r.front-z)/r.len,q=abs(t-a.t)/a.span;
+ return q>=1?0:a.shift*(1-q*q)**2
 }
 function sightline(z){return -Math.atan2(routeCenter(z-8)-routeCenter(z+4),12)}
 // A chord at either end joins the elliptical shell to the flat door frames.
@@ -55865,13 +55911,13 @@ function canopyFloor(p,r){
  const pine=[0x7dbc6c,0x56975e,0x399778,0x97bf6b,0x599548];
  for(let k=0;k<Math.floor(r.len*2.5);k++){
   const t=rr(.085,.915),z=r.front-t*r.len,x=rr(-1,1)*(r.w-3);
-  if(abs(x)<2.6||r.mallLawns?.some(v=>footprint(v,x,z,1.3))||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.45),(z-o.z)/(o.rz+.45))<1))continue;
+  if(abs(x)<2.6||compositionQuiet(r,z)&&abs(x)<r.w*.48||r.mallLawns?.some(v=>footprint(v,x,z,1.3))||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.45),(z-o.z)/(o.rz+.45))<1))continue;
   tuft(p,x,H+.44,z,rr(.92,1.95),5);broad(p,x,H+.28,z,rr(1,2.2),5)
  }
  // Broken crowns over the center aisle leave openings down to the garden floor.
  for(let j=0;j<Math.floor(r.len/3);j++){
   const t=(j+.5)/Math.floor(r.len/3),z=r.front-r.len*t;
-  if(t<.24||t>.69||r.bridges.some(b=>abs(b.z-z)<6.6))continue;
+  if(t<.24||t>.69||compositionQuiet(r,z)||r.bridges.some(b=>abs(b.z-z)<6.6))continue;
   const x=(j%2?1:-1)*rr(2.9,5.2),h=rr(7,14);
   if(r.mallLawns?.some(v=>footprint(v,x,z,.75))||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.5),(z-o.z)/(o.rz+.5))<1))continue;
   inst(p,'trunk',x,H+h*.5,z,.32,h,.32);
@@ -55939,7 +55985,9 @@ function oasis(p,r,mat,edge){
  }else if(grove){
   for(let s of [-1,1])for(let k=0;k<17;k++){
    let z=mix(r.front+1,r.back-1,(k+.5)/17),x=s*rr(7.8,13.8),h=rr(12,22);
-   if(abs(z-(r.front-r.len*.36))<8||abs(z-(r.front-r.len*.77))<8)continue;
+   if(abs(z-(r.front-r.len*.36))<8||abs(z-(r.front-r.len*.77))<8||compositionQuiet(r,z))continue;
+   // The edges of the clearing carry the larger silhouettes.
+   if(abs((r.front-z)/r.len-.5)<.24)h*=1.13;
    drum(p,bank,x,H+.46,z,3.6,.92,4.8,false);bed(p,x,H+.92,z,3.4,4.6);
    topiary(p,x,H+.93,z,h,3.53);r.obstacles.push({x,z,rx:2.62,rz:2.62,top:h+3});
    for(let b=0;b<9;b++){let a=b*2.4;tuft(p,x+2.48*cos(a),H+1.2,z+3.3*sin(a),1.34,5)}
@@ -55949,7 +55997,7 @@ function oasis(p,r,mat,edge){
   canopyFloor(p,r);
   for(const side of [-1,1])for(let j=0;j<10;j++){
    const z=mix(r.front,r.back,(j+.5)/10);
-   if(crossings.some(zz=>abs(z-zz)<6))continue;
+   if(crossings.some(zz=>abs(z-zz)<6)||compositionQuiet(r,z))continue;
    const x=side*5.6,ht=15+3.4*sin(j*.7+side);
    cypress(p,x,z,1.52,ht,mat);volume(r,x,z,1.58,1.58,0,ht+1.1,false,'disc');
    soffit(p,x,r.h,z,2.55)
@@ -56354,10 +56402,34 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 214 room budget: more distinct planting locations, not more polygons
+// Beta 218 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
+function roomComposition(r){
+ if(r.hatch||r.landmark||r.kind==='original')return null;
+ const key=r.detailSeed>>>0,side=key&1?1:-1;
+ const type=r.lowCourt?'intimate':r.layeredMaze?'layered':r.design?({tree:'clearing',garden:'clearing',cascade:'waterfront',spire:'monument',oculus:'radial'}[r.design.focus]):
+ ({grove:'clearing',lagoon:'waterfront',river:'waterfront',lilies:'waterfront',fountain:'waterfront',cascade:'ascending',canyon:'ascending',balcony:'overlook',stack:'overlook',hanging:'canopy',ring:'radial',promenade:'radial',gallery:'monument',sculpture:'monument',terrace:'layered',rose:'rhythm',arcade:'rhythm',portal:'rhythm'}[r.kind]||'rhythm');
+ // Repeated scenes use the same composition; random access and editor
+ // regeneration must not depend on the global random stream.
+ const t=type==='radial'||type==='clearing'||type==='monument'?.5:((key>>>8)%3===0?.38:(key>>>8)%3===1?.56:.67);
+ return {type,t,side,width:type==='clearing'?.145:type==='monument'?.13:.10};
+}
+function compositionQuiet(r,z){
+ const c=r.compositionPlan;if(!c)return false;
+ return ['monument','clearing','radial'].includes(c.type)&&abs((r.front-z)/r.len-c.t)<c.width;
+}
+function compositionStation(r,u,side){
+ const c=r.compositionPlan;if(!c||!['monument','clearing','waterfront','ascending','overlook'].includes(c.type))return u;
+ // Concentrate supporting features into the shoulders of the vista,
+ // leaving a distinct opening opposite the principal object.
+ const d=u-c.t,w=c.width;
+ if(abs(d)<w*1.7&&((c.type==='clearing'||c.type==='monument')||side!==c.side)){
+  return clamp(c.t+(d<0?-1:1)*(w+abs(d)*.45),.09,.91)
+ }
+ return u
+}
 function roomConstructionBudget(r){
  if(r.hatch||r.landmark||r.kind==='original'||r.kind==='rotunda'||
     r.preview&&(r.len>260||r.w>50||r.h>140))return {ground:1,vertical:1,structure:1};
@@ -56771,10 +56843,13 @@ function scenicVistas(r,mat,edge){
  const vistaCount=hybrid?(main?6:4):constructionCount(r,recipes[main].n,'structure');
  // High and low galleries alternate rather than repeating a symmetrical row.
  const located=(j,spec)=>{
-  const t=.16+.68*j/max(1,vistaCount-1),sign=j%2?-hand:hand;
+  const cp=r.compositionPlan,hero=!!cp&&j===0&&['waterfront','canopy','ascending','overlook','radial','layered'].includes(cp.type);
+  const sign=hero?cp.side:j%2?-hand:hand;
+  const normalT=.16+.68*j/max(1,vistaCount-1),t=hero?cp.t:compositionStation(r,normalT,sign);
+  const scales=hero?[1.25,1.08,.87,.67]:cp?[.84,.71,.60]:[1,.82,.67];
   const preferred=spec.y[j%spec.y.length];
   const levels=[floor+preferred,preferred,preferred+7,preferred+13,preferred+20,floor+preferred+4,1,8,16,24,32,40];
-  for(const scale of [1,.82,.67])for(const side of [sign,-sign])for(const offset of [0,.024,-.024,.05,-.05]){
+  for(const scale of scales)for(const side of [sign,-sign])for(const offset of [0,.024,-.024,.05,-.05]){
    const z=at(t+offset),rx=spec.rx*scale,rz=spec.rz*scale,h=spec.h*scale;
    for(const f of [.59,.46,.72,.82,.34])for(const y of levels){
     const x=side*wallReach(r,z)*f;
@@ -56978,6 +57053,13 @@ function addRoom(r,index){
  if(r.plantCount)r.plantCount=Math.max(2,Math.round(r.plantCount*factor));
  if(r.design)r.design.density=Math.max(3,Math.round(r.design.density*factor))
  }
+ // Preserve all height-dependent major structures. Only the simpler
+ // promenade-scale sculpture and balcony chambers receive lower roofs.
+ // Designer dimensions take precedence over authored proportions.
+ if(!r.preview&&!r.hatch&&!r.landmark&&!r.design&&!r.hybrid&&['sculpture','balcony','arcade'].includes(r.kind)){
+  r.h=min(r.h,24+(r.detailSeed>>>7)%6);
+ }
+ r.compositionPlan=roomComposition(r);
  const edge=glaze(r.accent,.28);
  buildRoom(r,index,edge);
  if(r.lowCourt||r.layeredMaze||r.hatch){delete r.featureTile;return}
@@ -57603,7 +57685,12 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
  for(let s of [-1,1]){let x=s*(r.w-3.0);placePalm(p,x,zz,1.85,6.8,portalMat);r.obstacles.push({x,z:zz,rx:2.05,rz:2.05,top:7.9})}}
  for(let s of [-1,1]){let x=s*(r.w-3.0),zz=z+1.6;basin(p,r,x,zz,.86,1.55,portalMat)}
  }else if(r.kind==='balcony'){buildBalcony(p,r,portalMat,edge);
- }else if(r.kind==='sculpture'){for(let s of [-1,1]){sculpturalFountain(p,r,s*r.w*.48,z,portalMat,edge);for(let k of [-1,1])flowerIsland(p,r,s*r.w*.55,z+k*r.len*.31,1.65,portalMat)}
+ }else if(r.kind==='sculpture'){
+ const hand=r.compositionPlan?.side||1;
+ // A single primary sculptural court, with smaller gardens framing the
+ // opposing view. Leave the principal monument's floor area to mallMonuments.
+ sculpturalFountain(p,r,-hand*r.w*.52,z+r.len*.12,portalMat,edge);
+ for(let s of [-1,1])for(let k of [-1,1])flowerIsland(p,r,s*r.w*.55,z+k*r.len*.31,1.65,portalMat)
  }else if(r.kind==='rotunda'){
  for(let k=0;k<4;k++)for(let s of [-1,1]){let zz=r.front-6.6-k*(r.len-13.2)/3,x=s*(k%2?13.5:9.1);cypress(p,x,zz,2.1,rr(9.2,12.6),portalMat);r.obstacles.push({x,z:zz,rx:2.3,rz:2.3,top:13.1})}
  for(let s of [-1,1])basin(p,r,s*(r.w-3.1),z,2.1,3.8,portalMat,true);
@@ -57760,6 +57847,23 @@ const planterRims=planterTints.map((t,i)=>new T.MeshBasicMaterial({name:'Waterli
 function hallDestinationEligible(mode,detail,len,waterPath){
  return (mode==='arcade'||mode==='lagoon')&&len>=65&&!waterPath&&(detail>>>17)%3!==0;
 }
+function courtBulge(t,center,span){
+ const q=abs(t-center)/max(.001,span);return q>=1?0:(1-q*q)**2
+}
+function hallExpansion(l,z){
+ const d=l.destinationPlan;
+ return d?d.width*courtBulge((l.front-z)/(l.front-l.back),d.t,d.span):0
+}
+function courtLift(width,t,center,span){
+ if(!width||!span)return 0;
+ const q=abs(t-center)/span;
+ return q>=1?0:width*1.04*courtBulge(t,center,span)
+}
+function hallHalfWidth(l,z){return linkW+hallExpansion(l,z)}
+function hallOffset(l,z,x){
+ // Do not pull the recessed channels, dry crossovers or center lane apart.
+ return x+Math.sign(x)*hallExpansion(l,z)*clamp((abs(x)-3.72)/2.8)
+}
 function hallDestinationPond(p,mat,rx,rz,key,tint){
  const outline=mallPoolOutline(0,0,rx,rz,key),water=.47;
  poolCoping(p,outline,0,0,0,.68,mat);
@@ -57797,6 +57901,13 @@ function passage(p,l,prev,next){
  tile.side=T.DoubleSide;
  const frame=wallTile(grove||rose?l.tint:next.color,.37,.37,true);
  const at=t=>mix(l.front,l.back,t),rows=short?16:96;
+ const n=short?max(1,Math.floor(len/16)):max(2,Math.floor(len/(l.bay*(grove?1:rose?1.16:1.58))));
+ const station=t=>t+l.rhythm*sin(TAU*t)/TAU;
+ l.destinationGarden=null;l.destinationPlan=null;
+ if(hallDestinationEligible(mode,l.detail,len,l.waterPath)&&n>=8){
+  const j=Math.floor(n/2),t=station((j+.5)/n);
+  l.destinationPlan={j,t,span:min(.285,max(.18,3.3/n)),width:4.25+(l.detail%3)*.55,style:(l.detail>>>5)%2===0?'garden court':'water court'};
+ }
  let stripBatch=null;
  function addStrip(g,m,height,isWater,isFloor){
   if(!stripBatch){
@@ -57837,13 +57948,13 @@ function passage(p,l,prev,next){
  function ribbon(a,b,height,m,isWater=false,t0=0,t1=1){
   const segments=max(1,Math.ceil(rows*(t1-t0)));
   const g=grid(1,segments,(u,t)=>{
-   const v=mix(t0,t1,t),z=at(v);return [linkCenter(l,z)+mix(a,b,u),0,z,null,u*(b-a)/3,v*len/3]
+   const v=mix(t0,t1,t),z=at(v);return [linkCenter(l,z)+hallOffset(l,z,mix(a,b,u)),0,z,null,u*(b-a)/3,v*len/3]
   });
   addStrip(g,m,H+height,isWater,!height&&!isWater)
  }
  function bankFace(offset,y0,y1,t0=0,t1=1,mat=frame){
   const g=grid(1,max(1,Math.ceil(rows*(t1-t0))),(u,t)=>{
-   const v=mix(t0,t1,t),z=at(v);return [linkCenter(l,z)+offset,mix(y0,y1,u),z,null,u*abs(y1-y0)/3,v*len/3]
+   const v=mix(t0,t1,t),z=at(v);return [linkCenter(l,z)+hallOffset(l,z,offset),mix(y0,y1,u),z,null,u*abs(y1-y0)/3,v*len/3]
   });addStrip(g,mat,H,false,false)
  }
  if(mode==='overlook'){
@@ -57946,29 +58057,28 @@ function passage(p,l,prev,next){
   mesh(p,grid(25,rows,(u,t,i)=>{
    let z=at(t),h=passageHeight(l,z),a=i<=12?(i/12-1)*PI/2:(i-13)/12*PI/2;
    let rad=i<=12&&!rose?.18:radius;
-   let x=linkW-rad+rad*cos(a),y=(i<=12?rad:h-rad)+rad*sin(a);
+   let x=hallHalfWidth(l,z)-rad+rad*cos(a),y=(i<=12?rad:h-rad)+rad*sin(a);
    return [linkCenter(l,z)+s*x,H+y,z,null,(y+sin(a)*.9)/3,t*len/3]
   }),tile,0,0,0,false)
  }
- const n=short?max(1,Math.floor(len/16)):max(2,Math.floor(len/(l.bay*(grove?1:rose?1.16:1.58))));
- const station=t=>t+l.rhythm*sin(TAU*t)/TAU;
- // In selected long garden corridors, reserve a single quieter vista rather
- // than repeating arch/planter bays without any change of rhythm.
- let focus=null;l.destinationGarden=null;
- if(hallDestinationEligible(mode,l.detail,len,l.waterPath)&&n>=8){
-  const j=Math.floor(n/2),z=at(station((j+.5)/n)),slope=(linkCenter(l,z+.3)-linkCenter(l,z-.3))/.6;
-  const rot=Math.atan(slope),rx=1.13,rz=min(4.3,max(2.7,len/n*.67)),sides=[];
+ // A real widening of the passage, with a raised canopy. A clear
+ // through lane remains between the landscaped side courts.
+ let focus=null;
+ if(l.destinationPlan){
+  const d=l.destinationPlan,j=d.j,z=at(d.t),slope=(linkCenter(l,z+.3)-linkCenter(l,z-.3))/.6;
+  const rx=2.25,rz=min(5.4,max(3.25,len*d.span*.39)),sides=[];
   for(const side of [-1,1]){
-   const x=linkCenter(l,z)+side*5.23;
+   const x=linkCenter(l,z)+side*(6.2+hallExpansion(l,z)*.42);
    let valid=true;
-   for(let k=0;k<32;k++){
-    const a=k*TAU/32,dx=rx*cos(a),dz=rz*sin(a),xx=x+dx*cos(rot)+dz*sin(rot),zz=z-dx*sin(rot)+dz*cos(rot);
+   const rot=Math.atan(slope);
+   for(let k=0;k<40;k++){
+    const a=k*TAU/40,dx=rx*cos(a),dz=rz*sin(a),xx=x+dx*cos(rot)+dz*sin(rot),zz=z-dx*sin(rot)+dz*cos(rot);
     const lateral=side*(xx-linkCenter(l,zz));
-    if(lateral<3.84||lateral>linkW-1.27){valid=false;break}
+    if(lateral<3.95||lateral>hallHalfWidth(l,zz)-1.45){valid=false;break}
    }
    if(valid)sides.push({side,x,z,slope,rx,rz})
   }
-  if(sides.length)focus={j,z,sides}
+  if(sides.length)focus={j,z,sides,style:d.style}
  }
  if(rose){
   const roofW=linkW-radius+.015,point=(x,z,d=0)=>[linkCenter(l,z)+x,H+passageHeight(l,z)+d,z];
@@ -57984,7 +58094,7 @@ function passage(p,l,prev,next){
    planarCut(p,tile,rectangleOutline(-roofW,roofW,z0,z1,1.3),holes,point)
   }
  }else mesh(p,grid(1,rows,(u,t)=>{
-  const z=at(t);return [linkCenter(l,z)+(2*u-1)*(linkW-radius+.015),H+passageHeight(l,z),z,null,3*u,t*len/3]
+  const z=at(t);return [linkCenter(l,z)+(2*u-1)*(hallHalfWidth(l,z)-radius+.015),H+passageHeight(l,z),z,null,3*u,t*len/3]
  },true),grove?darkCeil:tile,0,0,0,false);
  if(!grove&&!pool&&mode!=='overlook'){
   for(const side of [-1,1]){
@@ -58001,9 +58111,9 @@ function passage(p,l,prev,next){
  }
  for(let j=0;j<n;j++){
   const t=station((j+.5)/n),z=at(t),x=linkCenter(l,z),h=passageHeight(l,z);
-  if(focus&&j===focus.j){
-   // The open bay is intentionally framed by the surrounding arch rhythm.
-   soffit(p,x,h,z,1.48);
+  if(l.destinationPlan&&hallExpansion(l,z)>.12){
+   // No ordinary arch may occlude or collide with the widened side court.
+   soffit(p,x,h,z,j===l.destinationPlan.j?2.2:1.25);
   }else if(grove||short||pool||mode==='overlook'){
    const arch=mesh(p,narrowArch,frame,x,H,z-.42,false);
    arch.scale.set(l.width,1,1.56);
@@ -58024,7 +58134,7 @@ function passage(p,l,prev,next){
   if(short||j%3===1)fixedPoint(p,rose?soft[1]:grove?0xabcaff:0xffd5ac,rose?48:112,20,x,H+h-2.2,z);
   if((grove||pool)&&j+1<n&&(l.orchard===1||j%2===0)){
    const zz=at(station((j+1)/n));
-   if(focus&&abs(zz-focus.z)<focus.sides[0].rz+3.45)continue;
+   if(l.destinationPlan&&hallExpansion(l,zz)>.12)continue;
    for(const side of [-1,1]){
     if(l.orchard===1&&side!==(j%2?1:-1)*l.hand)continue;
     if(l.orchard===2&&side!==l.hand)continue;
@@ -58048,17 +58158,32 @@ function passage(p,l,prev,next){
   }
  }
  if(focus){
-  l.destinationGarden={z:focus.z,ponds:[]};
+  l.destinationGarden={z:focus.z,ponds:[],style:focus.style};
   for(const q of focus.sides){
    const local=group(p,q.x,0,q.z);local.userData.interior=true;
    local.rotation.y=Math.atan(q.slope);
    const key=(l.detail^0x665271ad^(q.side>0?0x9b56:0))>>>0;
-   const top=hallDestinationPond(local,frame,q.rx,q.rz,key,l.tint);
-   const pond={...q,top};l.ponds.push(pond);l.destinationGarden.ponds.push(pond);
+   const tree=focus.style==='garden court'&&q.side===l.hand;
+   const top=hallCourtFeature(local,frame,q.rx,q.rz,key,l.tint,tree);
+   const pond={...q,top,tree};l.ponds.push(pond);l.destinationGarden.ponds.push(pond);
   }
   const q=focus.sides[0];const t=planterTints[planterTintFor({color:l.tint},l.detail)];
   fixedPoint(p,t,26,9,q.x,H+.92,q.z)
  }
+}
+function hallCourtFeature(p,mat,rx,rz,key,tint,tree){
+ if(!tree)return hallDestinationPond(p,mat,rx,rz,key,tint);
+ // A large planted crescent in a flared hallway, not a new chamber.
+ const outline=mallPoolOutline(0,0,rx,rz,key);
+ poolCoping(p,outline,0,0,0,.58,mat);
+ const soil=mesh(p,poolSurfaceGeometry(outline,0,0,.88),mallTurf,0,H+.54,0,false);
+ soil.name='Raised botanical court';
+ clippedTree(p,0,H+.54,0,5.1,1.75);
+ for(let i=0;i<9;i++){
+  const a=i*TAU/9;
+  broad(p,rx*.48*cos(a),H+.57,rz*.65*sin(a),.61,5)
+ }
+ return 7.2
 }
 function hallRockPocket(p,x,z,rx,rz,height,mat,key){
  // Use the wall planter's own tile and ivory aggregate as the foundation.
@@ -58077,7 +58202,7 @@ function hallApproachLandscaping(p,l){
   for(const end of [1,-1])for(const side of [-1,1]){
    for(const d of [2.8,4.1,5.6,7.2,9.1,11.3,13.4,15.5]){
     const z=(end>0?l.front:l.back)-end*d,xx=linkCenter(l,z)+side*(linkW-1.14);
-    if(l.frames.some(f=>abs(f.z-z)<rz+.78)||l.plants.some(f=>abs(f.z-z)<rz+f.r+.3&&abs(f.x-xx)<rx+f.r+.3)||l.ponds.some(f=>abs(f.z-z)<rz+f.rz+.3&&abs(f.x-xx)<rx+f.rx+.3))continue;
+    if(hallExpansion(l,z)>.1||l.frames.some(f=>abs(f.z-z)<rz+.78)||l.plants.some(f=>abs(f.z-z)<rz+f.r+.3&&abs(f.x-xx)<rx+f.r+.3)||l.ponds.some(f=>abs(f.z-z)<rz+f.rz+.3&&abs(f.x-xx)<rx+f.rx+.3))continue;
     // Stay inside the curved section for the entire piece, including corners.
     if([z-rz,z+rz].some(zz=>abs(xx-linkCenter(l,zz))+rx>linkW-.12))continue;
     const h=min(passageHeight(l,z)-1.3,2.4+((l.detail>>>3)%5)*.76);
@@ -58088,11 +58213,11 @@ function hallApproachLandscaping(p,l){
  }finally{seed=old}
 }
 function passageHeight(l,z){
- return l.mode==='rose'?linkH-l.drop*smooth(min(l.front-z,z-l.back),0,12):linkH
+ return l.mode==='rose'?linkH-l.drop*smooth(min(l.front-z,z-l.back),0,12):linkH+(l.destinationPlan?courtLift(l.destinationPlan.width,(l.front-z)/(l.front-l.back),l.destinationPlan.t,l.destinationPlan.span):0)
 }
 
 function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.group=p;
- l.frames=[];l.plants=[];l.ponds=[];l.approachRocks=[];
+ l.frames=[];l.plants=[];l.ponds=[];l.approachRocks=[];l.destinationPlan=null;l.destinationGarden=null;
  if(l.mode!=='vault'||l.len<55){passage(p,l,prev,next);hallApproachLandscaping(p,l);return}
  const mat=wallTile(l.tint,2,1.5),portalMat=wallTile(next.color,.34,.34),f=porcelain.clone(),ceiling=darkCeil.clone();mat.side=f.side=ceiling.side=T.DoubleSide;
  let len=l.front-l.back,rows=96;for(let q of [.13,.39,.64,.88]){let zz=mix(l.front,l.back,q);fixedPoint(p,l.light||0xffc38c,105,21,linkCenter(l,zz)+((q>.5)?3.0:-3.0),H+4.5,zz)}
@@ -58113,7 +58238,7 @@ function hallwaySnapshot(l){
  if(!l)return null;
  const len=l.front-l.back,mode=l.mode,short=mode==='threshold'||mode==='vault';
  const stations=mode==='vault'&&len>=55?7:short?max(1,Math.floor(len/16)):max(2,Math.floor(len/(l.bay*(mode==='arcade'?1:mode==='rose'?1.16:1.58))));
- return {mode,detail:l.detail,waterFamily:seededWaterFamily(l),waterPath:!!l.waterPath,waterRuns:!!l.waterRuns,destinationGarden:!!l.destinationGarden,front:l.front,visit:l.visit,tint:mode==='arcade'?'#edb3cf':l.tint,width:l.w*2,bays:len/stations,len,channel:l.channel,swing:l.swing}
+ return {mode,detail:l.detail,waterFamily:seededWaterFamily(l),waterPath:!!l.waterPath,waterRuns:!!l.waterRuns,destinationGarden:!!l.destinationGarden,hand:l.hand,front:l.front,visit:l.visit,tint:mode==='arcade'?'#edb3cf':l.tint,width:l.w*2,bays:len/stations,len,channel:l.channel,swing:l.swing}
 }
 function roomSnapshot(r){
  const i=chambers.indexOf(r);
@@ -58437,6 +58562,7 @@ function echoGarden(r,index){
   list.forEach(([m,c],i)=>{batch.setMatrixAt(i,m);batch.setColorAt(i,c)});p.add(batch)
  }
 }
+chambers.forEach(r=>architecturalReveal(r));
 chambers.forEach(echoGarden);
 // Sculpted pines with tapered, winding trunks and separate horizontal foliage pads.
 // Dense leaf pads need an opaque base between the sprigs.
@@ -58503,10 +58629,10 @@ function pineCourt(r){
   let z=r.front-r.len*(j+.5)/n,side=j%2?1:-1;
   for(let sign of [-1,1]){
    let zz=z+sign*2.6,x=bypass(r,zz)+sign*(sign===side?7.8:10.8);
-   if(abs(x)>r.w-5||lakeWalkConflict(r,x,zz,wet&&!r.landscape?3.92:2.7,wet&&!r.landscape?min(7.4,r.len/n*.37)+.3:3.4,0,8)||r.obstacles.some(o=>o.top>.35&&hypot((x-o.x)/(o.rx+1.6),(zz-o.z)/(o.rz+1.4))<1))continue;
+   if(abs(x)>r.w-5||r.volumes.some(v=>v.reveal&&abs(x-v.x)<v.rx+4.1&&abs(zz-v.z)<v.rz+max(4,min(7.4,r.len/n*.37)+.3)&&v.bottom<8&&v.top>0)||lakeWalkConflict(r,x,zz,wet&&!r.landscape?3.92:2.7,wet&&!r.landscape?min(7.4,r.len/n*.37)+.3:3.4,0,8)||r.obstacles.some(o=>o.top>.35&&hypot((x-o.x)/(o.rx+1.6),(zz-o.z)/(o.rz+1.4))<1))continue;
    if(wet&&!r.landscape)basin(p,r,x,zz,3.65,min(7.4,r.len/n*.37),poolTile);
    tree(x,zz,sign===side?1.45:1.09,-sign);
-   if(!wet)tree(x+sign*2.7,zz+3.65,.78,sign)
+   if(!wet&&!r.volumes.some(v=>v.reveal&&abs(x+sign*2.7-v.x)<v.rx+2.3&&abs(zz+3.65-v.z)<v.rz+2.2&&v.bottom<5&&v.top>0))tree(x+sign*2.7,zz+3.65,.78,sign)
   }
  }
  if(!clouds.length)return;
@@ -58520,7 +58646,7 @@ function freeGardenSpace(r,x,z,rx,rz,lo,hi,ignore=null){
  if(lakeWalkConflict(r,x,z,rx,rz,lo,hi))return false;
  if(lo<-(r.drop||0)-.02||hi>r.h-.5||z-rz<r.back+7||z+rz>r.front-7)return false;
  for(const zz of [z-rz,z,z+rz]){
-  if(abs(x)+rx>wallReach(r,zz)-.65||abs(x-bypass(r,zz))<rx+4.6)return false;
+  if(abs(x)+rx>wallReach(r,zz)-.65||abs(x-bypass(r,zz)-revealBend(r,zz))<rx+4.6)return false;
   if(['gallery','hanging'].includes(r.kind)){const u=(r.front-zz)/r.len,alt=-(r.hand||1)*(r.kind==='gallery'?13:5.6)*sin(TAU*u)*sin(PI*u)**2;if(abs(x-alt)<rx+4.6)return false}
   if(r.corners?.some(c=>{const a=(x-c.x)*c.side+rx,b=(zz-c.z)*c.end;return a>0&&b>0&&hypot(a,b)>c.radius-.7}))return false
  }
@@ -58577,7 +58703,7 @@ function forestLawns(r){
  const saved=seed;seed=(r.detailSeed^0x18b9a437)>>>0;
  const floor=-(r.drop||0),factor=r.preview?clamp((previewDensity??50)/50,0,1.5):1,count=min(12,Math.round(max(4,r.len/18)*factor));
  for(let j=0;j<count;j++){
-  const side=j%2?1:-1,t=.10+.80*(j+.5)/count,z0=r.front-t*r.len;
+  const side=j%2?1:-1,t=compositionStation(r,.10+.80*(j+.5)/count,side),z0=r.front-t*r.len;
   let made=false;
   for(const k of [1,.8,.64,.5]){
    if(made)break;
@@ -59140,7 +59266,7 @@ function mallPonds(r){
     const rx=min(5.9,r.w*.19)*k,rz=min(8.8,r.len*.093)*k;
     if(rx<2||rz<2.4)continue;
     for(let a=0;a<44&&!done;a++){
-     const side=(a+j)%2?1:-1,t=.10+.80*((a*.61803398875+j*.237+(r.detailSeed%23)/23)%1),z=r.front-r.len*t;
+     const side=(a+j)%2?1:-1,t=compositionStation(r,.10+.80*((a*.61803398875+j*.237+(r.detailSeed%23)/23)%1),side),z=r.front-r.len*t;
      const reach=min(wallReach(r,z-rz),wallReach(r,z+rz));
      const x=side*(reach-rx-1.05)*[.98,.84,.70][Math.floor(a/2)%3];
      if(plantedMallPond(r,x,z,rx,rz,y,style,(r.detailSeed^Math.imul(j+1,0x9e3779b1))>>>0)){placed++;done=true}
@@ -59256,7 +59382,14 @@ function mallMonuments(r){
    const size=min(type==='gold-starburst'?3.9:3.5,min(pond.rx,pond.rz)*.52);
    if(size>1.45&&sculptureInCourt(r,pond.x,pond.z,pond.water+.03,size,type,pond))return
   }
-  const target=min(4.45,r.w*.16,r.h*.21);
+  const c=r.compositionPlan,hero=c?.type==='monument';
+  const target=min(hero?5.1:4.45,r.w*(hero?.19:.16),r.h*.21);
+  if(hero){
+   for(const k of [1,.82,.66])for(const off of [0,.045,-.045,.09,-.09]){
+    const size=target*k,z=mix(r.front,r.back,c.t+off),rad=type==='gold-starburst'?size*1.36:size*.96;
+    for(const f of [.52,.64,.76])if(sculptureInCourt(r,c.side*r.w*f,z,y,size,type))return
+   }
+  }
   for(const k of [1,.81,.64,.49]){
    const size=target*k;if(size<1.45)continue;
    for(let a=0;a<54;a++){
@@ -59357,7 +59490,7 @@ function mallLandscape(r){
  for(let j=0;j<count;j++){
   if(forest&&r.kind==='grove'&&j%2===0)continue;
   let placed=false;
-  const side=j%2?1:-1,z0=r.front-r.len*(.12+.76*(j+.5)/count);
+  const side=j%2?1:-1,z0=r.front-r.len*compositionStation(r,.12+.76*(j+.5)/count,side);
   const lawn=!wet&&(j%3!==2),supports=wet?r.volumes.filter(v=>v.deck&&!v.lakeWalk&&!v.mallHill&&!r.mallLawns?.includes(v)&&v.top>=.5&&v.top<r.h-3&&v.rx>2&&v.rz>2):[];
   for(const size of [1,.8,.65]){
    if(placed)break;
@@ -59489,6 +59622,7 @@ function richerChamber(r){
   const attempts=min(650,target*13);
   for(let i=0;i<attempts&&(mode?highCount:lowCount)<target;i++){
    const z=rr(r.back+11,r.front-11),reach=wallReach(r,z),side=i%2?1:-1;
+   if(compositionQuiet(r,z)&&(!mode||r.compositionPlan.type==='clearing'))continue;
    const inner=max(6.8,abs(bypass(r,z))+5.5)+2;if(reach-2.6<=inner)continue;const x=side*rr(inner,reach-2.6);
    const rad=rr(mode?1.55:1.8,mode?2.75:3.0),tall=!mode&&(i%3!==0);
    const y=mode?rr(max(7,r.h*.23),r.h-5):floor;
@@ -59521,9 +59655,199 @@ function richerChamber(r){
  seed=previous
 }
 
+// COMPRESS / RELEASE: a passage *inside* a room rather than another
+// chamber in the itinerary. Keep a direct flight envelope, open sides and
+// independent circulation around the structure. Every candidate is checked
+// against the existing architecture before any geometry or route is changed.
+function architecturalReveal(r,phase='structure'){
+ const structural=phase==='structure';
+ if(structural){r.revealFeatures=[];delete r.revealPath}
+ else r.revealFeatures??=[];
+ if(r.hatch||r.landmark||r.kind==='original'||r.lowCourt||r.layeredMaze||r.secondPass||
+    r.kind==='canyon'||r.kind==='oval'||r.h<25||r.len<74||r.w<15||
+    r.preview&&(r.previewSize?.depth>0||previewDensity<25||r.len>280||r.w>65||r.h>145))return;
+ const key=r.detailSeed>>>0,p=r.group,plan=r.compositionPlan;
+ const floor=-(r.drop||0),preferred=key&1?1:-1,botanical=mallForest(r),woodland=botanical&&!r.hybrid&&(key&1)===0;
+ const targets=[...(r.mallMonuments||[]).map(a=>({...a,y:a.y??0,h:a.top-(a.y??0),rx:a.rad,rz:a.rad})),...(r.scenicVistas||[])];
+ // A gallery should precede a focal point, not land on it. Interleave
+ // covered passages with open rooms; keep the destination itself spacious.
+ const focusT=plan?.t??.54,stations=[focusT-.19,focusT+.20,.29,.70,.43,.58,.18,.82,.21,.77,.12,.88];
+ const zAt=t=>r.front-r.len*t,way=z=>bypass(r,z)+revealBend(r,z);
+ if(botanical)stations.sort((a,b)=>revealRailHeight(r,zAt(a))-revealRailHeight(r,zAt(b)));
+ const clearFlight=(x,z,y)=>{
+  if(abs(x)+1.5>wallReach(r,z)-.8||y<floor+.5||y+3.4>r.h-1)return false;
+  for(const v of r.volumes)if(footprint(v,x,z,1.12)&&y+.05<v.top&&y+2.4>(v.bottom??floor))return false;
+  for(const o of r.obstacles)if(y<o.top+.3&&abs(x-o.x)<o.rx+1.15&&abs(z-o.z)<o.rz+1.15)return false;
+  return true
+ };
+ const oldSeed=seed;seed=(key^0x6d2fba19)>>>0;
+ let chosen=null;
+ try{
+  // A longer open arcade or a compact enclosed bend; variation is seeded.
+  // Try a subtle lateral flourish only where the existing route is clear
+  // throughout the entire transition. No synthetic camera turn.
+  if(structural&&(botanical||(key>>>6)%5!==0)){
+   search:for(const t of stations){
+    if(t<.145||t>.855)continue;
+    for(const length of [min(23,r.len*.20),min(16,r.len*.16),10.5]){
+     const z=zAt(t),z0=z+length/2,z1=z-length/2;
+     if(z0>r.front-7||z1<r.back+7)continue;
+     if(['portal','arcade'].includes(r.kind)&&Array.from({length:r.archCount||5},(_,i)=>r.front-(i+1)*r.len/((r.archCount||5)+1)).some(a=>a>z1-1.3&&a<z0+1.3))continue;
+     if(r.gates?.some(g=>g.z>z1-g.rz-1&&g.z<z0+g.rz+1))continue;
+     const shiftOrder=(key>>>11)%3===0?[preferred*2.3,0]:[0,preferred*1.8];
+     for(const shift of shiftOrder){
+      const span=min(t-.045,.955-t,length/r.len*.96+.06);
+      if(span<length/r.len*.5)continue;
+      r.revealPath=shift?{t,span,shift}:null;
+      let safe=true;
+      if(shift)for(let j=0;j<=32;j++){
+       const zz=zAt(t-span+2*span*j/32);
+       if(!clearFlight(way(zz),zz,revealRailHeight(r,zz))){safe=false;break}
+      }
+      if(!safe)continue;
+      let maxY=-Infinity,minY=Infinity;
+      for(let j=0;j<=16;j++){const yy=revealRailHeight(r,mix(z0,z1,j/16));maxY=max(maxY,yy);minY=min(minY,yy)}
+      if(maxY-minY>4.4)continue;
+      // Keep a generously sized opening, including the rider and trailing
+      // third-person camera. The arch shoulders stay above the flight rail.
+      for(const y of [max(9.2,maxY+4.35),max(10.5,maxY+5.5),max(12.4,maxY+6.8)]){
+       if(y+1.25>r.h-2||y>r.h*.73)continue;
+       for(const half of [5.35,6.45,4.55,7.5]){
+        const n=length>17?4:3,roof=[],posts=[],sides=[];
+        const check=(x,z,rx,rz,lo,hi)=>approachFree(r,x,z,rx,rz,lo,hi,true);
+        let fit=true;
+        for(let j=0;j<n*2;j++){
+         const a=mix(z0,z1,j/(n*2)),b=mix(z0,z1,(j+1)/(n*2)),m=(a+b)/2,rx=half+.42+max(abs(way(a)-way(m)),abs(way(b)-way(m)));
+         if(!check(way(m),m,rx,abs(a-b)/2,y-.12,y+1.08)){fit=false;break}
+         roof.push([way(m),m,rx,abs(a-b)/2,y-.12,y+1.08])
+        }
+        if(!fit)continue;
+        for(let j=0;j<n;j++){
+         const zz=mix(z0-.55,z1+.55,j/(n-1)),xx=way(zz);
+         for(const k of [-1,1]){
+          const x=xx+k*(half-.23);
+          if(!check(x,zz,.66,.62,floor,y+.18)){fit=false;break}
+          posts.push([x,zz,.66,.62,floor,y+.18])
+         }
+         if(!fit)break
+        }
+        if(!fit)continue;
+        // Optional taller side screens create a controlled glimpse through
+        // the other side. No screen is worth covering a stair or planter.
+        const side=preferred*((key>>>16)%2?1:-1);
+        if((key>>>8)%3!==0)for(let j=0;j<n-1;j++){
+         if(j%2&&((key>>>9)%2))continue;
+         const za=mix(z0-.55,z1+.55,j/(n-1)),zb=mix(z0-.55,z1+.55,(j+1)/(n-1)),zz=(za+zb)/2;
+         const xx=way(zz)+side*(half-.23),rz=abs(za-zb)*.5-.73,rx=.32+max(abs(way(za)-way(zz)),abs(way(zb)-way(zz)));
+         const hi=min(y-.5,max(4.4,minY+1.2));
+         if(rz>.6&&check(xx,zz,rx,rz,floor,hi))sides.push([xx,zz,rx,rz,floor,hi,side,za-.73,zb+.73])
+        }
+        chosen={t,z,z0,z1,length,half,y,n,roof,posts,sides,path:r.revealPath};break search
+       }
+      }
+     }
+    }
+   }
+  }
+  if(structural&&!chosen)delete r.revealPath;
+  const mat=chosen||!structural&&targets.length?wallTile(r.color,1,1,true):null;
+  if(mat)mat.side=T.DoubleSide;
+  const trim=chosen||!structural&&targets.length?glaze(r.accent,.28):null;
+  const reserve=(a,shape='box')=>{const v=volume(r,...a.slice(0,6),false,shape);v.approach=true;v.reveal=true;return v};
+  // Tile scale is measured in metres even on an unusually tall support.
+  // Reuse an actual cylinder UV layout; the unit disk's original UVs
+  // would stretch its eight rows of tiles all the way up a tall post.
+  const tiledCylinder=(x,y,z,rx,h,rz,material)=>{
+   const g=new T.CylinderGeometry(1,1,1,28),uv=g.attributes.uv,norm=g.attributes.normal;
+   const perimeter=PI*(3*(rx+rz)-sqrt((3*rx+rz)*(rx+3*rz)));
+   for(let i=0;i<uv.count;i++)if(abs(norm.getY(i))<.5)uv.setXY(i,uv.getX(i)*perimeter/4,uv.getY(i)*h/4);
+   else uv.setXY(i,uv.getX(i)*rx/2,uv.getY(i)*rz/2);
+   const o=mesh(p,g,material,x,H+y,z,false);o.scale.set(rx,h,rz);return o
+  };
+  if(chosen){
+   const {z,z0,z1,half,y,n,roof,posts,sides}=chosen;
+   // Round the edges into an elongated, continuous ceramic ribbon. World
+   // distance UVs rather than stretched unit-box tile maps.
+   const N=ceilSafe(chosen.length/1.3),R=10;
+   const soffitMat=woodland?mallTurf:botanical?glaze(new C(r.color).lerp(new C(0x284521),.78).getHex(),.45):mat;
+   soffitMat.side=T.DoubleSide;
+   const loc=(u,v,top=0)=>{
+    const zz=mix(z0,z1,v),x=(u-.5)*2*half;
+    return [way(zz)+x,H+y+.55*(1-pow(abs(2*u-1),4))+(woodland?.10*sin(TAU*v*4+u*3)*sin(PI*u):0)+top,zz,null,(2*half*u)/4,chosen.length*v/4]
+   };
+   mesh(p,grid(R,N,(u,v)=>loc(u,v)),soffitMat,0,0,0,false);
+   mesh(p,grid(R,N,(u,v)=>loc(u,v,.43)),soffitMat,0,0,0,false);
+   for(const sign of [0,1]){
+    mesh(p,grid(1,N,(u,v)=>loc(sign,v,.43*u)),trim,0,0,0,false);
+    const line=Array.from({length:13},(_,j)=>loc(sign,j/12,.09).slice(0,3));pipe(p,ivory,line,.075,5)
+   }
+   for(const v of [0,1]){
+    mesh(p,grid(R,1,(u,j)=>loc(u,v,.43*j)),trim,0,0,0,false);
+    pipe(p,ivory,Array.from({length:13},(_,i)=>loc(i/12,v,.03).slice(0,3)),.13,6)
+   }
+   // Thick, shaped hedge cushions make a continuous artificial treetop
+   // from above, while the shaded green glaze ties it into the architecture
+   // from below. Each crown stays within checked bounds above the roof.
+   if(botanical){
+    const m=interiorPlantMats.crownbush||materials.crownbush,oldScale=previewScale;
+    previewScale=1;
+    try{
+     for(let j=0;j<n*2;j++)for(const side of [-1,1]){
+      const zz=mix(z0,z1,(j+.5)/(n*2)),xx=way(zz)+side*half*.42;
+      const rx=half*.48,rz=(z0-z1)/(n*2)*.57,lo=y+1.11,hi=y+2.65;
+      if(!approachFree(r,xx,zz,rx,rz,lo-.34,hi,true))continue;
+      // Single textured, low-segment cushion per cluster; no new lamps.
+      ball(p,m,xx,H+(lo+hi)/2-.17,zz,rx,(hi-lo)/2+.17,rz);
+      reserve([xx,zz,rx,rz,lo-.34,hi],'disc');
+     }
+    }finally{previewScale=oldScale}
+   }
+   for(const a of roof)reserve(a);
+   for(const a of posts){
+    const [x,zz,rx,rz,lo,hi]=a;
+    if(woodland)drum(p,bark,x,H+(lo+y)/2,zz,.53,y-lo,.52);else tiledCylinder(x,(lo+y)/2,zz,.53,y-lo,.52,mat);
+    drum(p,trim,x,H+lo+.31,zz,.65,.62,.61);
+    drum(p,ivory,x,H+y-.18,zz,.66,.36,.62);
+    reserve(a,'disc')
+   }
+   for(const a of sides){
+    const [x,zz,rx,rz,lo,hi,k,za,zb]=a;
+    const wall=(u,v)=>{const z=mix(za,zb,v);return [way(z)+k*(half-.23)+(u-.5)*.55,H+lo,z,null,u,v]};
+    const along=(u,v)=>{const z=mix(za,zb,v);return [way(z)+k*(half-.23)+(u-.5)*.55,H+hi,z,null,u,v]};
+    for(const edge of [0,1])mesh(p,grid(1,8,(u,v)=>{const z=mix(za,zb,v);return [way(z)+k*(half-.23)+(edge-.5)*.55,H+mix(lo,hi,u),z,null,(hi-lo)*u/4,abs(za-zb)*v/4]}),mat,0,0,0,false);
+    mesh(p,grid(1,8,along),trim,0,0,0,false);
+    for(const end of [0,1])mesh(p,grid(1,1,(u,v)=>{const w=wall(u,end);w[1]=H+mix(lo,hi,v);w[4]=u*.14;w[5]=(hi-lo)*v/4;return w}),mat,0,0,0,false);
+    reserve(a)
+   }
+   for(let j=0;j<n-1;j++){
+    const zz=mix(z0,z1,(j+.5)/(n-1));soffit(p,way(zz),y+.51,zz,.72)
+   }
+   r.revealFeatures.push({kind:woodland?'woodland passage':botanical?'sculpted grove canopy':sides.length?'screened gallery':'covered arcade',t:chosen.t,z,z0,z1,x:way(z),half,y,posts:posts.length,screens:sides.length,shift:chosen.path?.shift||0})
+  }
+  // A freestanding ceramic blade hides only the near side of a real
+  // monument or garden vista. The upper silhouette peeks over it. Prefer
+  // the other shoulder of the room if a covered passage is already present.
+  if(!structural&&(!r.revealFeatures.length||(key>>>14)%3===0)&&targets.length){
+   const sorted=targets.filter(a=>Number.isFinite(a.x+a.z+a.y+a.h)&&abs(a.x)>9&&a.h>=4).sort((a,b)=>abs((r.front-a.z)/r.len-focusT)-abs((r.front-b.z)/r.len-focusT));
+   blade:for(const a of sorted.slice(0,8)){
+    const toward=a.z<zAt(.48)?1:-1,entry=a.z+toward*min(27,r.len*.28),eye=way(entry),eyeY=revealRailHeight(r,entry)+1.7;
+    if(entry>r.front-3||entry<r.back+3)continue;
+    for(const f of [.67,.76,.84]){
+     const zz=mix(entry,a.z,f),x=mix(eye,a.x,f)+(a.x<eye?-1:1)*.65,ry=mix(eyeY,a.y+a.h*.59,f),hi=max(floor+4.0,ry+.5),rx=min(2.4,max(1.3,(a.rx||2)*.55)),rz=.85;
+     if(hi>a.y+a.h-.25||hi>r.h*.72||abs(x-way(zz))<rx+4.3||!approachFree(r,x,zz,rx+.06,rz+.06,floor,hi,true))continue;
+     tiledCylinder(x,(floor+hi)/2,zz,rx,hi-floor,rz,mat);
+     drum(p,trim,x,H+hi-.17,zz,rx+.03,.34,rz+.03);
+     reserve([x,zz,rx+.06,rz+.06,floor,hi],'disc');
+     r.revealFeatures.push({kind:'ceramic screen',x,z:zz,y:hi,rx,rz,target:{x:a.x,z:a.z,y:a.y+a.h*.65}});break blade
+    }
+   }
+  }
+ }finally{seed=oldSeed}
+}
 chambers.forEach(mallWells);
 chambers.forEach(mallPonds);
 chambers.forEach(mallMonuments);
+chambers.forEach(r=>architecturalReveal(r,"screens"));
 chambers.forEach(mallLandscape);
 chambers.forEach(richerChamber);
 chambers.forEach(mallFinishBeds);
@@ -59625,6 +59949,7 @@ for(let i=0;i<3;i++){
 function smallFloor(z){return .94+smallRise*clamp(Math.ceil((smallFront-z)/smallTread),0,smallSteps)}
 // Stretch a band of the lower facial shell itself. Both sides of the
 // extended lip share its rounded edge, the chin and the mouth seam.
+let gardenWingSwap=false,farewellSlots=null,farewellSpeaker=null;
 let introSettle=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
 const lipStart=2.49,lipEnd=7.22;
 const lipGeo=lowerFace.geometry,lipRest=lipGeo.attributes.position.clone(),lipColor=lipGeo.attributes.color.clone();
@@ -59701,11 +60026,12 @@ function updateSmallJaw(t){
  for(const n of smallNostrils)n.obj.position.lerpVectors(n.rest,n.open,t)
 }
 function resetSmall(){
- const speaker=robes[1];speaker.grieving=false;
- speaker.body.rotation.set(0,0,0);speaker.body.position.y=0;
+ farewellSpeaker=null;
+ for(const r of robes){r.grieving=false;r.body.rotation.set(0,0,0);r.body.position.y=0;r.mouth.scale.y=.013}
+ gardenWingSwap=false;farewellSlots=null;
  introSettle=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
  updateSmallJaw(0);
- stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.stride=0;r.gaitBlend=0;r.ceremonyFrom=null;r.ceremonyDelta=0;r.ceremonyStartPose=0;r.actor.rotation.set(0,0,0);r.actor.scale.setScalar(robeScale);r.pose=0;animateRobed(r,0,false);poseArms(r,0)}
+ stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.targetX=r.targetZ=undefined;r.gatherStall=0;r.gatherProgress=undefined;r.stride=0;r.gaitBlend=0;r.ceremonyFrom=null;r.ceremonyDelta=0;r.ceremonyStartPose=0;r.actor.rotation.set(0,0,0);r.actor.scale.setScalar(robeScale);r.pose=0;animateRobed(r,0,false);poseArms(r,0)}
 }
 const companionGateZ=gateZ+.35;
 let revealDistance=0;
@@ -59723,37 +60049,63 @@ function npcClear(x,z){
  return true
 }
 const beckonDuration=1.85;
-let speechStart=0,waitingForTurn=false,gazeSince=-1;
-function gazeHeld(target){
- if(!xrActive)return true;
- const head=xrWorldView(),dir=new V(0,0,-1).applyQuaternion(head.quaternion);
- const facing=dir.dot(target.clone().sub(head.position).normalize())>cos(PI/6);
- if(!facing||menuVR){gazeSince=-1;return false}
- if(gazeSince<0)gazeSince=time;
- return time-gazeSince>=.22
+let speechStart=0,waitingForTurn=false;
+const farewellEye=new V(),farewellRotation=new T.Quaternion(),farewellInverse=new T.Quaternion(),farewellAim=new V();
+const farewellSamples=[new V(0,1.66,.26),new V(0,1.28,.12)];
+function currentSpeaker(){return farewellSpeaker||robes[1]}
+function currentSpeakerBody(){return currentSpeaker().body}
+// Acquire the first recognizable figure in the actual view, not a fixed
+// formation slot or world-space direction. When several enter together,
+// favor the one closest to the center, using distance as a tie-breaker.
+function farewellViewTarget(eye,rotation,vtan,htan){
+ farewellInverse.copy(rotation).invert();
+ let visible=null,nearest=null;
+ for(const r of robes){
+  if(!r.escaped||!r.actor.visible)continue;
+  r.body.updateWorldMatrix(true,false);
+  for(const sample of farewellSamples){
+   farewellAim.copy(sample).applyMatrix4(r.body.matrixWorld).sub(eye).applyQuaternion(farewellInverse);
+   const {x,y,z}=farewellAim,range=farewellAim.length();
+   if(range<.05)continue;
+   const dx=Math.atan2(x,-z),dy=Math.atan2(y,hypot(x,z)),score=-z/range;
+   const q={figure:r,dx,dy,d:range,score};
+   const better=old=>!old||score>old.score+1e-5||abs(score-old.score)<=1e-5&&range<old.d;
+   if(better(nearest))nearest=q;
+   if(z<-.05&&abs(x)<-z*htan*.96&&abs(y)<-z*vtan*.96&&better(visible))visible=q
+  }
+ }
+ const q=visible||nearest;
+ if(!q)return {figure:null,ready:false,hint:'Turn toward the figures',d:Infinity};
+ const hint=visible?'':abs(q.dx)>2.65?'↶ Turn around':abs(q.dx)>min(.22,Math.atan(htan)*.75)?(q.dx<0?'← Turn left':'Turn right →'):q.dy>0?'↑ Look up':'↓ Look down';
+ return {...q,figure:visible?.figure||null,ready:!!visible,hint}
+}
+function farewellTarget(){
+ if(farewellSpeaker)return {figure:farewellSpeaker,ready:true,hint:'',d:farewellSpeaker.actor.position.distanceTo(player)};
+ if(xrActive){
+  const head=xrWorldView();
+  if(menuVR)return {figure:null,ready:false,hint:'',d:Infinity};
+  return farewellViewTarget(head.position,head.quaternion,Math.tan(38*PI/180),Math.tan(43*PI/180))
+ }
+ farewellEye.copy(player).y+=1.68;
+ farewellRotation.setFromEuler(new T.Euler(pitch,yaw,0,'YXZ'));
+ const vtan=Math.tan(camera.fov*PI/360)/max(.01,camera.zoom);
+ return farewellViewTarget(farewellEye,farewellRotation,vtan,vtan*max(.05,camera.aspect))
 }
 const walkCue=document.getElementById('walk-cue');
 function manualGarden(){return !movie&&!xrActive&&!ghMounted}
 function gardenTarget(pool){
  if(pool)return ghoulithGaze();
- const target=speakerBody.localToWorld(new V(0,1.65,0));
- const dx=target.x-player.x,dz=target.z-player.z,d=hypot(dx,dz);
- const turn=Math.atan2(-dx,-dz)-yaw,delta=Math.atan2(sin(turn),cos(turn));
- const lift=Math.atan2(target.y-player.y-1.68,d)-pitch;
-
- const focus=!pool&&waitingForTurn;
- const hint=abs(delta)>2.7?'↶ Turn around':abs(delta)>(pool?.21:focus?.17:.52)?(delta>0?'← Turn left':'Turn right →'):abs(lift)>(pool?.28:focus?.24:.54)?(lift>0?'↑ Look up':'↓ Look down'):'';
- return {hint,d,ready:!hint}
+ return farewellTarget()
 }
 function seekingSpeaker(){
- return manualGarden()&&(stage==='lookBack'||(talkStep===6&&(waitingForTurn||!gardenTarget(false).ready)))
+ return manualGarden()&&(stage==='lookBack'||(talkStep===6&&waitingForTurn))
 }
 function updateWalkCue(){
  const pool=stage==='lookBack',figures=talkStep===6;
  walkCue.hidden=true;
  if(!manualGarden()||(!pool&&!figures))return;
  const q=gardenTarget(pool);
- if(!pool)counsel.hidden=!q.ready||waitingForTurn;
+ if(!pool)counsel.hidden=waitingForTurn;
  if(q.ready){
   if(!pool&&waitingForTurn){walkCue.textContent='“But wait…”';walkCue.hidden=false}
   return
@@ -59838,44 +60190,85 @@ function turnToward(actor,dx,dz,dt){
  let heading=Math.atan2(dx,dz),difference=Math.atan2(sin(heading-actor.rotation.y),cos(heading-actor.rotation.y));
  actor.rotation.y+=clamp(difference,-dt*6.5,dt*6.5)
 }
-// Cache the walkable garden, then route around stair cheeks and occupied paths.
-let gardenGrid;
+// Cache walkable cells AND traversable edges. Routing a segment through
+// a rock cheek or a hedge corner is not safe merely because both cells are safe.
+let gardenGrid,gardenEdges;
+const gardenW=49,gardenN=gardenW*54;
+const gardenX=k=>k%gardenW*.32-4.9,gardenZ=k=>12.74+Math.floor(k/gardenW)*.32;
+const gardenDX=[1,-1,0,0,1,1,-1,-1],gardenDZ=[0,0,1,-1,1,-1,1,-1];
+function gardenNeighbor(k,i){
+ const row=Math.floor(k/gardenW),col=k%gardenW,x=col+gardenDX[i],z=row+gardenDZ[i];
+ return x>=0&&x<gardenW&&z>=0&&z<54?z*gardenW+x:-1
+}
+function initGardenGrid(){
+ gardenGrid=Uint8Array.from({length:gardenN},(_,k)=>npcClear(gardenX(k),gardenZ(k))?1:0);
+ gardenEdges=new Uint8Array(gardenN);
+ for(let k=0;k<gardenN;k++)if(gardenGrid[k])for(let i=0;i<8;i++){
+  const n=gardenNeighbor(k,i);if(n<0||!gardenGrid[n])continue;
+  let safe=true;
+  for(const t of [.25,.5,.75])if(!npcClear(mix(gardenX(k),gardenX(n),t),mix(gardenZ(k),gardenZ(n),t))){safe=false;break}
+  if(safe)gardenEdges[k]|=1<<i
+ }
+}
+function gardenCrowdClear(r,x,z){
+ const p=r.actor.position;
+ if(!behindApproach(x,z)||hypot(x-player.x,z-player.z)<min(.8,hypot(p.x-player.x,p.z-player.z))-.0001)return false;
+ // Permit a small, separating step if two costumes are already touching.
+ // Otherwise both actors can become permanently locked in place.
+ return !robes.some(o=>o!==r&&o.escaped&&hypot(x-o.actor.position.x,z-o.actor.position.z)<min(.54,hypot(p.x-o.actor.position.x,p.z-o.actor.position.z))-.0001)
+}
+function clearGardenStep(r,x,z){return npcClear(x,z)&&gardenCrowdClear(r,x,z)}
+function gardenSegment(r,ax,az,bx,bz){
+ const n=max(1,Math.ceil(hypot(bx-ax,bz-az)/.028));
+ for(let j=1;j<=n;j++)if(!clearGardenStep(r,mix(ax,bx,j/n),mix(az,bz,j/n)))return false;
+ return true
+}
+function gardenLine(r,x,z){
+ const p=r.actor.position;return gardenSegment(r,p.x,p.z,x,z)
+}
 function gardenRoute(r,tx,tz){
- const p=r.actor.position,W=49,N=W*54;
- const X=k=>k%W*.32-4.9,Z=k=>12.74+Math.floor(k/W)*.32;
- if(!gardenGrid)gardenGrid=Uint8Array.from({length:N},(_,k)=>npcClear(X(k),Z(k))?1:0);
- const open=gardenGrid.slice(),prev=new Int16Array(N).fill(-1),queue=new Int16Array(N);
+ const p=r.actor.position;
+ if(!gardenGrid)initGardenGrid();
+ const open=gardenGrid.slice(),prev=new Int16Array(gardenN).fill(-1),queue=new Int16Array(gardenN);
  let start=-1,near=Infinity;
- for(let k=0;k<N;k++)if(open[k]){
-  const x=X(k),z=Z(k),d=hypot(x-p.x,z-p.z);
+ for(let k=0;k<gardenN;k++)if(open[k]){
+  const x=gardenX(k),z=gardenZ(k),d=hypot(x-p.x,z-p.z);
+  if(!gardenCrowdClear(r,x,z)){open[k]=0;continue}
   if(d<near&&d<1.25&&gardenLine(r,x,z)){near=d;start=k}
-  if(!behindApproach(x,z)||hypot(x-player.x,z-player.z)<.84||robes.some(o=>o!==r&&o.escaped&&hypot(x-o.actor.position.x,z-o.actor.position.z)<.69))open[k]=0
  }
  if(start<0)return [];
- let head=0,tail=1,best=start,score=Infinity;
+ let head=0,tail=1,best=start,score=Infinity,reached=false;
  queue[0]=start;prev[start]=start;
  while(head<tail){
-  const k=queue[head++],d=hypot(X(k)-tx,Z(k)-tz);
-  if(d<score){best=k;score=d;if(d<.18)break}
-  for(const step of [1,-1,W,-W]){
-   const n=k+step;
-   if(!open[n]||prev[n]!==-1||abs(X(n)-X(k))>.4)continue;
+  const k=queue[head++],x=gardenX(k),z=gardenZ(k),d=hypot(x-tx,z-tz);
+  if(d<score){best=k;score=d}
+  // A valid direct segment near the goal reaches the exact formation
+  // slot, rather than marooning a companion one grid cell short.
+  if(d<.75&&gardenSegment(r,x,z,tx,tz)){best=k;reached=true;break}
+  for(let i=0;i<8;i++)if(gardenEdges[k]&(1<<i)){
+   const n=gardenNeighbor(k,i);
+   if(!open[n]||prev[n]!==-1)continue;
+   if(!gardenCrowdClear(r,(x+gardenX(n))*.5,(z+gardenZ(n))*.5))continue;
    prev[n]=k;queue[tail++]=n
   }
  }
  const path=[];
- for(let k=best;k!==start;k=prev[k])path.push([X(k),Z(k)]);
- path.push([X(start),Z(start)]);return path.reverse()
+ for(let k=best;k!==start;k=prev[k])path.push([gardenX(k),gardenZ(k)]);
+ path.push([gardenX(start),gardenZ(start)]);path.reverse();
+ if(reached)path.push([tx,tz]);
+ return path
 }
-function clearGardenStep(r,x,z){
- const p=r.actor.position;
- if(!behindApproach(x,z)||!npcClear(x,z)||hypot(x-player.x,z-player.z)<min(.8,hypot(p.x-player.x,p.z-player.z)))return false;
- return !robes.some(o=>o!==r&&o.escaped&&hypot(x-o.actor.position.x,z-o.actor.position.z)<.59)
+// The speaker always gets the middle slot. The other two may take the
+// closer wing once walking, avoiding needless crossover at the hedge.
+function assignGardenWings(slots){
+ const a=robes[0].actor.position,b=robes[2].actor.position;
+ const dist=(p,q)=>hypot(p.x-q[0],p.z-q[1]);
+ const straight=dist(a,slots[0])+dist(b,slots[2]),crossed=dist(a,slots[2])+dist(b,slots[0]);
+ if(Math.abs(straight-crossed)>1.05)gardenWingSwap=crossed<straight;
+ return gardenWingSwap?[slots[2],slots[1],slots[0]]:slots
 }
-function gardenLine(r,x,z){
- const p=r.actor.position,n=Math.ceil(hypot(x-p.x,z-p.z)/.035);
- for(let j=1;j<=n;j++)if(!clearGardenStep(r,mix(p.x,x,j/n),mix(p.z,z,j/n)))return false;
- return true
+function gardenSlotClear(x,z){
+ return npcClear(x,z)&&npcClear(x-.12,z)&&npcClear(x+.12,z)&&npcClear(x,z-.12)&&npcClear(x,z+.12)
 }
 function viewingFormation(){
  // Outside the gate use the familiar original gathering arrangement.
@@ -59883,12 +60276,55 @@ function viewingFormation(){
  const dx=player.x,dz=player.z-basins[0][0],d=hypot(dx,dz);
  if(d<1.9)return null;
  const backX=dx/d,backZ=dz/d;
- for(const angle of [0,-.14,.14,-.30,.30,-.46,.46]){
+ for(const angle of [0,-.14,.14,-.30,.30,-.46,.46,-.62,.62]){
   const bx=backX*cos(angle)+backZ*sin(angle),bz=backZ*cos(angle)-backX*sin(angle);
-  for(const depth of [1.52,1.38,1.72,1.92,2.15])for(const spread of [.86,.75,.98]){
+  for(const depth of [1.52,1.38,1.72,1.92,2.15,2.45])for(const spread of [.86,.75,.98,1.08]){
    const slots=[-1,0,1].map(side=>[player.x+bx*(depth+.06*abs(side))+bz*side*spread,player.z+bz*(depth+.06*abs(side))-bx*side*spread]);
-   if(slots.every(([x,z])=>npcClear(x,z)&&hypot(x-player.x,z-player.z)>1.12&&(x-player.x)*backX+(z-player.z)*backZ>1.03))return slots
+   if(slots.every(([x,z])=>gardenSlotClear(x,z)&&hypot(x-player.x,z-player.z)>1.12&&(x-player.x)*backX+(z-player.z)*backZ>1.03))return assignGardenWings(slots)
   }
+ }
+ return null
+}
+// Freeze the *destination*, not the actors, when the orb encounter
+// starts. If a player approaches from a different edge of the pool, use
+// a walkable rally spot near the open hedge instead of blocked positions.
+function farewellFormation(){
+ const direct=viewingFormation();if(direct)return direct;
+ const z=max(companionGateZ+.75,player.z+2.1),center=clamp(player.x,-2.25,2.25);
+ for(const dz of [0,.45,.85,1.3,-.45,-.85,-1.2])for(const cx of [center,0,center*.5]){
+  const slots=[-1,0,1].map(side=>[cx+side*.9,z+dz+.16*abs(side)]);
+  if(slots.every(([x,z])=>gardenSlotClear(x,z)&&hypot(x-player.x,z-player.z)>1.05))return assignGardenWings(slots)
+ }
+ return assignGardenWings([[-1.13,companionGateZ+1.6],[0,companionGateZ+.98],[1.13,companionGateZ+1.6]])
+}
+function gardenArrived(r,slot,tolerance=.30){
+ const p=r.actor.position;return !!slot&&hypot(p.x-slot[0],p.z-slot[1])<=tolerance
+}
+// If already-settled companions seal off the last few steps to a wing
+// slot, choose another dry spot within the group rather than forcing a
+// walk through them. Only the lagging figure's destination changes.
+function alternateFarewellSlot(r,i,formation){
+ const [tx,tz]=formation[i],p=r.actor.position,mid=formation[1],options=[];
+ function offer(x,z){
+  if(!gardenSlotClear(x,z)||hypot(x-player.x,z-player.z)<.88||hypot(x-mid[0],z-mid[1])>1.85)return;
+  if(formation.some((q,j)=>j!==i&&hypot(x-q[0],z-q[1])<.65))return;
+  if(robes.some(o=>o!==r&&o.escaped&&hypot(x-o.actor.position.x,z-o.actor.position.z)<.57))return;
+  options.push({x,z,score:hypot(x-tx,z-tz)+.27*hypot(x-p.x,z-p.z)})
+ }
+ for(const rad of [.33,.62,.91,1.23,1.55,1.85])for(let j=0;j<12;j++){
+  const a=j*TAU/12;offer(tx+rad*cos(a),tz+rad*sin(a))
+ }
+ if(hypot(p.x-mid[0],p.z-mid[1])<2.5){
+  offer(p.x,p.z);
+  for(const rad of [.25,.5,.75])for(let j=0;j<12;j++){
+   const a=j*TAU/12;offer(p.x+rad*cos(a),p.z+rad*sin(a))
+  }
+ }
+ options.sort((a,b)=>a.score-b.score);
+ for(const q of options)if(gardenLine(r,q.x,q.z))return [q.x,q.z];
+ for(const q of options.slice(0,5)){
+  const path=gardenRoute(r,q.x,q.z),end=path.at(-1);
+  if(end&&hypot(end[0]-q.x,end[1]-q.z)<.03)return [q.x,q.z]
  }
  return null
 }
@@ -59904,14 +60340,14 @@ function followGarden(r,i,dt,formation=null){
  const tz=court?formation[i][1]:gather?max(player.z+2.45,companionGateZ+.68)+.62*abs(side):clamp(player.z+3.12+.62*abs(side),companionGateZ+.55,29.35);
  const distance=hypot(tx-p.x,tz-p.z);
  let moved=false,walkSpeed=.92;
- if(distance>.22){
+ if(distance>.15){
   r.rethink=(r.rethink||0)-dt;
-  if(r.rethink<=0||r.gather!==gather||r.courtMode!==court){
-   r.gather=gather;r.courtMode=court;r.rethink=.38+i*.035;
+  if(r.rethink<=0||r.gather!==gather||r.courtMode!==court||hypot(tx-(r.targetX??tx),tz-(r.targetZ??tz))>.45){
+   r.gather=gather;r.courtMode=court;r.rethink=.38+i*.035;r.targetX=tx;r.targetZ=tz;
    r.path=gardenLine(r,tx,tz)?[[tx,tz]]:gardenRoute(r,tx,tz)
   }
   const path=r.path;
-  while(path.length&&hypot(path[0][0]-p.x,path[0][1]-p.z)<.09)path.shift();
+  while(path.length&&hypot(path[0][0]-p.x,path[0][1]-p.z)<.055&&(path.length===1||gardenLine(r,...path[1])))path.shift();
   if(path.length){
    if(path.length>1)for(let j=path.length-1;j>0;j--)if(gardenLine(r,...path[j])){path.splice(0,j);break}
    const dx=path[0][0]-p.x,dz=path[0][1]-p.z,d=hypot(dx,dz);
@@ -59938,7 +60374,7 @@ function process(dt){
  const age=dialogueAge();
  const speaking=talkStep===4?0:lineTimes[talkStep]||0;
  const voice=speaking&&(talkStep!==6||age<.55||age>=1)?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
- robes[1].mouth.scale.y=.013+.023*voice;
+ for(const r of robes)r.mouth.scale.y=.013+(r===(talkStep===6?farewellSpeaker:robes[1])?.023*voice:0);
  if(!talkStep&&stage==='eyes'&&processionStarted&&robes.every(r=>r.escaped))introSettle+=dt;else introSettle=0;
  if(introSettle>=.42&&!talkStep&&stage==='eyes'){
    setTalk(1);
@@ -59959,7 +60395,9 @@ function process(dt){
   else smallJaw=clamp(smallJaw-dt*.7);
  }
  if(processionStarted&&player.z<gateZ+1.5)gateGathered=true;
- const formation=gateCeremonyDone&&talkStep>=3&&robes.some(r=>r.escaped)?viewingFormation():null;
+ const finalGather=stage==='summon'||stage==='farewell'||stage==='tear';
+ if(finalGather&&robes.every(r=>r.escaped)&&!farewellSlots)farewellSlots=farewellFormation();
+ const formation=finalGather&&farewellSlots?farewellSlots:gateCeremonyDone&&talkStep>=3&&robes.some(r=>r.escaped)?viewingFormation():null;
  updateSmallJaw(smooth(smallJaw));
  stretchLip(lipReach);
  for(let [i,r] of robes.entries()){
@@ -59972,8 +60410,27 @@ function process(dt){
        r.pose=mix(r.pose,talkStep===1&&i===1?.75:0,clamp(dt*6));poseArms(r,r.pose,false,0,visibleGesture(r));continue
      }
      if(farewellScene()||stage==='lookBack'||(stage==='summon'&&stageTime>=6.1)){
-       if(farewellScene())facePlayer(r,dt);else facePool(r,dt);
-       if(stage!=='tear')animateRobed(r,dt,false);
+       if(finalGather&&formation&&!gardenArrived(r,formation[i])&&r!==farewellSpeaker){
+        // A companion who is still en route is not frozen by the
+        // dialogue camera or the end of the orb animation.
+        const p=r.actor.position,slot=formation[i];
+        const distance=()=>hypot(p.x-slot[0],p.z-slot[1]);
+        if(r.gatherProgress===undefined)r.gatherProgress=distance();
+        followGarden(r,i,dt,formation);
+        r.gatherStall=(r.gatherStall||0)+dt;
+        if(r.gatherStall>=1.1){
+         const remaining=distance();
+         if(r.gatherProgress-remaining<.11){
+          const alt=alternateFarewellSlot(r,i,formation);
+          if(alt){formation[i]=alt;r.rethink=0;r.path=[]}
+         }
+         r.gatherProgress=undefined;r.gatherStall=0
+        }
+       }else{
+        r.gatherProgress=undefined;r.gatherStall=0;
+        if(farewellScene())facePlayer(r,dt);else facePool(r,dt);
+        if(stage!=='tear')animateRobed(r,dt,false);
+       }
        r.pose=max(0,r.pose-dt*3);poseArms(r,r.pose);continue
      }
      if(!gateCeremonyDone&&gateCeremonyTime>=0){
@@ -60066,7 +60523,7 @@ function setFlight(value,force=false){
  hud.classList.toggle('flight',value);document.getElementById('vertical-key').innerHTML=value?'<b>Space ↑</b> <b>Ctrl / Q ↓</b>':'<b>Space</b> Jump';
 }
 flightButton.onclick=()=>setFlight(!flying);
-for(let [id,dir] of [['rise',1],['sink',-1]]){const el=document.getElementById(id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);touchVertical=dir};el.onpointerup=el.onpointercancel=()=>touchVertical=0}
+for(let [id,dir] of [['rise',1],['sink',-1]]){const el=document.getElementById(id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);touchVertical=dir};el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>touchVertical=0}
 
 function reset(){releaseHands();lastManualLook=-Infinity;templeMusic=false;if(score){score();score=soundOn?newGameScore():null}absoluteFlight=false;resetRoute();setTalk(0);seedReply=null;doors[0].position.x=doors[1].position.x=0;player.copy(introStart);yaw=openingYaw;pitch=openingPitch;vertical=0;gate=jaw=0;spaceEntered=false;indoorFlight=false;resetSmall();resetGhoulith();setFlight(false,true);onGround=true;clearKeys();clearLasers()}
 function clearKeys(keepLook=false){boostRamp=0;padBoost=false;pendingLight=null;autoGlide=false;guideVelocity=0;refreshGuide();for(let k in keys)keys[k]=false;if(keepLook!==true)drag=null;touch.x=touch.y=0;touchVertical=0;fireMouse=fireTouch=false}
@@ -60161,7 +60618,7 @@ function airCap(x,z){
  }
  if(l){let cap=H+passageHeight(l,z)-2.1;
   const dx=abs(x-linkCenter(l,z)),rad=l.mode==='rose'?2.7:1.6;
-  cap-=rad-sqrt(max(0,rad*rad-pow(max(0,dx-linkW+rad),2)));
+  cap-=rad-sqrt(max(0,rad*rad-pow(max(0,dx-hallHalfWidth(l,z)+rad),2)));
   for(const a of l.frames)if(abs(z-a.z)<.86)cap=min(cap,doorwayCap((x-a.x)/a.scale))
   if(abs(z-l.front)<.85)cap=min(cap,l.narrow?doorwayCap(x-l.x1,oldW,oldH,oldR):doorwayCap(x-linkCenter(l,z)));
   if(abs(z-l.back)<.85)cap=min(cap,doorwayCap(x-linkCenter(l,z)));return cap
@@ -60182,7 +60639,7 @@ function blocked(x,z,y=0,air=false){
  if(air&&z<stairZ+3&&z>=-22.7&&y<floorHeight(x,z)-.001)return true;
  if(z< -34.0){
   let r=roomByZ(z),l=linkByZ(z);if(!r&&!l)return a>3.25;
-  if(l){if(l.narrow&&abs(z-l.front)<.85&&abs(x-l.x1)>oldW-.48)return true;if(abs(x-linkCenter(l,z))>linkW-.65)return true;if(l.mode==='rose'&&abs(x-linkCenter(l,z))>5.35&&y<H+1.85)return true;
+  if(l){if(l.narrow&&abs(z-l.front)<.85&&abs(x-l.x1)>oldW-.48)return true;if(abs(x-linkCenter(l,z))>hallHalfWidth(l,z)-.65)return true;if(l.mode==='rose'&&abs(x-linkCenter(l,z))>5.35&&y<H+1.85)return true;
    for(const a of l.frames)if(abs(z-a.z)<.79&&abs(x-a.x)>entryW*a.scale-.48)return true;
    for(const a of l.plants)if(abs(z-a.z)<a.r&&hypot(x-a.x,z-a.z)<a.r&&y<H+8.3)return true;
    for(const q of l.ponds||[]){
@@ -60297,9 +60754,9 @@ function routeCenter(z){let l=linkByZ(z),r=roomByZ(z);
   const t=clamp((r.front-z)/r.len);
   return r.cx-r.hand*(r.kind==='gallery'?13:5.6)*sin(TAU*t)*sin(PI*t)**2
  }
- return l?linkCenter(l,z):r?(r.cx||0)+bypass(r,z):0}
+ return l?linkCenter(l,z):r?(r.cx||0)+bypass(r,z)+revealBend(r,z):0}
 function routeHalfWidth(z){
- let l=linkByZ(z),r=roomByZ(z);if(l)return l.narrow&&abs(z-l.front)<1.9?oldW-.95:linkW-1.1;
+ let l=linkByZ(z),r=roomByZ(z);if(l)return l.narrow&&abs(z-l.front)<1.9?oldW-.95:hallHalfWidth(l,z)-1.1;
  if(!r)return .65+1.5*max(smooth(z,-9.6,-4),smooth(-z,23.2,29));
  let near=min(abs(z-r.front),abs(z-r.back));let inner=r.kind==='original'?3.0:entryW-1.0;
  return mix(inner,max(inner,r.w-2.35),smooth(near,2.0,11.5))
@@ -61247,7 +61704,7 @@ function updateLasers(dt){
  crown.visible=charging;crown.position.copy(head);crown.material.opacity=charging?.7:0;
  for(let fx of magicEffects)if(fx.g.visible)animateSpell(fx,dt);
 }
-for(let id of ['beam-touch','beam-standalone']){let button=document.getElementById(id);button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);fireTouch=true;queueLight()};button.onpointerup=button.onpointercancel=()=>fireTouch=false}
+for(let id of ['beam-touch','beam-standalone']){let button=document.getElementById(id);button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);fireTouch=true;queueLight()};button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>fireTouch=false}
 
 // An original pearlescent celestial carrier, with a star-like mantle and flowing veils.
 // Her model is built from geometry, not a copied image or texture from the supplied film.
@@ -61500,14 +61957,15 @@ function typeLine(el,full,age,duration){
  }
  el._glyphs.forEach((g,i)=>g.style.visibility=i<shown.length?'inherit':'hidden')
 }
-function farewellFocused(){
- if(!gardenTarget(false).ready){gazeSince=-1;return false}
- if(gazeSince<0)gazeSince=time;
- return time-gazeSince>=.18
-}
 function advanceDialogue(){
- if(waitingForTurn&&time-speechStart>=.55&&((movie&&!xrActive)||(xrActive?gazeHeld(speakerBody.localToWorld(new V(0,1.65,0))):farewellFocused()))){
-  waitingForTurn=false;speechStart=time-.56;clearKeys(true)
+ if(waitingForTurn){
+  if(!farewellSpeaker){
+   const candidate=movie&&!xrActive?robes[1]:farewellTarget().figure;
+   if(candidate)selectFarewellSpeaker(candidate)
+  }
+  if(farewellSpeaker&&time-speechStart>=.55){
+   waitingForTurn=false;speechStart=time-.56;clearKeys(true)
+  }
  }
  updateWalkCue();
  if(talking()){
@@ -61522,7 +61980,13 @@ function advanceDialogue(){
  if(stage==='summon'&&stageTime>=offeringCue.start)typeLine(linePanel.lastElementChild,orbLine,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)
 }
 function setTalk(n){
- speechStart=time;waitingForTurn=n===6&&(xrActive||!movie);gazeSince=-1;
+ speechStart=time;waitingForTurn=n===6&&(xrActive||!movie);
+ if(n===0||n===6){
+  farewellSpeaker=null;
+  tear.visible=false;faceLamp.visible=false;
+  robes[1].body.add(tear,faceLamp);
+  if(n===6&&movie&&!xrActive)selectFarewellSpeaker(robes[1])
+ }
  agree.hidden=true;talkStep=n;counsel.hidden=!talking()||xrActive;talkVR.visible=talking()&&xrActive;
  if(!talking())return;
  clearKeys(true);clearLasers();notice.hidden=true;
@@ -61641,12 +62105,26 @@ function lightEye(e){
   poolFX.position.z=diveZ;ghAwake=true;changeStage('opening');clearKeys();trackDive=true;notice.hidden=true;clearTimeout(messageTimer)
  }
 }
-const speakerBody=robes[1].body,portrait=new T.PerspectiveCamera(38,1,.025,90);
-const tear=group(speakerBody),dropMat=new T.MeshPhysicalMaterial({color:0xaee9ff,clearcoat:1,roughness:.07,envMap:env,emissive:0x367ea6,emissiveIntensity:.65,transparent:true,opacity:.91});
+const portrait=new T.PerspectiveCamera(38,1,.025,90);
+const tear=group(robes[1].body),dropMat=new T.MeshPhysicalMaterial({color:0xaee9ff,clearcoat:1,roughness:.07,envMap:env,emissive:0x367ea6,emissiveIntensity:.65,transparent:true,opacity:.91});
 ball(tear,dropMat,0,0,0,.016,.021,.013);
 mesh(tear,new T.ConeGeometry(.014,.037,16),dropMat,0,.019,0,false);
 ball(tear,basic(0xffffff),-.005,.005,.011,.004,.006,.003);
-const faceLamp=new T.PointLight(0xffdfb3,.16*(robeScale/.89)**2,1.8);speakerBody.add(faceLamp);faceLamp.position.set(-.36,1.98,.72);
+const faceLamp=new T.PointLight(0xffdfb3,.16*(robeScale/.89)**2,1.8);robes[1].body.add(faceLamp);faceLamp.position.set(-.36,1.98,.72);
+function selectFarewellSpeaker(r){
+ if(farewellSpeaker)return;
+ farewellSpeaker=r;
+ r.body.add(tear,faceLamp);
+ // If the first visible figure was still catching up, it can stop and
+ // address the player from its current dry position. Its companions
+ // continue to gather and turn to watch the response.
+ if(r.escaped&&farewellSlots){
+  const i=robes.indexOf(r),p=r.actor.position;
+  if(gardenSlotClear(p.x,p.z))farewellSlots[i]=[p.x,p.z];
+  r.path=[];r.rethink=0
+ }
+ facePlayer(r,.35)
+}
 const farewellScene=()=>stage==='farewell'||stage==='tear';
 const closeScene=()=>movie&&farewellScene();
 
@@ -61656,7 +62134,8 @@ function endPortrait(keepLight=false){
 endPortrait();
 function farewell(dt){
  const crying=stage==='tear',t=crying?stageTime:0;
- hud.classList.toggle('portrait',movie&&!xrActive);faceLamp.visible=true;
+ hud.classList.toggle('portrait',movie&&!xrActive);faceLamp.visible=!!farewellSpeaker;
+ const speakerBody=currentSpeakerBody();
  let u=smooth(t,.6,2.98),fall=max(0,t-2.98);
  const x=-.073-.012*u,y=1.676-.189*u-1.7*fall*fall;
  tear.visible=crying&&t>.16&&t<3.49;
@@ -61671,7 +62150,7 @@ function farewell(dt){
  portrait.position.copy(speakerBody.localToWorld(new V(-.1+.15*push,1.66,.32+dist)));
  portrait.lookAt(speakerBody.localToWorld(new V(.025*push,1.56+.063*push,.316)));
  filmView(portrait)}
- if(crying&&t>=4.05){robes[1].grieving=true;endPortrait(true);setTalk(3);if(movie&&!xrActive)beginBoarding();else changeStage('lookBack')}
+ if(crying&&t>=4.05){currentSpeaker().grieving=true;endPortrait(true);setTalk(3);if(movie&&!xrActive)beginBoarding();else changeStage('lookBack')}
 }
 // In-headset controls and dialogue use stereo scene geometry, independent of DOM overlays.
 function xrCard(width,height,w,h,order){
@@ -61686,15 +62165,11 @@ let restartVR=false;
 let bubbleText='',menuVR=false,menuHeld=false,vrPage=0,vrRows=[],menuDirty=true;
 const speakerCue=xrCard(1.54,.33,1120,240,610);
 function pointToSpeaker(head){
- const dir=speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().applyQuaternion(head.quaternion.clone().invert());
- // A small dead band keeps the cue from fluttering near the gaze threshold.
- if(-dir.z>cos((speakerCue.userData.active?26:30)*PI/180))return;
- const side=dir.x<0?-1:1;
- let turn;
- if(dir.z>.87)turn='Turn around';
- else if(abs(dir.y)>abs(dir.x)&&dir.z<0)turn=dir.y>0?'Look up':'Look down';
- else turn=side<0?'Turn left':'Turn right';
- const instruction=waitingForTurn?'Look this way to continue':'Reply to continue';
+ if(!waitingForTurn||farewellSpeaker)return;
+ const target=farewellTarget();
+ if(target.ready||!target.hint)return;
+ const turn=target.hint.replace(/[←→↑↓↶]/g,'').trim();
+ const instruction='Look toward any figure';
  const label=turn+' · '+instruction;
  if(speakerCue.userData.label!==label){
   const map=speakerCue.material.map,c=map.image.getContext('2d');
@@ -61741,9 +62216,14 @@ function speechBubble(){
  }
  const head=xrWorldView(),p=vrBubble.position;
  if(!visitor&&talkStep===6)pointToSpeaker(head);
- const greetingOffscreen=!visitor&&(talkStep===1||talkStep===2)&&speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().dot(new V(0,0,-1).applyQuaternion(head.quaternion))<.8;
- if(waitingForTurn||greetingOffscreen){
-  p.set(0,greetingOffscreen?-1.02:.88,-2.26).applyQuaternion(head.quaternion).add(head.position);
+ const speakerBody=currentSpeakerBody();
+ const offscreen=!visitor&&speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().dot(new V(0,0,-1).applyQuaternion(head.quaternion))<.8;
+ const greetingOffscreen=offscreen&&(talkStep===1||talkStep===2);
+ // After selection the answer remains reachable even when the player
+ // looks at either of the other companions, without another gaze gate.
+ const farewellOffscreen=offscreen&&talkStep===6&&!waitingForTurn;
+ if(waitingForTurn||greetingOffscreen||farewellOffscreen){
+  p.set(0,greetingOffscreen||farewellOffscreen?-1.02:.88,-2.26).applyQuaternion(head.quaternion).add(head.position);
   vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.48)
  }else{
   if(talkStep===4||visitor){
@@ -61976,6 +62456,10 @@ function measureCaptionShelf(){
  if(stickId!==null&&stickId!==undefined&&!stick.getClientRects().length){
   const id=stickId;stickId=null;if(stick.hasPointerCapture(id))stick.releasePointerCapture(id);touch.x=touch.y=0;nub.style.transform='';
  }
+ // Clear held touch input when its controls disappear; camera dragging
+ // on the canvas remains independent and is never captured here.
+ if(!document.getElementById('flight-touch').getClientRects().length)touchVertical=0;
+ if(!document.getElementById('flight-touch').getClientRects().length&&!document.getElementById('beam-standalone').getClientRects().length)fireTouch=false;
  const bounds=hud.getBoundingClientRect();let shelf=0;
  for(const el of captionControls){
   if(!el.getClientRects().length)continue;
@@ -62002,13 +62486,22 @@ function placeFlatCaption(){
  if(!box)return;
  if(captionMeasurePending||!captionObserver)measureCaptionShelf();
  const temple=talkStep===4||box===eyeCaption;
- if(box===counsel)counsel.classList.toggle('temple-line',talkStep===4);
+ const emerge=box===counsel&&talkStep===4;
+ if(box===counsel)counsel.classList.toggle('temple-line',emerge);
  const view=closeScene()?portrait:camera;
  view.updateWorldMatrix(true,false);
  if(temple)captionFocus.copy(templeEyes[0].center).setX(0);
  else if(box===invite||box===linePanel)visage.getWorldPosition(captionFocus);
- else speakerBody.localToWorld(captionFocus.set(0,1.66,.32));
+ else currentSpeakerBody().localToWorld(captionFocus.set(0,1.66,.32));
  captionFocus.project(view);
+ if(emerge){
+  // Use the low edge, on the side opposite the temple in landscape.
+  // In portrait the compact inline reply sits at the very bottom.
+  box.classList.remove('upper-caption');
+  const left=box.classList.contains('temple-left');
+  box.classList.toggle('temple-left',captionFocus.z<1&&captionFocus.x>(left?-.10:.12));
+  return
+ }
  // Stay on the opposite edge when looking up or down. Hysteresis
  // prevents a jump between edges during small camera movements.
  const high=box.classList.contains('upper-caption');
@@ -63876,7 +64369,7 @@ function maskDoorways(view){
  // occupy the same actual zone.
  if(zone!==(roomByZ(player.z)||linkByZ(player.z)))return [];
  if(r&&(abs(eye.x-r.cx)>wallReach(r,eye.z)-.1||eye.y<H-(r.drop||0)-.5||eye.y>H+r.h+.1))return [];
- if(l&&(abs(eye.x-linkCenter(l,eye.z))>linkW-.1||eye.y<H-10.2||eye.y>H+linkH+.1))return [];
+ if(l&&(abs(eye.x-linkCenter(l,eye.z))>hallHalfWidth(l,eye.z)-.1||eye.y<H-10.2||eye.y>H+passageHeight(l,eye.z)+.1))return [];
  // All apertures are padded well beyond the visible portal. The lower
  // padding also covers the sunken pools and glazed overlook galleries.
  if(!stereo)portalFrustum.setFromProjectionMatrix(portalProjection.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse));
@@ -64767,6 +65260,16 @@ function standardItinerary(catalog,seed){
  const type=r=>r.hybrid?r.hybrid:r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
  const represented=new Set([...kept].map(i=>type(catalog[i])));
  const candidates=catalog.flatMap((r,i)=>i!==final&&i!==0&&!r.returnVisit&&!kept.has(i)?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
+ // Pick at least one example of each principal spatial scale before
+ // filling the remaining positions by theme. Preserve chronological return.
+ const spatial=r=>r.h<22?'intimate':r.h>=72?'monumental':mallWet(r)?'water':mallForest(r)?'forest':['balcony','stack','ring','hanging'].includes(r.kind)?'layered':'court';
+ const scales=new Set([...kept].map(i=>spatial(catalog[i])));
+ for(const kind of ['monumental','water','layered','forest','court']){
+  if(kept.size>=wanted)break;
+  if(scales.has(kind))continue;
+  const i=candidates.find(i=>!kept.has(i)&&spatial(catalog[i])===kind);
+  if(i!==undefined){kept.add(i);represented.add(type(catalog[i]));scales.add(kind)}
+ }
  for(const i of candidates){if(kept.size>=wanted)break;const k=type(catalog[i]);if(!represented.has(k)){represented.add(k);kept.add(i)}}
  for(const i of candidates){if(kept.size>=wanted)break;kept.add(i)}
  if(kept.size<wanted)for(let i=1;i<catalog.length&&kept.size<wanted;i++)if(i!==final)kept.add(i);
@@ -64900,7 +65403,7 @@ function realizeRoom(n){
    if(r.kind==='terrace'&&!r.china&&!r.tiledMaze){r.layeredMaze=true;r.fixture='lightboxes';r.h=24+detailSeed%5}
   }
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
-  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);mallWells(r);mallPonds(r);mallMonuments(r);mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);applyWaterFamilies(r.group,r);bake();
+  addRoom(r,i);r.recipeRaw=recipeRaw;architecturalReveal(r);echoGarden(r,n);pineCourt(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,"screens");mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);applyWaterFamilies(r.group,r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
   for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
   r.group.updateMatrixWorld(true);
@@ -65962,7 +66465,7 @@ function chamberStudio(standalone){
     }
    }
   }else addRoom(room,src.index);
-  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallWells(room);mallPonds(room);mallMonuments(room);mallLandscape(room);clearSupportCables(room);
+  architecturalReveal(room);echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallWells(room);mallPonds(room);mallMonuments(room);architecturalReveal(room,"screens");mallLandscape(room);clearSupportCables(room);
   if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&(L<=260&&w<=50||src===currentRoom&&L===initial.length&&w===initial.width/2)){
    const oldDensity=previewDensity;previewDensity=null;richerChamber(room);previewDensity=oldDensity
   }
@@ -65973,7 +66476,7 @@ function chamberStudio(standalone){
    const z=room.len*(1-u),idx=profile.findIndex((p,i)=>i&&p[0]>=u);
    const h=idx>0?mix(profile[idx-1][1],profile[idx][1],smooth(u,profile[idx-1][0],profile[idx][0])):3.2;
    const dive=smooth(Math.min(u,1-u),0,.36);
-   return new V(bypass(room,z),lakeFlightClearance(room,z,H+h+1.1+d.depth*(1-dive)),L*(1-u))
+   return new V(bypass(room,z)+revealBend(room,z),lakeFlightClearance(room,z,H+h+1.1+d.depth*(1-dive)),L*(1-u))
   }
   const active=activeLayers();
   const single=active.length===1;
@@ -66096,20 +66599,36 @@ function chamberStudio(standalone){
    }
    previewScale=oldScale;previewDensity=oldDensity
   }
-  $('plantStats').textContent=hanging+' suspended · '+placed+' extra themed features · '+planted+' planting clusters · '+(room.submergedPlanters?.length||0)+' illuminated planters';
+  $('plantStats').textContent=hanging+' suspended · '+placed+' extra themed features · '+planted+' planting clusters · '+(room.submergedPlanters?.length||0)+' illuminated planters'+(room.revealFeatures?.length?' · '+room.revealFeatures.map(a=>a.kind).join(', '):'');
   $('count').textContent=single?(placed?placed+' extra features':'Game layout'):placed+' mixed features';
   seed=savedDensitySeed;previewTree=1;previewScale=1;previewDensity=null;
   for(const r of room.scenicVistas||[])if(Number.isFinite(r.x+r.z))features.push({x:r.x,z:r.z,y:H+5});
   for(const child of root.children)applyWaterFamilies(child,room,d.waterFamily);
   const chamberChildren=new Set(root.children);
-  const R=max(d.bend,(w+d.span/2+3)/2),S=TAU*R+L,half=d.span/2;
+  const R=max(d.bend,(w+d.span/2+9)/2),S=TAU*R+L,half=d.span/2;
+  const hallStyle=d.hall,overlook=hallStyle==='overlook',wet=['arcade','lagoon','canal'].includes(hallStyle);
+  const hallKey=recentHall?.mode===hallStyle?recentHall.detail:d.detail;
+  const waterPath=hallStyle==='canal'||wet&&(recentHall?.mode===hallStyle?recentHall.waterPath:hallWaterPath(hallStyle,d.detail));
+  const bays=Math.max(1,Math.min(130,Math.round(S/d.bays)));
+  let focusBay=-1,focusT=0,focusRz=min(5.4,max(3.25,L*.09)),focusWidth=0,focusSpan=0;
+  if(half>=7.35&&bays>=8&&L>36&&!waterPath&&(recentHall?.mode===hallStyle?recentHall.destinationGarden:hallDestinationEligible(hallStyle,hallKey,S,waterPath))){
+   focusBay=min(bays-1,max(0,Math.round((PI*R+L*.5)*bays/S-.5)));
+   focusT=(focusBay+.5)*S/bays;
+   focusSpan=min(L*.33, max(15, S/bays*3.3));
+   if(focusT-focusSpan<PI*R||focusT+focusSpan>PI*R+L)focusBay=-1;
+   else focusWidth=4.25+(hallKey%3)*.55;
+  }
+  const expanse=s=>focusWidth*courtBulge(s,focusT,focusSpan),lift=s=>courtLift(focusWidth,s,focusT,focusSpan);
+  const courtObjects=[];
   canFly=v=>{
    const {x,y,z}=v;
    const insideChamber=z>=0&&z<=L&&abs(x)<wallReach(room,z)-.62;
    if(y<(insideChamber?H-(room.drop||0):H+d.depth)+.55)return false;
    if(z<0||z>L||x>R){
     const radial=hypot(x-R,z-clamp(z,0,L));
-    if((z<0||z>L||x>w)&&abs(radial-R)<half-.65&&y>=H+d.depth+.55&&y<H+d.depth+11.6){
+    const extra=z>=0&&z<=L&&x>R?expanse(PI*R+z):0;
+    if((z<0||z>L||x>w)&&abs(radial-R)<half+extra-.65&&y>=H+d.depth+.55&&y<H+d.depth+11.6+(extra?lift(PI*R+z):0)){
+     if(courtObjects.some(q=>hypot((x-q.x)/(q.rx+.45),(z-q.z)/(q.rz+.45))<1&&y<H+d.depth+q.top+.4))return false;
      if((abs(z)<.65||abs(z-L)<.65)&&x<R&&(abs(x)>4.5||y>H+d.depth+8))return false;
      return true
     }
@@ -66126,13 +66645,13 @@ function chamberStudio(standalone){
  if(d.hall==='rose'){ceramic.emissive=new C(d.tint);ceramic.emissiveIntensity=.15;ceramic.envMapIntensity=.095;ceramic.roughness=.43}
   function band(mat,a,b,c,e,start=0,end=1){
    const q=mesh(root,grid(1,Math.max(1,Math.ceil(S*(end-start)/1.3)),(u,v)=>{
-    const t=mix(start,end,v),point=hallAt(S*t,mix(a,c,u),mix(b,e,u));
+    const t=mix(start,end,v),s=S*t,ex=expanse(s),x=mix(a,c,u),y=mix(b,e,u);
+    const point=hallAt(s,x+Math.sign(x)*ex*clamp((abs(x)-half*.477)/max(.1,half*.36)),y+lift(s)*clamp(y/13));
     return [point.x,point.y,point.z,null,u*hypot(c-a,e-b)/4,t*S/4]
    }),mat);
    q.receiveShadow=false
   }
   ceramic.side=T.DoubleSide;
-  const hallStyle=d.hall,overlook=hallStyle==='overlook',wet=['arcade','lagoon','canal'].includes(hallStyle);
   const glass=overlook?std(0x84c6cd,.16,{transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide}):null;
   const previewWaterRuns=wet&&hallStyle!=='canal'&&half>=5.0&&(recentHall?.mode===hallStyle?recentHall.waterRuns:!hallWaterPath(hallStyle,d.detail)&&(d.detail>>>11)%5!==0);
   if(previewWaterRuns){
@@ -66155,7 +66674,6 @@ function chamberStudio(standalone){
   if(hallStyle!=='rose')band(hallStyle==='vault'||hallStyle==='arcade'?darkCeil:ceramic,half-1.6,13,-half+1.6,13);
   if(overlook)band(ceramic,-half,-10,half,-10);
   const channel=clamp((recentHall?.mode===hallStyle?recentHall.channel:2.3)||2.3,1,half-1.4);
-  const waterPath=hallStyle==='canal'||wet&&(recentHall?.mode===hallStyle?recentHall.waterPath:hallWaterPath(hallStyle,d.detail));
   const channelWidth=min(1.10,half-1.2,channel*.45);
   const canalBays=min(14,max(2,Math.floor(S/24))),canalSegments=[];
   if(waterPath)for(let k=0;k<canalBays;k++){
@@ -66177,20 +66695,11 @@ function chamberStudio(standalone){
    band(ivory,sign*(half-.12),10,sign*(half-.12),10.36);
    band(trim,sign*4.1,.025,sign*4.42,.025)
   }
-  const bays=Math.max(1,Math.min(130,Math.round(S/d.bays)));
-  const hallKey=recentHall?.mode===hallStyle?recentHall.detail:d.detail;
-  let focusBay=-1,focusT=0,focusRz=min(4.3,max(2.7,S/bays*.67));
-  if(half>=7.35&&bays>=8&&L>2*(focusRz+3.45)&&!waterPath&&
-     (recentHall?.mode===hallStyle?recentHall.destinationGarden:hallDestinationEligible(hallStyle,hallKey,S,waterPath))){
-   focusBay=min(bays-1,max(0,Math.round((PI*R+L*.5)*bays/S-.5)));
-   focusT=(focusBay+.5)*S/bays;
-   if(focusT<PI*R+focusRz+3.45||focusT>PI*R+L-focusRz-3.45)focusBay=-1;
-  }
   for(let i=0;i<bays;i++){
    const t=(i+.5)*S/bays,station=group(root);station.userData.interior=true;
    station.position.copy(hallAt(t,0,0));
    station.rotation.y=-(t<PI*R?t/R:t<PI*R+L?PI:(t-L)/R);
-   if(hallStyle!=='rose'&&i!==focusBay){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
+   if(hallStyle!=='rose'&&expanse(t)<.12){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
    if(hallStyle==='rose'){
     const z0=i*S/bays,z1=(i+1)*S/bays,holes=[],rw=half-1.6;
     const p=(x,z,delta=0)=>{const v=hallAt(z,x,13+delta);return [v.x,v.y,v.z]};
@@ -66202,18 +66711,20 @@ function chamberStudio(standalone){
     }
     planarCut(root,ceramic,rectangleOutline(-rw,rw,z0,z1,1.3),holes,p)
    }
-   else ceilingLight(station,0,12.78,0,1.45,1.34);
-   if((focusBay<0||abs(t-focusT)>focusRz+4.5)&&half>=6.4&&bays>=6&&['arcade','rose','lagoon','vault'].includes(hallStyle)&&i%max(5,Math.floor(bays/5))===1){
+   else ceilingLight(station,0,12.78+lift(t),0,i===focusBay?2.2:1.45,1.34);
+   if(expanse(t)<.12&&half>=6.4&&bays>=6&&['arcade','rose','lagoon','vault'].includes(hallStyle)&&i%max(5,Math.floor(bays/5))===1){
     const bedGroup=group(station,0,-H,-min(2.9,S/bays*.35));bedGroup.userData.interior=true;
     for(const sign of [-1,1])hallRockPocket(bedGroup,sign*(half-1.02),0,.72,min(1.5,S/bays*.23),3.2+(d.detail%4)*.55,ivory,d.detail%3)
    }
    if(i===focusBay){
     const bedGroup=group(station,0,-H,0);bedGroup.userData.interior=true;
     for(const side of [-1,1]){
-     const q=group(bedGroup,side*(half-2.57),0,0);q.userData.interior=true;
-     hallDestinationPond(q,frame,1.13,focusRz,(hallKey^0x665271ad^(side>0?0x9b56:0))>>>0,d.tint)
+     const q=group(bedGroup,side*(half-1.6+focusWidth*.42),0,0);q.userData.interior=true;
+     const tree=(hallKey>>>5)%2===0&&side===(recentHall?.mode===hallStyle?recentHall.hand:(hallKey&1?1:-1));
+     const top=hallCourtFeature(q,frame,2.25,focusRz,(hallKey^0x665271ad^(side>0?0x9b56:0))>>>0,d.tint,tree);
+     const v=hallAt(t,q.position.x,0);courtObjects.push({x:v.x,z:v.z,rx:2.25,rz:focusRz,top})
     }
-   }else if((focusBay<0||abs(t-focusT)>focusRz+3.45)&&['arcade','rose','lagoon','overlook'].includes(hallStyle)&&(i%2===0||hallStyle==='arcade')){
+   }else if(expanse(t)<.12&&['arcade','rose','lagoon','overlook'].includes(hallStyle)&&(i%2===0||hallStyle==='arcade')){
     const bedGroup=group(station,0,-H,0);bedGroup.userData.interior=true;
     for(const sign of [-1,1]){
      if(hallStyle==='overlook')clippedTree(bedGroup,sign*half*.44,H-10,0,6.3,1.6);
@@ -66235,8 +66746,9 @@ function chamberStudio(standalone){
   const pts=[new V(0,H+d.depth+4,L)];
   function guided(u,lane){
    const v=rail(u),mid=Math.sin(Math.PI*u),z=v.z;
-   const drift=lane*Math.min(3.9,w*.13)*mid;
-   const alt=lane*2.6*mid;
+   const close=(room.revealFeatures||[]).some(a=>a.z0!==undefined&&z<a.z0+5&&z>a.z1-5);
+   const drift=lane*Math.min(close?1.3:3.9,w*.13)*mid;
+   const alt=lane*(close?.75:2.6)*mid;
    for(const blend of [1,.65,.3,0]){
     const x=(v.x+blend*drift),y=v.y+blend*alt-1;
     if(abs(x)<wallReach(room,z)-1.4&&!volumeBlocked(room,x,z,y,.5)&&
