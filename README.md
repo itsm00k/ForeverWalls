@@ -6,7 +6,7 @@ Working tilt view controls. Expansive lighting and FX optons within the menus.
 
 Download html file and open with Chrome or use a previewer below
 
-Playable in browser preview 
+Playable in browser
 
 [https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html)
 
