@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 210</title>
+<title>ForeverWalls · Beta 213</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -228,8 +228,7 @@ body.light-preview #toggle-ui{visibility:hidden}
 #pad-help tr:focus{outline:1px solid #ffda9e}
 #options #restart{grid-column:1/-1;color:#ffcfaa;border-color:#d49267a8}
 #options:not(.controls-mode) #pad-help,#options.controls-mode[open]>:not(#pad-help):not(.opt-head){display:none!important}
-#options #controls-open{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;color:#ffda9e;border-color:#ffda9e80;font-weight:600}
-#controls-open span{font:22px/1 Georgia}
+#options #vr{justify-content:center;min-height:42px;gap:8px}
 #controls-back{justify-self:start}
 #enter-headset{position:fixed;z-index:8;top:var(--bar-y);right:calc(var(--edge-r) + 160px);height:40px;width:42px;justify-content:center;font-size:0;gap:0;color:#ffedcc;background:#112b32ed;border:1px solid #edc38c99;padding:0 12px;pointer-events:auto;white-space:nowrap}
 #enter-headset[hidden],.ui-hidden #enter-headset,body.light-preview #enter-headset{display:none!important}
@@ -335,13 +334,13 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <style>
 #options:not(.sound-page) #audio-mix,#options.sound-page[open]>:not(#audio-mix):not(.opt-head){display:none!important}
 #options #menu-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1/-1;align-items:stretch}
-#options #menu-shortcuts :is(#lighting-open,#audio-open){
+#options #menu-shortcuts :is(#lighting-open,#audio-open,#builder-open,#controls-open){
  width:100%;min-width:0;height:100%;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  padding:10px 5px;text-align:center;color:#ffebc8;background:linear-gradient(160deg,#2c4851,#1b353f);border:1px solid #d7b47b7d;
- border-radius:13px;white-space:normal;box-shadow:0 3px 10px #0002;font:650 14px/1.2 system-ui
+ border-radius:13px;white-space:normal;text-decoration:none;box-sizing:border-box;box-shadow:0 3px 10px #0002;font:650 14px/1.2 system-ui
 }
-#options #menu-shortcuts :is(#lighting-open,#audio-open):hover{background:#36545c;border-color:#ffe1ac;filter:none}
-#options #menu-shortcuts :is(#lighting-open,#audio-open) svg{flex:none;width:22px;height:22px;color:#f5cd90}
+#options #menu-shortcuts :is(#lighting-open,#audio-open,#builder-open,#controls-open):hover{background:#36545c;border-color:#ffe1ac;filter:none}
+#options #menu-shortcuts :is(#lighting-open,#audio-open,#builder-open,#controls-open) svg{flex:none;width:22px;height:22px;color:#f5cd90}
 #options #menu-shortcuts .shortcut-title{display:block;color:inherit;font:inherit;margin:0;min-width:0;overflow-wrap:normal}
 #options #menu-shortcuts .shortcut-title span{display:block;font:inherit;margin:0}
 #options.studioLights #open-builder{display:none!important}
@@ -404,7 +403,7 @@ body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidde
 @media(max-height:460px){#frame-meter{top:58px;font-size:10px;max-height:32vh}}
 #options :is(button,a,select,input,summary):focus-visible{outline:2px solid #b8eee0;outline-offset:2px}
 @media(max-width:380px){#options{--menu-pad:12px;width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}#options #menu-shortcuts{gap:8px}#options #menu-shortcuts .shortcut-title{font-size:13px}#options .setting{font-size:12px;gap:7px}#options .opt-head{font-size:23px}}
-@media(max-height:460px){#options{--menu-pad:12px}#options .opt-head{padding-block:7px}#options #menu-shortcuts :is(#lighting-open,#audio-open){min-height:72px}}
+@media(max-height:460px){#options{--menu-pad:12px}#options .opt-head{padding-block:7px}#options #menu-shortcuts :is(#lighting-open,#audio-open,#builder-open,#controls-open){min-height:72px}}
 
 #run-seeds b,#audio-phrase{display:block;font:15px ui-monospace,SFMono-Regular,Consolas,monospace;color:#ffdfaf;user-select:text;overflow-wrap:anywhere}
  #run-seeds .seed-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0 16px}
@@ -442,12 +441,12 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 210</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 213</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 210</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 213</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -465,7 +464,7 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 <label class="setting" for="lens">Flight camera<select id="lens">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label></section>
 
-<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder"><span>Chamber studio</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><select id="light-preset"><option selected>Film</option><option>Classic</option><option>Atrium Print</option></select><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="devices"><h2>Headset</h2></section><button id="controls-open" aria-controls="pad-help" aria-expanded="false">Controls<span aria-hidden="true">›</span></button><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
+<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder"><span>Room builder</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><select id="light-preset"><option selected>Film</option><option>Classic</option><option>Atrium Print</option></select><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
 <table aria-label="Control bindings"><thead><tr><th>Action</th><th>Xbox</th><th>Play<wbr>Station</th><th>Keyboard<br>&amp; mouse</th></tr></thead><tbody><tr tabindex="-1"><th scope="row">Walk / steer</th><td>Left stick</td><td>Left stick</td><td>WASD / arrows</td></tr><tr tabindex="-1"><th scope="row">Look</th><td>Right stick</td><td>Right stick</td><td>Mouse drag</td></tr><tr tabindex="-1"><th scope="row">Jump</th><td>A</td><td>✕</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Reply</th><td>A</td><td>✕</td><td>Enter</td></tr><tr tabindex="-1"><th scope="row">Light / point</th><td>RT</td><td>R2</td><td>E / right click</td></tr><tr tabindex="-1"><th scope="row">Fly / land</th><td>LT</td><td>L2</td><td>F</td></tr><tr tabindex="-1"><th scope="row">Boost (hold)</th><td>B</td><td>○</td><td>Shift</td></tr><tr tabindex="-1"><th scope="row">Rise</th><td>RB</td><td>R1</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Descend</th><td>LB</td><td>L1</td><td>Ctrl / Q</td></tr><tr tabindex="-1"><th scope="row">Path / Free</th><td>LS click</td><td>L3</td><td>G</td></tr><tr tabindex="-1"><th scope="row">Auto / Manual</th><td>X</td><td>□</td><td>T</td></tr><tr tabindex="-1"><th scope="row">Camera</th><td>Y</td><td>△</td><td>C</td></tr><tr tabindex="-1"><th scope="row">Recenter</th><td>RS click</td><td>R3</td><td>Recenter button</td></tr><tr tabindex="-1"><th scope="row">Pause film</th><td>X</td><td>□</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Options</th><td>Menu</td><td>Options</td><td>Menu button</td></tr><tr tabindex="-1"><th scope="row">Navigate</th><td>D-pad ↑↓</td><td>D-pad ↑↓</td><td>Tab / Shift+Tab</td></tr><tr tabindex="-1"><th scope="row">Adjust</th><td>D-pad ←→</td><td>D-pad ←→</td><td>Arrows</td></tr><tr tabindex="-1"><th scope="row">Select</th><td>A</td><td>✕</td><td>Enter / Space</td></tr><tr tabindex="-1"><th scope="row">Back</th><td>B</td><td>○</td><td>Esc</td></tr></tbody></table>
 <small>Double-click to capture the mouse in the garden. Esc releases it. In flight, WASD moves freely and arrow keys follow the selected navigation mode.</small></section><section id="run-seeds">
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
@@ -56355,7 +56354,7 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 210 room budget: more distinct planting locations, not more polygons
+// Beta 213 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
@@ -59579,12 +59578,13 @@ for(const phase of [1,-1]){
  const g=grid(80,32,(u,v)=>costumeFold(u,v,phase));
  for(const attr of ['position','normal'])folds.morphAttributes[attr].push(g.attributes[attr]);
 }
-// Procession order is also the speaking order: viewer-right, speaker,
-// viewer-left. The center arrives slightly in front of the flankers.
+// A compact V in the plane of the usual oblique viewing angle, not in
+// the temple's frontal plane. The first arrival occupies viewer-right,
+// the second takes the forward apex, and the third arrives viewer-left.
 const processionSlots=[
- {side:1,x:.79,z:7.75,armHeight:1.42,armSpread:.64},
- {side:0,x:0,z:8.08,armHeight:1.18,armSpread:.25},
- {side:-1,x:-.72,z:7.75,armHeight:1.30,armSpread:.40}
+ {side:1,x:.84,z:8.39,armHeight:1.48,armSpread:.43},
+ {side:0,x:-.24,z:8.59,armHeight:1.32,armSpread:.24},
+ {side:-1,x:-.83,z:7.48,armHeight:1.39,armSpread:.48}
 ];
 // Smooth orange masks with a small raised vermilion mark and inset violet eyes.
 const vermilion=lam(0xc4321c,{emissive:0x540902,emissiveIntensity:.18});
@@ -59767,13 +59767,13 @@ function dialogueAge(){return waitingForTurn?min(.56,time-speechStart):time-spee
 function poseArms(r,pose,point=false,beckon=0,gesture=null){
  for(let {arm,drape,sign} of r.arms){
   const primary=gesture&&sign===gesture.sign;
-  const t=gesture?smooth(pose*(primary?1:.24)):point&&sign>0?0:smooth(pose);
+  const t=gesture?(primary?smooth(pose):0):point&&sign>0?0:smooth(pose);
   arm.rotation.x=mix(-.20,gesture?-(primary?gesture.height:1.16):-1.49,t)-.84*beckon*t;
   arm.rotation.z=mix(sign*.04,sign*(gesture?(primary?gesture.spread:.16):.15),t);
   if(gesture){
-   // The visible arm leads the motion; the other lifts gently in support.
-   // Vary the elevation and outward reach between the three performers.
-   arm.rotation.y=sign*(primary?.10:.025)*t;
+   // The anatomical right arm leads every time. Its small variation in
+   // elevation and reach is independent of the camera and turn direction.
+   arm.rotation.y=sign*(primary?.10:0)*t;
   }else if(point&&sign<0){
    const p=r.actor.position;
    const aim=new V(-p.x,0,gateZ-p.z).normalize().applyAxisAngle(new V(0,1,0),-r.actor.rotation.y);
@@ -59812,10 +59812,9 @@ function gateHeading(actor){
  const p=actor.position;return Math.atan2(-p.x,gateZ-p.z)
 }
 function visibleGesture(r,delta=null){
- // As the actor turns, the arm nearest the original viewer remains in
- // view. Give each performer a slightly different hand elevation.
- const angle=delta??Math.atan2(sin(gateHeading(r.actor)-r.actor.rotation.y),cos(gateHeading(r.actor)-r.actor.rotation.y));
- return {sign:-Math.sign(angle)||1,height:r.slot.armHeight,spread:r.slot.armSpread}
+ // The character faces local +Z, so local -X is its anatomical right.
+ // Do not swap hands depending on the angle of the player or gate.
+ return {sign:-1,height:r.slot.armHeight,spread:r.slot.armSpread}
 }
 function prepareGateTurn(r){
  r.ceremonyFrom=r.actor.rotation.y;
@@ -61845,7 +61844,9 @@ function drawVRMenu(){
    action('Exit VR','',()=>{toggleVRMenu(false);renderer.xr.getSession()?.end()},{kind:'header'})];
   columns(headerActions,128,58);
   columns([action('Lighting, Room,\nand FX','›',()=>{copiedLighting=false;vrPage=1},{kind:'shortcut'}),
-   action('Audio','›',()=>vrPage=3,{kind:'shortcut'})],198,88);
+   action('Audio','›',()=>vrPage=3,{kind:'shortcut'})],198,72);
+  columns([action(builderLaunching?'Opening Builder…':'Builder · Exit VR','',openBuilderFromVR,{kind:'shortcut',disabled:builderLaunching}),
+   action(questGuide?.visible?'Controls · Hide guide':'Controls · Show guide','',()=>{if(questGuide)questGuide.visible=!questGuide.visible},{kind:'shortcut'})],278,66);
   body=[{...slider('Flight speed','flight-speed',' m/s'),disabled:cinematic},{...slider('Boost speed · B','boost-speed',' m/s'),disabled:cinematic},
    action('Movement',guideActive()?(vrCinematic&&autoGlide?'Cinematic':autoGlide?'Auto':'Manual'):'Locked',cycleVRTravel),
    action('Navigation',guided?'Path':'Free',toggleGuide,{disabled:cinematic}),
@@ -61875,7 +61876,7 @@ function drawVRMenu(){
    action('New Song','↻',()=>document.getElementById('new-song').click())];
  }
  // A fixed footer and per-page row sizing keep controller targets separated.
- const top=vrPage===0?298:142,gap=8,bottom=922;
+ const top=vrPage===0?356:142,gap=8,bottom=922;
  const height=Math.min(88,Math.floor((bottom-top-gap*(body.length-1))/Math.max(1,body.length)));
  body.forEach((r,i)=>place(r,32,top+i*(height+gap),896,height));
  place(resume,32,938,896,58);
@@ -64708,7 +64709,7 @@ restartButton.addEventListener('blur',cancelRestart);
 settings.addEventListener('close',cancelRestart);
 menuItem('motion','fly','Flight mode');menuItem('motion','speed-panel');
 menuItem('guide-actions','guide-toggle','Navigation');menuItem('guide-actions','cruise-toggle','Movement');
-menuItem('audio-mix','sound','All sound');document.getElementById('audio-test').before(soundButton.closest('.setting'));menuItem('devices','vr','VR headset');
+menuItem('audio-mix','sound','All sound');document.getElementById('audio-test').before(soundButton.closest('.setting'));settings.insertBefore(vr,document.getElementById('pad-help'));
 document.getElementById('new-world').textContent='Choose world';
 const filmControl=document.createElement('div');
 filmControl.id='cinematic-control';filmStart.before(filmControl);const filmLabel=document.createElement('label');filmLabel.htmlFor='film-start';filmLabel.textContent='Cinematic mode';filmLabel.append(filmStart);filmControl.append(filmLabel);
@@ -65832,6 +65833,7 @@ function chamberStudio(standalone){
    $(id).onclick=()=>{for(const [k,v] of [['density',density],['scale',scale],['treeScale',id==='normalBeds'?100:id==='denseBeds'?135:220],['vertical',id==='normalBeds'?0:id==='denseBeds'?55:165]]){$(k).value=v;$(k).oninput()}}
   }
   shape('width','Width',28,480,' m');shape('length','Length',24,1200,' m');shape('height','Above entrance',9,480,' m');shape('depth','Below entrance',0,400,' m');
+  $('shape').insertAdjacentHTML('beforeend','<small>Shuffle samples game-scale proportions; the full slider ranges remain available for oversized experiments.</small>');
   control('colors','fixture','Lighting',{circles:'Discs',lanterns:'Lanterns',skylight:'Skylights',lightboxes:'Suspended blue boxes',coves:'Recessed coves',oculi:'Geometric openings'});
   shape('pattern','Floor',{bands:'Bands',waves:'Waves',checks:'Checks',circles:'Circles',sunburst:'Sunburst'});
   const waters={auto:'Seeded for theme',sapphire:'Sapphire blue',jade:'Jade green',cyan:'Ceramic cyan',illuminated:'Illuminated shallows'};
@@ -66518,6 +66520,32 @@ function chamberStudio(standalone){
   for(const k of ['shuffle','reset','export'])$(k).disabled=compare;main.classList.toggle('compare',compare);ui.querySelector('section').inert=compare;
   controls();rebuild()
  };
+ // Shuffle is a design sampler, not a uniform draw over the stress-test
+ // sliders. Scale around the selected chamber's actual in-game recipe.
+ function shuffleRoomDimensions(base,kind,draw){
+  const ref={width:clamp(base.width,28,100),length:clamp(base.length,24,275),height:clamp(base.height,9,115)};
+  const bounds={width:[28,105],length:[24,300],height:[9,125]};
+  const ratios={width:.80+.40*draw(),length:.70+.58*draw(),height:.80+.40*draw()};
+  // Occasional dramatic proportions, but only one enlarged axis at a
+  // time. A low courtyard stays low unless height is edited explicitly.
+  if(draw()<.14){
+   const axes=['width','length',...(ref.height>=28?['height']:[])],axis=axes[Math.floor(draw()*axes.length)];
+   for(const k of Object.keys(ratios))ratios[k]=k===axis?1.30+.32*draw():min(1,ratios[k])
+  }
+  const dimensions={};
+  for(const k of Object.keys(ratios))dimensions[k]=Math.round(clamp(ref[k]*ratios[k],...bounds[k]));
+  const depthMax=kind==='original'?0:min(22,Math.round(ref.height*.27));
+  dimensions.depth=draw()<.65?0:Math.round(depthMax*(.18+.82*draw()));
+  const budget=ref.width*ref.length*ref.height*1.85;
+  // First remove excess depth, then trim the most expanded dimension.
+  const size=()=>dimensions.width*dimensions.length*(dimensions.height+dimensions.depth);
+  while(size()>budget&&dimensions.depth>0)dimensions.depth--;
+  while(size()>budget){
+   const axis=Object.keys(ratios).filter(k=>dimensions[k]>bounds[k][0]).sort((a,b)=>dimensions[b]/ref[b]-dimensions[a]/ref[a])[0];
+   if(!axis)break;dimensions[axis]--
+  }
+  return dimensions
+ }
  $('shuffle').onclick=()=>{
   const detail=freshSeed();
   let state=detail;
@@ -66531,13 +66559,18 @@ function chamberStudio(standalone){
    pool.splice(pool.indexOf(kind),1);
    return [kind,roll(10,100)]
   });
-  const limits={ambient:[45,165],spots:[40,185],exposure:[70,138],fog:[0,23]};
+  const primary=next.layers[0][0];
+  Object.assign(next,shuffleRoomDimensions(gameDefaults(primary),primary,draw));
+  // Keep wildly overgrown, giant-tree stress tests available on the
+  // manual sliders without making them the default randomized result.
+  const limits={ambient:[45,165],spots:[40,185],exposure:[70,138],fog:[0,23],
+   density:[30,250],vertical:[0,180],treeScale:[65,220],scale:[70,180]};
   for(const k of Object.keys(next)){
-   if(['layers','detail','blend'].includes(k))continue;
+   if(['layers','detail','blend','width','length','height','depth'].includes(k))continue;
    const el=$(k);
    if(el.type==='range'){
     const [a,b]=limits[k]||[+el.min,+el.max];
-    const n=["length","width","treeScale","depth","vertical","height","density"].includes(k)?a+Math.round((b-a)*draw()**2):roll(a,b);
+    const n=['treeScale','vertical','density'].includes(k)?a+Math.round((b-a)*draw()**1.35):roll(a,b);
     next[k]=n===d[k]?(n===b?a:n+1):n
    }else if(el.tagName==='SELECT')next[k]=pick(Array.from(el.options,o=>o.value).filter(v=>v!==d[k]))
   }
@@ -66587,10 +66620,32 @@ function chamberStudio(standalone){
 }
 
 const inBuilder=labName==='builder';
-document.getElementById('open-builder').onclick=e=>{
+function launchBuilder(e){
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- e.preventDefault();if(!settings.classList.contains('studioLights'))chamberStudio(false)
-};
+ e.preventDefault();
+ if(!settings.classList.contains('studioLights')&&!builderLaunching)chamberStudio(false)
+}
+for(const id of ['builder-open','open-builder'])document.getElementById(id).onclick=launchBuilder;
+let builderLaunching=false;
+async function openBuilderFromVR(){
+ if(builderLaunching)return;
+ builderLaunching=true;menuDirty=true;
+ const session=renderer.xr.getSession();
+ let ended;
+ try{
+  if(session){
+   // The studio uses the existing flat renderer. Wait for Three's complete
+   // session teardown so position, lighting, and input are restored first.
+   const flat=new Promise(resolve=>{ended=()=>{renderer.xr.removeEventListener('sessionend',ended);resolve()};renderer.xr.addEventListener('sessionend',ended)});
+   await Promise.all([session.end(),flat]);
+  }
+  chamberStudio(false);
+ }catch(error){
+  if(ended)renderer.xr.removeEventListener('sessionend',ended);
+  notice.textContent='Could not open Builder. '+(error?.message||'Try again from the flat menu.');notice.hidden=false;
+  setTimeout(()=>notice.hidden=true,4000);
+ }finally{builderLaunching=false;menuDirty=true}
+}
 
 if(inBuilder){chamberStudio(true);return}
 const inLab=location.hash.toLowerCase()==='#debug';
