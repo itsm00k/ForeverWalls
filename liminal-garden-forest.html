@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 190</title>
+<title>ForeverWalls · Beta 193</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -392,6 +392,13 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 #options #journey #new-world,#options #journey #skip-flight{min-height:45px}
 #options .seed-row{min-width:0}
 #options .seed-row b{overflow-wrap:anywhere}
+#options #desktop-controls{display:grid;gap:4px;min-width:0}
+#options #graphics-note{font:11px/1.45 system-ui;color:#afc8c7}
+#options #pc-report{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d6e8df;padding:10px 12px;background:#091d26;border:1px solid #4f6c70;border-radius:10px}
+#options #pc-report[hidden]{display:none}
+#frame-meter{position:fixed;top:clamp(70px,13vh,115px);right:max(12px,env(safe-area-inset-right));max-width:min(362px,calc(100vw - 24px));max-height:38vh;overflow:hidden;padding:9px 10px;border-radius:9px;background:#08161de8;color:#d9f0e7;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;z-index:30}
+body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidden]):not([style*="display: none"])) #frame-meter,body:has(#options[open]) #frame-meter{display:none}
+@media(max-height:460px){#frame-meter{top:58px;font-size:10px;max-height:32vh}}
 #options :is(button,a,select,input,summary):focus-visible{outline:2px solid #b8eee0;outline-offset:2px}
 @media(max-width:380px){#options{--menu-pad:12px;width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}#options #menu-shortcuts{gap:8px}#options #menu-shortcuts .shortcut-title{font-size:13px}#options .setting{font-size:12px;gap:7px}#options .opt-head{font-size:23px}}
 @media(max-height:460px){#options{--menu-pad:12px}#options .opt-head{padding-block:7px}#options #menu-shortcuts :is(#lighting-open,#audio-open){min-height:72px}}
@@ -410,19 +417,23 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 190</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 193</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 190</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 193</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
+<div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
+<label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
+<label class="setting" for="pc-stats">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small id="pc-report" hidden></small></section>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><a id="audio-test" href="#music"><span>Music test</span><span aria-hidden="true">›</span></a>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="24"><output>24%</output></label><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><button type="button" id="new-song">New Song</button><small>Current music seed</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details><button id="enter-song">Enter music seed</button><form id="music-form" hidden><input id="music-entry" aria-label="Music seed" placeholder="Seed or m00k.me link" autocomplete="off"><div style="display:flex;gap:8px"><button type="button" id="songCopy">Copy</button><button type="button" id="songPaste">Paste</button></div><button type="submit">Play seed</button></form><small id="song-status" role="status" hidden></small></section>
 <section id="motion"><h2>Flight controls</h2></section>
 <section id="views"><h2>Camera</h2>
-<div id="desktop-controls"><label class="setting">Desktop rendering<select id="pc-mode"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small>Light skips Vintage FX and live water mirrors.</small></div><label class="setting">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label><label class="setting">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small id="pc-report"></small><label class="setting" for="room-name">Room name<input type="checkbox" role="switch" id="room-name" checked></label>
+<label class="setting" for="room-name">Room name<input type="checkbox" role="switch" id="room-name" checked></label>
 <label class="setting" for="tilt-control">Tilt control<input id="tilt-control" type="checkbox" role="switch" aria-describedby="tilt-status"></label><small id="tilt-status" role="status"></small>
 <label class="setting axis">Invert view X<input type="checkbox" id="invert-x"></label>
 <label class="setting axis">Invert view Y<input type="checkbox" id="invert-y"></label>
@@ -53551,6 +53562,7 @@ const scene=new T.Scene(),rig=new T.Group(),camera=new T.PerspectiveCamera(65,in
 const desktop=!/Android|OculusBrowser|Quest|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
 let pcMode='balanced';
 try{const saved=localStorage.getItem('fwPC87');if(['balanced','light','fast'].includes(saved))pcMode=saved}catch{}
+const flatFrameLimit=()=>pcMode==='light'?45:pcMode==='fast'?90:60;
 function pcRatio(){return min(devicePixelRatio,1.5,(pcMode==='light'?1240:1650)/innerWidth,sqrt((pcMode==='light'?730000:1440000)/(innerWidth*innerHeight)))}
 let renderer=sharedRenderer;
 if(!renderer)try{
@@ -53563,7 +53575,7 @@ if(!renderer)try{
  bootRetry.hidden=false;return
 }
 sharedRenderer=renderer;const canvas=renderer.domElement;if(!run)document.body.append(canvas);
-function qualityBase(){return minimalBoot?min(devicePixelRatio,1,960/max(innerWidth,innerHeight)):desktop?pcRatio():min(devicePixelRatio,1.5,1650/innerWidth)}
+function qualityBase(){return minimalBoot?min(devicePixelRatio,1,960/max(innerWidth,innerHeight)):desktop?pcRatio():pcMode==='light'?min(1.15,pcRatio()):min(devicePixelRatio,1.5,1650/innerWidth)}
 let resolutionScale=1,pixelRatio=qualityBase(),adaptiveQuality=true;
 try{adaptiveQuality=localStorage.getItem('fw-adaptive-resolution')!=='0'}catch{}
 if(!renderer.xr.isPresenting){renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight);renderer.xr.setFramebufferScaleFactor(.76)}renderer.xr.enabled=true;renderer.shadowMap.enabled=!minimalBoot;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -53990,6 +54002,44 @@ function litterMap(){
  })
 }
 const litter=litterMap(),mulch=lam(0xe1cfc1,{map:litter,bumpMap:litter,bumpScale:.014});
+// Retro mall landscape finishes: woven-looking synthetic turf, washed ivory
+// aggregate and pale cast stone. Independent of the room-generation RNG.
+function mallSurface(kind){
+ let state=kind==='turf'?40961:61891;
+ const next=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ return texture((c,w,h)=>{
+  const im=c.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=(y*w+x)*4,a=next(),b=next();
+   if(kind==='turf'){
+    // Short alternating fibres and tiny dark backing flecks, not a grassy billboard.
+    const pile=13*(a-.5)+9*(b-.5)+5*sin(x*PI*.5)+3*cos(y*PI*.5),dark=a<.065?19:0;
+    im.data[i]=58+pile*.72-dark;im.data[i+1]=112+pile-dark;im.data[i+2]=65+pile*.62-dark;
+   }else{
+    const v=176+47*a+12*b;
+    im.data[i]=v+9;im.data[i+1]=v+5;im.data[i+2]=v-9;
+   }
+   im.data[i+3]=255;
+  }
+  c.putImageData(im,0,0);
+  if(kind!=='turf')for(let k=0;k<1900;k++){
+   const x=next()*w,y=next()*h,r=.65+next()*2.25,light=next()>.26;
+   c.fillStyle=light?'#dedbd0':'#aaa598';c.beginPath();
+   c.ellipse(x,y,r,r*(.65+.3*next()),next()*PI,0,TAU);c.fill()
+  }
+ },256)
+}
+const syntheticMap=mallSurface('turf'),washedMap=mallSurface('gravel');
+syntheticMap.repeat.set(5,5);washedMap.repeat.set(4,4);
+const mallTurf=lam(0xffffff,{map:syntheticMap,emissive:0x50734b,emissiveIntensity:.26});
+mallTurf.name='Artificial mall turf';
+const mallGravel=lam(0xfff3e1,{map:washedMap,emissive:0x756c5f,emissiveIntensity:.16});
+mallGravel.name='Washed ivory gravel';
+const mallStone=std(0xf0e9dd,.79,{map:stoneTex,bumpMap:stoneTex,bumpScale:.07,flatShading:true});
+mallStone.name='Cast limestone';
+const hillProfile=q=>pow(max(0,1-q*q),2);
+const mallHillGeo=grid(36,12,(u,v)=>{const a=u*TAU,x=v*cos(a),z=v*sin(a);return [x,hillProfile(v),z,null,.5+.5*x,.5+.5*z]});
+mallHillGeo.name='Rolling synthetic turf';
 function bed(p,x,y,z,a,b=a){drum(p,mulch,x,y-.009,z,a,.06,b)}
 function inst(p,type,x,y,z,w,h,d,rx=0,ry=0,rz=0,col=0xffffff){if(previewDensity!==null&&['frond','broad','bush','twig','petal','crownbush','crowntwig','crownbroad','fern'].includes(type)){
  const sample=Math.abs(Math.sin(x*23.11+y*7.47+z*19.44+rz*5.31)*12107)%1;
@@ -54085,7 +54135,7 @@ function palm(p,x,y,z,h,r){h*=previewTree;r*=previewTree;const set=courtStart(p,
  }
  inst(p,'trunk',x+h*lean*.5,y+h*.5,z,h*.027,h*1.018,h*.027,0,0,-lean);x+=lean*h;
  for(let i=0;i<15;i++){let s=r*rr(.85,1.25);inst(p,'frond',x,y+h,z,s*.46,s,s,rr(-.55,.99),i*2.4,rr(-.26,.26),choose(palette))}courtEnd(set)}
-function flower(p,x,y,z,s){let col=choose([0xf67f9d,0xffb0c3,0xfd7dae,0xf75184]);for(let j=0;j<5;j++){let a=j*TAU/5;inst(p,'petal',x+s*.57*cos(a),y+s*.57*sin(a),z,s*.67,s*.42,s*.27,rand()*.32,0,a,col)}inst(p,'petal',x,y,z+s*.25,s*.27,s*.27,s*.23,0,0,0,0xffbb4c)}
+function flower(p,x,y,z,s,color=null){let col=color??choose([0xf67f9d,0xffb0c3,0xfd7dae,0xf75184]);for(let j=0;j<5;j++){let a=j*TAU/5;inst(p,'petal',x+s*.57*cos(a),y+s*.57*sin(a),z,s*.67,s*.42,s*.27,rand()*.32,0,a,col)}inst(p,'petal',x,y,z+s*.25,s*.27,s*.27,s*.23,0,0,0,0xffbb4c)}
 const doors=[];
 for(let s of [-1,1]){
  const door=group(out,0,.94,gateZ);doors.push(door);
@@ -54165,7 +54215,7 @@ for(let i=0;i<25;i++){let x=rr(-13,15);tuft(out,x,1.3,33,3.1);broad(out,x,.9,31.
   verts.setXYZ(i,shape(x),shape(y),shape(z))
  }
  cliff.computeVertexNormals();cliff.computeBoundingSphere();
- geo.cliffstone=cliff;materials.cliffstone=rockMat;
+ geo.cliffstone=cliff;materials.cliffstone=rockMat;geo.mallstone=cliff;materials.mallstone=mallStone;
  // Keep the physical walking lane wider than the orange figures' formation.
  const rockSet=[
   [-3.18,1.62,.12,1.47,2.47,1.54,.13,0xb8babf],
@@ -54695,8 +54745,11 @@ function footprint(v,x,z,pad=0){let dx=abs(x-v.x),dz=abs(z-v.z);if(v.shape==='ch
  const t=clamp(((x-v.ax)*v.vx+(z-v.az)*v.vz)*v.inv);
  return (x-v.ax-t*v.vx)**2+(z-v.az-t*v.vz)**2<(.48+pad)**2
 }if(v.shape==='ring'){let q=hypot(dx/v.rx,dz/v.rz),p=pad/min(v.rx,v.rz);return q<=1+p&&q>=v.inner-p}if(v.shape==='disc')return hypot(dx/(v.rx+pad),dz/(v.rz+pad))<=1;return dx<=v.rx+pad&&dz<=v.rz+pad}
-function volumeBlocked(r,x,z,y,pad=.28){if(!r?.volumes?.length)return false;let foot=y-H;for(let v of r.volumes){if(foot<v.top-.035&&foot+1.83>v.bottom+.035&&footprint(v,x,z,pad))return true}return false}
-function deckSurface(r,x,z,y){if(!r?.volumes?.length)return H;let h=H-(r.drop||0);if(r.shelves&&z<r.front-r.len*.06&&z>r.back+r.len*.06)for(const a of r.shelves){let d=(x-bypass(r,z))*a.side;if(d>=a.lip&&d<=17&&y>=H+a.y-.18)h=max(h,H+a.y)}for(let v of r.volumes)if(v.deck&&y>=H+v.top-.18&&footprint(v,x,z,.04))h=max(h,H+v.top);return h}
+// Terrain shares its actual radial profile with the mesh, rather than a
+// flat collision cap at the crest of each landscaped hill.
+function volumeTop(v,x,z){return v.mallHill?v.mallHill.base+v.mallHill.height*hillProfile(hypot((x-v.x)/v.mallHill.rx,(z-v.z)/v.mallHill.rz)):v.top}
+function volumeBlocked(r,x,z,y,pad=.28){if(!r?.volumes?.length)return false;let foot=y-H;for(let v of r.volumes){if(foot<volumeTop(v,x,z)-.035&&foot+1.83>v.bottom+.035&&footprint(v,x,z,v.mallHill?0:pad))return true}return false}
+function deckSurface(r,x,z,y){if(!r?.volumes?.length)return H;let h=H-(r.drop||0);if(r.shelves&&z<r.front-r.len*.06&&z>r.back+r.len*.06)for(const a of r.shelves){let d=(x-bypass(r,z))*a.side;if(d>=a.lip&&d<=17&&y>=H+a.y-.18)h=max(h,H+a.y)}for(let v of r.volumes)if(v.deck&&footprint(v,x,z,v.mallHill?0:.04)){const top=volumeTop(v,x,z);if(v.mallHill||y>=H+top-.18)h=max(h,H+top)}return h}
 function levelRail(p,r,a,b,height,mat,collide=true){
  // Slender handrail with evenly spaced supports and a lower gold bar.
  let dx=b[0]-a[0],dz=b[1]-a[1],len=hypot(dx,dz);if(len<.01)return;
@@ -55187,7 +55240,7 @@ function canopyFloor(p,r){
  const pine=[0x7dbc6c,0x56975e,0x399778,0x97bf6b,0x599548];
  for(let k=0;k<Math.floor(r.len*2.5);k++){
   const t=rr(.085,.915),z=r.front-t*r.len,x=rr(-1,1)*(r.w-3);
-  if(abs(x)<2.6||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.45),(z-o.z)/(o.rz+.45))<1))continue;
+  if(abs(x)<2.6||r.mallLawns?.some(v=>footprint(v,x,z,1.3))||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.45),(z-o.z)/(o.rz+.45))<1))continue;
   tuft(p,x,H+.44,z,rr(.92,1.95),5);broad(p,x,H+.28,z,rr(1,2.2),5)
  }
  // Broken crowns over the center aisle leave openings down to the garden floor.
@@ -55195,7 +55248,7 @@ function canopyFloor(p,r){
   const t=(j+.5)/Math.floor(r.len/3),z=r.front-r.len*t;
   if(t<.24||t>.69||r.bridges.some(b=>abs(b.z-z)<6.6))continue;
   const x=(j%2?1:-1)*rr(2.9,5.2),h=rr(7,14);
-  if(r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.5),(z-o.z)/(o.rz+.5))<1))continue;
+  if(r.mallLawns?.some(v=>footprint(v,x,z,.75))||r.obstacles.some(o=>o.top<1&&hypot((x-o.x)/(o.rx+.5),(z-o.z)/(o.rz+.5))<1))continue;
   inst(p,'trunk',x,H+h*.5,z,.32,h,.32);
   volume(r,x,z,.36,.36,0,h,false,'disc');
   volume(r,x,z,3.7,3.7,h-2.2,h+2.3,false,'disc');
@@ -55267,6 +55320,7 @@ function oasis(p,r,mat,edge){
    for(let b=0;b<9;b++){let a=b*2.4;tuft(p,x+2.48*cos(a),H+1.2,z+3.3*sin(a),1.34,5)}
    if(k%3===0)basin(p,r,s*4.9,z,2.97,4.4,mat)
   }
+  forestLawns(r);
   canopyFloor(p,r);
   for(const side of [-1,1])for(let j=0;j<10;j++){
    const z=mix(r.front,r.back,(j+.5)/10);
@@ -55658,11 +55712,26 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
+// Beta 193 room budget: more distinct planting locations, not more polygons
+// per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
+// Seeded generation and builder previews share the same budget; manual
+// extreme-sized studio rooms continue to use their explicit density settings.
+function roomConstructionBudget(r){
+ if(r.hatch||r.landmark||r.kind==='original'||r.kind==='rotunda'||
+    r.preview&&(r.len>260||r.w>50||r.h>140))return {ground:1,vertical:1,structure:1};
+ const spacious=!r.design&&!r.monumental&&
+    ['rose','promenade','sculpture','portal','arcade','ring','balcony'].includes(r.kind)&&
+    r.w>=24&&r.len>=130&&r.h>=28;
+ return {ground:spacious?1.85:1.4,vertical:1.3,structure:1.3}
+}
+function constructionCount(r,count,category){
+ return Math.round(count*roomConstructionBudget(r)[category])
+}
 function upperGardens(r,edge){
  if(r.hatch||r.landmark||r.curve||r.kind==='canyon'||r.h<31||["rose","portal","stack","hanging","cascade"].includes(r.kind))return;
  const p=r.group,saved=seed;
  seed=(r.detailSeed^0x51ae752d)>>>0;
- const bays=Math.floor(r.len/r.variation.spacing),side=(r.detailSeed&1)?1:-1;
+ const bays=constructionCount(r,Math.floor(r.len/r.variation.spacing),'vertical'),side=(r.detailSeed&1)?1:-1;
  const mat=wallTile(r.color,1.4,.48,true);
  r.upperCount=0;
  for(let i=0;i<bays;i++){
@@ -55927,7 +55996,8 @@ function wallGardens(r,edge){
  if(r.hatch||r.landmark)return;
  const p=r.group,saved=seed;
  seed=(r.detailSeed^0x75452361)>>>0;
- const mat=wallTile(r.color,1.36,.5,true),count=r.preview?Math.round(max(4,Math.floor(r.len/17))*(previewDensity/50)):max(4,Math.floor(r.len/17));
+ const mat=wallTile(r.color,1.36,.5,true),baseCount=r.preview?Math.round(max(4,Math.floor(r.len/17))*(previewDensity/50)):max(4,Math.floor(r.len/17));
+ const count=constructionCount(r,baseCount,'structure');
  coveCeiling(p,r,mat);
  const start=r.detailSeed%3;
  if(r.design||['grove','terrace','river','lagoon','lilies','fountain','gallery','hanging','cascade'].includes(r.kind))portalCanopy(r,p,mat);
@@ -55962,7 +56032,7 @@ function wallGardens(r,edge){
   }
  }
  // Floating saucers and suspended milk glass pendants in two offset runs.
- const bays=4+(r.detailSeed%4);
+ const bays=constructionCount(r,4+(r.detailSeed%4),'vertical');
  for(let j=0;j<bays;j++)for(const side of [-1,1]){
   const t=.14+.72*(j+.5+.11*side)/bays,z=r.front-r.len*t;
   const x=side*wallReach(r,z)*(.45+.12*cos(t*TAU+start));
@@ -56049,10 +56119,10 @@ function scenicVistas(r,mat,edge){
   orbit:{rx:5.5,rz:6.7,h:9.4,y:[4.8,13.3,20],n:4},
   lantern:{rx:4.3,rz:5.0,h:16.5,y:[0,4,9],n:4}
  };
- const spec=recipes[theme],lightIndex=r.detailSeed%3;
+ const spec=recipes[theme],lightIndex=r.detailSeed%3,vistaCount=constructionCount(r,spec.n,'structure');
  // High and low galleries alternate rather than repeating a symmetrical row.
  const located=(j)=>{
-  const t=.16+.68*j/max(1,spec.n-1),sign=j%2?-hand:hand;
+  const t=.16+.68*j/max(1,vistaCount-1),sign=j%2?-hand:hand;
   const preferred=spec.y[j%spec.y.length];
   const levels=[floor+preferred,preferred,preferred+7,preferred+13,preferred+20,floor+preferred+4,1,8,16,24,32,40];
   for(const scale of [1,.82,.67])for(const side of [sign,-sign])for(const offset of [0,.024,-.024,.05,-.05]){
@@ -56065,7 +56135,7 @@ function scenicVistas(r,mat,edge){
   }
   return null
  };
- for(let j=0;j<spec.n;j++){
+ for(let j=0;j<vistaCount;j++){
   const a=located(j);if(!a)continue;
   const {x,y,z,rx,rz,h,scale,side}=a;
   const top=y+h,mid=y+h*.5;
@@ -56241,7 +56311,7 @@ function addRoom(r,index){
  entranceDetails(r,1,edge);
  if(!r.hatch)entranceDetails(r,-1,edge)
 }
-function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];if(!r.visit)rooms.push(r);lightRoom(p,r);const z=(r.front+r.back)/2;
+function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];r.mallLawns=[];r.mallStats={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0};if(!r.visit)rooms.push(r);lightRoom(p,r);const z=(r.front+r.back)/2;
  const wallMotif=!r.landmark&&!r.hatch&&(r.detailSeed>>>0)%3===0?{style:((r.detailSeed>>>3)%3),tint:r.accent}:null;
  const wall=wallTile(r.color,7,max(4,r.h/4.8),false,wallMotif),portalMat=wallTile(r.color,.42,.42);
  r.featureTile=portalMat;
@@ -56942,6 +57012,174 @@ function freeGardenSpace(r,x,z,rx,rz,lo,hi,ignore=null){
  if(r.bridges?.some(b=>abs(b.z-z)<b.half+rz+.4&&(!Number.isFinite(b.y)||lo<b.y+.8&&hi>b.y-1)))return false;
  return true
 }
+// Landscaping belongs to the architecture: low ivory curbs, clipped green
+// islands, sculpted stones and coordinated flower beds. Reserve the full
+// space before drawing; keep water themes on raised dry decks or rock bays.
+function mallEligible(r){return !!r.group&&!!r.volumes&&!r.landmark&&!r.hatch&&r.kind!=='original'&&r.kind!=='rotunda'&&r.h>=15}
+function mallWet(r){return r.design?r.design.water!=='dry':['river','lagoon','lilies','cascade','canyon','fountain'].includes(r.kind)}
+function mallForest(r){return r.kind==='grove'||r.kind==='terrace'&&!r.landmark&&!r.tiledMaze&&!r.china&&r.detailSeed%2===0||r.design?.water==='dry'&&['tree','garden'].includes(r.design.focus)}
+function mallStats(r){return r.mallStats??={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0}}
+function mallFlowerRibbon(r,x,z,y,rx,rz,start=.18,span=.64,clusters=6){
+ const p=r.group,colors=[[0xffe4cf,0xf7a4af],[0xfff0d9,0xd3a8e8],[0xffd6cc,0xef7595],[0xffe4a4,0xf1c6e4]],set=colors[(r.detailSeed>>>4)%colors.length];
+ for(let i=0;i<clusters;i++){
+  const a=PI*(start+span*(i+.5)/clusters),xx=x+rx*.65*cos(a),zz=z+rz*.65*sin(a);
+  broad(p,xx,H+y,zz,.33,3);
+  flower(p,xx-.09,H+y+.24,zz,.19,set[i%2]);
+  flower(p,xx+.12,H+y+.17,zz+.10,.16,set[(i+1)%2])
+ }
+ mallStats(r).flowers+=clusters*2
+}
+function mallFree(r,x,z,rx,rz,lo,hi,support=null){
+ // Balcony stair/deck surfaces use a continuous profile rather than a
+ // box volume. Keep new floor installations entirely inside their rail.
+ if(r.kind==='balcony'&&lo<balconyRise+.12&&abs(x)+rx>r.w-balconyWidth-.48)return false;
+ return freeGardenSpace(r,x,z,rx,rz,lo,hi,support)
+}
+function mallLawn(r,x,z,y,rx,rz,height=0,support=null){
+ const p=r.group,base=y+.13,top=base+height;
+ if(!mallFree(r,x,z,rx+.08,rz+.08,y,top+.08,support))return false;
+ if(support&&(![[-rx,-rz],[-rx,rz],[rx,-rz],[rx,rz]].every(([a,b])=>footprint(support,x+a,z+b,-.08))))return false;
+ // A discrete ivory retaining rim and a narrow warm metal edge, as in a
+ // formal man-made garden. Turf remains visibly distinct from glazed tile.
+ drum(p,ivory,x,H+y+.05,z,rx,.10,rz);
+ drum(p,bronze,x,H+y+.107,z,rx*.99,.025,rz*.99);
+ if(height>0){
+  const o=mesh(p,mallHillGeo,mallTurf,x,H+base,z,false);o.scale.set(rx*.97,height,rz*.97);o.name='Rolling AstroTurf hill';
+  const v=volume(r,x,z,rx,rz,y,top,true,'disc');v.mallHill={base,height,rx:rx*.97,rz:rz*.97};
+  (r.mallLawns??=[]).push(v);mallStats(r).hills++;
+ }else{
+  drum(p,mallTurf,x,H+y+.114,z,rx*.97,.032,rz*.97);
+  (r.mallLawns??=[]).push(volume(r,x,z,rx,rz,y,base,true,'disc'));mallStats(r).lawns++;
+  if(rx>=2.4&&((r.detailSeed^Math.round(z-r.front))>>>0)%3===0)mallFlowerRibbon(r,x,z,base,rx,rz,.13,.74,5);
+ }
+ return true
+}
+function forestLawns(r){
+ if(!mallEligible(r))return;
+ const saved=seed;seed=(r.detailSeed^0x18b9a437)>>>0;
+ const floor=-(r.drop||0),factor=r.preview?clamp((previewDensity??50)/50,0,1.5):1,count=min(12,Math.round(max(4,r.len/18)*factor));
+ for(let j=0;j<count;j++){
+  const side=j%2?1:-1,t=.10+.80*(j+.5)/count,z0=r.front-t*r.len;
+  let made=false;
+  for(const k of [1,.8,.64,.5]){
+   if(made)break;
+   for(const offset of [0,3,-3,6,-6]){
+    const z=z0+offset,rx=min(5.5,r.w*.19)*k,rz=min(9.2,r.len/count*.58)*k;
+    const reach=min(wallReach(r,z-rz),wallReach(r,z+rz));
+    for(const f of [.79,.69,.88,.59]){
+     const x=side*(reach-rx-1)*f,inner=abs(x)-rx;
+     // Preserve the cypress row, planted tree-island rims and the aisle.
+     if(inner<7.4||r.obstacles.some(o=>abs(x-o.x)<rx+o.rx+1.35&&abs(z-o.z)<rz+o.rz+1.3))continue;
+     if(mallLawn(r,x,z,floor,rx,rz,min(2.5,rx*.38)*(.78+.22*rand()))){made=true;break}
+    }
+    if(made)break
+   }
+  }
+ }
+ seed=saved
+}
+function mallStonePart(p,x,z,bottom,rx,height,rz,angle,tint){
+ const g=geo.mallstone;if(!g.boundingBox)g.computeBoundingBox();
+ const b=g.boundingBox,sx=rx/max(abs(b.min.x),abs(b.max.x)),sz=rz/max(abs(b.min.z),abs(b.max.z)),sy=height/(b.max.y-b.min.y);
+ inst(p,'mallstone',x,H+bottom-b.min.y*sy,z,sx,sy,sz,0,angle,0,tint)
+}
+function mallRockery(r,x,z,y,rx,rz,support=null){
+ const p=r.group,top=y+2.5;
+ if(!mallFree(r,x,z,rx+.12,rz+.12,y,top,support))return false;
+ if(support&&![-1,1].every(a=>[-1,1].every(b=>footprint(support,x+a*rx,z+b*rz,-.1))))return false;
+ drum(p,ivory,x,H+y+.15,z,rx,.30,rz);
+ drum(p,mallGravel,x,H+y+.306,z,rx*.91,.042,rz*.91);
+ // The sculpted rocks sit on the surface of a white aggregate bed; deliberately
+ // composed asymmetrically like a retro atrium's ornamental rock garden.
+ const stones=[[0,-.19,.60,.64,.62],[-.45,.25,.43,.42,.36],[.49,.22,.34,.32,.35]];
+ const shades=[0xfff4e7,0xe5ddd0,0xcfc8b8];
+ for(let i=0;i<stones.length;i++){
+  const [a,b,w,h,d]=stones[i],height=h*min(3.0,rx*1.10),xx=x+a*rx,zz=z+b*rz;
+  mallStonePart(p,xx,zz,y+.327,w*rx*.76,height,d*rz*.75,i%2?PI:0,shades[i])
+ }
+ // A small, pruned ribbon of artificial pink, ivory and coral flowers.
+ // All blooms share the existing instanced petal geometry.
+ if((r.detailSeed+x*11|0)%3!==0){
+  mallFlowerRibbon(r,x,z,y+.327,rx,rz,.14,.72,6)
+ }
+ volume(r,x,z,rx,rz,y,top,false,'disc');mallStats(r).rockeries++;
+ return true
+}
+function mallFacing(r,x,z,y,rx,rz,height){
+ if(!mallFree(r,x,z,rx,rz,y,y+height))return false;
+ // One composed faceted limestone relief, assembled from identical shared
+ // low-poly rocks. It stays inside the chamber instead of invading the wall.
+ const p=r.group,shades=[0xf8eee1,0xe9ddce,0xd4cbbb],rows=height>6.5?3:2;
+ for(let row=0;row<rows;row++)for(let j=-1;j<=1;j++){
+  const h=height/rows,zz=z+j*rz*.54+(row%2?.08:-.08)*rz;
+  mallStonePart(p,x+(row%2?.07:-.06)*rx,zz,y+row*h,rx*.69,h,rz*.34,(row+j+3)%2?PI:0,shades[(row+j+3)%3])
+ }
+ // The capped base makes these read as an installed artificial stone feature.
+ drum(p,ivory,x,H+y+.08,z,rx*.94,.16,rz*.98);
+ volume(r,x,z,rx,rz,y,y+height,false);mallStats(r).facings++;
+ return true
+}
+function mallLandscape(r){
+ if(!mallEligible(r))return;
+ const saved=seed;seed=(r.detailSeed^0x5af63b11)>>>0;
+ const wet=mallWet(r),forest=mallForest(r),floor=-(r.drop||0);
+ // Keep the designer's massive custom rooms bounded. Density zero deliberately
+ // removes the added optional landscape layer.
+ const factor=r.preview?clamp((previewDensity??50)/50,0,1.5):1;
+ const count=min(12,Math.round(max(3,r.len/24)*factor));
+ if(factor<=0){seed=saved;return}
+ if(forest&&r.kind!=='grove')forestLawns(r);
+ // Freestanding islands on dry tile, or on genuinely dry elevated decks.
+ // Do not put turf at the bottom of water-filled gardens.
+ for(let j=0;j<count;j++){
+  if(forest&&r.kind==='grove'&&j%2===0)continue;
+  let placed=false;
+  const side=j%2?1:-1,z0=r.front-r.len*(.12+.76*(j+.5)/count);
+  const lawn=!wet&&(j%3!==2),supports=wet?r.volumes.filter(v=>v.deck&&!v.mallHill&&!r.mallLawns?.includes(v)&&v.top>=.5&&v.top<r.h-3&&v.rx>2&&v.rz>2):[];
+  for(const size of [1,.8,.65]){
+   if(placed)break;
+   const rx=(lawn?3.15:2.7)*size,rz=(lawn?4.7:3.3)*size;
+   for(const offset of [0,3,-3,6,-6]){
+    const z=z0+offset,reach=min(wallReach(r,z-rz),wallReach(r,z+rz));
+    for(const f of [.67,.81,.50]){
+     const x=side*reach*f;
+     if(!wet){placed=lawn?mallLawn(r,x,z,floor,rx,rz,0):mallRockery(r,x,z,floor,rx,rz)}
+     else for(const deck of supports){
+      if(abs(x-deck.x)>deck.rx||abs(z-deck.z)>deck.rz)continue;
+      placed=j%2===0?mallLawn(r,x,z,deck.top+.006,rx,rz,0,deck):mallRockery(r,x,z,deck.top+.006,rx,rz,deck);
+      if(placed)break
+     }
+     if(placed)break
+    }
+    if(placed)break
+   }
+  }
+ }
+ // Faux stone especially belongs around water, deep canyons, and forest bays.
+ // Use a small number of reliefs, never a whole wall of expensive geometry.
+ if(wet||forest||r.detailSeed%3===0)for(let j=0;j<min(6,max(2,count-1));j++){
+  const z=r.front-r.len*(.14+.72*(j+.5)/max(1,min(6,max(2,count-1)))),side=j%2?1:-1;
+  const rx=1.48,rz=min(4,r.len*.036),reach=min(wallReach(r,z-rz),wallReach(r,z+rz));
+  const x=side*(reach-rx-1.05),height=min(r.h*.21,r.kind==='canyon'?9.5:6.7);
+  if(height<2.4)continue;
+  mallFacing(r,x,z,floor+.02,rx,rz,height) // Always founded on the floor.
+ }
+ seed=saved
+}
+function mallFinishBeds(r){
+ if(!mallEligible(r))return;
+ const stats=mallStats(r),forest=mallForest(r),wet=mallWet(r);
+ r.group.updateWorldMatrix(true,true);
+ const pos=new V(),inv=r.group.matrixWorld.clone().invert();
+ r.group.traverse(o=>{
+  if(o.material!==mulch)return;
+  pos.setFromMatrixPosition(o.matrixWorld).applyMatrix4(inv);
+  if(wet&&pos.y<H+.25)return; // Avoid surfacing submerged planting beds.
+  const v=abs(sin(pos.x*23.8+(pos.z-r.front)*7.1+pos.y*11.5+r.detailSeed*.001)*43758.545)%1;
+  if(v<(forest?.63:wet?.13:.34)){o.material=mallTurf;stats.turfBeds++}
+  else if(v<(forest?.84:wet?.70:.58)){o.material=mallGravel;stats.gravelBeds++}
+ })
+}
 function supportCable(p,r,x,z,lo,hi,rad,anchor=null){
  if(hi<=lo)return;
  const obj=drum(p,bronze,x,H+(lo+hi)/2,z,rad,hi-lo,rad);
@@ -57020,10 +57258,13 @@ function richerChamber(r){
   }else lowCount++;
   return true
  }
- const lowTarget=min(30,max(10,Math.round(r.len/6.8))),highTarget=min(22,max(7,Math.round(r.len/10*clamp(r.h/32,.8,2))));
+ const lowBase=min(30,max(10,Math.round(r.len/6.8))),highBase=min(22,max(7,Math.round(r.len/10*clamp(r.h/32,.8,2))));
+ const lowTarget=constructionCount(r,lowBase,'ground'),highTarget=constructionCount(r,highBase,'vertical');
  for(let mode=0;mode<2;mode++){
   const target=mode?highTarget:lowTarget;
-  for(let i=0;i<target*13&&(mode?highCount:lowCount)<target;i++){
+  // Limit rejected-placement work on crowded rooms even with the higher target.
+  const attempts=min(650,target*13);
+  for(let i=0;i<attempts&&(mode?highCount:lowCount)<target;i++){
    const z=rr(r.back+11,r.front-11),reach=wallReach(r,z),side=i%2?1:-1;
    const inner=max(6.8,abs(bypass(r,z))+5.5)+2;if(reach-2.6<=inner)continue;const x=side*rr(inner,reach-2.6);
    const rad=rr(mode?1.55:1.8,mode?2.75:3.0),tall=!mode&&(i%3!==0);
@@ -57034,7 +57275,7 @@ function richerChamber(r){
  }
  // Garden islands already rising above water can support larger plants too.
  if(lowCount<lowTarget*.7){
-  const decks=r.volumes.filter(v=>v.deck&&v.rx>2&&v.rz>2&&v.top<r.h-8);
+  const decks=r.volumes.filter(v=>v.deck&&!v.mallHill&&!r.mallLawns?.includes(v)&&v.rx>2&&v.rz>2&&v.top<r.h-8);
   for(let i=0;i<decks.length*3&&lowCount<lowTarget;i++){
    const deck=decks[i%decks.length],rad=rr(1.25,2.05),x=deck.x+rr(-.45,.45)*deck.rx,z=deck.z+rr(-.45,.45)*deck.rz;
    if(abs(x)>wallReach(r,z)-3)continue;
@@ -57042,20 +57283,23 @@ function richerChamber(r){
   }
  }
  // Keep the room's identity with extra small, raised ceramic pools in water themes.
- if(wet)for(let i=0;i<min(12,max(4,r.len/16));i++){
-  const z=mix(r.front,r.back,(i+.5)/min(12,max(4,r.len/16))),x=(i%2?-1:1)*wallReach(r,z)*.64,rad=rr(1.8,2.6);
+ const poolTarget=constructionCount(r,Math.ceil(min(12,max(4,r.len/16))),'structure');
+ if(wet)for(let i=0;i<poolTarget;i++){
+  const z=mix(r.front,r.back,(i+.5)/poolTarget),x=(i%2?-1:1)*wallReach(r,z)*.64,rad=rr(1.8,2.6);
   if(!freeGardenSpace(r,x,z,rad+.3,rad+.3,floor,floor+1.65))continue;
   drum(p,ceramic,x,H+floor+.42,z,rad,.84,rad);
   drum(p,trim,x,H+floor+.87,z,rad+.06,.13,rad+.06);
   drum(p,cascadeMat,x,H+floor+.95,z,rad-.12,.06,rad-.12);
   volume(r,x,z,rad+.1,rad+.1,floor,floor+.98,false,'disc');lowCount++
  }
- r.extraGardenStats={low:lowCount,high:highCount,cables:cableCount};
+ r.extraGardenStats={low:lowCount,high:highCount,cables:cableCount,lowTarget,highTarget};
  clearSupportCables(r);
  seed=previous
 }
 
+chambers.forEach(mallLandscape);
 chambers.forEach(richerChamber);
+chambers.forEach(mallFinishBeds);
 chambers.forEach(clearSupportCables);
 
 
@@ -60506,6 +60750,8 @@ function botanicalMaterial(source,zone){
  plantSurfaces.set(source,m)
 }
 for(const zone of ['grass','trees'])for(const {m} of greens[zone])botanicalMaterial(m,zone);
+// Artificial grass stays matte, without the live foliage shader's wax sheen.
+greens.grass.push({m:mallTurf,tint:mallTurf.color.clone(),fill:mallTurf.emissiveIntensity});
 // Build the glaze and grout in the same pass. The chamber tint remains
 // available independently of the canvas texture and optional instance tint.
 const gateShapes=new Set([archGeo,narrowArch,originalFrame,ovalFrameGeo,pedestalGate,tileTrim,...echoForms]);
@@ -60964,7 +61210,7 @@ function renderPrint(printTime=time,preserveDepth=false){
  if(postDisabled||minimalBoot||xrActive||!renderer.copyFramebufferToTexture)return;
  const a=toneA.value,b=toneB.value;
  const tone=lightFolders.image.control.checked&&(a.x!==1||a.y!==1||a.z!==0||a.w!==0||b.x!==0||b.y!==0);
- const film=vintageEnabled&&!(desktop&&pcMode==='light');
+ const film=vintageEnabled&&pcMode!=='light';
  if(!film&&!tone)return;
  emulsion.uniforms.doFilm.value=film;emulsion.uniforms.doTone.value=tone;
  const w=canvas.width,h=canvas.height;if(!w||!h)return;
@@ -61395,7 +61641,7 @@ mirrorSwitch.onchange=()=>{liveMirrors=mirrorSwitch.checked;try{localStorage.set
 function updatePoolReflections(){
  water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=floorMirrorStrength.value=0;
  const allowFloor=xrActive?vrLighting.floorMirrors:liveFloorMirrors,allowWater=!xrActive&&liveMirrors&&brightness.water>0;
- if((desktop&&pcMode==="light"&&!xrActive)||(!xrActive&&!lightFolders.global.control.checked)||(!allowFloor&&!allowWater)||spaceEntered||closeScene())return;
+ if((pcMode==="light"&&!xrActive)||(!xrActive&&!lightFolders.global.control.checked)||(!allowFloor&&!allowWater)||spaceEntered||closeScene())return;
  let view=camera;
  if(xrActive){
   // A single central reflection is shared by both VR eyes. Fade it out when close.
@@ -62029,6 +62275,10 @@ function standardItinerary(catalog,seed){
  const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
  const rank=catalog.map(()=>random()),kept=new Set([0]);
  catalog.forEach((r,i)=>{if(r.landmark&&i!==final)kept.add(i)});
+ // The clipped, rolling mall forest is an important landmark of the normal
+ // journey, but its exact room position and all other choices stay seeded.
+ const forest=catalog.findIndex(r=>r.kind==='grove'&&!r.landmark&&!r.hatch);
+ if(forest>=0&&kept.size<wanted)kept.add(forest);
  const returns=catalog.flatMap((r,i)=>r.returnVisit&&r.returnTo>=1?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
  if(returns.length&&kept.size+2<=wanted){kept.add(returns[0]);kept.add(catalog[returns[0]].returnTo)}
  const type=r=>r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
@@ -62160,7 +62410,7 @@ function realizeRoom(n){
   if((n-repeatStart)%4===1)applyDesign(r,designFor(5+Math.floor((n-repeatStart)/4)));
   const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
-  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);richerChamber(r);clearSupportCables(r);bake();
+  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);mallLandscape(r);richerChamber(r);mallFinishBeds(r);clearSupportCables(r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
   for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
   r.group.updateMatrixWorld(true);
@@ -62312,9 +62562,10 @@ function checkedDraw(){
  }
 }
 const pcControl=document.getElementById('pc-mode'),statSwitch=document.getElementById('pc-stats'),report=document.getElementById('pc-report');
-document.getElementById('desktop-controls').hidden=!desktop;
-const meter=document.createElement('div');meter.style.cssText='position:fixed;bottom:12%;left:12px;background:#08161dea;color:white;padding:8px;pointer-events:none;z-index:30;font:12px monospace;white-space:pre-line';
-meter.hidden=true;document.body.append(meter);
+const meter=document.createElement('div');meter.id='frame-meter';meter.setAttribute('aria-hidden','true');
+meter.hidden=!statSwitch.checked;report.hidden=!statSwitch.checked;
+if(statSwitch.checked)report.textContent='Collecting frame data during gameplay…';
+document.body.append(meter);
 pcControl.value=pcMode;
 const adaptiveSwitch=document.getElementById('adaptive-quality');
 adaptiveSwitch.checked=adaptiveQuality;
@@ -62337,7 +62588,7 @@ function tuneResolution(elapsed){
  if(!adaptiveQuality||minimalBoot||xrActive||document.hidden||frame<90||elapsed>3||elapsed<=0)return;
  qualityTime+=min(elapsed,.25);qualityFrames++;
  if(qualityTime<1.3)return;
- const average=qualityTime/qualityFrames,target=1/Math.min(desktop&&pcMode==='light'?45:60,audioFrameCap(performance.now())||Infinity);
+ const average=qualityTime/qualityFrames,target=1/Math.min(pcMode==='light'?45:60,audioFrameCap(performance.now())||Infinity);
  qualityTime=qualityFrames=0;
  if(average>target*1.25){qualityBad++;qualityGood=0}
  else if(average<target*1.09){qualityGood++;qualityBad=0}
@@ -62357,14 +62608,14 @@ adaptiveSwitch.onchange=()=>{
 };
 const pcGL=renderer.getContext(),queue=[];
 let nextTick=0,nextAudioFrame=0,gpuBusy=false,misses=0,drawStart=0,tickCount=0,sampleTime=0,peak=0,worst='',lastTick=0,updateMax=0,drawMax=0,warmMax=0;
-function clearQueue(){while(queue.length)pcGL.deleteSync(queue.shift());gpuBusy=false;lastTick=nextTick=0;resetQualitySample()}
+function clearQueue(){while(queue.length)pcGL.deleteSync(queue.shift());gpuBusy=false;lastTick=nextTick=nextAudioFrame=0;resetQualitySample()}
 cleanups.push(()=>{clearQueue();meter.remove()});
 listen(canvas,'webglcontextlost',()=>{queue.length=0;gpuBusy=false});
 listen(document,'visibilitychange',clearQueue);
-statSwitch.onchange=()=>{meter.hidden=!statSwitch.checked;peak=0;worst='';sampleTime=performance.now();lastTick=0;tickCount=misses=updateMax=drawMax=warmMax=0};
+statSwitch.onchange=()=>{meter.hidden=report.hidden=!statSwitch.checked;meter.textContent='';report.textContent=statSwitch.checked?'Collecting frame data during gameplay…':'';peak=0;worst='';sampleTime=performance.now();lastTick=0;tickCount=misses=updateMax=drawMax=warmMax=0};
 pcControl.onchange=()=>{pcMode=pcControl.value;try{localStorage.setItem('fwPC87',pcMode)}catch{}clearQueue();resolutionScale=1;resize();viewDirty=true;checkedDraw()};
 function pcReady(now,cap=0){
- const period=1000/Math.min(pcMode==='light'?45:pcMode==='fast'?90:60,cap||Infinity);
+ const period=1000/Math.min(flatFrameLimit(),cap||Infinity);
  if(now+.65<nextTick)return false;
  if(queue.length>=2){
   const status=pcGL.clientWaitSync(queue[0],0,0);
@@ -62407,9 +62658,9 @@ function animate(){
   nightOrb.children[i].material.color.setHex(orbStarColor(i)).multiplyScalar(min(1,brightness));
  }
  const pc=desktop&&!xrActive,now=performance.now(),stats=pc||!xrActive&&statSwitch.checked,cap=audioFrameCap(now);
- if(!pc&&cap&&!settings.open&&!firstDraw){
+ if(!pc&&!xrActive&&!settings.open&&!firstDraw){
   if(now+.65<nextAudioFrame)return;
-  const period=1000/cap;nextAudioFrame=now-nextAudioFrame>period?now+period:nextAudioFrame+period
+  const period=1000/Math.min(flatFrameLimit(),cap||Infinity);nextAudioFrame=now-nextAudioFrame>period?now+period:nextAudioFrame+period
  }else nextAudioFrame=0;
  if(!pc&&statSwitch.checked&&!xrActive&&!settings.open&&!document.hidden){
   if(lastTick&&now-lastTick>peak){peak=now-lastTick;worst=routeNumber?'room '+routeNumber:stage}
@@ -62576,6 +62827,12 @@ function debugChamber(){
  exhibit(plants,'Broad leaves',g=>broad(g,0,0,0,1,15),1.8);
  exhibit(plants,'Fern',g=>{for(let i=0;i<13;i++)inst(g,'fern',0,0,0,.53,1,1,.1+i*.03,i*2.4,0)},1.8);
  exhibit(plants,'Boulder',g=>mesh(g,geo.boulder,rockMat),1.5);
+ const mallGarden=page('Mall landscaping');
+ exhibit(mallGarden,'Cast limestone',g=>mesh(g,geo.mallstone,mallStone),1.5);
+ exhibit(mallGarden,'Artificial lawn',g=>{drum(g,ivory,0,.05,0,1.7,.10,1.25);drum(g,mallTurf,0,.12,0,1.65,.035,1.21)},2);
+ exhibit(mallGarden,'Rolling AstroTurf',g=>{drum(g,ivory,0,.05,0,1.9,.10,1.42);mesh(g,mallHillGeo,mallTurf,0,.13,0,false).scale.set(1.84,.66,1.38)},2.1);
+ exhibit(mallGarden,'Ivory gravel bed',g=>{drum(g,ivory,0,.10,0,1.6,.20,1.1);drum(g,mallGravel,0,.22,0,1.48,.055,1.02);mesh(g,geo.mallstone,mallStone,0,.56,0,false).scale.set(.64,.34,.52)},2);
+ names.set(mallTurf,'Artificial turf');names.set(mallGravel,'Washed ivory gravel');names.set(mallStone,'Cast limestone');
  const waterBay=page('Pools & fountains');
  exhibit(waterBay,'Garden pool',g=>{const a=drum(g,ivory,0,0,0,1.4,.24,1.4);const w=mesh(g,new T.CircleGeometry(1.31,64),water,0,.135,0);w.rotation.x=-PI/2},2.3);
  exhibit(waterBay,'Atrium fountain',g=>basin(g,{obstacles:[]},0,0,2,2,poolTile,true),2.45);
@@ -62759,9 +63016,9 @@ function debugChamber(){
  buttons[0].onclick=()=>show(index-1);buttons[1].onclick=()=>show(index+1);buttons[2].onclick=()=>{location.hash='';location.reload()};
  buttons[3].onclick=resetView;buttons[4].onclick=()=>magnify(.83);buttons[5].onclick=()=>magnify(1.2);
  function fxLabel(){buttons[6].textContent='Film '+(fx?'on':'off')}
- fx=fx&&!minimalBoot&&!(desktop&&pcMode==='light');
+ fx=fx&&!minimalBoot&&pcMode!=='light';
  buttons[6].onclick=()=>{fx=!fx;vintageEnabled=fx;fxLabel();dirty=true};fxLabel();
- if(minimalBoot||(desktop&&pcMode==='light')){buttons[6].disabled=true;buttons[6].textContent='Film N/A'}
+ if(minimalBoot||pcMode==='light'){buttons[6].disabled=true;buttons[6].textContent='Film N/A'}
  let leafTest=0;
  function refreshLeafTest(){
   leafSheen.value=buttons[9].hidden||leafTest===0?(lightFolders.global.control.checked?brightness.leaf:0):leafTest===1?0:2;
@@ -63169,10 +63426,11 @@ function chamberStudio(standalone){
     }
    }
   }else addRoom(room,src.index);
-  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);clearSupportCables(room);
+  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);mallLandscape(room);clearSupportCables(room);
   if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&(L<=260&&w<=50||src===currentRoom&&L===initial.length&&w===initial.width/2)){
    const oldDensity=previewDensity;previewDensity=null;richerChamber(room);previewDensity=oldDensity
   }
+  mallFinishBeds(room);
   root.add(room.group);
   const profile=room.routeProfile||[[0,3.2],[1,3.2]];
   function rail(u){
@@ -63244,7 +63502,7 @@ function chamberStudio(standalone){
    const x=side*rr(edge+1.5,reach-1.5);
    let y=-(room.drop||0);
    for(const v of room.volumes){
-    if(Number.isFinite(v.top)&&footprint(v,x,z,-.25))y=Math.max(y,v.top)
+    if(Number.isFinite(v.top)&&footprint(v,x,z,-.25))y=Math.max(y,volumeTop(v,x,z))
    }
    if(y>height-5)continue;
    const ground=H+y+.14;
