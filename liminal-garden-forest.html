@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 186</title>
+<title>ForeverWalls · Beta 187</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -331,10 +331,14 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 </style>
 <style>
 #options:not(.sound-page) #audio-mix,#options.sound-page[open]>:not(#audio-mix):not(.opt-head){display:none!important}
-#options #audio-open{width:100%;padding:15px;text-align:left;color:#102627;background:#a6dfd3;font-weight:bold}
+#options #menu-shortcuts{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;grid-column:1/-1;align-items:stretch}
+#options #menu-shortcuts #lighting-open{padding:10px;gap:7px;font-size:15px;min-height:58px}
+#options #menu-shortcuts #lighting-open svg{flex:none;width:20px}
+#options #audio-open{width:100%;height:auto;padding:10px;text-align:center;color:#102627;background:#a6dfd3;font-weight:bold}
+#options.studioLights #open-builder{display:none!important}
 #options #audio-mix{grid-column:1/-1;gap:12px}
-#options #audio-test{display:flex;align-items:center;padding:10px 12px;border:1px solid #ffffff40;border-radius:32px;background:#0317119e;color:white;text-decoration:none;font:500 13px system-ui;cursor:pointer}
-#options #audio-test:hover{background:#11362a}
+#options :is(#audio-test,#open-builder){display:flex;align-items:center;padding:10px 12px;border:1px solid #ffffff40;border-radius:32px;background:#0317119e;color:white;text-decoration:none;font:500 13px system-ui;cursor:pointer}
+#options :is(#audio-test,#open-builder):hover{background:#11362a}
 #options #audio-test[aria-disabled=true]{opacity:.65;cursor:default}
  .song-info{border:1px solid #50716e;border-radius:12px;background:#142729;color:#e5f6ed;min-width:0;overflow:hidden;container-type:inline-size}
  .song-info summary{cursor:pointer;min-height:44px;padding:12px 14px;font:600 14px system-ui;color:#ffdaa1;touch-action:manipulation;box-sizing:border-box}
@@ -364,14 +368,14 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 186</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 187</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 186<button id="done" autofocus>Done</button></div><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting<small>Brightness, color &amp; reflections</small></span><span aria-hidden="true">›</span></button>
+<dialog id="options" aria-label="Options"><div class="opt-head">Options · Beta 187<button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span>Lighting, Room, and FX</span><span aria-hidden="true">›</span></button><button id="audio-open">Audio　›</button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
-<button id="open-builder">Chamber studio　›</button><button id="audio-open">Audio　›</button><section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><a id="audio-test" href="#music">Music test　›</a>
+<section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><a id="audio-test" href="#music">Music test　›</a>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="24"><output>24%</output></label><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><button type="button" id="new-song">New Song</button><small>Current music seed</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details><button id="enter-song">Enter music seed</button><form id="music-form" hidden><input id="music-entry" aria-label="Music seed" placeholder="Seed or m00k.me link" autocomplete="off"><div style="display:flex;gap:8px"><button type="button" id="songCopy">Copy</button><button type="button" id="songPaste">Paste</button></div><button type="submit">Play seed</button></form><small id="song-status" role="status" hidden></small></section>
 <section id="motion"><h2>Flight controls</h2></section>
@@ -383,7 +387,7 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 <label class="setting" for="lens">Flight camera<select id="lens">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label></section>
 
-<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting</h2><label for="light-preset">Lighting preset</label><select id="light-preset"><option selected>Film</option><option>Classic</option></select><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="devices"><h2>Sound &amp; headset</h2></section><button id="controls-open" aria-controls="pad-help" aria-expanded="false">Controls<span aria-hidden="true">›</span></button><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
+<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder">Chamber studio　›</a><label for="light-preset">Lighting preset</label><select id="light-preset"><option selected>Film</option><option>Classic</option></select><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label class="setting" for="live-mirrors">Live water mirrors (screen)<input id="live-mirrors" type="checkbox"></label><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="live-floor-mirrors">Live Floor Reflections<input id="live-floor-mirrors" type="checkbox"></label><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><label class="setting" for="tile-geometry">Tile Geometry Lighting<input type="checkbox" role="switch" id="tile-geometry" checked></label><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="devices"><h2>Sound &amp; headset</h2></section><button id="controls-open" aria-controls="pad-help" aria-expanded="false">Controls<span aria-hidden="true">›</span></button><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
 <table aria-label="Control bindings"><thead><tr><th>Action</th><th>Xbox</th><th>Play<wbr>Station</th><th>Keyboard<br>&amp; mouse</th></tr></thead><tbody><tr tabindex="-1"><th scope="row">Walk / steer</th><td>Left stick</td><td>Left stick</td><td>WASD / arrows</td></tr><tr tabindex="-1"><th scope="row">Look</th><td>Right stick</td><td>Right stick</td><td>Mouse drag</td></tr><tr tabindex="-1"><th scope="row">Jump</th><td>A</td><td>✕</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Reply</th><td>A</td><td>✕</td><td>Enter</td></tr><tr tabindex="-1"><th scope="row">Light / point</th><td>RT</td><td>R2</td><td>E / right click</td></tr><tr tabindex="-1"><th scope="row">Fly / land</th><td>LT</td><td>L2</td><td>F</td></tr><tr tabindex="-1"><th scope="row">Boost (hold)</th><td>B</td><td>○</td><td>Shift</td></tr><tr tabindex="-1"><th scope="row">Rise</th><td>RB</td><td>R1</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Descend</th><td>LB</td><td>L1</td><td>Ctrl / Q</td></tr><tr tabindex="-1"><th scope="row">Path / Free</th><td>LS click</td><td>L3</td><td>G</td></tr><tr tabindex="-1"><th scope="row">Auto / Manual</th><td>X</td><td>□</td><td>T</td></tr><tr tabindex="-1"><th scope="row">Camera</th><td>Y</td><td>△</td><td>C</td></tr><tr tabindex="-1"><th scope="row">Recenter</th><td>RS click</td><td>R3</td><td>Recenter button</td></tr><tr tabindex="-1"><th scope="row">Pause film</th><td>X</td><td>□</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Options</th><td>Menu</td><td>Options</td><td>Menu button</td></tr><tr tabindex="-1"><th scope="row">Navigate</th><td>D-pad ↑↓</td><td>D-pad ↑↓</td><td>Tab / Shift+Tab</td></tr><tr tabindex="-1"><th scope="row">Adjust</th><td>D-pad ←→</td><td>D-pad ←→</td><td>Arrows</td></tr><tr tabindex="-1"><th scope="row">Select</th><td>A</td><td>✕</td><td>Enter / Space</td></tr><tr tabindex="-1"><th scope="row">Back</th><td>B</td><td>○</td><td>Esc</td></tr></tbody></table>
 <small>Double-click to capture the mouse in the garden. Esc releases it. In flight, WASD moves freely and arrow keys follow the selected navigation mode.</small></section><section id="run-seeds">
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
@@ -53484,7 +53488,7 @@ async function enterWorld(run=null){templeMusic=false;score=null;scoreFlight=()=
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
- for(const key of ['grooveStyle','grooveMix','radiance'])tuning[key]=newGroove[key];
+ for(const key of ['grooveStyle','grooveMix','radiance','mood'])tuning[key]=newGroove[key];
 const notice=document.getElementById('notice'),cleanups=[],pendingTimers=new Set();
 function listen(target,event,fn,options){
  if(!target?.addEventListener)return;
@@ -54835,7 +54839,7 @@ function sightline(z){return -Math.atan2(routeCenter(z-8)-routeCenter(z+4),12)}
 function planCurve(r){
  if(!r.design&&r.kind!=='promenade'&&r.kind!=='ring'&&r.kind!=='rotunda'&&!['conservatory','oculus'].includes(r.landmark))return;
  const half=r.len/2,neck=9.4;
- if(r.hatch)r.w=hypot(half,neck);
+ if(r.hatch&&!r.previewSize)r.w=hypot(half,neck);
  if(r.landmark==='oculus'&&!r.previewSize)r.w=25;
  r.curve={neck,depth:half/sqrt(1-(neck/r.w)**2),mid:(r.front+r.back)/2};
  if(r.design&&r.design.composition!=='oval'){
@@ -56214,7 +56218,7 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
   }
  }else{
  portalWall(p,r.front,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?portalMat:wall,false,r.len,!!r.curve);portalFrame(p,r.front,portalMat);
- if(index===chambers.length-1){box(p,wall,0,H+r.h/2,r.back,2*(r.curve?.neck??r.w),r.h,.36,false);for(let i=-3;i<=3;i++)niche(p,i*2.6,H+3.4,r.back+.25,0,1.1)}
+ if(index===chambers.length-1&&!r.preview){box(p,wall,0,H+r.h/2,r.back,2*(r.curve?.neck??r.w),r.h,.36,false);for(let i=-3;i<=3;i++)niche(p,i*2.6,H+3.4,r.back+.25,0,1.1)}
  else {portalWall(p,r.back,r.curve?.neck??r.w,r.h,r.curve&&!wallMotif?portalMat:wall,false,r.len,!!r.curve);portalFrame(p,r.back,portalMat)}
  }
  if(r.dome){domeRoof(p,r,darkCeil,z)}else{
@@ -56491,6 +56495,21 @@ function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.gro
  l.frames.push({x,z:zz,scale:1});mesh(p,narrowArch,portalMat,x,H,zz-.27,false);
  box(p,k%3===l.lamp?blueGlow:offLamp,x,H+linkH-.16,zz,3.8,.10,.65,false)}
 }
+let lastVisitedHall=null,lastVisitedRoom=null;
+function hallwaySnapshot(l){
+ if(!l)return null;
+ const len=l.front-l.back,mode=l.mode,short=mode==='threshold'||mode==='vault';
+ const stations=mode==='vault'&&len>=55?7:short?max(1,Math.floor(len/16)):max(2,Math.floor(len/(l.bay*(mode==='arcade'?1:mode==='rose'?1.16:1.58))));
+ return {mode,detail:l.detail,front:l.front,visit:l.visit,tint:mode==='rose'?'#e395a2':mode==='arcade'?'#edb3cf':l.tint,width:l.w*2,bays:len/stations,len,channel:l.channel,swing:l.swing}
+}
+function roomSnapshot(r){
+ const i=chambers.indexOf(r);
+ if(i===0)return {raw:{kind:'original',len:r.len,w:r.w,h:r.h,color:r.color,accent:r.accent,light:0xffbf8c,fill:0xffedd1,detailSeed:45387,pattern:'circles',fixture:'circles'},index:0,w:r.w,h:r.h,light:0xffbf8c,distance:.0105,name:r.name,decorationIndex:0};
+ const entry=roomRecipes.find(e=>e.index===i);
+ if(!entry)return null;
+ const raw=r.recipeRaw||entry.raw;
+ return {raw:{...raw,design:raw.design?structuredClone(raw.design):undefined},index:i,w:r.w,h:r.h,light:r.light,distance:r.design?.distance??r.variation?.distance,name:r.name,visit:r.visit,decorationIndex:r.visit??i}
+}
 const roomRecipes=[];let prev=chambers[0];prev.len=prev.front-prev.back;prev.obstacles=[];for(let z of [-38,-46,-54])for(let s of [-1,1])prev.obstacles.push({x:s*7,z,rx:2.93,rz:2.93,top:6.2});
 prev.hand=1;roundEnds(inside,prev,tiled(.4,.4));portalWall(inside,prev.back,prev.w,prev.h,tiled(5,2.3),true);portalFrame(inside,prev.back,tiled(.4,.4),true);
 // Each block is a permutation. Keep four other designs between uses,
@@ -56672,8 +56691,14 @@ function hallInView(link,z){
  if(link===links[0]&&z< -5&&z>=chambers[0].back&&!spaceEntered)return true;
  return z< -12&&sectionInView(link,z)
 }
+function rememberStudioLocation(r,l){
+ if(spaceEntered)return;
+ if(l&&(!lastVisitedHall||l.detail!==lastVisitedHall.detail||l.front!==lastVisitedHall.front||l.visit!==lastVisitedHall.visit))lastVisitedHall=hallwaySnapshot(l);
+ if(r&&(!lastVisitedRoom||lastVisitedRoom.index!==chambers.indexOf(r)||lastVisitedRoom.visit!==r.visit))lastVisitedRoom=roomSnapshot(r)
+}
 function updateInterior(){
  let r=roomByZ(player.z),l=linkByZ(player.z),zone=r||l,interior=player.z<-20;
+ rememberStudioLocation(r,l);
  showChamber(r,l);updateSightline(r,l);streamLights();
  // Keep adjoining chambers and all of their light fixtures loaded well before a doorway is reached.
  for(let room of rooms)room.group.visible=spaceEntered?room===finalRoom:player.z< -12&&sectionInView(room,player.z);
@@ -58148,12 +58173,23 @@ function soundPage(open){
  if(elBy("options").open)elBy(open?'audio-back':'audio-open').focus()
 }
 let testingMusic=false;
+function currentMusicPhase(){
+ // The pause menu fades percussion but must not change the phase being
+ // auditioned. Read the actual ride / flight state and arrangement.
+ if(finale.active)return 'extreme';
+ const mounted=scoreMounted(),boarding=scoreBoarding();
+ if(!mounted&&!boarding)return 'landed';
+ if(!templeMusic||!mounted||!scoreFlight()||scoreHover()>=Math.max(0,tuning.hold)+Math.max(0,tuning.fade))return 'still';
+ if(scoreFinalChamber()||score?.previewPhase?.()==='crescendo')return 'crescendo';
+ return 'fly'
+}
 elBy('audio-test').onclick=e=>{
  if(testingMusic||finale.active){e.preventDefault();return}
  // This is a real same-file relative link for sharing/opening in a new
  // tab. A normal click opens the editor over the current run instead.
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
+ const initialPhase=currentMusicPhase();
  testingMusic=true;
  if(audioCtx?.state==='running')audioCtx.suspend().catch(()=>{});
  const holder=document.createElement('dialog');
@@ -58164,7 +58200,7 @@ elBy('audio-test').onclick=e=>{
  const shadow=root.attachShadow({mode:'open'});
  holder.showModal();
  mountMusic(shadow,holder,(chosen,keep,params)=>{
-  const changedGroove=keep&&['tempo','sync','swing','density','grooveStyle','grooveMix'].some(k=>tuning[k]!==params[k]);
+  const changedGroove=keep&&['tempo','sync','swing','density','grooveStyle','grooveMix','mood'].some(k=>tuning[k]!==params[k]);
   testingMusic=false;holder.remove();if(keep){rememberMix(songSeed,tuning);Object.assign(tuning,params)}
   // The game pre-renders its percussion loop so loading cannot interrupt
   // it. Rebuild that loop if a kept editor arrangement changes the beat.
@@ -58172,12 +58208,12 @@ elBy('audio-test').onclick=e=>{
   if(soundOn)unlockAudio();
   clock.getDelta();viewDirty=true;
   if(settings.open)settings.close()
- })
+ },initialPhase)
 };
 elBy('audio-open').onclick=()=>soundPage(true);
 elBy('audio-back').onclick=()=>soundPage(false);
 elBy("options").addEventListener('cancel',e=>{if(elBy("options").classList.contains('sound-page')){e.preventDefault();soundPage(false)}});
-elBy("options").addEventListener('close',()=>soundPage(false));
+elBy("options").addEventListener('close',()=>{if(!settings.open)soundPage(false)});
 const musicInput=elBy('music-entry');
 seedClipboard(elBy('songCopy'),elBy('songPaste'),musicInput,()=>songSeed,elBy('song-status'),'music');
 elBy('enter-song').onclick=()=>{
@@ -61797,7 +61833,7 @@ function lightingMenu(open,focus=true){
 lightingOpen.onclick=()=>lightingMenu(true);
 lightingBack.onclick=()=>lightingMenu(false);
 settings.addEventListener('cancel',e=>{if(settings.classList.contains('lighting-mode')){e.preventDefault();lightingMenu(false)}});
-settings.addEventListener('close',()=>{if(settings.classList.contains('lighting-mode'))lightingMenu(false,false)});
+settings.addEventListener('close',()=>{if(!settings.open&&settings.classList.contains('lighting-mode'))lightingMenu(false,false)});
 // Keep the range in its original scroll position under the pointer.
 let previewPointer=null,previewTimer,previewRange=null;
 function finishPreview(){
@@ -61939,7 +61975,7 @@ const repeatableRooms=chambers.flatMap((r,i)=>i>0&&!r.landmark&&!r.hatch?[i]:[])
 const deckSize=repeatableRooms.length;
 let routeNumber=0,routeZ=28,exitAt=normalExit,extended=false,inExit=false;
 function resetRoute(){
- routeNumber=0;routeZ=28;extended=inExit=false;
+ routeNumber=0;routeZ=28;extended=inExit=false;lastVisitedHall=lastVisitedRoom=null;
  exitAt=endless.checked?Infinity:normalExit;routeStatus()
 }
 function deckIndex(n){
@@ -62049,7 +62085,8 @@ function realizeRoom(n){
    pattern:choose(['waves','sunburst','bands','checks','circles']),fixture:choose(['lanterns','skylight','circles']),plantCount:Math.floor(rr(6,13)),extended:true,overlook});
   if((n-repeatStart)%4===1)applyDesign(r,designFor(5+Math.floor((n-repeatStart)/4)));
   const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
-  addRoom(r,i);echoGarden(r,n);pineCourt(r);richerChamber(r);clearSupportCables(r);bake();
+  const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
+  addRoom(r,i);r.recipeRaw=recipeRaw;echoGarden(r,n);pineCourt(r);richerChamber(r);clearSupportCables(r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
   for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
   r.group.updateMatrixWorld(true);
@@ -62688,6 +62725,8 @@ function debugChamber(){
 }
 
 function chamberStudio(standalone){
+ const currentRoom=standalone?null:roomSnapshot(roomByZ(player.z))||lastVisitedRoom;
+ const recentHall=standalone?null:hallwaySnapshot(linkByZ(player.z))||lastVisitedHall;
  if(settings.open)settings.close();
  const oldFrame=engineFrame,oldSeed=seed,oldExposure=renderer.toneMappingExposure,oldHud=hud.style.display,oldMirror=indoorWaterMat.uniforms.useMirror.value;
  releaseMouse();clearKeys();
@@ -62781,13 +62820,16 @@ function chamberStudio(standalone){
    else{message.textContent='New tab blocked. Copy this link to open the builder separately.';$('builderSeed').value=url.href;$('builderSeed').focus();$('builderSeed').select()}
   }
  };
- const types={cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court'};
+ const types={cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court',rotunda:'Amber Rotunda',original:'Rose Palm Atrium'};
  const sourceFor=a=>a.landmark||a.china||(a.tiledMaze?'tile':a.design?({cascade:'waterveil',oculus:'halo'}[a.design.focus]||a.design.focus):a.kind);
  const sources=new Map();
  for(const entry of roomRecipes){
   const kind=sourceFor(entry.raw);
-  if(!entry.raw.returnVisit&&!entry.raw.hatch)sources.set(kind,entry)
+  if(!entry.raw.returnVisit)sources.set(kind,entry)
  }
+ sources.set('original',roomSnapshot(chambers[0]));
+ const currentKind=currentRoom&&sourceFor(currentRoom.raw);
+ if(currentKind&&types[currentKind])sources.set(currentKind,currentRoom);
  function signature(kind){
   const ref=sources.get(kind);
   return ref||{raw:{kind,w:30,h:32,len:172,color:'#86a680',accent:0xe7af77,light:0xffca99,fill:0xa3caff,detailSeed:417321,extended:true,fixture:'circles',pattern:'bands'},index:2,w:30,h:40}
@@ -62795,12 +62837,27 @@ function chamberStudio(standalone){
  const cssColor=x=>'#'+new C(x).getHexString();
  function gameDefaults(kind){
   const src=signature(kind),r=src.raw;
-  return {width:Math.round(src.w*2),length:Math.round(r.len),height:Math.round(src.h),color:r.color,accent:cssColor(r.accent),floor:r.kind==='portal'?'#607c9e':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':'#e1d3c1',fixture:r.fixture==='court'?'circles':r.fixture,pattern:r.pattern,depth:0,vertical:0,treeScale:100,detail:r.detailSeed>>>0||1,density:50,scale:100}
+  return {width:Math.round(src.w*2),length:Math.round(r.len),height:Math.round(src.h),color:cssColor(r.color),accent:cssColor(r.accent),floor:r.kind==='original'?'#fff2e1':r.kind==='portal'?'#607c9e':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':'#e1d3c1',fixture:['lanterns','skylight'].includes(r.fixture)?r.fixture:'circles',pattern:r.pattern||'bands',depth:0,vertical:0,treeScale:100,detail:r.detailSeed>>>0||1,density:50,scale:100}
  }
  const initial={blend:false,layers:[['cascade',60],['lagoon',35],['grove',25]],width:60,length:108,height:34,vertical:0,treeScale:100,depth:0,density:60,scale:100,color:'#85a9ae',accent:'#e7a17a',floor:'#e3d1bc',light:'#ffdfbd',fog:10,exposure:105,ambient:100,spots:100,fixture:'circles',pattern:'bands',hall:'arcade',bend:29,span:16,bays:11,tint:'#bd90a2',speed:10,loops:2,detail:42791};
- Object.assign(initial,gameDefaults('cascade'));
- const key='fw.chambers.v3',draftKey=key+'.draft'+(standalone&&linkedSeed?'.'+linkedSeed:'');let presets=[],d=structuredClone(initial);
- try{presets=JSON.parse(localStorage.getItem(key))||[];d={...d,...JSON.parse(localStorage.getItem(draftKey))}}catch{}
+ const fromRoom=!!(currentKind&&types[currentKind]);
+ const startKind=fromRoom?currentKind:'cascade';
+ Object.assign(initial,gameDefaults(startKind));
+ if(fromRoom){
+  initial.layers=[[startKind,60],...['lagoon','grove','cascade'].filter(k=>k!==startKind).slice(0,2).map((k,i)=>[k,i?25:35])];
+  if(currentRoom.light!=null)initial.light=cssColor(currentRoom.light);
+  if(Number.isFinite(currentRoom.distance))initial.fog=Math.round(currentRoom.distance*1000);
+ }
+ if(recentHall){
+  Object.assign(initial,{hall:recentHall.mode,tint:cssColor(recentHall.tint),span:Math.round(recentHall.width),bays:clamp(Math.round(recentHall.bays),2,45)});
+ }
+ const key='fw.chambers.v3',draftKey=key+'.draft'+(standalone&&linkedSeed?'.'+linkedSeed:!standalone?'.run.'+worldSeed:'');let presets=[],d=structuredClone(initial);
+ try{presets=JSON.parse(localStorage.getItem(key))||[];if(standalone||!fromRoom&&!recentHall)d={...d,...JSON.parse(localStorage.getItem(draftKey))}}catch{}
+ if(fromRoom||recentHall){
+  const context=document.createElement('small');context.style.cssText='display:block;margin:8px 0 12px;line-height:1.45;color:#b9d7d2';
+  context.textContent=[fromRoom?'From your run: '+currentRoom.name:'',recentHall?'Last hallway: '+({arcade:'Garden arcade',rose:'Rose promenade',overlook:'Glazed overlook',threshold:'Threshold',lagoon:'Lagoon passage',vault:'Vault'}[recentHall.mode]||recentHall.mode)+' · '+Math.round(recentHall.len)+' m original length':''].filter(Boolean).join(' · ');
+  $('builderSeedForm').after(context)
+ }
  const planView=new T.OrthographicCamera(-1,1,1,-1,.015,3500);
  const lab=new T.Scene(),view=new T.PerspectiveCamera(70,1,.06,3500);
  lab.background=new C(0x263443);lab.fog=new T.FogExp2(0x635966,.01);
@@ -62920,14 +62977,14 @@ function chamberStudio(standalone){
   for(const [id,density,scale] of [['normalBeds',50,100],['denseBeds',165,150],['maxBeds',300,235]]){
    $(id).onclick=()=>{for(const [k,v] of [['density',density],['scale',scale],['treeScale',id==='normalBeds'?100:id==='denseBeds'?135:220],['vertical',id==='normalBeds'?0:id==='denseBeds'?55:165]]){$(k).value=v;$(k).oninput()}}
   }
-  shape('width','Width',38,480,' m');shape('length','Length',72,1200,' m');shape('height','Above entrance',21,480,' m');shape('depth','Below entrance',0,400,' m');
+  shape('width','Width',28,480,' m');shape('length','Length',24,1200,' m');shape('height','Above entrance',9,480,' m');shape('depth','Below entrance',0,400,' m');
   control('colors','fixture','Lighting',{circles:'Discs',lanterns:'Lanterns',skylight:'Skylights'});
   shape('pattern','Floor',{bands:'Bands',waves:'Waves',checks:'Checks',circles:'Circles',sunburst:'Sunburst'});
   control('colors','ambient','Ambient light',0,180,'%');control('colors','spots','Local lights',0,200,'%');
   for(const [k,t] of [['color','Wall tile'],['accent','Trim'],['floor','Floor tile'],['light','Light tint']])control(k==='light'?'colors':'tileColors',k,t);
   control('colors','exposure','Brightness',45,165,'%');control('colors','fog','Haze',0,32);
-  control('passage','hall','Style',{arcade:'Garden arcade',vault:'Vault',canal:'Water channel',rose:'Rose promenade'});
-  control('passage','tint','Ceramic');control('passage','bend','Turn radius',28,56,' m');control('passage','span','Width',16,24,' m');control('passage','bays','Arch spacing',7,22,' m');
+  control('passage','hall','Style',{arcade:'Garden arcade',vault:'Vault',canal:'Water channel',rose:'Rose promenade',lagoon:'Lagoon passage',overlook:'Glazed overlook',threshold:'Threshold'});
+  control('passage','tint','Ceramic');control('passage','bend','Turn radius',28,56,' m');control('passage','span','Width',10,36,' m');control('passage','bays','Arch spacing',2,45,' m');
   control('path','loops','Return passes',1,3);control('pace','speed','Auto flight speed',3,28,' m/s');
   $('message').textContent='Layout '+d.detail
  }
@@ -63012,9 +63069,31 @@ function chamberStudio(standalone){
   if(base.design)room.design={...base.design,color:[...base.design.color]};
   const baseSeed=seed=d.detail;
   const trim=glaze(room.accent,.26),tile=wallTile(d.color,.45,.45);
-  seed=baseSeed;addRoom(room,src.index);
-  echoGarden(room,src.index);pineCourt(room);clearSupportCables(room);
-  if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&L<=260&&w<=50){
+  seed=baseSeed;
+  if(base.kind==='original'){
+   // The entrance atrium is authored separately from the procedural chambers.
+   // Reconstruct its three bays while still allowing the designer dimensions.
+   Object.assign(room,room.previewSize,{obstacles:[],volumes:[],routeProfile:[[0,3.2],[1,3.2]]});
+   const p=room.group=group(inside);p.userData.interior=true;
+   const finish=glaze(d.floor,.36),wall=wallTile(d.color,.45,.45),decor=glaze(d.accent,.25);
+   box(p,finish,0,H-.19,L/2,w*2,.38,L,false);box(p,ivory,0,H+height+.2,L/2,w*2,.4,L,false);
+   for(const sign of [-1,1])box(p,wall,sign*w,H+height/2,L/2,.54,height,L,false);
+   for(const end of [0,L]){portalWall(p,end,w,height,wall,true,L);portalFrame(p,end,wall,true)}
+   for(let k=0;k<3;k++){
+    const z=L*(k+.5)/3,rad=min(2.55,w*.21,L/10),y=H+height-.35;
+    drum(p,decor,0,H+.01,z,rad*1.2,.018,rad*1.2);drum(p,trim,0,y,z,rad*1.1,.28,rad*1.1);drum(p,glow,0,y-.18,z,rad,.13,rad);
+    fixedPoint(p,0xffbf8c,19,13,0,y-.8,z);
+    for(const sign of [-1,1]){
+     const x=sign*w*.5;
+     drum(p,wall,x,H+.3,z,rad,.6,rad);drum(p,trim,x,H+.63,z,rad+.06,.10,rad+.06);drum(p,mulch,x,H+.69,z,rad-.15,.06,rad-.15);
+     palm(p,x,H+.6,z,min(4.82,height*.54),min(3.45,rad*1.35)*previewTree);
+     for(let j=0;j<13;j++){const a=j*2.4,xx=x+rad*.65*cos(a),zz=z+rad*.65*sin(a);broad(p,xx,H+.6,zz,rr(.9,2.3),10);tuft(p,xx,H+.98,zz,.72,6)}
+     room.obstacles.push({x,z,rx:rad+.38,rz:rad+.38,top:min(6.2,height*.72)})
+    }
+   }
+  }else addRoom(room,src.index);
+  echoGarden(room,src.decorationIndex??src.index);pineCourt(room);clearSupportCables(room);
+  if(d.density>=50&&d.density<=100&&d.depth===0&&d.treeScale===100&&d.scale===100&&(L<=260&&w<=50||src===currentRoom&&L===initial.length&&w===initial.width/2)){
    const oldDensity=previewDensity;previewDensity=null;richerChamber(room);previewDensity=oldDensity
   }
   root.add(room.group);
@@ -63175,26 +63254,40 @@ function chamberStudio(standalone){
    q.receiveShadow=false
   }
   ceramic.side=T.DoubleSide;
-  band(ceramic,-half,0,half,0);band(ceramic,half,13,-half,13);
-  if(d.hall==='canal')band(indoorWaterMat,-3,.14,3,.14);
+  const hallStyle=d.hall,overlook=hallStyle==='overlook',wet=['arcade','lagoon','canal'].includes(hallStyle);
+  const glass=overlook?std(0x84c6cd,.16,{transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide}):null;
+  band(overlook?glass:porcelain,-half,0,half,0);band(hallStyle==='vault'||hallStyle==='arcade'?darkCeil:ceramic,half-1.6,13,-half+1.6,13);
+  if(overlook)band(ceramic,-half,-10,half,-10);
+  const channel=clamp((recentHall?.mode===hallStyle?recentHall.channel:2.3)||2.3,1,half-1.4);
+  const channelWidth=hallStyle==='lagoon'?min(half-1.3,4.2+channel*.83):hallStyle==='canal'?min(3,half-1.4):channel;
+  if(wet)band(indoorWaterMat,-channelWidth,.14,channelWidth,.14);
   for(const sign of [-1,1]){
-   band(ceramic,sign*half,0,sign*half,13);
+   band(ceramic,sign*half,overlook?-10:0,sign*half,11.4);
+   // Round the upper wall tiles into the curved ceiling.
+   for(let j=0;j<6;j++){
+    const a=j*PI/12,b=(j+1)*PI/12;
+    band(ceramic,sign*(half-1.6+1.6*cos(a)),11.4+1.6*sin(a),sign*(half-1.6+1.6*cos(b)),11.4+1.6*sin(b))
+   }
+   if(overlook){band(ceramic,sign*half,0,sign*(half-2.5),0);band(amberLine,sign*(half-2.5),.02,sign*(half-2.4),.02)}
+   if(wet)band(ivory,sign*(channelWidth+.04),.18,sign*(channelWidth+.24),.18);
    band(amberLine,sign*(half-.08),.45,sign*(half-.08),.58);
    band(ivory,sign*(half-.12),10,sign*(half-.12),10.36);
    band(trim,sign*4.1,.025,sign*4.42,.025)
   }
-  const bays=Math.min(90,Math.round(S/d.bays));
+  const bays=Math.max(1,Math.min(130,Math.round(S/d.bays)));
   for(let i=0;i<bays;i++){
    const t=(i+.5)*S/bays,station=group(root);station.userData.interior=true;
    station.position.copy(hallAt(t,0,0));
    station.rotation.y=-(t<PI*R?t/R:t<PI*R+L?PI:(t-L)/R);
-   const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1);
-   ceilingLight(station,0,12.78,0,d.hall==='rose'?2.25:1.45,1.34);
-   if(d.hall==='arcade'||d.hall==='rose'){
+   if(hallStyle!=='rose'){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
+   if(hallStyle==='rose'){for(const sign of [-1,1])ceilingLight(station,sign*2.4,12.78,0,1.6,1.34)}
+   else ceilingLight(station,0,12.78,0,1.45,1.34);
+   if(['arcade','rose','lagoon','overlook'].includes(hallStyle)&&(i%2===0||hallStyle==='arcade')){
     const bedGroup=group(station,0,-H,0);bedGroup.userData.interior=true;
     for(const sign of [-1,1]){
-     if(d.hall==='arcade')cypress(bedGroup,sign*(half-3),2.6,1.12,5.3,frame);
-     else flowerIsland(bedGroup,room,sign*(half-3),2.6,1.48,frame)
+     if(hallStyle==='overlook')clippedTree(bedGroup,sign*half*.44,H-10,0,6.3,1.6);
+     else if(hallStyle==='arcade'||hallStyle==='lagoon')cypress(bedGroup,sign*(half-2.1),0,1.12,4.5,frame);
+     else flowerIsland(bedGroup,room,sign*(half-2.1),0,1.48,frame)
     }
    }
   }
@@ -63563,7 +63656,10 @@ function chamberStudio(standalone){
 }
 
 const inBuilder=labName==='builder';
-document.getElementById('open-builder').onclick=()=>chamberStudio(false);
+document.getElementById('open-builder').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(!settings.classList.contains('studioLights'))chamberStudio(false)
+};
 
 if(inBuilder){chamberStudio(true);return}
 const inLab=location.hash.toLowerCase()==='#debug';
@@ -63778,7 +63874,7 @@ function nextSongSeed(previous){
  return n
 }
 const grooveNames=["Temple drive","Jetstream","Crosswind","Orbit roll","Pulse rush","Slipstream"];
-const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98]};
+const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98],mood:[0,100]};
 function songMix(n){
  let state=n>>>0;
  function draw(){
@@ -63789,6 +63885,8 @@ function songMix(n){
  }
  const values={};
  for(const [k,[a,b]] of Object.entries(songRanges))values[k]=a+Math.floor(draw()*(b-a+1));
+ // Most visits feel bittersweet; a seeded minority retain the full emotional range.
+ values.mood=Math.round(draw()<.28?draw()*100:25+(draw()+draw())*25);
  return values
 }
 function readSongMix(n){
@@ -63805,7 +63903,8 @@ function rememberMix(n,p){
   localStorage.setItem('fw.arrangements',JSON.stringify([[n,{...p}],...list.slice(0,31)]))
  }catch{}
 }
-function songHarmony(seed){
+function moodName(mood){return mood<20?'Brooding':mood<38?'Moody':mood<63?'Melancholic':mood<82?'Hopeful':'Bright'}
+function songHarmony(seed,mood=50){
  const family=seed%4,transpose=[0,-2,2,-1,1][Math.floor(seed/4)%5];
  // E minor / Phrygian flavored colors, with neighboring suspended chords.
  const chords=[
@@ -63822,12 +63921,40 @@ function songHarmony(seed){
   [[4,1,2,0,4,1,3,0],[4,3,2,5,4,1,2,0]],
   [[0,2,5,1,0,2,3,1],[0,5,2,1,4,3,1,0]]
  ];
- const route=progressions[family][Math.floor(seed/20)%2];
+ const variant=Math.floor(seed/20)%2;
+ // Retain each song's tonal center and eight-chord architecture. At the
+ // midpoint, minor/add-nine chords give major-seventh colors a wistful context.
+ const centers=[
+  [[0,1,4,2,0,3,1,0],[0,2,3,1,0,4,2,0]],
+  [[0,0,2,3,0,4,1,0],[0,2,3,1,4,2,1,0]],
+  [[4,1,2,0,4,3,2,4],[4,3,2,5,4,1,0,4]],
+  [[0,2,5,1,0,4,3,0],[0,5,2,1,4,3,1,0]]
+ ];
+ const shadows=[
+  [[0,1,0,3,0,4,1,0],progressions[0][1]],
+  [[0,3,0,1,0,4,1,0],[0,1,3,0,4,3,1,0]],
+  [[4,3,4,0,4,3,0,4],[4,0,3,0,4,3,0,4]],
+  [[0,1,3,0,0,4,1,0],[0,3,0,1,4,3,1,0]]
+ ];
+ const lights=[
+  [[0,2,5,2,0,2,1,0],[0,2,1,5,0,2,1,0]],
+  [[0,2,5,2,4,2,1,0],[0,2,5,1,4,2,5,0]],
+  [[4,1,2,5,4,2,1,4],[4,2,5,1,4,2,5,4]],
+  [[0,2,5,2,0,5,2,0],[0,5,2,5,4,2,5,0]]
+ ];
+ const middle=centers[family][variant],target=(mood<50?shadows:lights)[family][variant];
+ const amount=Math.min(1,Math.abs(mood-50)/50);
+ // Stable per-slot thresholds prevent a mood adjustment from reshuffling the song.
+ const route=middle.map((ch,i)=>{
+  if(i===0||i===7)return ch;
+  let h=Math.imul((seed^Math.imul(i+1,0x9e3779b9))>>>0,0x85ebca6b);h=(h^h>>>16)>>>0;
+  return h/4294967296<amount?target[i]:ch
+ });
  return {family,transpose,chords,route}
 }
 // Pitch spelling follows the transposed parent diatonic collection.
 function songInfoRows(seed,p){
- const {family,transpose,chords,route}=songHarmony(seed),center=family===2?9:4;
+ const {family,transpose,chords,route}=songHarmony(seed,p.mood),center=family===2?9:4;
  const spellings={
   '-2':['B♭','C','D','E♭','F','G','A'],
   '-1':['B','C♯','D♯','E','F♯','G♯','A♯'],
@@ -63847,7 +63974,7 @@ function songInfoRows(seed,p){
  const seconds=Math.round(route.length*8*60/p.tempo);
  const time=String(Math.floor(seconds/60))+':'+String(Math.round(seconds)%60).padStart(2,'0');
  return [
-  ['Tempo',p.tempo+' BPM'],['Time signature','4/4'],
+  ['Tempo',p.tempo+' BPM'],['Time signature','4/4'],['Mood',moodName(p.mood)+' · '+p.mood],
   ['Key',name(center)+' minor (modal)'],['Mode',family===2?'Aeolian (natural minor)':'Phrygian'],
   ['Diatonic palette',[...names.slice(natural.indexOf(center)),...names.slice(0,natural.indexOf(center))].join(' · ')],
   ['Chord progression · Roman numerals',route.map(i=>roman(chords[i])).join(' – ')],
@@ -63884,10 +64011,10 @@ if(route?.[2])try{linkedSeed=parsePhrase(decodeURIComponent(route[2]).replace(/-
 const musicLab=labName==='music';
 let scoreFlight=()=>false,scorePaused=()=>false,scoreHover=()=>0,scoreMounted=()=>false,scoreBoarding=()=>false,scoreVelocity=()=>0,scoreFinalChamber=()=>false,labMoving=true,labRiding=true,drumMeter=0,scoreStep=0;
 const tuning=mountMusic(document.body,null,null);
-function mountMusic(host,holder,leave){
+function mountMusic(host,holder,leave,initialPhase='fly'){
  const groups=[
  ['Rhythm',['tempo','Tempo',84,55,140,' BPM'],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,5,''],['grooveMix','Beat variation',68]],
- ['Tone & space',['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
+ ['Tone & space',['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['vibrato','Filter LFO depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
  ['Bass & orbit',['bass','Bass level',70],['motion','Bass movement',65],['arp','Astral arpeggios',62],['activity','Flourish frequency',52],['high','High flourishes',70]],
  ['Crescendo & Galactic',['soloDrive','Solo intricacy',88],['orbitDrive','Arpeggio intensity',91],['spaceFx','Psychedelic FX',82],['drumDrive','Drum solo intricacy',89],['radiance','Harmonic radiance',81],['extremeDrive','Galactic dynamics',86],['kitLoose','Acoustic looseness',78],['kitSize','Acoustic kit size',90],['extremeDensity','Galactic ensemble density',94]],
  ['Flight response',['hold','Hold while still',4,0,15,' s'],['fade','Fade duration',3,1,12,' s'],['buildTime','Crescendo build-up',24,8,60,' s'],['easeTime','Crescendo ease-down',9,3,24,' s']]];
@@ -63898,6 +64025,7 @@ function mountMusic(host,holder,leave){
  }
  load();
  if(holder)Object.assign(p,tuning);
+ let moodTimer=0;
  const before=JSON.stringify(p);
  let previewSeed=holder?songSeed:(musicLab&&linkedSeed)||nextSongSeed(0),score;
  const studioCache=new Map();
@@ -63979,12 +64107,13 @@ function mountMusic(host,holder,leave){
    }
    let l=document.createElement('label');l.innerHTML=title+'<output></output><input type="range" id="dial-'+id+'" min="'+min+'" max="'+max+'">';card.append(l);
    let slider=l.lastChild;guardRange(slider);
-   const show=()=>{slider.value=p[id];l.firstElementChild.textContent=(id==="rate"?(p[id]/10).toFixed(1):p[id])+u};inputs.push(show);show();
-   slider.oninput=()=>{p[id]=+slider.value;show();save()}
+   if(id==='mood'){slider.setAttribute('aria-label','Mood');l.insertAdjacentHTML('beforeend','<small style="display:flex;justify-content:space-between;color:#a8c9bf"><span>Moody</span><span>Melancholic</span><span>Bright</span></small>')}
+   const show=()=>{slider.value=p[id];l.querySelector('output').textContent=id==='mood'?moodName(p[id])+' · '+p[id]:(id==="rate"?(p[id]/10).toFixed(1):p[id])+u};inputs.push(show);show();
+   slider.oninput=()=>{p[id]=+slider.value;show();save();if(id==='mood')queueMood()}
   }
  }
  $('rack').lastChild.insertAdjacentHTML('beforeend','<p>Drum envelope</p><meter id="env" min="0" max="1"></meter><p id="status"></p><p>Standing plays pads and quiet bass. Boarding adds lead, moving bass and arpeggios; percussion enters with a strong downbeat when flight controls are handed over inside the temple. A dusty electronic groove carries flight and Crescendo. The acoustic kit joins in Crescendo; elaborate fills, drum solos and rapid EDM percussion are reserved for Galactic. The beat persists through loading and fades after hovering. Pausing in the game menu silences the drums.</p>');
- $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save()};
+ $('defaults').onclick=()=>{load(true);inputs.forEach(fn=>fn());save();queueMood()};
  let c,g,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly';
  let wantsMusic=false,backgroundPlay=false,disposed=false,playEpoch=0,mediaActive=false,mediaRouteFailed=false;
  let sessionOwned=false,sessionType=null;
@@ -64098,7 +64227,7 @@ function mountMusic(host,holder,leave){
  document.addEventListener('visibilitychange',visibilityChanged);
  window.addEventListener('pageshow',visibilityChanged);
  function closePreviewPlayback(){
-  disposed=true;++playEpoch;
+  clearTimeout(moodTimer);disposed=true;++playEpoch;
   document.removeEventListener('visibilitychange',visibilityChanged);
   window.removeEventListener('pageshow',visibilityChanged);
   releaseMediaSession();
@@ -64110,7 +64239,12 @@ function mountMusic(host,holder,leave){
   studioMode=id;labMoving=id==='fly'||id==='crescendo'||id==='extreme';labRiding=id!=='landed';score?.mode(id);
   for(const k of modes)$(k).setAttribute('aria-pressed',String(k===id))
  }
+ function queueMood(){
+  clearTimeout(moodTimer);
+  moodTimer=setTimeout(()=>{if(!disposed&&c){makeScore();if(wantsMusic)syncPlayback()}},240)
+ }
  function makeScore(){
+  clearTimeout(moodTimer);
   if(!c){
    const AC=window.AudioContext||window.webkitAudioContext;
    c=new AC();g=c.createGain();g.gain.value=.4;
@@ -64161,7 +64295,7 @@ function mountMusic(host,holder,leave){
   selectMode(id);resumeScore()
  };
  $('ticks').innerHTML='<i></i>'.repeat(8);
- labMoving=labRiding=true;const meterTimer=setInterval(()=>{
+ selectMode(holder?initialPhase:'fly');const meterTimer=setInterval(()=>{
   if(document.hidden)return;
   const active=wantsMusic&&c?.state==='running';
   [...$('ticks').children].forEach((el,i)=>el.classList.toggle('active',active&&i===scoreStep%8));
@@ -64216,7 +64350,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  function rand(){r=(Math.imul(1664525,r)+1013904223)>>>0;return r/4294967296}
  // Related minor/modal palettes; the seed selects the harmonic route,
  // melodic form, and a small transposition, while preserving the flight tempo.
- const {family,transpose,chords,route}=songHarmony(trackSeed);
+ const {family,transpose,chords,route}=songHarmony(trackSeed,p.mood);
  const hz=n=>446*2**((n+transpose-69)/12);
  // Every short-lived voice owns its audio graph. Ended sources release
  // the entire graph, including modulation connections and envelopes.
@@ -66385,6 +66519,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  };
  stop.handoff=()=>schedule();stop.mute=changeMute;
  stop.renderCap=()=>scoreMuted||retiring||suiteMode==='plain'?0:performance.now()<pressureUntil?30:60;
+ stop.previewPhase=()=>suiteMode;
  stop.diagnostics=()=>({groups:activeGraphs.size,pooled:pools.gain.length+pools.pan.length,reused:reusedNodes,created:createdNodes,skipped:skippedNotes,muted:scoreMuted,detached:graphDetached,scheduler:scheduleLast,peak:schedulePeak,step,suite:suiteMode,drumLoops:drumLoops.length,kitReverb:drumRoomLinked,kitRoomReady,sampleRate:c.sampleRate,baseLatency:c.baseLatency??0,activeNotes:activeNotes.size,soloNotes:soloNotes.size,queueAhead:Math.max(0,at-c.currentTime),missedGridSteps,stellarHits,stellarMisses,stellarReady:stellarCache.size,stellarPending:stellarPending.size,stellarBytes,leadSlurs,leadAttacks,leadSteps});
  if(preview){
   stop.pump=()=>schedule();
