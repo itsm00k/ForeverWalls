@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 197</title>
+<title>ForeverWalls · Beta 198</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -417,12 +417,12 @@ body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidde
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
 <button type="button">New Run</button></section>
 
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 197</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 198</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 197</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 198</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -55803,7 +55803,7 @@ function betaCourt(p,r,mat,edge){
 }
 
 // High gardens are sized against the human-scale lower arcade.
-// Beta 197 room budget: more distinct planting locations, not more polygons
+// Beta 198 room budget: more distinct planting locations, not more polygons
 // per leaf. Keep the heavy water/monumental/design rooms on the modest tier.
 // Seeded generation and builder previews share the same budget; manual
 // extreme-sized studio rooms continue to use their explicit density settings.
@@ -56404,6 +56404,7 @@ function addRoom(r,index){
  }
  entranceDetails(r,1,edge);
  if(!r.hatch)entranceDetails(r,-1,edge)
+ portalLandscaping(r,edge)
 }
 // A pedestrian circulation plan over the large reflecting lakes. All surfaces
 // are in the same room-local coordinates as collision and section rebasing.
@@ -56802,7 +56803,10 @@ function clippedTree(p,x,y,z,h,r,ceramic=false){
  }
  broad(p,x,y,z,.89*r,13)
 }
-function hallWaterPath(mode,detail){return mode==='lagoon'&&(detail>>>5)%5===0||mode==='arcade'&&(detail>>>5)%11===0}
+function hallWaterPath(mode,detail,ordinal=null,key=0){
+ if(mode!=='lagoon')return false;
+ return ordinal==null?(detail>>>5)%19===0:Math.floor((ordinal-1)/6)%6===(key>>>7)%6
+}
 function hallLilyPads(p,x,z,rx,rz,y,key,count=7){
  const colors=[0x63964d,0x7ea853,0x4f8053,0x92aa58];
  for(let i=0;i<count;i++){
@@ -56826,7 +56830,7 @@ function hallPond(p,mat,rx,rz,y,key){
 }
 function passage(p,l,prev,next){
  const len=l.front-l.back,mode=l.mode,grove=mode==='arcade',pool=mode==='lagoon',rose=mode==='rose',short=mode==='threshold'||mode==='vault';
- l.waterPath=hallWaterPath(mode,l.detail);l.ponds=[];l.waterRuns=(grove||pool)&&!l.waterPath&&(l.detail>>>11)%4!==0;
+ l.waterPath=l.waterPath??hallWaterPath(mode,l.detail);l.ponds=[];l.waterRuns=(grove||pool)&&!l.waterPath&&(l.detail>>>11)%5!==0;
  const tile=wallTile(rose?'#e395a2':grove?'#edb3cf':l.tint,1,1,true);
  tile.side=T.DoubleSide;
  const frame=wallTile(grove?l.tint:next.color,.37,.37,true);
@@ -56884,7 +56888,14 @@ function passage(p,l,prev,next){
   // A sealed glazed gallery over a sunken canopy. Horizontal mullions follow the bend.
   const glass=std(0x84c6cd,.16,{envMap:env,envMapIntensity:.3,transparent:true,opacity:.135,depthWrite:false,side:T.DoubleSide});
   ribbon(-linkW,linkW,-10,tile);
-  ribbon(-linkW,linkW,0,glass);
+  l.overlookLane=3.72;
+  ribbon(-l.overlookLane,l.overlookLane,0,porcelain);
+  for(const sign of [-1,1]){
+   const a=sign*l.overlookLane,b=sign*4.80;
+   ribbon(min(a,b),max(a,b),0,glass);
+   ribbon(a-.065,a+.065,.016,ivory);
+   ribbon(a-.035,a+.035,.031,bronze)
+  }
   for(const s of [-1,1]){
    mesh(p,grid(1,rows,(u,t)=>{
     const z=at(t);return [linkCenter(l,z)+s*linkW,H-10*u,z,null,u*3,t*len/3]
@@ -56946,11 +56957,20 @@ function passage(p,l,prev,next){
 
  if(grove||pool){
   if(l.waterPath){
-   const w=min(1.65,l.channel*.62);
-   ribbon(-w,w,.196,indoorWaterMat,true);
-   for(const s of [-1,1]){
-    const x=s*(w+.14);
-    ribbon(x-.15,x+.15,.22,ivory);ribbon(x-.046,x+.046,.234,coolLine)
+   const w=min(1.10,l.channel*.45),bays=max(2,min(5,Math.floor(len/24)));
+   l.canalHalf=w;l.canalSegments=[];
+   // A small raised tiled canal, broken by generous dry entry plazas and
+   // crossovers. Both flanking lanes remain fully traversable.
+   for(let j=0;j<bays;j++){
+    const a=(j*len/bays+2.1)/len,b=((j+1)*len/bays-2.1)/len;
+    if(b<=a)continue;l.canalSegments.push([a,b]);
+    ribbon(-w,w,.155,indoorWaterMat,true,a,b);
+    for(const side of [-1,1]){
+     const x=side*(w+.10);
+     ribbon(x-.115,x+.115,.19,ivory,false,a,b);
+     ribbon(x-.045,x+.045,.205,coolLine,false,a,b)
+    }
+    for(const t of [a,b]){const z=at(t);box(p,ivory,linkCenter(l,z),H+.095,z,2*w+.36,.19,.17,false)}
    }
   }else if(!l.waterRuns)for(const s of [-1,1]){
    // Ceramic inlays articulate the dry central promenade.
@@ -57037,13 +57057,41 @@ function passage(p,l,prev,next){
   }
  }
 }
+function hallRockPocket(p,x,z,rx,rz,height,mat,key){
+ // Use the wall planter's own tile and ivory aggregate as the foundation.
+ box(p,mat,x,H+.14,z,rx*2,.28,rz*2,false);
+ box(p,hallQuartz,x,H+.285,z,rx*1.83,.045,rz*1.85,false);
+ for(let row=0;row<3;row++)for(let j=-1;j<=1;j++){
+  const h=height/3;
+  mallStonePart(p,x+.10*sin(row+j),z+j*rz*.52,.30+row*h,rx*(.73-.075*row),h*.98,rz*.30,(row+j+3)%2?PI:0,[0xfff1df,0xece1d1,0xd4c9bc][(row+j+key+3)%3])
+ }
+ broad(p,x,H+.35,z-rz*.72,min(.31,rx*.35),4);broad(p,x,H+.35,z+rz*.72,min(.31,rx*.35),4)
+}
+function hallApproachLandscaping(p,l){
+ if(l.mode==='threshold'||l.mode==='overlook'||l.len<37)return;
+ const old=seed;seed=(l.detail^0x701a2ca3)>>>0;
+ const rx=.66,rz=1.18,mat=ivory;
+ try{
+  for(const end of [1,-1])for(const side of [-1,1]){
+   for(const d of [2.8,4.1,5.6,7.2,9.1,11.3,13.4,15.5]){
+    const z=(end>0?l.front:l.back)-end*d,xx=linkCenter(l,z)+side*(linkW-1.14);
+    if(l.frames.some(f=>abs(f.z-z)<rz+.78)||l.plants.some(f=>abs(f.z-z)<rz+f.r+.3&&abs(f.x-xx)<rx+f.r+.3)||l.ponds.some(f=>abs(f.z-z)<rz+f.rz+.3&&abs(f.x-xx)<rx+f.rx+.3))continue;
+    // Stay inside the curved section for the entire piece, including corners.
+    if([z-rz,z+rz].some(zz=>abs(xx-linkCenter(l,zz))+rx>linkW-.12))continue;
+    const h=min(passageHeight(l,z)-1.3,2.4+((l.detail>>>3)%5)*.76);
+    hallRockPocket(p,xx,z,rx,rz,h,mat,(l.detail%3+3)%3);
+    l.approachRocks.push({x:xx,z,rx,rz,top:h+.34});break
+   }
+  }
+ }finally{seed=old}
+}
 function passageHeight(l,z){
  return l.mode==='rose'?linkH-l.drop*smooth(min(l.front-z,z-l.back),0,12):linkH
 }
 
 function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.group=p;
- l.frames=[];l.plants=[];l.ponds=[];
- if(l.mode!=='vault'||l.len<55){passage(p,l,prev,next);return}
+ l.frames=[];l.plants=[];l.ponds=[];l.approachRocks=[];
+ if(l.mode!=='vault'||l.len<55){passage(p,l,prev,next);hallApproachLandscaping(p,l);return}
  const mat=wallTile(l.tint,2,1.5),portalMat=wallTile(next.color,.34,.34),f=porcelain.clone(),ceiling=darkCeil.clone();mat.side=f.side=ceiling.side=T.DoubleSide;
  let len=l.front-l.back,rows=96;for(let q of [.13,.39,.64,.88]){let zz=mix(l.front,l.back,q);fixedPoint(p,l.light||0xffc38c,105,21,linkCenter(l,zz)+((q>.5)?3.0:-3.0),H+4.5,zz)}
  let floor=mesh(p,grid(1,rows,(u,v)=>{let z=l.front-v*len;return [linkCenter(l,z)+(u-.5)*2*linkW,H,z,null,u,v*9]}),f,0,0,0,false);indoorFloors.push(floor);
@@ -57056,6 +57104,7 @@ function addLink(l,prev,next){let p=group(inside);p.userData.interior=true;l.gro
  for(let k=0;k<7;k++){let zz=mix(l.front-.78,l.back+.78,k/6),x=linkCenter(l,zz);
  l.frames.push({x,z:zz,scale:1});mesh(p,narrowArch,portalMat,x,H,zz-.27,false);
  box(p,k%3===l.lamp?blueGlow:offLamp,x,H+linkH-.16,zz,3.8,.10,.65,false)}
+ hallApproachLandscaping(p,l)
 }
 let lastVisitedHall=null,lastVisitedRoom=null;
 function hallwaySnapshot(l){
@@ -57098,7 +57147,7 @@ function hallDesign(n,prev,next,span){
  const design={mode,len,double,swing,tint:tone[1],light:tone[3],fill:tone[4],
   channel:rr(1.38,3.05),bay:rr(4.55,6.4),width:rr(.83,.97),
   drop:rr(4.3,6.45),orchard:choose([0,1,2,3]),lamp:choose([0,1,2]),rhythm:rr(.06,.23),hand,
-  detail:seed};
+  detail:seed,waterPath:hallWaterPath(mode,seed,n,worldSeed)};
  seed=saved;return design
 }
 for(let i=1;i<chambers.length;i++){
@@ -57539,6 +57588,140 @@ function forestLawns(r){
   }
  }
  seed=saved
+}
+// Sculpted limestone installations and wall-mounted garden reliefs extend the
+// retro landscaping vocabulary into the approach plazas. Bounds use the real
+// rounded wall cross-section and reserve the complete plant-bearing volume.
+function approachLimit(r,z,side){
+ let boundary=wallReach(r,z);
+ for(const c of r.corners||[])if(c.side===side){
+  const d=(z-c.z)*c.end;
+  if(d>0)boundary=min(boundary,side*c.x+sqrt(max(0,(c.radius-.22)**2-d*d)))
+ }
+ return boundary
+}
+function approachFree(r,x,z,rx,rz,lo,hi,upper=false){
+ if(!(rx>.1&&rz>.1&&hi>lo)||lo<-(r.drop||0)-.025||hi>r.h-.7||z-rz<r.back+.22||z+rz>r.front-.22)return false;
+ if(lakeWalkConflict(r,x,z,rx,rz,lo,hi))return false;
+ for(const zz of [z-rz,z,z+rz]){
+  for(const xx of [x-rx,x+rx])if(abs(xx)>approachLimit(r,zz,xx<0?-1:1)-.30)return false;
+  if(!upper&&abs(x-bypass(r,zz))<rx+5.6)return false;
+ }
+ if(!upper&&abs(x)-rx<8.25)return false;
+ if(r.kind==='balcony'&&lo<balconyRise+1.2&&abs(x)+rx>r.w-balconyWidth-.35)return false;
+ const hit=v=>abs(v.x-x)<v.rx+rx+.12&&abs(v.z-z)<v.rz+rz+.12&&lo<v.top+.12&&hi>(v.bottom??-(r.drop||0))-.12;
+ if(r.volumes.some(hit)||r.obstacles.some(hit))return false;
+ if(r.gates?.some(g=>abs(g.z-z)<rz+g.rz+.25&&abs(g.x-x)<rx+g.rx+.25))return false;
+ if(r.bridges?.some(b=>abs(b.z-z)<b.half+rz+.3&&(!Number.isFinite(b.y)||lo<b.y+1&&hi>b.y-1.1)))return false;
+ return true
+}
+function portalLandscaping(r,trim){
+ if(!r.group||!r.volumes||r.h<17||r.w<10||r.len<25)return;
+ const density=r.preview?clamp((previewDensity??50)/50,0,1.4):1;
+ if(density<=0)return;
+ const p=r.group,old=seed,oldScale=previewScale,oldTree=previewTree;
+ seed=(r.detailSeed^0x744d9b63)>>>0;previewScale=min(previewScale,1.06);previewTree=min(previewTree,1.0);
+ const wet=mallWet(r),forest=mallForest(r),formal=!wet&&!forest&&['gallery','portal','promenade','ring','oval','sculpture','arcade','rose'].includes(r.kind);
+ const colors=[0xf6ede0,0xe9decf,0xd6cbbd,0xfff8e8].map(c=>new C(c).lerp(new C(r.color),formal?.15:.065).getHex());
+ const floor=-(r.drop||0),lift=r.previewSize?.depth||0;
+ const records=r.approachFeatures=[];
+ function reserve(x,z,rx,rz,lo,hi,type,end){
+  const v=volume(r,x,z,rx,rz,lo,hi,false);v.approach=true;
+  records.push({x,z,rx,rz,lo,hi,type,end})
+ }
+ // Small pebble pockets and ceramic lips genuinely support the vegetation.
+ function pocket(x,z,y,rx,rz,end,turf){
+  box(p,trim,x,H+y-.10,z,rx*2,.20,rz*2,false);
+  box(p,turf?mallTurf:hallQuartz,x,H+y+.012,z,rx*1.84,.036,rz*1.83,false);
+  box(p,ivory,x,H+y+.045,z-end*(rz-.055),rx*2+.04,.09,.14,false);
+  const n=rx>1.4?3:2;
+  for(let i=0;i<n;i++){
+   const xx=x+rx*.59*(2*(i+.5)/n-1),ss=min(.36,rz*.30,rx*.20);
+   broad(p,xx,H+y+.06,z,ss,4);
+   if(turf||i%2===0)tuft(p,xx,H+y+.13,z,ss*.78,3);
+   if(i%2===0)flower(p,xx,H+y+.31,z-end*rz*.27,ss*.38,formal?0xfff1cf:0xffa9c3)
+  }
+ }
+ try{
+  for(const end of [1,-1]){
+   const door=end>0?r.front:r.back;
+   // A high, shallow, wall-backed landscape above the arch breaks up the
+   // vertical blank space even where the curved neck has no room for wings.
+   // It never crosses a door opening, including elevated builder doorways.
+   const lo=entryH+lift+2.05;
+   const span=min(r.curve?.neck??min(approachLimit(r,door-end*.5,-1),approachLimit(r,door-end*.5,1)),r.w);
+   const z=door-end*.87,rz=.58;
+   if(r.h-lo>4.2){
+    for(const sz of [1,.85,.68,.52]){
+     let rx=min(span-.55,formal?8.3:9.3)*sz,high=min(r.h-1.1,lo+(r.h-lo)*(.67+.13*density)),top=high-.65;
+     if(rx<3||top-lo<2.9||!approachFree(r,0,z,rx,rz,lo,high,true))continue;
+     // An asymmetrical segmented relief with stepped stone blocks, several
+     // inset bands of glazed tile, and planted horizontal shelves.
+     box(p,trim,0,H+(lo+top)*.5,door-end*.39,2*rx,.98*(top-lo),.26,false);
+     const tiers=min(7,max(2,Math.round((top-lo)/(wet?4.6:formal?6.3:5.2)))),h=(top-lo)/tiers;
+     for(let row=0;row<tiers;row++){
+      const y=lo+row*h,t=row/max(1,tiers-1),f=formal?1-.20*t:forest?1-.40*t:1-.29*t+.035*sin(2.6*row),width=rx*min(1,f);
+      const sway=(r.detailSeed&1?1:-1)*rx*.075*sin(row*1.7+end);
+      const cols=width>5.0?4:3;
+      for(let j=0;j<cols;j++){
+       const xx=sway+width*(2*(j+.5)/cols-1),w=width/cols*(.88+.12*rand());
+       const height=h*(.83+.13*rand());
+       mallStonePart(p,xx,z+end*.055,y+.12,w,height,.37+.085*rand(),j%2?PI:0,colors[(row+j+(end>0?1:0))%4])
+      }
+      if(row===0||row===tiers-1||row%2===1){
+       const xx=sway+width*(end>0?.28:-.28),pw=min(width*.45,2.95);
+       pocket(xx,z-end*.07,y+h-.02,pw,.40,end,forest||wet)
+      }
+      // A slender luminous ceramic datum catches light across the stone.
+      box(p,row%2?bronze:ivory,sway,H+y+.035,z-end*.44,width*1.88,.105,.09,false)
+     }
+     reserve(0,z,rx,rz,lo,high,'relief',end);
+     break
+    }
+   }
+   // Grounded, stepped rock buttresses at the sides of the entrance or exit.
+   // Search inward if a curved corner, existing terrace or lake ramp needs space.
+   for(const side of [-1,1]){
+    let placed=false;
+    for(const d of [3.5,5.4,7.7,10.5,13.5]){
+     if(placed||d>r.len*.21)break;
+     for(const size of [1,.78,.56,.40]){
+      const rz=min(2.8,r.len*.06)*size,zz=door-end*(d+rz*.24);
+      const reach=min(approachLimit(r,zz-rz,side),approachLimit(r,zz+rz,side));
+      const rx=min(3.35,(reach-8.65)*.49)*size;
+      if(rx<.82)continue;
+      const xx=side*(reach-rx-.38);
+      const nominal=(r.h-floor)*(wet||forest?.54:formal?.39:.46),h=min(r.h-floor-1.6,nominal*(.83+.17*rand()),r.landmark?20:52);
+      for(const k of [1,.76,.53]){
+       const height=h*k,top=floor+height,cap=top+min(.72,rz*.30);
+       if(height<3.1||!approachFree(r,xx,zz,rx,rz,floor,cap))continue;
+       box(p,trim,xx,H+floor+.16,zz,2*rx,.32,2*rz,false);
+       const rows=min(8,max(2,Math.round(height/(wet?4.1:formal?6.4:4.8)))),step=(height-.32)/rows;
+       for(let row=0;row<rows;row++){
+        const y=floor+.32+step*row,t=row/max(1,rows-1);
+        const width=rx*(.93-.24*t),depth=rz*(.89-.23*t);
+        const x0=xx+side*rx*.13*t,z0=zz+end*rz*.10*t;
+        const cols=rx>2.1?3:2;
+        for(let j=0;j<cols;j++){
+         const x=x0+width*(2*(j+.5)/cols-1);
+         mallStonePart(p,x,z0,y,width/cols*(.98+.08*rand()),step*(.96+.075*rand()),depth*(.83+.10*rand()),(row+j)%2?PI:0,colors[(row+j+(side>0?1:0))%4])
+        }
+        // Smaller pruned plants on real projecting tiled ledges, not on
+        // hanging wires or through the steps.
+        if(row===rows-1||row%2===0){
+         const shelf= min(width*.73,1.65),sd=min(rz*.25,.59),pz=zz-end*(rz-sd-.07);
+         pocket(x0,pz,y+step-.02,shelf,sd,end,forest||wet||row===0);
+        }
+       }
+       reserve(xx,zz,rx,rz,floor,cap,'rockery',end);mallStats(r).facings++;
+       placed=true;break
+      }
+      if(placed)break
+     }
+    }
+   }
+  }
+ }finally{seed=old;previewScale=oldScale;previewTree=oldTree}
 }
 function mallStonePart(p,x,z,bottom,rx,height,rz,angle,tint){
  const g=geo.mallstone;if(!g.boundingBox)g.computeBoundingBox();
@@ -58452,7 +58635,8 @@ function blocked(x,z,y=0,air=false){
     const dz=z-q.z,dx=x-q.x,co=1/hypot(1,q.slope),sn=q.slope*co;
     if(hypot((dx*co-dz*sn)/(q.rx+.28),(dx*sn+dz*co)/(q.rz+.28))<1&&(!air||y<H+q.top+.15))return true
    }
-   if(!air&&l.waterPath&&abs(x-linkCenter(l,z))<min(1.65,l.channel*.62)+.22)return true;
+   for(const q of l.approachRocks||[])if(abs(x-q.x)<q.rx+.26&&abs(z-q.z)<q.rz+.26&&(!air||y<H+q.top+.12))return true;
+   if(!air&&l.waterPath&&abs(x-linkCenter(l,z))<(l.canalHalf||1.10)+.22&&l.canalSegments?.some(([a,b])=>{const t=(l.front-z)/(l.front-l.back);return t>a-.002&&t<b+.002}))return true;
    if(!air&&l.waterRuns){const ax=abs(x-linkCenter(l,z)),t=(l.front-z)/(l.front-l.back);
     if(ax>l.runInner-.12&&ax<l.runOuter+.12&&l.runSegments.some(([a,b])=>t>a+.002&&t<b-.002))return true
    }
@@ -64169,6 +64353,7 @@ function chamberStudio(standalone){
    const x=side*(high?reach*.77:second?Math.max(7+size*6,reach*.52):reach-7.3*size);
    let y=-(room.drop||0);
    const clearance=5.6*size;
+   if(room.volumes.some(b=>b.approach&&abs(b.x-x)<b.rx+clearance&&abs(b.z-z)<b.rz+clearance))continue;
    for(const b of room.volumes.concat(room.obstacles)){
     if(abs(b.x-x)>b.rx+clearance||abs(b.z-z)>b.rz+clearance)continue;
     if((b.bottom??-100)<y+10*size&&Number.isFinite(b.top))y=max(y,b.top+.02)
@@ -64197,6 +64382,7 @@ function chamberStudio(standalone){
    const edge=Math.max(7,Math.abs(bypass(room,z))+4.3);
    if(reach<edge+3)continue;
    const x=side*rr(edge+1.5,reach-1.5);
+   if(room.volumes.some(v=>v.approach&&footprint(v,x,z,1.6)))continue;
    let y=-(room.drop||0);
    for(const v of room.volumes){
     if(Number.isFinite(v.top)&&footprint(v,x,z,-.25))y=Math.max(y,volumeTop(v,x,z))
@@ -64289,7 +64475,7 @@ function chamberStudio(standalone){
   ceramic.side=T.DoubleSide;
   const hallStyle=d.hall,overlook=hallStyle==='overlook',wet=['arcade','lagoon','canal'].includes(hallStyle);
   const glass=overlook?std(0x84c6cd,.16,{transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide}):null;
-  const previewWaterRuns=wet&&hallStyle!=='canal'&&half>=5.0&&(recentHall?.mode===hallStyle?recentHall.waterRuns:!hallWaterPath(hallStyle,d.detail)&&(d.detail>>>11)%4!==0);
+  const previewWaterRuns=wet&&hallStyle!=='canal'&&half>=5.0&&(recentHall?.mode===hallStyle?recentHall.waterRuns:!hallWaterPath(hallStyle,d.detail)&&(d.detail>>>11)%5!==0);
   if(previewWaterRuns){
    const inner=half*.40,outer=inner+min(.58,half*.095);
    band(porcelain,-inner,0,inner,0);
@@ -64302,13 +64488,21 @@ function chamberStudio(standalone){
     const crossings=min(14,max(2,Math.floor(S/22)));
     for(let k=0;k<crossings;k++){let t=(k+.5)/crossings,dt=min(1.45/S,.07);band(porcelain,lo-.035,.028,hi+.035,.028,t-dt,t+dt)}
    }
-  }else band(overlook?glass:porcelain,-half,0,half,0);
+  }else if(overlook){
+   const lane=half*.477,edge=half*.615;
+   band(porcelain,-lane,0,lane,0);
+   for(const sign of [-1,1]){band(glass,sign*lane,0,sign*edge,0);band(ivory,sign*lane-.05,.016,sign*lane+.05,.016)}
+  }else band(porcelain,-half,0,half,0);
   band(hallStyle==='vault'||hallStyle==='arcade'?darkCeil:ceramic,half-1.6,13,-half+1.6,13);
   if(overlook)band(ceramic,-half,-10,half,-10);
   const channel=clamp((recentHall?.mode===hallStyle?recentHall.channel:2.3)||2.3,1,half-1.4);
   const waterPath=hallStyle==='canal'||wet&&(recentHall?.mode===hallStyle?recentHall.waterPath:hallWaterPath(hallStyle,d.detail));
-  const channelWidth=min(1.65,half-1.2,channel*.62);
-  if(waterPath)band(indoorWaterMat,-channelWidth,.196,channelWidth,.196);
+  const channelWidth=min(1.10,half-1.2,channel*.45);
+  const canalBays=min(14,max(2,Math.floor(S/24))),canalSegments=[];
+  if(waterPath)for(let k=0;k<canalBays;k++){
+   const a=(k*S/canalBays+2.1)/S,b=((k+1)*S/canalBays-2.1)/S;
+   if(b>a){canalSegments.push([a,b]);band(indoorWaterMat,-channelWidth,.155,channelWidth,.155,a,b)}
+  }
   for(const sign of [-1,1]){
    band(ceramic,sign*half,overlook?-10:0,sign*half,11.4);
    // Round the upper wall tiles into the curved ceiling.
@@ -64316,8 +64510,8 @@ function chamberStudio(standalone){
     const a=j*PI/12,b=(j+1)*PI/12;
     band(ceramic,sign*(half-1.6+1.6*cos(a)),11.4+1.6*sin(a),sign*(half-1.6+1.6*cos(b)),11.4+1.6*sin(b))
    }
-   if(overlook){band(ceramic,sign*half,0,sign*(half-2.5),0);band(amberLine,sign*(half-2.5),.02,sign*(half-2.4),.02)}
-   if(waterPath)band(ivory,sign*(channelWidth+.04),.22,sign*(channelWidth+.24),.22);
+   if(overlook){band(ceramic,sign*half,0,sign*half*.615,0);band(amberLine,sign*half*.615,.02,sign*(half*.615+.10),.02)}
+   if(waterPath)for(const [a,b] of canalSegments){band(ivory,sign*(channelWidth-.015),.19,sign*(channelWidth+.22),.19,a,b)}
    else if(wet&&!previewWaterRuns)band(apricot,sign*(half*.41-.11),.016,sign*(half*.41+.11),.016);
    if(!overlook&&half>=4.4){band(hallQuartz,sign*(half-1.16),.115,sign*(half-.25),.115);band(frame,sign*(half-1.19),0,sign*(half-1.19),.15);band(ivory,sign*(half-1.26),.158,sign*(half-1.12),.158)}
    band(amberLine,sign*(half-.08),.45,sign*(half-.08),.58);
@@ -64332,6 +64526,10 @@ function chamberStudio(standalone){
    if(hallStyle!=='rose'){const arch=mesh(station,narrowArch,frame);arch.scale.set(half/8.1,1,1)}
    if(hallStyle==='rose'){for(const sign of [-1,1])ceilingLight(station,sign*2.4,12.78,0,1.6,1.34)}
    else ceilingLight(station,0,12.78,0,1.45,1.34);
+   if(half>=6.4&&bays>=6&&['arcade','rose','lagoon','vault'].includes(hallStyle)&&i%max(5,Math.floor(bays/5))===1){
+    const bedGroup=group(station,0,-H,-min(2.9,S/bays*.35));bedGroup.userData.interior=true;
+    for(const sign of [-1,1])hallRockPocket(bedGroup,sign*(half-1.02),0,.72,min(1.5,S/bays*.23),3.2+(d.detail%4)*.55,ivory,d.detail%3)
+   }
    if(['arcade','rose','lagoon','overlook'].includes(hallStyle)&&(i%2===0||hallStyle==='arcade')){
     const bedGroup=group(station,0,-H,0);bedGroup.userData.interior=true;
     for(const sign of [-1,1]){
