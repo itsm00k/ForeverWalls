@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 244</title>
+<title>ForeverWalls · Beta 251</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -545,21 +545,26 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
  #start-screen #start-debug{right:auto;left:8px}
 }
 @media(max-width:370px){#start-screen .start-row button{font-size:12px}}
+@media(max-height:450px) and (orientation:landscape){
+ #start-screen .fw-credits{margin-top:5px!important;line-height:1.35!important}
+ #start-screen #start-message{margin-top:4px}
+ #start-screen[open]{align-items:safe center}
+}
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 244</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 251</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 <button id="start-cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Cinematic</button>
 </div><div class="start-links"><button id="start-settings">Options</button><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
-<p role="status" id="start-message"></p></div><a id="start-debug" href="#debug">Debug</a></dialog>
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 244</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
+<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 251</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 244</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 251</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -583,7 +588,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <small>Double-click to capture the mouse in the garden. Esc releases it. In flight, WASD moves freely and arrow keys follow the selected navigation mode.</small></section><section id="run-seeds">
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
  <div class="seed-row"><div><small>Music seed</small><b id="menu-music"></b></div><button id="copy-menu-music" type="button" aria-label="Copy music seed">Copy</button></div>
- <small id="menu-seed-status" role="status"></small></section></dialog>
+ <small id="menu-seed-status" role="status"></small><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></section></dialog>
 <div id="hud"><div id="walk-cue" role="status" aria-live="polite" hidden><span class="cue-icon" aria-hidden="true"></span><span class="cue-copy"><span class="cue-context"></span><span class="cue-direction"></span></span></div><button id="quick-tilt" hidden aria-label="Tilt control" aria-pressed="false" aria-controls="tilt-control"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(27 12 12)"><rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M11 17.8h2"/></g><path d="M2 10a10 10 0 0 1 6-7M4.6 2.6 8 3 7 6.3M22 14a10 10 0 0 1-6 7m3.4.4L16 21l1-3.3"/></svg></button><label id="quick-camera" hidden title="Flight camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h2"/></svg><select id="quick-lens" aria-label="Flight camera">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><small><strong>GHOULITH</strong></small><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit" title="Leave Cinematic mode and take control of this run" aria-label="Exit Cinematic mode and take control"><span>Exit<br>Cinematic</span></button></div><div id="film-text" hidden><span></span></div>
 <header><div id="name"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 30V15a12 12 0 0 1 24 0v15ZM7 30V15a8 8 0 0 1 16 0v15M15 29v-8m-5 0q5 0 5 5-5 0-5-5Zm10-4q-5 0-5 5 5 0 5-5Z"/><circle cx="15" cy="13" r="2"/></svg><div>ForeverWalls<small id="location">Forest sanctuary</small></div></div><div id="top-actions"><input type="checkbox" role="switch" id="film-start"><button id="new-world" title="Generate or revisit a world">✧ World</button><button id="sound" aria-pressed="false" title="Toggle water, splash and ambient sound">♫ Sound</button><button id="fly" aria-pressed="false" title="Toggle flight (F). VR: right stick up/down, right upper face button toggles flight; right lower face button switches Path / Free; left lower face button switches Auto / Manual.">✦ Fly</button><button id="vr" disabled><svg width="18" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/></svg><span>Checking VR</span></button></div></header>
@@ -53763,14 +53768,14 @@ const pathMat=std(0xeff0f0,.81,{vertexColors:true,map:repeat(pathTex,6,12),bumpM
 const skin=new T.MeshPhysicalMaterial({vertexColors:true,envMap:env,envMapIntensity:.56,roughness:.19,clearcoat:.89,clearcoatRoughness:.06,specularIntensity:1.12,side:T.DoubleSide});
 const glaze=(color,roughness=.18)=>new T.MeshPhysicalMaterial({color,envMap:env,envMapIntensity:.65,roughness,clearcoat:1,clearcoatRoughness:.09});
 scene.background=new C(0x243457);scene.fog=new T.FogExp2(0x283b54,.010);
-const sky=new T.HemisphereLight(0xb5c6ff,0x9b8175,.59);scene.add(sky);
+const sky=new T.HemisphereLight(0xb2bcff,0xa28175,.55);scene.add(sky);
 const sun=new T.SpotLight(0xffc59a,780,78,.96,.55,1.6);sun.target.position.set(2,2,7);sun.position.set(-26,12,24);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-23,right:23,top:24,bottom:-24,near:.1,far:94});sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.027;sun.shadow.bias=-.00015;scene.add(sun,sun.target);
 const rim=new T.PointLight(0x8aabff,245,43,1.65);rim.position.set(15,13,-16);scene.add(rim);
 const fill=new T.PointLight(0xffd7b7,112,24,2);scene.add(fill);fill.position.set(7,7,28);
  const duskLights=[];
  const templeKey=new T.SpotLight(0xffc1ab,1390,39,.69,.43,1.75);
  templeKey.position.set(-14.3,12.4,-7.5);templeKey.target.position.set(0,8.4,-16.2);templeKey.castShadow=true;templeKey.shadow.mapSize.set(1024,1024);templeKey.shadow.normalBias=.035;templeKey.shadow.bias=-.00035;scene.add(templeKey,templeKey.target);duskLights.push(templeKey);
- for(const [x,y,z,color,power,range] of [[-5,7,-9,0xffb88d,104,22],[10.4,8.2,25.5,0xffd1c8,105,17],[-2.7,2.3,21,0xffca9d,28,10],[2.9,2.1,3.4,0x7d9fd9,24,14]]){
+ for(const [x,y,z,color,power,range] of [[-5,7,-9,0xffb88d,104,22],[10.4,8.2,25.5,0xffd1c8,105,17],[-2.7,2.3,21,0xffca9d,28,10],[2.9,2.1,3.4,0x759bfd,34,15]]){
   const l=new T.PointLight(color,power,range,2);l.position.set(x,y,z);scene.add(l);duskLights.push(l)
  }
  // Small amber path markers, not harsh streetlights.
@@ -54398,7 +54403,7 @@ function clearMouthPlanting(){
   }
  }
 }
-function bake(){for(let [p,batch] of patches)for(let [type,arr] of Object.entries(batch)){
+function bake(){const instanceTint251=new C();for(let [p,batch] of patches)for(let [type,arr] of Object.entries(batch)){
  const indoors=p===inside||p.userData.interior,g=geo[type];
  // The old whole-room plant buckets could submit every leaf even when
  // only a small corner of the original batch intersected the view.
@@ -54416,7 +54421,7 @@ function bake(){for(let [p,batch] of patches)for(let [type,arr] of Object.entrie
   if(!rows.length)continue;
   const o=new T.InstancedMesh(g,indoors?(interiorPlantMats[type]||materials[type]):materials[type],rows.length);
   o.castShadow=!doors.includes(p)&&!['twig','petal'].includes(type);o.receiveShadow=true;
-  rows.forEach(([x,y,z,w,h,d,rx,ry,rz,col],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(rx,ry,rz,'YXZ');dummy.updateMatrix();o.setMatrixAt(i,dummy.matrix);o.setColorAt(i,new C(col))});
+  rows.forEach(([x,y,z,w,h,d,rx,ry,rz,col],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(rx,ry,rz,'YXZ');dummy.updateMatrix();o.setMatrixAt(i,dummy.matrix);o.setColorAt(i,instanceTint251.set(col))});
   p.add(o)
  }
 }patches.clear()}
@@ -54789,7 +54794,12 @@ for(let s of [-1,1])box(inside,tiled(5,2.3),s*14,H+4.35,-46,.54,9,24,false);
 // Rear wall is replaced by the open portal into the expansion.
 for(let z of [-38,-46,-54]){
  drum(inside,peach,0,H+.009,z,3.06,.018,3.06);
- drum(inside,trim,0,H+8.54,z,2.93,.28,2.93);drum(inside,glow,0,H+8.36,z,2.63,.13,2.63);
+ drum(inside,trim,0,H+8.54,z,2.93,.28,2.93);drum(inside,gardenLamp,0,H+8.36,z,2.63,.13,2.63);
+ for(let j=0;j<3;j++)drum(inside,j===1?trim:gardenLamp,0,H+8.17-.17*j,z,2.12-j*.49,.17,2.12-j*.49);
+ for(let side of [-1,1]){
+  drum(inside,hall,side*10.9,H+4.42,z,.72,8.84,.72);
+  drum(inside,gardenLamp,side*10.9,H+7.68,z,.8,.29,.8)
+ }
  const l=new T.PointLight(0xffbf8c,19,13);l.position.set(0,H+7.5,z);inside.add(l);
  for(let s of [-1,1]){let x=s*7;drum(inside,tiled(6,1),x,H+.3,z,2.55,.6,2.55);drum(inside,trim,x,H+.63,z,2.61,.105,2.61);drum(inside,mulch,x,H+.69,z,2.4,.06,2.4);palm(inside,x,H+.6,z,4.82,3.45);
  for(let j=0;j<13;j++){let a=j*2.4,xx=x+1.65*cos(a),zz=z+1.65*sin(a);broad(inside,xx,H+.6,zz,rr(.9,2.3),10);tuft(inside,xx,H+.98,zz,.72,6)}}
@@ -54809,7 +54819,7 @@ const palettes=[
  ['Mint Sorbet','#b6dacd',0x78b5a2,0xffe1b8,0xb3e0ef],['Orchid','#c7abd7',0xae75b2,0xffd2b0,0xcbd0ff],
  ['Melon','#f2c3a3',0xe0a05c,0xffd2aa,0xc5d9eb],['Opal','#d1d6e4',0xa3a8c5,0xffe3c2,0xa8cbea]
 ];
-const titles={river:'Palm River',grove:'Canopy Court',lilies:'Waterfall Lagoon',portal:'Portal Gallery',arcade:'Promenade',lagoon:'Lagoon',fountain:'Fountain Court',terrace:'Labyrinth Court',balcony:'Mezzanine',sculpture:'Pavilion',oval:'Oculus Gallery',skyGarden:'Sky Garden',stack:'Tiered Galleria',ring:'Hanging Garden',cascade:'Cascade Court'};
+const titles={violet:'Violet Lantern Conservatory',river:'Palm River',grove:'Canopy Court',lilies:'Waterfall Lagoon',portal:'Portal Gallery',arcade:'Promenade',lagoon:'Lagoon',fountain:'Fountain Court',terrace:'Labyrinth Court',balcony:'Mezzanine',sculpture:'Pavilion',oval:'Oculus Gallery',skyGarden:'Sky Garden',stack:'Tiered Galleria',ring:'Hanging Garden',cascade:'Cascade Court'};
 // The oval passage and sky garden are exclusive to the video landmarks.
 const betaStyles=['gallery','hanging','rose','canyon','promenade'];
 Object.assign(titles,{gallery:'Reflecting Gallery',hanging:'Hanging Gardens',rose:'Rose Arcade',canyon:'Porcelain Canyon',promenade:'Circular Promenade',stack:'Infinite Mezzanine',grove:'Cypress Cathedral',terrace:'Observatory Garden',lagoon:'Sunken Conservatory',fountain:'Submerged Plaza'});
@@ -54957,6 +54967,10 @@ for(const r of chambers){
  }
  if(r.kind==='terrace'&&!r.china&&!r.tiledMaze){r.layeredMaze=true;r.fixture='lightboxes';r.h=24+(r.detailSeed%5)}
  if(!r.lowCourt&&!r.layeredMaze&&['balcony','grove','sculpture','fountain'].includes(r.kind)&&(r.detailSeed>>>5)%3===0)r.fixture=['lightboxes','coves','oculi'][(r.detailSeed>>>9)%3]
+}
+{
+ const k=(worldSeed^0x174faf71)>>>0,i=4+(k%5);
+ chambers.splice(i,0,{kind:'violet',name:'Violet Lantern Conservatory',detailSeed:k,w:30+k%4,h:32+k%5,len:140+k%23,cx:(chambers[i-1].cx+chambers[i].cx)/2,color:'#96b6bf',accent:0xb591cf,light:0xffae69,fill:0x8b9aff,fixture:'lanterns',pattern:'waves',extended:true})
 }
 for(const r of chambers)if(r.returnVisit)r.returnTo=chambers.findIndex(o=>o.kind===r.kind&&!o.returnVisit&&!o.hybrid);
 
@@ -55199,12 +55213,12 @@ function basin(p,desc,x,z,rx,rz,mat,fountain=false){shadowOval(p,x,z,rx+.9,rz+.9
 function floorFor(r,p){
  const choice=((r.detailSeed>>>0)^923941)>>>0;
  const dry=r.design?r.design.water==='dry':!['river','lilies','lagoon','fountain','cascade','canyon','grove','terrace'].includes(r.kind);
- const style=r.hatch||r.landmark?'small':dry&&(choice%5===0||r.kind==='gallery')?'polished':['small','large','mosaic','large'][choice%4];
+ const style=r.kind==='violet'||r.hatch||r.landmark?'small':dry&&(choice%5===0||r.kind==='gallery')?'polished':['small','large','mosaic','large'][choice%4];
  r.floorFinish=style;
  const tileSize=style==='large'?1.25:style==='mosaic'?.25:.55;
  const nx=Math.max(1,Math.round(2*r.w/tileSize)),ny=Math.max(1,Math.round(r.len/(tileSize*(r.extended?2:1))));
  let t=texture((c,w,h)=>{
- let maze=r.kind==='rotunda', bg=maze?'#da702d':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':r.kind==='portal'?'#607c9e':'#e1d3c1', accent='#'+new C(r.accent).getHexString();
+ let maze=r.kind==='rotunda', bg=r.kind==='violet'?'#8cabb0':maze?'#da702d':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':r.kind==='portal'?'#607c9e':'#e1d3c1', accent='#'+new C(r.accent).getHexString();
  if(r.preview)bg=r.floorColor;
  c.fillStyle=bg;c.fillRect(0,0,w,h);const aspect=r.len/(2*r.w*(r.extended?2:1));
  // Inlays are painted independently of the metric grout grid in the floor shader.
@@ -55234,7 +55248,8 @@ function floorFor(r,p){
  },1024);
  if(r.extended){t.wrapT=T.MirroredRepeatWrapping;t.repeat.y=2}
  const polished=style==='polished';
- let m=std(0xffffff,polished?.105:.35,{map:t,envMap:polished?courtMap:env,envMapIntensity:polished?.44:.20});
+ const porcelain=chamberTones(r).edge.multiplyScalar(r.hybrid?.55:r.landmark?.83:r.preview?.88:.71);
+ let m=std(porcelain,polished?.135:r.kind==="violet"?.21:.29,{map:t,envMap:polished?courtMap:env,envMapIntensity:polished?.44:.20});
  m.name=polished?'Polished seamless porcelain':style==='mosaic'?'Mosaic ceramic floor':style==='large'?'Large square ceramic tiles':'Square glazed ceramic tiles';
  m.userData.floorGloss=polished;
  if(!polished)m.userData.floorGrid=[nx,ny,style==='mosaic'?1:0];
@@ -55293,7 +55308,49 @@ function flowerIsland(p,r,x,z,radius,mat){
  for(let k=0;k<12;k++){let a=k*TAU/12,xx=x+radius*.62*cos(a),zz=z+radius*.62*sin(a);broad(p,xx,H+.52,zz,.7,4);for(let j=0;j<2;j++)flower(p,xx+rr(-.14,.14),H+.83+rr(0,.24),zz+rr(-.15,.15),.17)}
  r.obstacles.push({x,z,rx:radius+.1,rz:radius+.1,top:1.6});
 }
-function pendant(p,x,y,z,lit=true){let g=group(p,x,y,z);pipe(g,bronze,[[0,1.4,0],[0,0,0]],.035,6);ball(g,lit?warmGlow:offLamp,0,-.23,0,.46,.53,.46);let rim=mesh(g,new T.TorusGeometry(.51,.04,7,24),bronze,0,-.23,0,false);rim.rotation.x=PI/2}
+// Frosted glass uses the existing UVs. No new geometry, lights or passes.
+const orangeLantern=new T.MeshBasicMaterial({toneMapped:false,map:texture((c,w,h)=>{
+ const g=c.createLinearGradient(0,0,0,h);
+ for(const [u,v] of [[0,'#a83e22'],[.22,'#ec5523'],[.5,'#ff762e'],[.71,'#ff9e48'],[1,'#cd5621']])g.addColorStop(u,v);
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=0;i<4;i++){const x=(.13+i*.25)*w,y=h*.38,b=c.createRadialGradient(x,y,0,x,y,h*.17);
+ b.addColorStop(0,'rgba(255,240,198,.9)');b.addColorStop(.23,'rgba(255,210,148,.36)');b.addColorStop(1,'rgba(255,167,102,0)');c.fillStyle=b;c.fillRect(x-h*.18,y-h*.18,h*.36,h*.36)}
+},128,64)});
+function chamberTones(r){
+ // The palette follows the authored surfaces even in a narrow Builder room.
+ if(!r.hybrid){
+  const original=r.kind==='original', violet=r.kind==='violet';
+  const color=new C(r.color||0xc0bed6),accent=new C(r.accent??0xffad72);
+  const fill=new C(r.fill??0xb2b3e2), key=new C(r.light??0xffbe99);
+  const theme=r.landmark||(r.hatch?'dome':r.layeredMaze?'terraces':r.lowCourt&&r.kind==='portal'?'midnight':r.kind);
+  const tint=({conservatory:0x748fc9,terraces:0x74ac7c,oculus:0xf391b5,original:0xf49caa,dome:0xe2966e,
+    midnight:0x535fac,violet:0xa78bea,river:0x6cc8ad,lagoon:0x50ada6,lilies:0x70b999,grove:0x76b57b,
+    gallery:0x8d96c1,hanging:0xc2879c,canyon:0x8ea4df,stack:0xc18baf,rose:0xe57f97})[theme];
+  const body=color.clone().lerp(accent,.39).lerp(new C(tint??r.color),tint?.49:.12);
+  const ink=new C(0x26365c),shadow=body.clone().multiplyScalar(.18).lerp(ink,.37);
+  const wash=body.clone().lerp(fill,violet?.32:.18);
+  return {shadow,wall:body.clone().multiplyScalar(r.landmark?.66:.46).lerp(ink,.16),
+   tile:body.clone().lerp(color,.33),wash,pool:body.clone().lerp(original||r.hatch?key:fill,.32),
+   edge:color.clone().lerp(key,.33).lerp(new C(0xfff2e3),.27)}
+ }
+ const [shade,glaze,light,trim]=({
+  lagoon:[0x143e40,0x65b7a1,0x79e0be,0xbfe5be],
+  fountain:[0x58223e,0xdd867d,0xff9685,0xffd4a6],
+  stack:[0x4a1c45,0xcb799e,0xf890bd,0xffc8dc],
+  sculpture:[0x113d32,0x61ab80,0x63dfa7,0xd6efc4],
+  cascade:[0x39254e,0xa78aca,0xba92ff,0xeccafa],
+  canyon:[0x192b51,0x758fb9,0x528aff,0xa6daff],
+  grove:[0x20342a,0x83a75c,0xa6d480,0xffe8ac]
+ })[r.kind]||[0x39334c,0x988aa2,0xffc6be,0xffdfce];
+ const local=new C(r.color);
+ return {wall:new C(shade).lerp(local,.13),shadow:new C(shade).lerp(local,.055),
+  tile:new C(glaze).lerp(local,.34),wash:new C(light).lerp(local,.19),
+  edge:new C(trim).lerp(local,.24),pool:new C(light).lerp(local,.12)}
+}
+const dropGeo=new T.SphereGeometry(1,12,8),wireGeo=new T.CylinderGeometry(1,1,1,6);
+function globe247(p,m,x,y,z,w,h,d){const o=mesh(p,dropGeo,m,x,y,z,false);o.scale.set(w,h,d);return o}
+function cord247(p,m,x,y,z,w,h,d){const o=mesh(p,wireGeo,m,x,y,z,false);o.scale.set(w,h,d);return o}
+function pendant(p,x,y,z,lit=true){let g=group(p,x,y,z);cord247(g,bronze,0,.7,0,.035,1.4,.035);globe247(g,lit?orangeLantern:offLamp,0,-.23,0,.46,.53,.46);let rim=mesh(g,new T.TorusGeometry(.51,.04,7,24),bronze,0,-.23,0,false);rim.rotation.x=PI/2}
 
 const fixedLights=[];
 function fixedPoint(parent,color,intensity,range,x,y,z){let l=new T.PointLight(color,intensity,range,2);l.position.set(x,y,z);parent.add(l);fixedLights.push(l);return l}
@@ -55301,21 +55358,21 @@ function fixedPoint(parent,color,intensity,range,x,y,z){let l=new T.PointLight(c
 // so each source overlaps both neighbors without a hot spot at the emitter.
 function chamberBounce(p,r){
  const length=r.front-r.back,n=Math.max(2,Math.ceil(length/23)),step=length/n;
- const warm=new C(0xffebe0).lerp(new C(r.light||0xffbc98),.26);
- const cool=new C(0xdbe5ff).lerp(new C(r.fill||0xb6bbff),.3);
+ const tint=chamberTones(r);
  for(let i=0;i<n;i++){
   const upper=i%2===0,side=(i%4<2?1:-1)*(upper?1:-1);
   const y=r.h*(upper?.79:.23),x=side*r.w*.32,z=r.front-(i+.5)*step;
   const reach=Math.hypot(r.w*.95,r.h*.61,step*1.35);
-  const wash=fixedPoint(p,upper?warm:cool,upper?.87:.69,reach,x,H+y,z);
+  const wash=fixedPoint(p,upper?tint.wash:tint.pool,(r.hybrid?(upper?.66:.49):(upper?.78:.59))*(r.landmark?1:.75+.055*((r.detailSeed>>>4)%5)),reach,x,H+y,z);
   wash.decay=.18
  }
 }
 function lightRoom(p,r){
  chamberBounce(p,r);
+ const bounce=chamberTones(r);
  if(r.extended){
   for(let [q,s] of [[.115,1],[.455,-1],[.89,1]]){
-   fixedPoint(p,s>0?r.fill:r.light,132,25,s*r.w*.29,H+6.1,mix(r.front,r.back,q))
+   fixedPoint(p,s>0?(r.hybrid?r.fill:bounce.pool):r.light,132,25,s*r.w*.29,H+6.1,mix(r.front,r.back,q))
   }
  }
  // These fixtures are permanently on or off, with small warm pools and a weak cool wash.
@@ -55839,6 +55896,15 @@ function bend(l,z){
  return mix(l.x1,l.x2,smooth(t,0,1))+l.swing*q*q*(l.double?1.45*cos(PI*t):1+.19*cos(PI*t))
 }
 function bypass(r,z){
+ if(r?.curve?.bays&&['fountain','lagoon'].includes(r.kind)){
+  const u=clamp((r.front-z)/r.len),side=r.detailSeed&1?1:-1;
+  return side*(r.kind==='lagoon'?min(7,r.w*.225)*sin(2*TAU*u)*sin(PI*u):min(10,r.w*.32)*smooth(u,.09,.295)*(1-smooth(u,.41,.69)))
+ }
+ if(r?.kind==='violet'&&r.islandTurn){
+  const t=clamp((r.front-z)/r.len);
+  return r.islandTurn*min(12.2,r.w*.385)*smooth(t,.16,.445)*(1-smooth(t,.552,.845))
+ }
+ if(r?.kind==='violet'){const t=clamp((r.front-z)/r.len);return (r.detailSeed&1?1:-1)*min(5,r.w*.16)*sin(TAU*t)*sin(PI*t)}
  if(r?.layeredMaze){
   const u=clamp((r.front-z)/r.len);
   return min(r.w*.49,15,r.len*.105)*sin(TAU*u)*sin(PI*u)
@@ -55916,13 +55982,61 @@ function guideRoomClear(r,x,z,y,pad=.64){
  return true
 }
 function prepareSafeGuide(r){
+ prepareBaseGuide(r);
+ if(!r.guideUnresolved&&!r.turn250)planTurn250(r)
+}
+// Reserve a short curved flight around a ceramic lantern tower only after
+// checking the completed room. The rest of the authored guide stays intact.
+function planTurn250(r){
+ if(!r.group||r.hatch||r.kind==='original'||r.landmark||r.hybrid||r.design||r.lowCourt||r.layeredMaze||r.secondPass||r.returnVisit||
+  r.tiledMaze||r.china||r.previewSize?.depth||r.len<108||r.len>280||r.w<19||r.h<23||
+  !['hanging','grove','lagoon','fountain','lilies','balcony','sculpture','stack','gallery','cascade'].includes(r.kind)||
+  (r.structure??3)<2||(r.detailSeed>>>9)%5>=3)return;
+ const k=r.detailSeed>>>0,base=-(r.drop||0),radius=3.45;
+ for(const t of [.39,.58,.48,.30,.68]){
+  const z=r.front-t*r.len,reach=min(33,r.len*.23);
+  const hi=min(r.h*.58,max(11,revealRailHeight(r,z)+6));
+  if(r.volumes.some(v=>abs(v.x)<v.rx+radius+.6&&abs(v.z-z)<v.rz+radius+.6&&v.top>base+.55&&v.bottom<hi+1)||
+   r.obstacles.some(v=>abs(v.x)<v.rx+radius+.6&&abs(v.z-z)<v.rz+radius+.6&&v.top>base+.55))continue;
+  for(const s of [k&1?1:-1,k&1?-1:1]){
+   const dx=s*7.4-guideRoomBaseX(r,z)-guideCorrection(r,z)[0];
+   if(abs(dx)>9.5)continue;
+   const q={lo:z-reach,hi:z+reach,a:z-5,b:z+5,dx,dy:0};
+   r.safeGuide.push(q);let clear=true;
+   const range=Math.ceil(1000*reach/r.len);
+   for(let j=-range;j<=range;j++){
+    const zz=r.front-r.len*(Math.round(t*1000)+j)/1000,[mx,my]=guideCorrection(r,zz),x=guideRoomBaseX(r,zz)+mx,y=revealRailHeight(r,zz)+my;
+    if(hypot(x,zz-z)<5.9||!guideRoomClear(r,x,zz,y,1.12)||!guideRoomClear(r,x,zz,y,.64)){clear=false;break}
+   }
+   if(!clear){r.safeGuide.pop();continue}
+   const p=r.group,tone=chamberTones(r),rim=glaze(tone.tile,.29);
+   const stem=glaze(tone.shadow,.32),height=hi-base;
+   drum(p,stem,0,H+base+height*.5,z,2.53,height,2.53);
+   for(let j=0;j<4;j++){
+    const y=base+.6+j*(height-1.2)/3;
+    drum(p,rim,0,H+y,z,3.26,.77,3.26);
+    drum(p,warmGlow,0,H+y+.46,z,3.06,.14,3.06)
+   }
+   for(let i=0;i<10;i++){
+    const a=TAU*i/10;
+    cord247(p,rim,2.59*cos(a),H+base+height*.5,z+2.59*sin(a),.22,height,.22)
+   }
+   globe247(p,orangeLantern,0,H+hi+.7,z,1.58,1.58,1.58);
+   volume(r,0,z,radius,radius,base,hi+2.3,false,'disc');
+   r.turn250={t,side:s};return
+  }
+ }
+}
+
+function prepareBaseGuide(r){
  r.safeGuide=[];r.guideUnresolved=0;
  if(r.hatch||r.kind==='original'||!r.volumes||r.len<9||r.preview&&(r.len>280||r.w>65||r.previewSize?.depth>0))return;
- const lo=r.back+.9,hi=r.front-.9,step=r.kind==="hanging"?.23:.60,n=Math.ceil((hi-lo)/step);
+ const detailed=r.kind==='cascade'||r.kind==='canyon'&&r.hybrid;
+ const lo=r.back+(detailed?0:.9),hi=r.front-(detailed?0:.9),step=(r.layeredMaze||r.kind==="hanging")?.23:.60,n=detailed?1000:Math.ceil((hi-lo)/step);
  const sample=Array.from({length:n+1},(_,i)=>{
-  const z=mix(lo,hi,i/n);return {z,x:guideRoomBaseX(r,z),y:revealRailHeight(r,z)}
+  const z=detailed?r.front-r.len*(n-i)/n:mix(lo,hi,i/n);return {z,x:guideRoomBaseX(r,z),y:revealRailHeight(r,z)}
  });
- const clear=(s,dx=0,dy=0)=>{const c=guideCorrection(r,s.z);return guideRoomClear(r,s.x+c[0]+dx,s.z,s.y+c[1]+dy,r.kind==="hanging"?1.65:.64)};
+ const clear=(s,dx=0,dy=0)=>{const c=guideCorrection(r,s.z);return guideRoomClear(r,s.x+c[0]+dx,s.z,s.y+c[1]+dy,(r.layeredMaze||r.kind==="hanging")?1.65:detailed?.83:.64)};
  const bad=sample.map((s,i)=>!clear(s)?i:-1).filter(i=>i>=0);
  if(!bad.length)return;
  const regions=[];
@@ -55938,7 +56052,7 @@ function prepareSafeGuide(r){
  for(const region of regions){
   const a=sample[max(0,region.a-2)].z,b=sample[min(n,region.b+2)].z;
   let fix=null;
-  for(const length of (r.kind==="hanging"?[13,10,8,6,18]:[6,9,13,18])){
+  for(const length of (r.layeredMaze||r.kind==="hanging"?[13,10,8,6,18]:[6,9,13,18])){
    const left=max(lo,a-length),right=min(hi,b+length);
    if(left>=a-.5||right<=b+.5)continue;
    const relevant=sample.filter(s=>s.z>=left-.65&&s.z<=right+.65);
@@ -55956,8 +56070,21 @@ function prepareSafeGuide(r){
 function sightline(z){return -Math.atan2(routeCenter(z-8)-routeCenter(z+4),12)}
 // A chord at either end joins the elliptical shell to the flat door frames.
 function planCurve(r){
+ if(r.hybrid&&r.w>=24&&r.h>=31&&r.len>=105&&r.len<330&&r.w<=58&&r.h<140){
+  const neck=r.w*(r.kind==='canyon'?.86:r.kind==='sculpture'?.69:.57);
+  r.curve={neck,mid:(r.front+r.back)/2,depth:r.len*.5/sqrt(1-(neck/r.w)**2),bays:({lagoon:3,fountain:2,canyon:4,stack:3,grove:4,cascade:2,sculpture:1})[r.kind]};
+  return
+ }
+ if(!r.hybrid&&!r.landmark&&!r.design&&!r.secondPass&&!r.returnVisit&&!r.lowCourt&&!r.layeredMaze&&!r.hatch&&
+  ['lagoon','fountain','grove','lilies','river','cascade','sculpture','stack','hanging'].includes(r.kind)&&
+  r.w>=18&&r.len>=86&&r.len<=300&&r.h>=22&&((r.detailSeed>>>7)%4!==0)){
+  const neck=r.w*(['stack','hanging','river'].includes(r.kind)?.86:.74);
+  r.curve={neck,depth:r.len*.5/sqrt(1-(neck/r.w)**2),mid:(r.front+r.back)/2,
+   lobes:({grove:4,lagoon:3,river:3,sculpture:1})[r.kind]||2,phase:(r.detailSeed%31)*.2,scalloped:true};
+  return
+ }
  if(r.lowCourt||r.layeredMaze){delete r.curve;delete r.corners;delete r.windows;delete r.shelves;delete r.secondPass;return}
- if(!r.design&&r.kind!=='promenade'&&r.kind!=='ring'&&r.kind!=='rotunda'&&!['conservatory','oculus'].includes(r.landmark))return;
+ if(!r.design&&r.kind!=='violet'&&r.kind!=='promenade'&&r.kind!=='ring'&&r.kind!=='rotunda'&&!['conservatory','oculus'].includes(r.landmark))return;
  const half=r.len/2,neck=9.4;
  if(r.hatch&&!r.previewSize)r.w=hypot(half,neck);
  if(r.landmark==='oculus'&&!r.previewSize)r.w=25;
@@ -55971,6 +56098,10 @@ function wallReach(r,z){
  if(!r.curve)return r.w;
  const t=(z-r.curve.mid)/r.curve.depth;
  const w=r.w*sqrt(max(0,1-t*t));
+ if(r.curve.bays){
+  const v=clamp((r.front-z)/r.len),bow=sin(PI*v);
+  return w-(w-r.curve.neck)*(.17-.17*cos(TAU*v*r.curve.bays))*bow
+ }
  if(!r.curve.lobes)return w;
  const u=clamp((r.front-z)/r.len);
  return w-(w-r.curve.neck)*.155*(.5+.5*cos(TAU*r.curve.lobes*u+r.curve.phase))*sin(PI*u)
@@ -56001,7 +56132,7 @@ function highWallShade(mat,r){
   `);
   shader.fragmentShader='varying float fwWallHeight;uniform vec2 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    float fwD=smoothstep(fwShadeHeight.x,fwShadeHeight.y,fwWallHeight);
-   outgoingLight*=mix(1.,.023,fwD);
+   outgoingLight*=mix(vec3(1.),vec3(.022,.029,.054),fwD);
    #include <opaque_fragment>
   `);
  };
@@ -56009,7 +56140,7 @@ function highWallShade(mat,r){
 }
 function curvedWalls(p,r,mat,edge){
  const {neck,depth,mid}=r.curve,limit=Math.acos(neck/r.w);
- const base=mat.clone();base.side=T.DoubleSide;const glaze=highWallShade(base,r),upperEdge=highWallShade(edge,r);
+ const base=mat.clone();if(r.curve.bays)base.color.copy(chamberTones(r).wall);else base.color.lerp(chamberTones(r).wall,r.landmark?.18:.39);base.side=T.DoubleSide;const glaze=highWallShade(base,r),upperEdge=highWallShade(edge,r);
  for(const side of [-1,1]){
   function arc(u,y,inset=0){
    const a=(2*u-1)*limit,x=side*cos(a),z=sin(a),d=hypot(x/r.w,z/depth);
@@ -56026,7 +56157,7 @@ function curvedWalls(p,r,mat,edge){
    const line=Array.from({length:73},(_,i)=>arc(i/72,y,.12));
    pipe(p,y===.32?amberLine:y===3.7?bronze:upperEdge,line,y>4?.19:.095)
   }
-  const bays=Math.floor(dist[count]/5.7);
+  if(r.curve.bays||r.curve.scalloped||r.kind==="violet")continue;const bays=Math.floor(dist[count]/9.7);
   for(let j=0;j<bays;j++){
    const k=dist.findIndex(d=>d>=(j+.5)*dist[count]/bays),u=k/count;
    const [x,,z]=arc(u,0,.24),a=(2*u-1)*limit;
@@ -56819,11 +56950,11 @@ function compositionStation(r,u,side){
 function roomConstructionBudget(r){
  if(r.hatch||r.landmark||r.kind==='original'||r.kind==='rotunda'||
     r.preview&&(r.len>260||r.w>50||r.h>140))return {ground:1,vertical:1,structure:1};
- if(r.hybrid)return {ground:1.4,vertical:1.3,structure:1.1};
+ if(r.hybrid)return {ground:1.18,vertical:1.05,structure:1.1};
  const spacious=!r.design&&!r.monumental&&
     ['rose','promenade','sculpture','portal','arcade','ring','balcony'].includes(r.kind)&&
     r.w>=24&&r.len>=130&&r.h>=28;
- return {ground:spacious?1.85:1.4,vertical:1.3,structure:1.3}
+ return {ground:spacious?1.52:1.2,vertical:1.08,structure:1.12}
 }
 function constructionCount(r,count,category){
  return Math.round(count*roomConstructionBudget(r)[category])
@@ -57393,7 +57524,487 @@ function scenicVistas(r,mat,edge){
  seed=saved
 }
 
-function addRoom(r,index){
+// Continuous ribbons share their sampled perimeter with collision. Pack all
+// faces by finish, including the handrails, before the section batching pass.
+function arcadeKit(r,p){
+ const bins=new Map();
+ function face(m,a,b,c,d){
+  if(!bins.has(m))bins.set(m,{v:[],uv:[]});
+  const {v,uv}=bins.get(m),dist=(a,b)=>hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/4;
+  const w=4*dist(a,b),h=4*dist(a,d);
+  for(const q of [a,b,c,a,c,d])v.push(q[0],q[1]+H,q[2]);
+  if(abs(a[1]-b[1])+abs(a[1]-d[1])<.0001){
+   for(const t of [a,b,c,a,c,d])uv.push(t[0],t[2])
+  }else uv.push(0,0,w,0,w,h,0,0,w,h,0,h)
+ }
+ function band(m,n,point){
+  for(let i=0;i<n;i++)face(m,point(i/n,0),point((i+1)/n,0),point((i+1)/n,1),point(i/n,1))
+ }
+ function slab(m,at,n,y,h,solid=true,deck=true){
+  const q=(u,v,b=0)=>{const [x,z]=at(u,v);return [x,y-b*h,z]};
+  for(const b of [0,1])band(m,n,(u,v)=>q(u,v,b));
+  for(const v of [0,1])band(m,n,(u,b)=>q(u,v,b));
+  for(const u of [0,1])band(m,1,(v,b)=>q(u,v,b));
+  if(!solid)return;
+  for(let i=0;i<n;i++){
+   const a=i/n,b=(i+1)/n,poly=[at(a,0),at(b,0),at(b,1),at(a,1)];
+   const xs=poly.map(q=>q[0]),zs=poly.map(q=>q[1]),x=(min(...xs)+max(...xs))/2,z=(min(...zs)+max(...zs))/2;
+   if(poly.reduce((s,[x,z],j)=>s+x*poly[(j+1)%4][1]-z*poly[(j+1)%4][0],0)>0)poly.reverse();
+   const v=volume(r,x,z,max(...xs)-x,max(...zs)-z,y-h,y,deck);
+   v.stairPoly=poly;v.approach=true
+  }
+ }
+ function finish(){
+  for(const [m,{v,uv}] of bins){
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+   const material=m.clone();material.side=T.DoubleSide;
+   mesh(p,g,material,0,0,0,false).name='Continuous gallery'
+  }
+ }
+ return {band,slab,finish}
+}
+function violetGarden(p,r,mat,edge){
+ const kit=arcadeKit(r,p),{slab,band}=kit,L=r.len,W=r.w,h=r.h,k=r.detailSeed>>>0,s=k&1?1:-1,Z=t=>r.front-t*L;
+ const lilac=mat.clone();lilac.color.set(0xe5c6ff);lilac.roughness=.21;
+ const jade=glaze(r.preview?r.floorColor:0x86b8ba,.24);
+ const metal=std(0x58414b,.23,{metalness:.44,envMap:courtMap,envMapIntensity:.46});
+ const globe=orangeLantern;
+ const variation=(k>>>5)%7*.18;
+ const mid=Z(.5),rx=W*.67,rz=L*.408;
+ const outline=Array.from({length:96},(_,i)=>{const a=TAU*i/96;return [rx*cos(a)+s*W*.075*sin(a*2),mid+rz*sin(a)]});
+ poolWater(p,outline,0,mid,.165,1).userData.waterFamily='illuminated';
+ poolRibbon(p,outline,0,mid,[[1,.18],[1.01,.25],[1.036,.25],[1.04,0]],jade);
+ const y=min(10.5,h*.34),span=min(2.45,L*.031),big=h>=21&&L>=54&&W>=16;
+ const complexity=r.structure??5,step=min(10,(h-y)*.31);
+ const layers=1+min(3,Math.floor((h-y-3.6)/max(6.5,step)));
+ const tiers=b=>max(1,min(layers,1+Math.floor((complexity+(b===-s?1:0))*.5)));
+ const reach=(t,b,j=0)=>wallReach(r,Z(t))*(.635+.058*sin(t*TAU*2+variation+b+j)+j*.018);
+ const linksAt=j=>j===0?[.34,.70]:j===1&&complexity>=2?[.22,...(complexity>=4?[.82]:[])]:j===2&&complexity>=3?[.67,...(complexity>=5?[.18]:[])]:[];
+ r.islandTurn=big&&W>=30&&L>=132&&h>=35?-s:0;
+ if(r.islandTurn){
+  const z=Z(.50),height=min(20,h*.47),x=s*1.6;
+  for(let i=0;i<3;i++){
+   const Y=height*(i+1)/3,rad=8.4-i*.85,d=12.2-i*1.4;
+   drum(p,i===1?lilac:mat,x,H+Y/2,z,rad,Y,d);
+   drum(p,edge,x,H+Y-.26,z,rad+.44,.52,d+.44);
+   drum(p,warmGlow,x,H+Y-.63,z,rad+.12,.13,d+.12);
+   volume(r,x,z,rad+.45,d+.45,0,Y,true,'disc');
+   for(let j=0;j<11;j++){
+    const a=TAU*j/11,xx=x+(rad-.31)*cos(a),zz=z+(d-.31)*sin(a);
+    tuft(p,xx,H+Y+.36,zz,.98,6);
+    broad(p,xx,H+Y,zz,1.16,5);
+    if(j%3===0)ivy(p,x+(rad+.53)*cos(a),H+Y,z+(d+.53)*sin(a),3.7,.36)
+   }
+   for(let side of [-1,1]){
+    waterfall(p,i?Y-height/3:.17,Y+.05,.13,(u,v)=>[x+(rad+.56+v)*sin((u-.5)*.87),z+side*(d+.56+v)*cos((u-.5)*.87)]);
+    fixedPoint(p,0x79bfff,124,19,x,H+Y-1,z+side*(d+2))
+   }
+  }
+const spellGlowTexture=texture((c,w,h)=>{let g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.49);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.15,'rgba(255,255,255,.92)');g.addColorStop(.36,'rgba(255,249,229,.42)');g.addColorStop(.72,'rgba(218,229,255,.12)');g.addColorStop(1,'rgba(218,229,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},128);
+  const gold=new T.MeshBasicMaterial({color:0xffb259,toneMapped:false});
+  const moon=new T.MeshBasicMaterial({color:0xffdd94,toneMapped:false});
+  const silk=std(0xc49aff,.26,{emissive:0x793cc3,emissiveIntensity:.86,side:T.DoubleSide});
+  const silk2=std(0xffa4da,.26,{emissive:0xbc4388,emissiveIntensity:.82,side:T.DoubleSide});
+  const cy=min(height+10,h-7.1);
+  ball(p,moon,x,H+cy,z,4,4,4);
+  const aura=new T.Sprite(new T.SpriteMaterial({map:spellGlowTexture,blending:T.AdditiveBlending,depthWrite:false}));p.add(aura);aura.scale.set(25,25,1);aura.position.set(x,H+cy,z+3.9);aura.material.color.set(0xff8845);aura.material.opacity=.65;
+  for(let i=0;i<2;i++){
+   const ring=mesh(p,new T.TorusGeometry(6+i*.85,.054,6,96),gold,x,H+cy,z);
+   ring.rotation.set(.22,i?-.64:.64,.1)
+  }
+  for(let i=0;i<24;i++){
+   let a=TAU*i/12+(i>=12?.26:0),outer=i<12;
+   const at=(u,v)=>{
+    const b=a+(v-.5)*.75*(.12+.88*sin(PI*u)),R=1+u*(outer?12:7.4);
+    return [x+R*cos(b),height+.25+u*u*(outer?4.3:9)+1.6*sin(PI*u)*sin(PI*v),z+R*sin(b)*.79]
+   };
+   for(let j=0;j<8;j++)band(outer?silk:silk2,16,(u,v)=>at(u,(j+v)/8));
+   for(let j of [0,1])band(gold,16,(u,v)=>{const q=at(u,j);q[1]+=(v-.5)*.14;return q});
+   let [xx,Y,zz]=at(1,.5);
+   if(outer){
+    const drop=3.2+2.8*(i%3);
+    cord247(p,metal,xx,H+Y-drop/2,zz,.036,drop,.036);
+    globe247(p,globe,xx,H+Y-drop,zz,.55,.85,.55);
+   }
+  }
+  const pts=[];
+  for(let i=0;i<1500;i++){
+   let a=i*2.3999,rad=7+10*(.5+.5*sin(i*73.814));
+   pts.push(x+rad*cos(a),H+cy-3+11*sin(i*18.78),z+rad*sin(a))
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+  p.add(new T.Points(geo,new T.PointsMaterial({color:0xffcf8b,size:.16,map:spellGlowTexture,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+  volume(r,x,z,7,7,height,cy+5,false,'disc');
+  for(let i=0;i<24;i++){
+   const a=i*TAU/24;
+   volume(r,x+9.6*cos(a),z+7.6*sin(a),3.6,3.1,height,height+9,false,'disc')
+  }
+
+ }
+
+ function lamp(x,z,roof,drop,rad,lit){
+  const cy=roof-drop;
+  cord247(p,metal,x,H+roof-drop/2,z,.048,drop,.048);
+  globe247(p,lit?globe:warmGlow,x,H+cy,z,rad,rad,rad);
+  volume(r,x,z,rad,rad,cy-rad,cy+rad,false,'disc');
+  if(lit)fixedPoint(p,0xffaa61,92,17,x,H+cy-.12,z)
+ }
+ if(big){
+  // A pair of curved bridges joins opposite banks. The rail dives under
+  // the first crossing and climbs into the open volume above the second.
+  for(const b of [-1,1]){
+   const levels=tiers(b);
+   for(let j=0;j<levels;j++){
+    const Y=y+j*step,at=(t,v)=>[b*mix(reach(t,b,j),wallReach(r,Z(t))+.08,v),Z(t)];
+    slab(j%2?mat:lilac,(u,v)=>at(.09+.82*u,v),36,Y,1.05);
+    const spans=[];let start=.09;
+    for(const cut of linksAt(j)){spans.push([start,cut-(span+.45)/L]);start=cut+(span+.45)/L}
+    spans.push([start,.91]);
+    for(const [a,c] of spans){
+     const n=Math.ceil((c-a)*30);
+     slab(metal,(u,v)=>{let [x,z]=at(mix(a,c,u),0);return [x+b*v*.105,z]},n,Y+1.07,.11,true,false);
+     for(let i=0;i<=n;i++){let [x,z]=at(mix(a,c,i/n),0);box(p,metal,x,H+Y+.49,z,.08,1,.08,false)}
+    }
+    for(let i=0;i<7;i++){
+     const t=.14+.12*i,[x,z]=at(t,.42);
+     lamp(x,z,Y-1.05,1.85+(i%3)*.46,.55,i%2===0);
+     if(j===0){
+      const xx=b*wallReach(r,z)*.89;
+      drum(p,mat,xx,H+Y/2,z,.81,Y,.81);
+      volume(r,xx,z,.81,.81,0,Y,false,'disc')
+     }
+     if(i%2===0&&linksAt(j).every(v=>abs(t-v)*L>span+3)){
+      const [gx]=at(t,.16);
+      terraceGarden(p,r,gx,Y,z,1.21,2.14,edge,0);
+      ivy(p,at(t,0)[0]-b*.18,H+Y+.28,z,3.5,.21)
+     }
+    }
+   }
+  }
+  for(let j=0;j<min(tiers(s),tiers(-s));j++)for(const t of linksAt(j)){
+   const y=min(10.5,h*.34)+j*step;
+   const at=(u,v)=>[mix(-reach(t,-1,j)-1,reach(t,1,j)+1,u),Z(t)+(v-.5)*span*2+sin(PI*u)*(t<.5?1:-1)*min(5,L*.04)];
+   slab(lilac,at,22,y-.018,.94);
+   for(const b of [0,1]){
+    slab(metal,(u,v)=>at(u,b+(v-.5)*.11/span/2),22,y+1.04,.1,true,false);
+    for(let i=0;i<=18;i++){const [x,z]=at(i/18,b);box(p,metal,x,H+y+.48,z,.09,1,.09,false)}
+    band(jade,24,(u,v)=>{const [x,z]=at(u,b+(b?1:-1)*.004);return [x,y-.95-v*3.2*pow(abs(2*u-1),3),z]})
+   }
+   fixedPoint(p,0x52cdea,157,20,0,H+y-2,Z(t))
+  }
+ }
+ if(big){
+  // Freestanding arcades above the gallery, open on both sides.
+  for(const side of [-s,s]){const cap=y+step;
+  if(tiers(side)>1)for(let i=0;i<6;i++){
+   const t=.14+i*.12,a=side*wallReach(r,Z(t))*.89,b=side*wallReach(r,Z(t+.12))*.89;
+   const spring=cap-1.05-min(4,(cap-y)*.5);
+   for(let j=0;j<tiers(side)-1;j++){
+    const low=y+(cap-y)*j;
+    const curve=(u,v,f)=>[mix(a,b,u)+f*.62,low+mix(spring-y+min(4,(cap-y)*.5)*sqrt(max(0,4*u*(1-u)))-.5,cap-y-1.05,v),Z(t+.12*u)];
+    for(const f of [-1,1])band(lilac,18,(u,v)=>curve(u,v,f));
+    band(jade,18,(u,v)=>curve(u,0,2*v-1));
+    {
+     for(const m of i===5?[0,1]:[0]){
+      const x=mix(a,b,m),z=Z(t+.12*m);
+      drum(p,mat,x,H+low+(cap-y)/2,z,.67,cap-y,.67);
+      volume(r,x,z,.67,.67,low,low+cap-y,false,'disc')
+     }
+    }
+    for(let m=0;m<10;m++){
+     const [x,yy,z]=curve((m+.5)/10,0,0);
+     volume(r,x,z,.62+abs(a-b)/20,L*.006,yy,low+cap-y-1.05)
+    }
+   }
+  }
+  }
+  for(let i=0;i<6;i++){
+   const t=[.165,.26,.404,.617,.745,.836][i],b=i<2||i>3?s:-s,z=Z(t),x=b*wallReach(r,z)*.55;
+   const radius=min(3.6,W*.105,L*.021);
+   terraceGarden(p,r,x,.03,z,radius,radius*1.42,lilac,0);
+   clippedTree(p,x,H+.61,z,4.3,radius*.64);
+   volume(r,x,z,radius*.8,radius*.8,.56,5+radius*.69,false,'disc');
+   for(let j=0;j<6;j++)flower(p,x+radius*.74*cos(j),H+1.03,z+radius*sin(j),.24,0xf491bd)
+  }
+ }
+ const count=big?3:1;
+ for(let i=0;i<count;i++){
+  const t=big?[.215,.52,.805][i]:.5,z=Z(t),b=i===1?s:-s,scale=min(W/30,L/135,1.15),d=min(L*.063,10);
+  for(let j=0;j<3;j++){
+   const a=W*((r.islandTurn&&i===1?.435:.295)+j*.115),x=b*a,top=(j+1)*min(2.48,h*.076)*(i===1?1.14:.86);
+   drum(p,jade,x,H+top/2,z,W*.116,top,d*.95);
+   volume(r,x,z,W*.116,d*.95,0,top,true,'disc');
+   for(let m of [-1,1]){
+    const zz=z+m*d*.62;
+    mallStonePart(p,x,zz,top-.48,2.8*scale,1.9*scale,2.6*scale,0,0x717787);
+    tuft(p,x,H+top+.85*scale,zz,1.3*scale,8);
+    volume(r,x,zz,2.7*scale,2.5*scale,top,top+1.7*scale,false,'disc')
+   }
+   waterfall(p,j?top*j/(j+1):.17,top+.08,.18,(u,off)=>[x-b*(W*.116*cos((u-.5)*.94)+.14+off),z+d*.95*sin((u-.5)*.94)]);
+   if(j===2&&big){clippedTree(p,x,H+top,z,4.2*scale,2.1*scale);volume(r,x,z,2.6*scale,2.6*scale,top,top+6.5*scale,false,'disc')}
+  }
+  fixedPoint(p,0x7ad6ee,154,21,b*W*.21,H+3,z);
+  waterSoundPositions.push({room:r,x:b*W*.21+(r.cx||0),y:2,z,fall:true});
+  hallLilyPads(p,-b*W*.29,z,4*scale,6*scale,.17,k+i,12)
+ }
+ for(let i=0;i<6;i++){
+  const z=Z(.14+i*.144);
+  fixedPoint(p,i%2?0x9483ff:0x84bcff,235,32,(i%2?1:-1)*wallReach(r,z)*.71,H+h*.62,z)
+ }
+ kit.finish();
+ r.routeProfile=big?[[0,3.2],[.18,4],[.405,3.1],[.61,min(h-4,y+6)],[.755,min(h-4,y+5)],[1,3.2]]:[[0,3.2],[1,3.2]]
+}
+function expandable(r){
+ return r&&!r.hatch&&!r.landmark&&!r.lowCourt&&!r.layeredMaze&&r.kind!=='original'
+}
+function hybridVault(r,mat,edge){
+ const p=r.group,{slab,band,finish}=arcadeKit(r,p),k=r.kind,W=r.w,L=r.len,h=r.h,Z=t=>r.front-t*L;
+ const level=r.structure??3,lag=k==='lagoon',spring=k==='fountain',sky=k==='stack',art=k==='sculpture',falls=k==='cascade',deep=k==='canyon',forest=lag||k==='grove';
+ const tone=chamberTones(r),ivoryTile=mat.clone();ivoryTile.color.copy(tone.tile);ivoryTile.roughness=.36;
+ const blue=mat.clone();blue.color.copy(tone.shadow);blue.roughness=.4;
+ const amber=new T.MeshBasicMaterial({color:tone.edge.clone().multiplyScalar(.42),toneMapped:false}),ice=new T.MeshBasicMaterial({color:tone.edge.clone().multiplyScalar(.68)});
+ const base=-(r.drop||0),bays=art?6:forest?8:7,low=deep?17:lag?8:spring?10:sky?13:14;
+ const n=deep?1:Math.min(1+Math.floor(level/2),Math.floor((h-low-4)/9)+1);
+ const hand=r.detailSeed&1?1:-1;
+ function bulb(x,y,z,rad,hang){
+  cord247(p,bronze,x,H+y-hang*.5,z,.045,hang,.045);
+  globe247(p,orangeLantern,x,H+y-hang,z,rad,rad,rad);
+  volume(r,x,z,rad,rad,y-hang-rad,y-hang+rad,false,'disc')
+ }
+ for(const side of [-1,1]){
+  const reach=(t,j)=>{const z=Z(t),turn=sin(t*TAU*(lag?2:sky?1.5:1)+j*1.38);
+   return side*max(deep?14:10.8,wallReach(r,z)*(.69+side*turn*(lag?.24:.17)+j*.035))
+  };
+  for(let j=0;j<n;j++){
+   const y=low+j*min(13,(h-low-5)/max(1,n-1))+(side===hand?(sky?4:2):0);
+   const at=(t,v)=>[mix(reach(t,j),side*(wallReach(r,Z(t))+.06),v),Z(t)];
+   const deck=(u,v)=>at(.048+.904*u,v);
+   slab(j?blue:ivoryTile,deck,48,y,1.12);
+   band(j?ice:amber,48,(u,v)=>{const [x,z]=deck(u,0);return [x-side*.055,y-.87+.16*v,z]});
+   for(let i=0;i<bays;i++){
+    const T0=.048+i*.904/bays,dt=.904/bays,t=T0+dt*.5;
+    const bottom=j?y-min(13,(h-low-5)/max(1,n-1)):base;
+    const ht=y-bottom-1.12;
+    const point=(u,v,a)=>{const [x,z]=at(T0+dt*u,.29+.14*a);
+     const arch=1-sqrt(max(0,4*u*(1-u)));
+     return [x,y-1.12-(1-v)*(.46+(ht-.46)*arch),z]};
+    for(const a of [0,1])band(ivoryTile,14,(u,v)=>point(u,v,a));
+    band(blue,14,(u,v)=>point(u,0,v));
+    const [xx,zz]=at(T0,.36);
+    if(i===0||i===bays-1||i%2===1){
+     cord247(p,ivoryTile,xx,H+bottom+ht/2,zz,.66,ht,.66);
+     volume(r,xx,zz,.7,.7,bottom,y-1)
+    }
+    for(let b=0;b<10;b++){
+     const [x,Y,z]=point((b+.5)/10,0,.5);
+     volume(r,x,z,1.1,L*dt*.052,Y,y-1)
+    }
+    const [x,z]=at(t,.11);
+    if(j===0||i%2===0)bulb(x,y-1.11,z,i%3?.73:1.05,2.1+1.9*(i%3));
+    if((forest||sky||deep)&&!j&&i%2===0){
+     for(let m=-2;m<=2;m++)broad(p,x,H+y,z+m*.86,1.72,7);
+     ivy(p,reach(t,j)-side*.12,H+y,z,6,.42)
+    }
+   }
+  }
+ }
+ const focus=spring?.34:art?.23:deep?.254:lag?.31:.255,z=Z(focus),cy=deep?24:sky?20:lag?16:art?19:18;
+ const radius=art?5.2:deep?4.1:3.6;
+ const sun=new T.MeshBasicMaterial({color:deep?0xff9861:tone.edge,toneMapped:false});
+ if(art||deep||forest){globe247(p,sun,0,H+cy,z,radius,radius,radius);
+ volume(r,0,z,radius,radius,cy-radius,cy+radius,false,'disc');
+ }
+ if(sky||falls||spring){
+  const count=sky?11:falls?7:8;
+  for(let i=0;i<count;i++){
+   const a=i*TAU/count,x=sky?7*cos(a):falls?(i-3)*2.25:5*cos(a);
+   const zz=z+(falls?i*1.5:6*sin(a)),y=sky?cy+5*sin(a):falls?cy-6+i*2:cy-4+8*i/count;
+   bulb(x,h-.15,zz,sky?1.38:falls?.86:.94,h-y-.15)
+  }
+ }
+ for(let j=0;j<(sky?3:art?2:forest?1:0);j++){
+  const a=(j?1:-1)*(sky?.75:art?1.18:.25),R=radius+1.8+j*1.5;
+  const at=(u,v)=>{const s=TAU*u;return [(R+v*.22)*cos(s),cy+(R+v*.22)*sin(s)*sin(a),z+(R+v*.22)*sin(s)*cos(a)]};
+  band(j?ice:amber,64,at);
+  for(let i=0;i<28;i++){const [x,Y,Z0]=at(i/28,0);volume(r,x,Z0,1,1,Y-.6,Y+.6)}
+ }
+ if(spring){
+  const coil=(u,v)=>{const a=u*TAU*2.5,R=6.6-u*3+v*1.15;return [R*cos(a),base+2+u*(12-base),z+R*sin(a)]};
+  band(ivoryTile,120,coil);
+  band(amber,120,(u,v)=>{const q=coil(u,1);q[1]-=.22*v;return q});
+  for(let j=0;j<80;j++){const [x,y,zz]=coil(j/80,.5);volume(r,x,zz,.89,.93,y-.5,y+.5)}
+
+  for(let i=0;i<3;i++){
+   const y=base+(i+1)*(11-base)/3,R=6-i*1.5;
+   drum(p,ivoryTile,0,H+y-.59,z,R,1.18,R);
+   drum(p,amber,0,H+y-.88,z,R+.05,.15,R+.05);
+   drum(p,cascadeMat,0,H+y,z,R,.16,R);
+   volume(r,0,z,R+.2,R+.2,base,y+.16,true,'disc');
+   waterfall(p,i?y-(11-base)/3:base+.14,y+.06,.16,(u,v)=>[(R+.15+v)*cos(u*TAU),z+(R+.15+v)*sin(u*TAU)])
+  }
+ }
+ if(sky){
+  for(let i=0;i<6;i++){
+   const side=i%2?1:-1,x=side*(8+i*.68),zz=Z(.14+.05*i),y=7+i*2.7;
+   drum(p,ivoryTile,x,H+y-.64,zz,3.9,1.28,4.8);
+   drum(p,amber,x,H+y-1.32,zz,3.65,.18,4.5);
+   clippedTree(p,x,H+y,zz,4.5,2.3);ivy(p,x-side*3.88,H+y,zz,5,.31);
+   volume(r,x,zz,4,4.9,y-1.5,y+6,false,'disc')
+  }
+ }
+ if(falls||forest||deep){
+  for(let side of [-1,1]){
+   const t=side===hand?.18:.32,Z0=Z(t),x=side*(deep?12:10.4),y=deep?28:forest?15:18;
+   drum(p,ivoryTile,x,H+y-.62,Z0,3.5,1.24,3.5);
+   drum(p,ice,x,H+y-.9,Z0,3.55,.1,3.55);
+   if(forest)clippedTree(p,x,H+y,Z0,6,3.4);
+   waterfall(p,base+.18,y,.17,(u,v)=>[x+(3.5+v)*sin((u-.5)*3.7),Z0+(3.5+v)*cos((u-.5)*3.7)]);
+   volume(r,x,Z0,3.7,3.7,base,y+(forest?8:0),false,'disc')
+  }
+ }
+ if(level>=2)for(const t of (deep?[.37,.82]:sky?[.39,.68,.85]:art?[.42,.78]:forest?[.52,.73]:spring?[.56,.79]:[.4,.65])){
+  const Y=max(low,revealRailHeight(r,Z(t))+9)+(sky&&t>.3?6:0);
+  if(Y>h-4)continue;
+  const width=wallReach(r,Z(t))*.96;
+  const walk=(u,v)=>[(2*u-1)*width,Z(t)+4.5*(v-.5)+hand*(sky?8:4)*sin(PI*u)];
+  slab(ivoryTile,walk,30,Y,1.12);
+  for(const a of [0,1]){
+   const point=(u,v)=>{let [x,zz]=walk(u,a);return [x,Y-1.12-v*.46*Y*pow(abs(2*u-1),4),zz]};
+   band(blue,32,point);
+   band(amber,32,(u,v)=>{let [x,y,z]=point(u,1);return [x,y+v*.16,z+(a?.06:-.06)]});
+  }
+  for(let i=0;i<5;i++){let [x,zz]=walk(.2+.15*i,.5);bulb(x,Y-1.15,zz,.64,1.4+1.6*(i%2))}
+ }
+ for(const b of [-1,1]){
+  fixedPoint(p,tone.pool,325,28,b*12,H+7,Z(.09));
+  fixedPoint(p,0xff7838,155,18,b*13,H+low-5,Z(.048+.452/bays))
+ }
+ finish()
+}
+
+function chamberArcades(r,mat,edge){
+ if(r.curve?.bays&&(r.structure??3)>0){
+  const saved=seed;try{hybridVault(r,mat,edge)}finally{seed=saved}return
+ }
+ if(r.hatch||r.kind==='violet'||r.h<12||r.len<42||r.w<14)return;
+ const p=r.group,k=r.detailSeed>>>0,plan=r.compositionPlan||{t:.5,side:1,type:'landmark'};
+ const {band,slab,finish}=arcadeKit(r,p),Z=t=>r.front-r.len*t;
+ const wet=['waterfront','ascending'].includes(plan.type),green=['canopy','layered','clearing'].includes(plan.type)||r.landmark==='terraces';
+ const radial=plan.type==='radial'||plan.type==='monument'||r.landmark==='oculus';
+ const tall=plan.type==='overlook'||r.kind==='gallery',rise=r.h;
+ const t0=clamp(plan.t,.29,.71),span=min(.255,42/r.len,t0-.065,.935-t0);
+ const tones=chamberTones(r),tile=mat.clone();tile.color.lerp(tones.tile,.42);tile.roughness=.32;
+ const hue=tones.pool;
+ const level=expandable(r)?(r.structure??3):null;
+ const layered=level>=3&&rise>=26;
+ const sides=radial||tall||r.landmark||r.lowCourt||layered?[-1,1]:[-plan.side];
+ // Cantilevered galleries bow toward the viewpoint on the far side of the focal garden.
+ for(const side of sides){
+  const levels=level===null?(tall?2:1):level===0?0:min(1+Math.floor((level+(side===plan.side?1:0))/2),max(1,Math.floor((rise-6)/8)));
+  for(let j=0;j<levels;j++){
+   const y=levels>1&&level!==null?rise*((wet?.31:green?.40:.36)+(.40*j/(levels-1))+(side===1?.045:0)):rise*(tall?.48+.28*j:r.lowCourt?.71:green?.62:wet?.54:radial?.73:.65);
+   const width=min(7,r.w*(green?.255:wet?.21:.18)),n=layered?14:20;
+   const path=(u,v)=>{
+    const z=Z(t0+(2*u-1)*span),outer=approachLimit(r,z,side);
+    const q=sin(PI*u),w=width*q*(.78+.22*cos((r.china==='zig'?6:green?4:2)*PI*u+side+j));
+    return [side*(outer-.04-w*(1-v)),z]
+   };
+   let ok=true;
+   for(let i=0;i<=n;i++){
+    const [x,z]=path(i/n,0);
+    if(abs(x-guideRoomBaseX(r,z))<6||r.volumes.some(v=>abs(v.z-z)<v.rz+span*r.len/n&&side*v.x+v.rx>abs(x)-.3&&v.top>y-1.2&&v.bottom<y+1.4)||r.obstacles.some(v=>abs(v.z-z)<v.rz+1.8&&side*v.x+v.rx>abs(x)&&v.top>y-.9)){ok=false;break}
+   }
+   if(!ok)continue;
+   slab(tile,path,n,y,.86);
+   slab(edge,(u,v)=>path(u,.045*v),n,y+1.04,.125,true,false);
+   for(let i=1;i<n;i++){const [x,z]=path(i/n,0);box(p,bronze,x,H+y+.47,z,.09,.94,.09,false)}
+   for(const u of [.28,.5,.72]){
+    const [x,z]=path(u,.32);
+    if(layered){
+     const drop=1.4+(j+1)*.32+(wet?u*1.9:green?sin(PI*u)*1.6:.65);
+     cord247(p,bronze,x,H+y-.86-drop/2,z,.035,drop,.035);
+     globe247(p,u===.5&&wet?blueGlow:orangeLantern,x,H+y-.86-drop,z,.54,green?.93:.54,.54);
+     volume(r,x,z,.55,.55,y-1.83-drop,y-.86,false,'disc')
+    }else drum(p,warmGlow,x,H+y-.91,z,.73,.13,.73);
+    if(!layered||j===0)fixedPoint(p,u===.5?r.light:hue,84,17,x,H+y-1.45,z);
+    if(green&&(!layered||j===0)){broad(p,x,H+y,z,1.18,8);ivy(p,path(u,0)[0]-side*.2,H+y,z,2.7,.18)}
+   }
+  }
+ }
+ // Stepped wall arcades. Stay outside the guide and close each span
+ // against the chamber shell, including the bowed sections of the wall.
+ if(level>=2&&rise>=22&&r.len>=76&&r.w>=16&&!r.design){
+  const bays=min(8,max(4,Math.floor(r.len/22))),rows=rise>42&&level>=3?2:1;
+  const inlay=new T.MeshBasicMaterial({color:tones.edge.clone().multiplyScalar(.48),toneMapped:false});
+  const shade=mat.clone();shade.color.copy(tones.shadow);
+  for(const b of [-1,1])for(let row=0;row<rows;row++){
+   const Y=rise*(rows===1?.72:row?.81:.48)+(b===plan.side?1.1:0);
+   const depth=min(Y*.66,row?rise*.23:14);
+   const sideAt=t=>{
+    const z=r.front-r.len*t,reach=approachLimit(r,z,b);
+    return reach-min(reach*.27,2.8+(green?2.1:1.35)*(.5+.5*sin(TAU*t*(wet?2:1)+b+row)))
+   };
+   for(let i=0;i<bays;i++){
+    const t0=.075+i*.85/bays,dt=.85/bays;
+    const at=(u,v)=>{const t=t0+u*dt,z=Z(t);return [b*mix(sideAt(t),approachLimit(r,z,b)+.04,v),z]};
+    let ok=true;
+    for(let j=0;j<=6;j++){
+     const [x,z]=at(j/6,0);
+     if(abs(x-guideRoomBaseX(r,z))<6.5||r.volumes.some(v=>v.top>Y-1&&v.bottom<Y+1&&b*v.x+v.rx>abs(x)&&abs(v.z-z)<v.rz+r.len*dt/12)){ok=false;break}
+    }
+    if(!ok)continue;
+    slab(tile,at,7,Y,.83);
+    band(inlay,7,(u,v)=>{const [x,z]=at(u,0);return [x-b*.06,Y-.64+v*.12,z]});
+    const arch=(u,v,w)=>{const [x,z]=at(u,0);return [x+b*(.1+w*.67),Y-.82-(1-v)*(.38+depth*(1-sqrt(max(0,4*u*(1-u))))),z]};
+    for(const w of [0,1])band(tile,12,(u,v)=>arch(u,v,w));
+    band(shade,12,(u,v)=>arch(u,0,v));
+    for(let j=0;j<10;j++){
+     const [x,y,z]=arch((j+.5)/10,0,.5);
+     volume(r,x,z,.61,r.len*dt*.051,y,Y-.8)
+    }
+    const [x,z]=at(.5,.39),drop=min(5,depth*.3+(i%2));
+    cord247(p,bronze,x,H+Y-.84-drop/2,z,.045,drop,.045);
+    globe247(p,orangeLantern,x,H+Y-.84-drop,z,.71,.71,.71);
+    volume(r,x,z,.76,.76,Y-drop-1.6,Y-drop,false,'disc')
+   }
+  }
+ }
+
+ // Rounded ribs frame a view across the entire room. Depth, aperture and
+ // spacing follow the composition, clear of the navigable central volume.
+ const n=radial?3:green?2:wet?4:r.lowCourt?5:3;
+ // Tiered openings trace the flow of water or form a high canopy.
+ if(layered&&rise>=30&&span*r.len>10){
+  const z=Z(t0),rad=min(12,span*r.len*.68,r.w*.39),Y=rise*.85;
+  const count=min(3,level-1);
+  if(Y>revealRailHeight(r,z)+7&&!r.volumes.some(v=>abs(v.x)<v.rx+rad+1&&abs(v.z-z)<v.rz+rad+1&&v.top>Y-1&&v.bottom<Y+4)){
+   for(let j=0;j<count;j++){
+    const at=(u,v)=>{const a=TAU*u,R=rad*(1-.23*j)-v*.58;
+     return [cos(a)*R,Y+j*1.34+(green?1.1*sin(5*a):wet?1.4*cos(a):.6*sin(a*2)),z+sin(a)*R*(wet?.76:1)]};
+    band(tile,48,at);
+    band(wet?blueGlow:green?orangeLantern:warmGlow,48,(u,v)=>{const q=at(u,1);q[1]-=.14*v;return q});
+    for(let i=0;i<24;i++){const [x,y,zz]=at((i+.5)/24,.5),a=rad*.14+.4;volume(r,x,zz,a,a,y-.85,y+.7,false,'disc')}
+   }
+  }
+ }
+ for(let i=0;i<n;i++){
+  const t=t0+span*(2*i/(n-1)-1)*(radial?.55:1),z=Z(t),W=wallReach(r,z);
+  const depth=min(rise*.22,8)*(wet?.52+.48*i/(n-1):radial?1-.16*i:.80);
+  if(revealRailHeight(r,z)+4>rise-depth)continue;
+  const arch=(u,v,a)=>{const f=2*u-1;return [W*f,rise-.05-a-depth*(r.china==='zig'?abs(f):1-sqrt(max(0,1-f*f))),z+(v-.5)*1.42]};
+  for(const b of [0,1])band(tile,32,(u,v)=>arch(u,b,v*.68));
+  band(edge,32,(u,v)=>arch(u,v,.68));
+  if(i%2===0)band(wet?blueGlow:warmGlow,32,(u,v)=>arch(u,.42+.16*v,.7));
+  for(let j=0;j<16;j++){
+   const a=arch(j/16,0,.68),b=arch((j+1)/16,0,.68);
+   volume(r,(a[0]+b[0])/2,z,W/16,.71,min(a[1],b[1]),rise)
+  }
+  if(i%2===0)fixedPoint(p,hue,148,24,0,H+rise-2.5,z)
+ }
+ finish()
+}
+
+function addRoom(r,index,describeOnly=false){
  // For existing set pieces the authored route stays intact. Adapt only compatible
  // light, spacing and landscape choices, keyed to the room rather than the visit.
  if(!r.hatch&&!r.landmark&&!r.design){
@@ -57447,10 +58058,12 @@ function addRoom(r,index){
  if(!r.preview&&!r.hatch&&!r.landmark&&!r.design&&!r.hybrid&&['sculpture','balcony','arcade'].includes(r.kind)){
   r.h=min(r.h,24+(r.detailSeed>>>7)%6);
  }
+ if(describeOnly)return;
  r.compositionPlan=roomComposition(r);
  const edge=glaze(r.accent,.28);
  buildRoom(r,index,edge);
- if(r.lowCourt||r.layeredMaze||r.hatch){delete r.featureTile;return}
+ chamberArcades(r,r.featureTile,edge);
+ if(r.kind==='violet'||r.lowCourt||r.layeredMaze||r.hatch){delete r.featureTile;return}
  if(r.lakeBasins?.length)lakeWalkways(r,r.featureTile,edge);
  else if(['cascade','canyon','fountain'].includes(r.kind)||r.design?.focus==='cascade')stoneViewingTerrace(r,r.featureTile,edge);
  if(!r.hatch&&!r.landmark&&(r.hybrid||scenicTheme(r)))scenicVistas(r,r.featureTile,edge);
@@ -57848,15 +58461,15 @@ function lowBotanicalCourt(p,r,wall,edge){
  r.routeProfile=[[0,3.2],[.22,3.6],[.45,3.0],[.72,4.7],[1,3.2]]
 }
 function layeredHedgeCourt(p,r,wall,edge){
- // Offset the crosswalks so views through the two garden levels alternate.
+ // One long opening per side. Solid stretches carry the upper garden.
  const w=r.w,L=r.len,mid=(r.front+r.back)/2,lower=H-4.7;
- const n=min(7,max(1,Math.floor(L/43))),holes=[],crossings=[];
+ const holes=[],crossings=[];
  const aisle=min(w*.38,max(4.9,w*.115)),outside=min(5,w*.15);
  for(const side of [-1,1]){
-  const count=n+(side>0&&L>95?1:0),step=L/count;
-  const stops=Array.from({length:count+1},(_,i)=>r.back+i*step+(i&&i<count?step*.11*sin(i*4.1+side):0));
-  for(let j=0;j<count;j++){
-   const span=stops[j+1]-stops[j],z=(stops[j]+stops[j+1])/2,rz=span*.5-min(3.8,span*.17);
+  const first=side===(r.detailSeed&1?1:-1);
+  const center=first?.32:.68,half=first?.197:.171;
+  const z=r.front-L*center,rz=L*half,j=first?0:1;
+  {
    const rx=(w-aisle-outside)*.5,x=side*(aisle+rx),phase=(r.detailSeed%17)*.37+j*2.1+side;
    const edges=t=>{
     const q=Math.sqrt(max(0,1-t*t)),half=rx*pow(q,.67)*(.79+.12*sin(6*t+phase)+.06*cos(10*t-phase));
@@ -57867,9 +58480,14 @@ function layeredHedgeCourt(p,r,wall,edge){
     const a=k*TAU/96,t=sin(a);return [edges(t)[cos(a)>0?1:0],z+rz*t]
    });
    holes.push({x,z,rx,rz,outline,edges,side,phase});
-   crossings.push([side,stops[j]+(j===0?min(2.1,span*.08):0),span])
   }
-  crossings.push([side,r.front-min(2.1,step*.08),step])
+  // Replant the solid deck, leaving broad gaps across the aisle to look down.
+  for(const [start,end] of [[0,center-half],[center+half,1]]){
+   const span=(end-start)*L;
+   if(span<11)continue;
+   const count=max(1,Math.floor(span/12));
+   for(let k=0;k<count;k++)crossings.push([side,r.front-start*L-(k+.5)*span/count,span/count])
+  }
  }
  const slab=std(0xaf8d91,.68,{side:T.DoubleSide});
  planarCut(p,slab,rectangleOutline(-w,w,r.back,r.front),holes.map(o=>o.outline),(x,z)=>[x,H,z]);
@@ -57915,22 +58533,34 @@ function layeredHedgeCourt(p,r,wall,edge){
    if(j%2===0)for(let m=0;m<5;m++)inst(p,'twig',a-.16*normals[k][0],H-.35*m,b-.16*normals[k][1],.62,.63,1,0,phase+j,.24*sin(m),choose(palette))
   }
  }
+ // Long clipped hedge beds curl around groves on the remaining solid ground.
  for(const [side,z,span] of crossings){
-  const j=Math.floor((z-r.back)/span),x=side*w*(.51+.17*sin(j*3.2+side)),rad=min(2.45,w*.084,span*.075,abs(x)-4.6);
-  if(rad<1)continue;
-  const reach=min(w-1,abs(x)+rad+.4);
-  groveIsland(p,x,z,0,rad,rad,.47,templeTurf,min(7,r.h*.44));
-  clippedTree(p,x,H+.47,z,min(7,r.h*.44),rad*.57,j%5===0);
-  r.obstacles.push({x,z,rx:rad+.15,rz:rad+.15,top:10});
-  // Curving strokes of sculpted greenery surround the islands. Each segment
-  // has its own registered collision bounds, but no path crosses the clear aisle.
-  if(abs(x)<8.5||reach>=w-.6||rad*1.45+.6>min(3.8,span*.17)||abs(z-mid)>L*.5-5)continue;
-  const pts=Array.from({length:17},(_,k)=>{const a=mix(-1.27,1.27,k/16);return [x-side*rad*1.45*cos(a),H+.76,z+rad*1.45*sin(a)]});
-  mesh(p,grid(16,8,(u,v,i)=>{
-   const [xx,yy,zz]=pts[i],a=mix(-1.27,1.27,u),q=v*TAU;
-   return [xx+.50*cos(q)*cos(a),H+.60+.59*sin(q),zz-.50*cos(q)*sin(a)]
-  },true),mazeWall,0,0,0,false);
-  for(let k=0;k<pts.length;k+=2){const [xx,,zz]=pts[k];if(abs(xx)>6.1)volume(r,xx,zz,.56,.56,0,1.30,false,'disc')}
+  const index=Math.floor((z-r.back)/span),phase=index*2.39+side;
+  const inner=max(aisle+1,6.3),outer=w-2.4;
+  if(outer-inner<3.4)continue;
+  const x=side*mix(inner,outer,.5+.14*sin(phase)),rz=min(10,span*.41);
+  const rx=min(5.4,(outer-inner)*.26,rz*.85),N=48;
+  const sweep=t=>side*rx*.39*sin(3.8*t+phase);
+  const width=t=>rx*sqrt(max(0,1-t*t))*(.86+.14*sin(6*t+phase));
+  const rim=Array.from({length:N},(_,k)=>{
+   const a=k*TAU/N,t=sin(a);
+   return [x+sweep(t)+(cos(a)<0?-1:1)*width(t),z+rz*t]
+  });
+  poolRibbon(p,rim,x,z,[[1,.87],[1,-.04]],mazeWall);
+  poolRibbon(p,rim,x,z,[[.78,.78],[.78,.94],[.82,1.05],[.94,1.05],[1,.87]],mazeWall);
+  mesh(p,poolSurfaceGeometry(rim,x,z,.78),templeTurf,x,H+.81,z,false);
+  for(let k=0;k<8;k++){
+   const t=(k+.5)/4-1,xx=x+sweep(t),zz=z+rz*t;
+   volume(r,xx,zz,width(t)+rx*.22,rz/8+.05,0,1.06,false);
+   const bx=xx+width(t)*(k%2?.36:-.36);
+   broad(p,bx,H+.81,zz,.91,6);
+   if(k%3===1)flower(p,bx,H+1.43,zz,.18,0xe58ca6)
+  }
+  for(const t of (rx>2.65?[-.34,.33]:[0])){
+   const xx=x+sweep(t),zz=z+t*rz,h=min(r.h*.39,5.7+1.7*cos(phase+t*4));
+   clippedTree(p,xx,H+.80,zz,h,min(rx*.68,rz*.30),index%4===0);
+   r.obstacles.push({x:xx,z:zz,rx:rx*.7,rz:rx*.7,top:h+2.6})
+  }
  }
  r.routeProfile=[[0,3.2],[.13,4.1],[.31,8.4],[.53,6.8],[.72,9.2],[.9,5],[1,3.2]]
 }
@@ -57963,7 +58593,8 @@ function finalRotunda(p,r,wall,edge){
  r.drop=min(6.8,L*.1);const drop=r.drop,ground=H-drop;
  r.hatchZ=r.back+max(8,L*.16);
  const hatch=r.hatchZ,limit=Math.acos(neck/w);
- const tile=std(r.preview?r.floorColor:0x667fae,.45,{side:T.DoubleSide,envMap:env,envMapIntensity:.16});
+ const rotundaTone=chamberTones(r);
+ const tile=std(r.preview?r.floorColor:new C(0x667fae).lerp(rotundaTone.shadow,.24),.26,{side:T.DoubleSide,envMap:env,envMapIntensity:.16});
  const shell=std(0x586f9d,.57,{side:T.DoubleSide,envMap:env,envMapIntensity:.07});
  const amber=std(0xbd6231,.36,{side:T.DoubleSide,emissive:0x8e3414,emissiveIntensity:.33});
  const cavity=new T.MeshBasicMaterial({map:nicheMap,color:0xe29b69,side:T.DoubleSide});
@@ -57995,6 +58626,16 @@ function finalRotunda(p,r,wall,edge){
  // A segmented ceiling with separate bands of deep amber recesses.
  recessedBand(p,(u,v,d)=>radial(u,mix(.18,.94,v),d),32,3,domeMat,amber,cavity);
  for(const [a,b] of [[0,.18],[.94,1]])mesh(p,grid(96,5,(u,v)=>radial(u,mix(a,b,v)),true),domeMat,0,0,0,false);
+ for(const q of [.025,.105,.164]){
+  pipe(p,q===.105?blueGlow:warmGlow,Array.from({length:81},(_,i)=>radial(i/80,q,-.22)),.105,6)
+ }
+ for(const side of [-1,1])for(let i=0;i<8;i++){
+  const a=limit*1.76*((i+.5)/8-.5),x=side*(w-1.2)*cos(a),z=mid+(depth-1.2)*sin(a);
+  drum(p,amber,x,ground+(r.h+drop)/2,z,.4,r.h+drop,.4);
+  volume(r,x,z,.4,.4,-drop,r.h,false,'disc');
+  for(const y of [3.6,10.8])ball(p,warmGlow,x-side*.45,ground+y,z,.5,.55,.5);
+  if(i%2)fixedPoint(p,0xff9849,116,18,x-side*1.3,ground+4,z)
+ }
  pipe(p,amber,Array.from({length:97},(_,i)=>radial(i/96,0)),.12,7);
  if(r.preview){
   mesh(p,grid(64,6,(u,v)=>{const [x,y,z]=radial(u,0);return [x*v,y,hatch+(z-hatch)*v]},true),dark,0,0,0,false)
@@ -58055,14 +58696,20 @@ function finalRotunda(p,r,wall,edge){
  for(let i=0;i<5;i++){
   const z=mix(r.front,r.back,(i+.5)/5);
   fixedPoint(p,0xeeb17c,105,23,0,ground+3.2,z);
-  fixedPoint(p,0x8caceb,80,25,(i%2?1:-1)*wallReach(r,z)*.56,ground+6.5,z)
+  fixedPoint(p,0x809be0,74,25,(i%2?1:-1)*wallReach(r,z)*.56,ground+6.5,z)
  }
  const entry=.15,exit=r.preview?.86:clamp((r.front-(hatch+11))/L,.62,.84);
  r.routeProfile=[[0,3.2],[entry,3.25],[.36,-drop+3.15],[.54,-drop+3.45],[exit,3.2],[1,3.2]];
 }
-function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];r.safeGuide=[];r.lowArches=[];r.mallLawns=[];r.mallPools=[];r.submergedPlanters=[];r.mallFloorHoles=[];r.lakeBasins=[];r.lakeWalks=[];r.lakeIslands=[];r.lakeOverlooks=[];r.mallStats={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0};if(!r.visit)rooms.push(r);if(!r.hatch)lightRoom(p,r);const z=(r.front+r.back)/2;
+function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);p.userData.interior=true;r.group=p;r.obstacles=[];r.volumes=[];r.safeGuide=[];r.lowArches=[];r.mallLawns=[];r.mallPools=[];r.submergedPlanters=[];r.mallFloorHoles=[];r.lakeBasins=[];r.lakeWalks=[];r.lakeIslands=[];r.lakeOverlooks=[];r.mallStats={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0};if(!r.visit&&!r.pending251)rooms.push(r);if(!r.hatch)lightRoom(p,r);const z=(r.front+r.back)/2;
  const wallMotif=!r.landmark&&!r.hatch&&(r.detailSeed>>>0)%3===0?{style:((r.detailSeed>>>3)%3),tint:r.accent}:null;
+ const tones=chamberTones(r);
  const wall=wallTile(r.color,7,max(4,r.h/4.8),false,wallMotif),portalMat=wallTile(r.color,.42,.42);
+ if(!r.hybrid){
+  wall.color.lerp(tones.wall,r.landmark?.36:.64);
+  portalMat.color.lerp(tones.tile,r.landmark?.22:.42);
+  portalMat.roughness=.32
+ }
  r.featureTile=portalMat;
  if(r.hatch){finalRotunda(p,r,portalMat,edge);return}
  if(r.lowCourt){lowBotanicalCourt(p,r,portalMat,edge);return}
@@ -58070,7 +58717,7 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
  const shadedWall=highWallShade(wall,r),shadedPortal=highWallShade(portalMat,r);floorFor(r,p);if(r.curve)curvedWalls(p,r,wallMotif?wall:portalMat,edge);else for(let s of [-1,1]){
  box(p,shadedWall,s*r.w,H+r.h/2,z,.52,r.h,r.len,false);
  box(p,edge,s*(r.w-.3),H+.19,z,.11,.35,r.len,false);box(p,bronze,s*(r.w-.31),H+3.7,z,.075,.065,r.len,false);
- for(let yy of (r.monumental?Array.from({length:Math.min(r.preview?12:Infinity,Math.floor(r.h/9.4))},(_,k)=>3.6+k*9.4):r.h>=29?[3.4,8.4,13.2,r.h*.67,r.h-4.4]:[3.4,8.4,13.2]))for(let t=0;t<Math.floor(r.len/6.1);t+=r.preview?Math.ceil(r.len/320):1)niche(p,s*(r.w-.28),H+yy,r.front-3.3-t*6.1,-s*PI/2,r.kind==='rotunda'?1.16:.72,r.kind==='rotunda'?t%2===0:(t+Math.round(yy)+s+7)%5===0);
+ for(let yy of (r.monumental?Array.from({length:Math.min(r.preview?12:Infinity,Math.floor(r.h/9.4))},(_,k)=>3.6+k*9.4):r.h>=29?[3.4,8.4,13.2,r.h*.67,r.h-4.4]:[3.4,8.4,13.2]))for(let t=0;t<Math.floor(r.len/10.2);t+=r.preview?Math.ceil(r.len/320):1)niche(p,s*(r.w-.28),H+yy,r.front-4.7-t*10.2,-s*PI/2,r.kind==='rotunda'?1.16:.72,r.kind==='rotunda'?t%2===0:(t+Math.round(yy)+s+7)%5===0);
  }
  if(r.previewSize?.depth){
   const lift=r.previewSize.depth,span=r.curve?.neck??r.w;
@@ -58087,7 +58734,7 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
  }
  if(r.dome){domeRoof(p,r,darkCeil,z)}else if(['lightboxes','coves','oculi'].includes(r.fixture)&&!r.curve){templeCeiling(p,r,portalMat,edge)}else{
  box(p,upperVoid(r)?voidCeiling:darkCeil,0,H+r.h+.16,z,2*r.w,.32,r.len,false);
- if(r.design||betaStyles.includes(r.kind)||r.kind==='oval'){}else if(r.curve){
+ if(r.curve?.bays||r.curve?.scalloped||r.kind==='violet'||r.design||betaStyles.includes(r.kind)||r.kind==='oval'){}else if(r.curve){
   for(let f of [.44,.79]){
    const path=Array.from({length:97},(_,i)=>[f*r.w*cos(i*TAU/96),H+r.h-.22,z+f*r.curve.depth*sin(i*TAU/96)]);
    pipe(p,edge,path,.32);pipe(p,amberLine,path.map(([x,y,z])=>[x,y-.3,z]),.085)
@@ -58095,6 +58742,7 @@ function buildRoom(r,index,edge){planCurve(r);const p=group(inside,r.cx||0,0,0);
  }else if(r.kind==='portal'||r.kind==='arcade'||r.fixture==='skylight'){for(let k=0;k<(r.extended?12:6);k++){let zz=r.front-(k+.5)*r.len/(r.extended?12:6);for(let s of [-1,1])box(p,k%3===1?blueGlow:offLamp,s*3.25,H+r.h-.08,zz,5.9,.12,3.4,false);box(p,bronze,0,H+r.h-.15,zz,.16,.25,3.5,false)}}
  else if(r.fixture==='lanterns'){for(let k=0;k<(r.extended?10:5);k++)for(let s of [-1,1])pendant(p,s*r.w*.35,H+r.h-2.8,r.front-(k+.5)*r.len/(r.extended?10:5),k%3===0&&s===1)}else{for(let k=0;k<(r.extended?10:5);k++)ceilingLight(p,0,H+r.h-.16,r.front-(k+.5)*r.len/(r.extended?10:5),3.1,3.1,k%3===1)}
  }
+ if(r.kind==="violet"){violetGarden(p,r,portalMat,edge);return}
  if(r.design){buildCourt(p,r,portalMat,edge);return}
  if(betaStyles.includes(r.kind)){betaCourt(p,r,portalMat,edge);return}
  if(!r.landmark&&['river','lilies','lagoon','fountain'].includes(r.kind)){sunkenCourt(p,r,portalMat,edge,wall);return}
@@ -58763,6 +59411,7 @@ function roomSnapshot(r){
  return {raw:{...raw,design:raw.design?structuredClone(raw.design):undefined},index:i,w:r.w,h:r.h,light:r.light,distance:r.design?.distance??r.variation?.distance,name:r.name,visit:r.visit,decorationIndex:r.visit??i}
 }
 const roomRecipes=[];let prev=chambers[0];prev.len=prev.front-prev.back;prev.obstacles=[];for(let z of [-38,-46,-54])for(let s of [-1,1])prev.obstacles.push({x:s*7,z,rx:2.93,rz:2.93,top:6.2});
+for(const x of [-10.9,10.9])for(const z of [-38,-46,-54])prev.obstacles.push({x,z,rx:.82,rz:.82,top:8.9});
 prev.hand=1;roundEnds(inside,prev,tiled(.4,.4));portalWall(inside,prev.back,prev.w,prev.h,tiled(5,2.3),true);portalFrame(inside,prev.back,tiled(.4,.4),true);
 // Each block is a permutation. Keep four other designs between uses,
  // including across block boundaries. Seed locally so preloading order is irrelevant.
@@ -58793,9 +59442,75 @@ function hallDesign(n,prev,next,span){
  if(design.stripedWater)design.swing=0;
  seed=saved;return design
 }
+const normalExit=17;
+// Pick a varied seventeen-chamber journey without removing any generated
+// architecture. Keep the atrium, landmarks, a remembered return, and dome.
+function standardItinerary(catalog,seed){
+ const final=catalog.findIndex(r=>r.hatch),wanted=Math.min(normalExit-1,catalog.length-1);
+ let rng=(seed^0x81bc345d)>>>0;
+ const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
+ const rank=catalog.map(()=>random()),kept=new Set([0]);
+ catalog.forEach((r,i)=>{if((r.landmark||r.kind==="violet")&&i!==final)kept.add(i)});
+ // The clipped, rolling mall forest is an important landmark of the normal
+ // journey, but its exact room position and all other choices stay seeded.
+ const forest=catalog.findIndex(r=>r.kind==='grove'&&!r.landmark&&!r.hatch&&!r.hybrid);
+ if(forest>=0&&kept.size<wanted)kept.add(forest);
+ catalog.forEach((r,i)=>{if((r.lowCourt||r.layeredMaze)&&kept.size<wanted)kept.add(i)});
+ const returns=catalog.flatMap((r,i)=>r.returnVisit&&r.returnTo>=1?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
+ if(returns.length&&kept.size+2<=wanted){kept.add(returns[0]);kept.add(catalog[returns[0]].returnTo)}
+ // Preserve the curated slots as well as the base landmarks and planned return.
+ catalog.forEach((r,i)=>{if(r.hybrid&&kept.size<wanted)kept.add(i)});
+ const type=r=>r.hybrid?r.hybrid:r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
+ const represented=new Set([...kept].map(i=>type(catalog[i])));
+ const candidates=catalog.flatMap((r,i)=>i!==final&&i!==0&&!r.returnVisit&&!kept.has(i)?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
+ // Pick at least one example of each principal spatial scale before
+ // filling the remaining positions by theme. Preserve chronological return.
+ const spatial=r=>r.h<22?'intimate':r.h>=72?'monumental':mallWet(r)?'water':mallForest(r)?'forest':['balcony','stack','ring','hanging'].includes(r.kind)?'layered':'court';
+ const scales=new Set([...kept].map(i=>spatial(catalog[i])));
+ for(const kind of ['monumental','water','layered','forest','court']){
+  if(kept.size>=wanted)break;
+  if(scales.has(kind))continue;
+  const i=candidates.find(i=>!kept.has(i)&&spatial(catalog[i])===kind);
+  if(i!==undefined){kept.add(i);represented.add(type(catalog[i]));scales.add(kind)}
+ }
+ for(const i of candidates){if(kept.size>=wanted)break;const k=type(catalog[i]);if(!represented.has(k)){represented.add(k);kept.add(i)}}
+ for(const i of candidates){if(kept.size>=wanted)break;kept.add(i)}
+ if(kept.size<wanted)for(let i=1;i<catalog.length&&kept.size<wanted;i++)if(i!==final)kept.add(i);
+ return [...kept].sort((a,b)=>a-b)
+}
+const standardDeck=standardItinerary(chambers.map((r,i)=>{if(!i)return r;const spec={...r};addRoom(spec,i,true);return spec}),worldSeed);
+
+const selected251=new Set(standardDeck),waiting251=new Map();
+let sliceStart251=performance.now();
+async function yieldBuild251(){
+ if(performance.now()-sliceStart251<26)return;
+ await new Promise(resolve=>window.setTimeout(resolve,0));sliceStart251=performance.now()
+}
+function placeholder251(section){
+ section.pending251=true;section.group=group(inside,section.cx||0,0,0);
+ section.group.visible=false;section.group.userData.interior=true
+}
 for(let i=1;i<chambers.length;i++){
- let r=chambers[i],design=hallDesign(i,prev,r);seed=design.detail;
- let link={...design,front:prev.back,back:prev.back-design.len,w:linkW,h:linkH,narrow:i===1,x1:prev.cx||0,x2:r.cx||0,color:prev.color};links.push(link);r.front=link.back;r.back=r.front-r.len;addLink(link,prev,r);applyWaterFamilies(link.group,link);seed=r.detailSeed||worldSeed;const raw={...r};addRoom(r,i);roomRecipes.push({raw,index:i,w:r.w,h:r.h});prev=r}
+ if(!run)bootStatus.textContent='3 / 5 · Building atriums '+i+' / '+(chambers.length-1);
+ const r=chambers[i],design=hallDesign(i,prev,r);seed=design.detail;
+ const link={...design,front:prev.back,back:prev.back-design.len,w:linkW,h:linkH,narrow:i===1,x1:prev.cx||0,x2:r.cx||0,color:prev.color};
+ links.push(link);r.front=link.back;r.back=r.front-r.len;
+ // Travel uses the corridor leaving the selected room, even on a shuffled route.
+ if(selected251.has(i-1)){addLink(link,prev,r);applyWaterFamilies(link.group,link)}
+ else placeholder251(link);
+ await yieldBuild251();
+ seed=r.detailSeed||worldSeed;const raw={...r};
+ if(selected251.has(i)||r.hatch)addRoom(r,i);
+ else {addRoom(r,i,true);placeholder251(r);rooms.push(r);waiting251.set(i,{raw})}
+ roomRecipes.push({raw,index:i,w:r.w,h:r.h});prev=r;
+ await yieldBuild251()
+}
+async function pass251(fn){
+ for(let i=0;i<chambers.length;i++){
+  const r=chambers[i];if(r.pending251)continue;
+  fn(r,i);await yieldBuild251()
+ }
+}
 seed=672941;
 const deepestZ=prev.back,finalRoom=prev,spaceZ=prev.hatchZ??(prev.front+prev.back)/2,spaceRoof=H+prev.h+prev.dome,spaceGroup=group(scene);
 const starData=[],starColors=[];for(let i=0;i<3800;i++){let a=rr(0,TAU),dy=rr(-.6,1),r=rr(65,160),v=sqrt(1-dy*dy);starData.push(r*cos(a)*v,spaceRoof+35+r*dy,spaceZ+r*sin(a)*v);let c=new C(choose([0xffefd9,0xc2ddff,0xffffff,0xc3b9fa])).multiplyScalar(rr(.45,1));starColors.push(c.r,c.g,c.b)}
@@ -58969,8 +59684,8 @@ function updateInterior(){
  rememberStudioLocation(r,l);
  showChamber(r,l);updateSightline(r,l);streamLights();
  // Keep adjoining chambers and all of their light fixtures loaded well before a doorway is reached.
- for(let room of rooms)room.group.visible=spaceEntered?room===finalRoom:player.z< -12&&sectionInView(room,player.z);
- for(let link of links)link.group.visible=!spaceEntered&&hallInView(link,player.z);
+ for(let room of rooms)if(!room.pending251)room.group.visible=spaceEntered?room===finalRoom:player.z< -12&&sectionInView(room,player.z);
+ for(let link of links)if(!link.pending251)link.group.visible=!spaceEntered&&hallInView(link,player.z);
  gardenBackdrop.visible=!spaceEntered&&!interior;spaceGroup.visible=spaceEntered||r===finalRoom;scene.background.set(spaceEntered||r===finalRoom?0x070b17:interior?0x101526:0x243457);scene.fog.color.set(spaceEntered?0x0d1322:interior?(r===finalRoom?0x201f33:0x1e2033):0x283b54);scene.fog.density=spaceEntered?.0015:interior?.0105:.010;
  if(r?.design||r?.variation)scene.fog.density=mix(.0105,(r.design||r.variation).distance,smooth(min(r.front-player.z,player.z-r.back),0,24));
  // Outdoor fixtures, hallway lantern, hemisphere and interior luminaires never switch with zones.
@@ -59012,6 +59727,7 @@ const echoForms=[.83,.53,.34,.68].map(r=>echoShape(r)),tileTrim=echoShape(.57,tr
 inlay.roughness=.24;inlay.envMapIntensity=.21;inlay.emissiveMap=inlay.map;inlay.emissive.setHex(0xffe8eb);inlay.emissiveIntensity=.075;
 inlay.bumpMap=inlay.map;inlay.bumpScale=.038;
 function echoGarden(r,index){
+ if(r.kind==='violet')return false;
  if(r.hatch||r.lowCourt||r.layeredMaze)return;
  if(r.landscape||["portal","arcade","oval","ring"].includes(r.kind)||r.kind==="skyGarden"||r.landmark==="conservatory")return;
  const p=r.group||group(inside),rows=new Map(),phase=(r.detailSeed||index)%73,form=echoForms[index%4],base=new C(r.color).lerp(new C(r.accent),.16),ice=new C(r.color).lerp(new C(r.fill||0x9ce7ef),.39);
@@ -59078,8 +59794,8 @@ function echoGarden(r,index){
   list.forEach(([m,c],i)=>{batch.setMatrixAt(i,m);batch.setColorAt(i,c)});p.add(batch)
  }
 }
-chambers.forEach(r=>architecturalReveal(r));
-chambers.forEach(echoGarden);
+await pass251(r=>architecturalReveal(r));
+await pass251(echoGarden);
 // Sculpted pines with tapered, winding trunks and separate horizontal foliage pads.
 // Dense leaf pads need an opaque base between the sprigs.
 const padMap=sprigs(true);
@@ -59153,7 +59869,7 @@ function pineCourt(r){
  const crowns=new T.InstancedMesh(cloudGeo,pineLeaf,clouds.length),limbs=new T.InstancedMesh(pineBough,pineWood,segments.length);
  clouds.forEach(([m,c],i)=>{crowns.setMatrixAt(i,m);crowns.setColorAt(i,c)});segments.forEach((m,i)=>limbs.setMatrixAt(i,m));p.add(crowns,limbs)
 }
-chambers.forEach(pineCourt);
+await pass251(pineCourt);
 // Additional scenery in playable chambers. All candidates use the actual room
 // dimensions and reserve their full bounds, including foliage and suspension.
 function freeGardenSpace(r,x,z,rx,rz,lo,hi,ignore=null){
@@ -59173,7 +59889,8 @@ function freeGardenSpace(r,x,z,rx,rz,lo,hi,ignore=null){
 // Landscaping belongs to the architecture: low ivory curbs, clipped green
 // islands, sculpted stones and coordinated flower beds. Reserve the full
 // space before drawing; keep water themes on raised dry decks or rock bays.
-function mallEligible(r){return !!r.group&&!!r.volumes&&!r.landmark&&!r.hatch&&!r.lowCourt&&!r.layeredMaze&&r.kind!=='original'&&r.kind!=='rotunda'&&r.h>=15}
+function mallEligible(r){
+ if(r.kind==='violet')return false;return !!r.group&&!!r.volumes&&!r.landmark&&!r.hatch&&!r.lowCourt&&!r.layeredMaze&&r.kind!=='original'&&r.kind!=='rotunda'&&r.h>=15}
 function mallWet(r){return r.design?r.design.water!=='dry':['river','lagoon','lilies','cascade','canyon','fountain'].includes(r.kind)}
 function mallForest(r){return hybridDefs[r.hybrid]?.forest||r.kind==='grove'||r.kind==='terrace'&&!r.landmark&&!r.tiledMaze&&!r.china&&r.detailSeed%2===0||r.design?.water==='dry'&&['tree','garden'].includes(r.design.focus)}
 function mallStats(r){return r.mallStats??={lawns:0,hills:0,rockeries:0,facings:0,flowers:0,turfBeds:0,gravelBeds:0}}
@@ -59757,6 +60474,7 @@ function plantedMallPond(r,x,z,rx,rz,y,style,key){
  return true
 }
 function chamberWallBasins(r){
+ if(r.kind==='violet')return false;
  r.wallPonds=[];
  if(!r.group||!r.volumes||r.hatch||r.landmark||r.kind==='original'||r.kind==='oval'||r.kind==='canyon'||r.len<35||r.w<11||r.h<11||r.preview&&(previewDensity<25||r.previewSize?.depth>0||r.len>290||r.w>75))return;
  const key=r.detailSeed>>>0,wet=mallWet(r),compact=r.lowCourt||r.layeredMaze||r.h<27||r.len<85;
@@ -59798,6 +60516,7 @@ function chamberWallBasins(r){
  }finally{seed=old}
 }
 function compactGardenFinish(r){
+ if(r.kind==='violet')return false;
  r.compactGardenCount=0;
  const compact=r.lowCourt||r.layeredMaze||r.h<=25||r.len<80;
  if(!compact||!r.group||!r.volumes||r.hatch||r.landmark||r.kind==='original'||r.h<11||r.w<11||r.len<30||
@@ -59841,6 +60560,7 @@ function compactGardenFinish(r){
  }finally{seed=saved;previewTree=oldTree}
 }
 function mallPonds(r){
+ if(r.kind==='violet')return false;
  if(!r.group||r.hatch||r.kind==='original'||!r.mallFloor||r.kind==='oval')return;
  const factor=r.preview?clamp((previewDensity??50)/50,0,1.2):1;
  if(!factor)return;
@@ -60148,6 +60868,7 @@ function clearSupportCables(r){
  delete r.supportCables
 }
 function richerChamber(r){
+ if(r.kind==='violet')return false;
  if(r.hatch||r.lowCourt||r.layeredMaze||r.landmark||r.kind==='rotunda'||!r.group||r.h<21)return;
  const previous=seed;seed=(r.detailSeed^0x82d44af3)>>>0;
  const p=r.group,plants=group(p);plants.userData.interior=true;
@@ -60254,6 +60975,7 @@ function richerChamber(r){
 // independent circulation around the structure. Every candidate is checked
 // against the existing architecture before any geometry or route is changed.
 function architecturalReveal(r,phase='structure'){
+ if(r.kind==='violet')return false;
  const structural=phase==='structure';
  if(structural){r.revealFeatures=[];delete r.revealPath}
  else r.revealFeatures??=[];
@@ -60288,7 +61010,7 @@ function architecturalReveal(r,phase='structure'){
      if(z0>r.front-7||z1<r.back+7)continue;
      if(['portal','arcade'].includes(r.kind)&&Array.from({length:r.archCount||5},(_,i)=>r.front-(i+1)*r.len/((r.archCount||5)+1)).some(a=>a>z1-1.3&&a<z0+1.3))continue;
      if(r.gates?.some(g=>g.z>z1-g.rz-1&&g.z<z0+g.rz+1))continue;
-     const shiftOrder=(key>>>11)%3===0?[preferred*2.3,0]:[0,preferred*1.8];
+     const shiftOrder=(r.structure??3)>=3&&r.w>=23&&r.len>=100&&(key&4)?[preferred*min(r.w*.31,r.len*.055),preferred*3,0]:(key>>>11)%3===0?[preferred*2.3,0]:[0,preferred*1.8];
      for(const shift of shiftOrder){
       const span=min(t-.045,.955-t,length/r.len*.96+.06);
       if(span<length/r.len*.5)continue;
@@ -60438,18 +61160,18 @@ function architecturalReveal(r,phase='structure'){
   }
  }finally{seed=oldSeed}
 }
-chambers.forEach(chamberWallBasins);
-chambers.forEach(mallWells);
-chambers.forEach(mallPonds);
-chambers.forEach(mallMonuments);
-chambers.forEach(r=>architecturalReveal(r,"screens"));
-chambers.forEach(mallLandscape);
-chambers.forEach(richerChamber);
-chambers.forEach(compactGardenFinish);
-chambers.forEach(mallFinishBeds);
-chambers.forEach(clearSupportCables);
-chambers.forEach(prepareSafeGuide);
-chambers.forEach(r=>applyWaterFamilies(r.group,r));
+await pass251(chamberWallBasins);
+await pass251(mallWells);
+await pass251(mallPonds);
+await pass251(mallMonuments);
+await pass251(r=>architecturalReveal(r,"screens"));
+await pass251(mallLandscape);
+await pass251(richerChamber);
+await pass251(compactGardenFinish);
+await pass251(mallFinishBeds);
+await pass251(clearSupportCables);
+await pass251(prepareSafeGuide);
+await pass251(r=>applyWaterFamilies(r.group,r));
 
 
 await startupStage('4 / 5 · Preparing foliage and characters…');
@@ -60648,6 +61370,7 @@ function npcClear(x,z){
 const beckonDuration=1.85;
 let speechStart=0,waitingForTurn=false;
 let firstFarewellView=null,firstFarewellTime=0;
+const centerGrace=.95,quietLook=1.48;
 const farewellEye=new V(),farewellRotation=new T.Quaternion(),farewellInverse=new T.Quaternion(),farewellAim=new V();
 const farewellSamples=[new V(0,1.66,.26),new V(0,1.28,.12)];
 function currentSpeaker(){return farewellSpeaker||robes[1]}
@@ -60707,16 +61430,16 @@ function setWalkCue(context,hint=''){
 }
 function updateWalkCue(){
  walkCue.hidden=true;
+ if(talkStep===6)counsel.hidden=waitingForTurn||xrActive;
  if(stage==='lookBack'||talkStep!==6||!manualGarden())return;
  const q=farewellTarget();
- counsel.hidden=waitingForTurn;
  if(q.ready){
-  if(waitingForTurn)setWalkCue('“But wait…”');
+  // Once a face enters view, leave the pause free of UI.
   return
  }
  setWalkCue(waitingForTurn?'“But wait…”':'Reply to continue',q.hint)
 }
-function dialogueAge(){return waitingForTurn?min(.56,time-speechStart):time-speechStart}
+function dialogueAge(){return waitingForTurn?0:time-speechStart}
 function poseArms(r,pose,point=false,beckon=0,gesture=null){
  for(let {arm,drape,sign} of r.arms){
   const primary=gesture&&sign===gesture.sign;
@@ -60990,7 +61713,7 @@ function facePool(r,dt){
 function process(dt){
  const age=dialogueAge();
  const speaking=talkStep===4?0:lineTimes[talkStep]||0;
- const voice=speaking&&(talkStep!==6||age<.55||age>=1)?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
+ const voice=!waitingForTurn&&speaking&&(talkStep!==6||age<.55||age>=1)?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
  for(const r of robes)r.mouth.scale.y=.013+(r===(talkStep===6?farewellSpeaker:robes[1])?.023*voice:0);
  if(!talkStep&&stage==='eyes'&&processionStarted&&robes.every(r=>r.escaped))introSettle+=dt;else introSettle=0;
  if(introSettle>=.65&&!talkStep&&stage==='eyes'){
@@ -62665,13 +63388,13 @@ function advanceDialogue(){
     if(firstFarewellView){
      const age=time-firstFarewellTime;
      const centered=view.figure===robes[1]&&abs(view.dx)<.12&&abs(view.dy)<.28;
-     if(firstFarewellView===robes[1]||age<=.45&&centered)selectFarewellSpeaker(robes[1]);
-     else if(age>=.45)selectFarewellSpeaker(firstFarewellView)
+     if(firstFarewellView===robes[1]||age<=centerGrace&&centered)selectFarewellSpeaker(robes[1]);
+     else if(age>=centerGrace)selectFarewellSpeaker(firstFarewellView)
     }
    }
   }
-  if(farewellSpeaker&&time-speechStart>=.55&&farewellGatherReady()){
-   waitingForTurn=false;speechStart=time-.56;clearKeys(true);if(movie&&!xrActive)centerFilm()
+  if(farewellSpeaker&&time-(movie&&!xrActive?speechStart:firstFarewellTime)>=quietLook&&farewellGatherReady()){
+   waitingForTurn=false;speechStart=time;clearKeys(true);if(movie&&!xrActive)centerFilm()
   }
  }
  updateWalkCue();
@@ -62895,6 +63618,7 @@ function speechBubble(){
  if(!xrActive||menuVR)return;
  const visitor=stage==='ask'||(stage==='summon'&&stageTime>=offeringCue.start&&stageTime<6.58);
  if(!visitor&&!talking())return;
+ if(!visitor&&talkStep===6&&waitingForTurn){pointToSpeaker(xrWorldView());return}
  if(talkStep===2&&gateCeremonyTime>=beckonDuration&&dialogueAge()>=lineTimes[2])return;
  const full=visitor?(stage==='ask'?homeLine:orbLine):saying[talkStep];
  const text=visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)):letters(full,dialogueAge(),lineTimes[talkStep]);
@@ -63080,6 +63804,11 @@ function drawVRMenu(){
  const bg=c.createLinearGradient(0,0,0,1024);bg.addColorStop(0,'#182f38');bg.addColorStop(1,'#0b1d27');
  c.fillStyle=bg;c.strokeStyle='#bda27b';c.lineWidth=3;c.beginPath();c.roundRect(3,3,954,1018,39);c.fill();c.stroke();
  c.textAlign='left';c.textBaseline='middle';c.fillStyle='#ffe2b2';c.font=(vrPage===1?'45':'54')+'px Georgia';c.fillText(titles[vrPage],42,49,876);
+ if(vrPage===0){
+  c.save();c.textAlign='right';c.font='23px sans-serif';c.fillStyle='#acead6';
+  c.fillText('Created by @itsm00k on GitHub',916,32,610);
+  c.fillStyle='#ffdbab';c.fillText('Inspired by Glumlot’s The Fold series',916,62,610);c.restore()
+ }
  c.fillStyle='#b8cfd0';c.font=(vrPage===3?'26px monospace':'27px sans-serif');c.fillText(subtitles[vrPage],43,99,874);
  if(vrPage===2){
   c.save();c.translate(855,55);c.fillStyle='#081821';c.beginPath();c.arc(0,0,43,0,TAU);c.fill();
@@ -64142,7 +64871,7 @@ function bakeField(s){
  }
  fieldMap.needsUpdate=true
 }
-for(const s of sections)bakeField(s);
+for(const s of sections)if(!s.pending251)bakeField(s);
 function syncField(){
  fieldUniforms.gardenGain.value.set(brightness.hallway,brightness.chamber);
  const a=doorwaySwap,v=fieldUniforms.gardenShift.value;
@@ -64641,9 +65370,9 @@ const filmScale={leaf:1.467,chamber:1.04,hallway:.84,grass:.78,trees:.82,water:1
  radius:1.08,feather:1.19,warmth:1.07,spread:1.26,diffusion:1.18,mist:1.035,response:1.24};
 // A late-century architectural color print: less VHS-style processing,
  // restrained diffusion, warm ceramic highlights and cool but readable shadows.
-const atriumScale={leaf:1.36,chamber:1.075,hallway:.94,grass:.91,trees:.93,water:1.24,hard:1.16,saturation:1.24,gamma:1.10,
- exposure:1.025,contrast:1.10,black:.99,shadow:1.00,compression:1.008,temperature:1.012,
- grain:.45,grainSize:.79,halation:.61,softness:.87,bleed:.19,fringe:.045,vignette:.33,
+const atriumScale={leaf:1.17,chamber:1.0,hallway:.92,grass:.91,trees:.93,water:1.3,hard:1.03,saturation:1.10,gamma:1.07,
+ exposure:1.0,contrast:1.065,black:.99,shadow:1.02,compression:1.17,temperature:1.012,
+ grain:.33,grainSize:.79,halation:.88,softness:1.03,bleed:.19,fringe:.045,vignette:.33,
  radius:1.23,feather:1.33,warmth:.22,spread:.86,diffusion:1.12,mist:1.015,response:1.13};
 const grades=['Film','Classic','Atrium Print'];
 function nextGrade(name){return grades[(grades.indexOf(name)+1)%grades.length]}
@@ -64793,14 +65522,14 @@ const emulsion=new T.ShaderMaterial({
   float shoulder=smoothstep(.61,1.,y);
   float pearl=smoothstep(.46,.92,y);
   float mid=4.*y*(1.-y);
-  float printY=y+.006*shadow+.018*mid+.29*pearl*(1.-y)-.003*shoulder;
+  float printY=y+.006*shadow+.018*mid+.13*pearl*(1.-y)-.003*shoulder;
   vec3 chroma=col-vec3(y);
   float green=smoothstep(.015,.20,col.g-max(col.r,col.b));
   float cool=smoothstep(.025,.24,max(col.b,col.g)-col.r)*smoothstep(.06,.27,y);
   chroma*=1.-.10*green-.21*pearl;
   chroma+=cool*vec3(-.009,.026,-.012)*(1.-.55*pearl);
   // A mild cyan toe, neutral warm-white paper and no blanket sepia overlay.
-  vec3 split=shadow*smoothstep(0.,.14,y)*vec3(-.007,.004,.006)
+  vec3 split=shadow*smoothstep(0.,.14,y)*vec3(-.009,.007,.038)
              +pearl*vec3(.009,.004,-.010);
   return clamp(vec3(printY)+chroma+split,0.,1.);
  }
@@ -65007,6 +65736,7 @@ for(const zone of sharedZones){
  slider.oninput()
 }
 // Only an explicit preset selection is persisted.
+const nearby251=[];
 function streamLights(){
  const z=player.z;
  if(!Number.isFinite(lastLightZ)||abs(z-lastLightZ)>.65){
@@ -65026,7 +65756,7 @@ function streamLights(){
   if(fixtureIndexDirty)rebuildFixtureIndex();
   // Select only the nearest stable light slots, without sorting every lamp
   // from all the newly visible rooms at a doorway.
-  const nearby=[],limit=slots.length+1;
+  const nearby=nearby251,limit=slots.length+1;nearby.length=0;
   const include=(f,dz)=>{
    f.rank=Math.abs(f.p.z+dz-z)-Math.min(f.source.distance,44)*.42;
    if(nearby.length===limit&&f.rank>=nearby[limit-1].rank)return;
@@ -65054,8 +65784,59 @@ function streamLights(){
 const dynamicParents=new Set(crystals.map(c=>c.obj)),individual=new Set([...indoorFloors,...indoorWater]);
 const portalBounds=new WeakMap(),portalBox=new T.Box3(),portalFrustum=new T.Frustum(),portalProjection=new T.Matrix4(),portalEye=new V();
 let portalOmitted=0,mainCalls=0,mainTriangles=0;
+// Preserve the outer leaf silhouette and all transforms. The two cheaper
+// curves only replace distant leaf meshes, never entire plants.
+const far251=new Map([[geo.frond,blade(.72,4)],[geo.broad,blade(.38,3)]]);
+const masked251=[],offset251=new V(),eye251=new V();
+function classify251(o,box,origin,blocks,leaves){
+ const far=far251.get(o.geometry);
+ if(far&&o.isInstancedMesh)leaves.push({o,near:o.geometry,far,bounds:box.clone().translate(offset251.copy(origin).negate())});
+ if(o.isInstancedMesh||o.geometry!==unit&&o.geometry!==disc||o.material.transparent||o.material.alphaTest||o.material.opacity!==1||!o.material.isMeshStandardMaterial||o.material.displacementMap)return;
+ const e=o.matrixWorld.elements;
+ if(abs(e[1])+abs(e[2])+abs(e[4])+abs(e[6])+abs(e[8])+abs(e[9])>.00001)return;
+ const x=(box.max.x-box.min.x)*.5,y=(box.max.y-box.min.y)*.5,z=(box.max.z-box.min.z)*.5;
+ if(x<1.85||y<1.9||z<.18||x>32||z>36||y>50)return;
+ const center=box.getCenter(new V()).sub(origin),shrink=o.geometry===disc?.66:.97;
+ blocks.push({o,x:center.x,y:center.y,z:center.z,w:x*shrink,h:y*.96,d:z*shrink,score:x*y})
+}
+function localVisibility251(zone,eye,masked,stereo){
+ const root=zone.group,c=portalBounds.get(root);if(!c)return;
+ const e=eye251.copy(eye).sub(root.getWorldPosition(offset251));
+ for(const l of c.leaves){
+  const dist=l.bounds.distanceToPoint(e);
+  if(dist>83)l.o.geometry=l.far;else if(dist<70)l.o.geometry=l.near
+ }
+ // A solid interior rectangle must contain the entire projected padded
+ // object bounds. Never hide from a mono test in stereo or mirror passes.
+ if(stereo||!zone.kind)return;
+ for(const b of c.blockers){
+  const dz=b.z-e.z;
+  if(!b.o.visible||abs(dz)<2||abs(dz)>60)continue;
+  portalBox.min.set(b.x-b.w,b.y-b.h,b.z-b.d).add(offset251);
+  portalBox.max.set(b.x+b.w,b.y+b.h,b.z+b.d).add(offset251);
+  if(!portalFrustum.intersectsBox(portalBox))continue;
+  const ax=b.x-b.w-e.x,bx=b.x+b.w-e.x,ay=b.y-b.h-e.y,by=b.y+b.h-e.y;
+  for(const cell of c.cells){
+   const a=(cell.min.z-e.z)/dz,t=(cell.max.z-e.z)/dz,hi=max(a,t);
+   if(hi<=1.025)continue;
+   const lo=max(1.025,min(a,t));
+   if(cell.max.x-e.x<=min(lo*ax,hi*ax)||cell.min.x-e.x>=max(lo*bx,hi*bx)||
+      cell.max.y-e.y<=min(lo*ay,hi*ay)||cell.min.y-e.y>=max(lo*by,hi*by))continue;
+   for(const q of cell.records){
+   if(!q.o.visible)continue;
+   const n=(q.min.z-e.z)/dz,f=(q.max.z-e.z)/dz;
+   if(n<=1.025||f<=1.025)continue;
+   if(q.min.x-e.x>max(n*ax,f*ax)&&q.max.x-e.x<min(n*bx,f*bx)&&
+      q.min.y-e.y>max(n*ay,f*ay)&&q.max.y-e.y<min(n*by,f*by)){
+    q.o.visible=false;masked.push(q.o)
+    }
+   }
+  }
+ }
+}
+
 function cachePortalBounds(root){
- const records=[],cells=new Map(),origin=root.getWorldPosition(new V()),box=new T.Box3();
+ const blockers=[],leaves=[],records=[],cells=new Map(),origin=root.getWorldPosition(new V()),box=new T.Box3();
  function collect(o){
   // Animated objects and shader particles need no speculative culling.
   if(dynamicParents.has(o))return;
@@ -65065,6 +65846,7 @@ function cachePortalBounds(root){
    const bounds=o.isInstancedMesh?o.boundingBox:o.geometry.boundingBox;
    if(bounds&&!bounds.isEmpty()){
     box.copy(bounds).applyMatrix4(o.matrixWorld);
+    classify251(o,box,origin,blockers,leaves);
     // Extra room for plant sway, architecture trim, and floating-point error.
     box.min.sub(origin).addScalar(-.85);box.max.sub(origin).addScalar(.85);
     if(Number.isFinite(box.min.x+box.min.y+box.min.z+box.max.x+box.max.y+box.max.z)){
@@ -65080,7 +65862,7 @@ function cachePortalBounds(root){
   for(const c of o.children)collect(c)
  }
  collect(root);
- portalBounds.set(root,{records,cells:[...cells.values()],origin})
+ portalBounds.set(root,{records,cells:[...cells.values()],origin,leaves,blockers:blockers.sort((a,b)=>b.score-a.score).slice(0,10)})
 }
 function doorwayCone(eye,x,z,width,low,high,stereo=false){
  // Near-plane degeneracy only matters within a small fraction of a metre.
@@ -65146,7 +65928,8 @@ function maskDoorways(view){
  let far=null;
  if(r&&approachHall&&approachRoom&&approachHall===links[chambers.indexOf(r)])
   far=doorwayCone(eye,approachHall.x2,approachHall.back,width,low,high,stereo);
- const masked=[],offset=new V();
+ const masked=masked251,offset=offset251;masked.length=0;
+ localVisibility251(zone,eye,masked,stereo);
  for(const section of sections){
   const root=section.group;
   if(section===zone||!root.visible)continue;
@@ -65183,7 +65966,7 @@ function renderMainScene(view){
  try{
   renderer.render(scene,view);
   mainCalls=renderer.info.render.calls;mainTriangles=renderer.info.render.triangles
- }finally{for(const o of masked)o.visible=true}
+ }finally{for(const o of masked)o.visible=true;masked.length=0}
 }
 function batchSection(s){
  s.group.traverse(o=>markHard(o.material));
@@ -65192,8 +65975,8 @@ function batchSection(s){
  function collect(o){
   if(dynamicParents.has(o))return;
   if(o!==root&&o.isGroup)empty.push(o);
-  if(o.isMesh&&!o.isInstancedMesh&&!individual.has(o)&&!o.material.transparent&&!o.geometry.morphAttributes.position){
-   const key=[o.geometry.id,o.material.id,Math.floor((s.front-o.matrixWorld.elements[14])/38),o.castShadow].join('/');
+  if(o.visible&&o.isMesh&&!o.isInstancedMesh&&!individual.has(o)&&!o.material.transparent&&!o.geometry.morphAttributes.position){
+   const key=[o.geometry.id,o.material.id,Math.floor((s.front-o.matrixWorld.elements[14])/38),o.castShadow,o.receiveShadow,o.renderOrder,o.layers.mask].join('/');
    if(!buckets.has(key))buckets.set(key,[]);
    buckets.get(key).push(o)
   }
@@ -65202,9 +65985,9 @@ function batchSection(s){
  collect(root);
  const m=new T.Matrix4();
  for(const arr of buckets.values()){
-  if(arr.length<3)continue;
+  if(arr.length<2)continue;
   const a=arr[0],batch=new T.InstancedMesh(a.geometry,a.material,arr.length);
-  batch.castShadow=a.castShadow;batch.receiveShadow=a.receiveShadow;
+  batch.castShadow=a.castShadow;batch.receiveShadow=a.receiveShadow;batch.renderOrder=a.renderOrder;batch.layers.mask=a.layers.mask;
   arr.forEach((o,i)=>{batch.setMatrixAt(i,m.multiplyMatrices(inv,o.matrixWorld));o.removeFromParent()});
   batch.computeBoundingSphere();root.add(batch)
  }
@@ -65217,7 +66000,7 @@ function batchSection(s){
  // Skip the scene's recursive matrix pass for static architecture.
  root.updateMatrixWorld=()=>{};
 }
-for(const s of sections)batchSection(s);
+for(const s of sections)if(!s.pending251){batchSection(s);await yieldBuild251()}
 // Keep shared geometry, texture and shader work in the renderer's existing caches.
 const preloadLists=new Map(),entranceAssets={},castAssets={},skyAssets={};
 function indexAssets(section,root,skipSections=false){
@@ -65247,7 +66030,7 @@ function indexAssets(section,root,skipSections=false){
  }
  preloadLists.set(section,{jobs,cursor:0})
 }
-for(const s of sections)indexAssets(s,s.group);
+for(const s of sections)if(!s.pending251)indexAssets(s,s.group);
 indexAssets(entranceAssets,inside,true);
 const orangeAssets={},wizardAssets={};
 const castRoot=new T.Group();
@@ -65301,7 +66084,7 @@ function pumpAhead(deadline){
   const list=preloadPlan.shift();
   if(list.cursor>=list.jobs.length)continue;
   const {texture,key,object,buffer}=list.jobs[list.cursor++];
-  if(list.cursor<list.jobs.length){if(quiet)preloadPlan.unshift(list);else preloadPlan.push(list)}
+  if(list.cursor<list.jobs.length){if(quiet||step%3===0)preloadPlan.unshift(list);else preloadPlan.push(list)}
   try{
    if(texture){
     if(uploaded.has(texture))continue;
@@ -65311,7 +66094,7 @@ function pumpAhead(deadline){
     if(uploaded.has(buffer))continue;
     if(!object.geometry.boundingSphere)object.geometry.computeBoundingSphere();
     renderer.prepareStaticMesh(object);uploaded.add(buffer);worked++;
-    if(++buffers>=(quiet?(xrActive?2:5):(xrActive?1:2)))break
+    if(++buffers>=(quiet?(xrActive?3:7):(xrActive?2:4)))break
    }else if(!prepared.has(key)){
     // No more than one program per idle slice. Parallel compile avoids waiting
     // for the driver on capable browsers.
@@ -65328,7 +66111,7 @@ function stageAhead(){
  // Modest, frequent idle slices while frames are healthy. Do not add background
  // GPU jobs when the hardware is backed up or the scene is already late.
  const quiet=quietIntroWarm();
- const interval=quiet?(xrActive?55:20):xrActive?85:frameCost>.029?100:45;
+ const interval=quiet?(xrActive?55:20):xrActive?52:frameCost>.029?85:30;
  if((desktop&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
  planAhead();if(!preloadPlan.length)return;
  warmPending=true;lastWarmAt=performance.now();
@@ -65336,7 +66119,7 @@ function stageAhead(){
   if(restarting){warmPending=false;return}
   const begin=performance.now();pumpAhead(deadline);warmMax=max(warmMax,performance.now()-begin)
  };
- if(window.requestIdleCallback)window.requestIdleCallback(work,quiet?{timeout:150}:undefined);
+ if(window.requestIdleCallback)window.requestIdleCallback(work,{timeout:quiet?150:240});
  else setTimeout(work,0)
 }
 
@@ -65367,6 +66150,7 @@ try{liveMirrors=localStorage.getItem('fw-live-mirrors')==='1'}catch{}
 mirrorSwitch.checked=liveMirrors;
 mirrorSwitch.onchange=()=>{liveMirrors=mirrorSwitch.checked;try{localStorage.setItem('fw-live-mirrors',liveMirrors?'1':'0')}catch{}};
 
+const glossy251=[];
 function updatePoolReflections(){
  water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=floorMirrorStrength.value=0;
  const allowFloor=xrActive?vrLighting.floorMirrors:liveFloorMirrors,allowWater=!xrActive&&liveMirrors&&brightness.water>0;
@@ -65389,7 +66173,7 @@ function updatePoolReflections(){
   poolBounds.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);
   return poolBounds.distanceToPoint(eye)<55&&poolFrustum.intersectsSphere(poolBounds)
  }
- const glossy=indoorFloors.filter(o=>o.material?.userData?.floorGloss);
+ const glossy=glossy251;glossy.length=0;for(const o of indoorFloors)if(o.material?.userData?.floorGloss)glossy.push(o);
  let visible=allowFloor&&interior&&hardGain.value>0?glossy.find(o=>{
   if(!isVisible(o))return false;
   const pos=o.getWorldPosition(new V()),scale=o.getWorldScale(new V());
@@ -66033,43 +66817,6 @@ listen(window,'keydown',e=>{
 // Route numbers count chambers entered, excluding the connecting galleries.
 // The same doorway is used in both directions, even on a shuffled leg.
 const endless=document.getElementById('endless'),routeInfo=document.getElementById('route-info');
-const normalExit=17;
-// Pick a varied seventeen-chamber journey without removing any generated
-// architecture. Keep the atrium, landmarks, a remembered return, and dome.
-function standardItinerary(catalog,seed){
- const final=catalog.findIndex(r=>r.hatch),wanted=Math.min(normalExit-1,catalog.length-1);
- let rng=(seed^0x81bc345d)>>>0;
- const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
- const rank=catalog.map(()=>random()),kept=new Set([0]);
- catalog.forEach((r,i)=>{if(r.landmark&&i!==final)kept.add(i)});
- // The clipped, rolling mall forest is an important landmark of the normal
- // journey, but its exact room position and all other choices stay seeded.
- const forest=catalog.findIndex(r=>r.kind==='grove'&&!r.landmark&&!r.hatch&&!r.hybrid);
- if(forest>=0&&kept.size<wanted)kept.add(forest);
- catalog.forEach((r,i)=>{if((r.lowCourt||r.layeredMaze)&&kept.size<wanted)kept.add(i)});
- const returns=catalog.flatMap((r,i)=>r.returnVisit&&r.returnTo>=1?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
- if(returns.length&&kept.size+2<=wanted){kept.add(returns[0]);kept.add(catalog[returns[0]].returnTo)}
- // Preserve the curated slots as well as the base landmarks and planned return.
- catalog.forEach((r,i)=>{if(r.hybrid&&kept.size<wanted)kept.add(i)});
- const type=r=>r.hybrid?r.hybrid:r.tiledMaze?'tile-maze':r.china?'stepped-terrace':r.design?'designed-court':r.kind;
- const represented=new Set([...kept].map(i=>type(catalog[i])));
- const candidates=catalog.flatMap((r,i)=>i!==final&&i!==0&&!r.returnVisit&&!kept.has(i)?[i]:[]).sort((a,b)=>rank[a]-rank[b]);
- // Pick at least one example of each principal spatial scale before
- // filling the remaining positions by theme. Preserve chronological return.
- const spatial=r=>r.h<22?'intimate':r.h>=72?'monumental':mallWet(r)?'water':mallForest(r)?'forest':['balcony','stack','ring','hanging'].includes(r.kind)?'layered':'court';
- const scales=new Set([...kept].map(i=>spatial(catalog[i])));
- for(const kind of ['monumental','water','layered','forest','court']){
-  if(kept.size>=wanted)break;
-  if(scales.has(kind))continue;
-  const i=candidates.find(i=>!kept.has(i)&&spatial(catalog[i])===kind);
-  if(i!==undefined){kept.add(i);represented.add(type(catalog[i]));scales.add(kind)}
- }
- for(const i of candidates){if(kept.size>=wanted)break;const k=type(catalog[i]);if(!represented.has(k)){represented.add(k);kept.add(i)}}
- for(const i of candidates){if(kept.size>=wanted)break;kept.add(i)}
- if(kept.size<wanted)for(let i=1;i<catalog.length&&kept.size<wanted;i++)if(i!==final)kept.add(i);
- return [...kept].sort((a,b)=>a-b)
-}
-const standardDeck=standardItinerary(chambers,worldSeed);
 const omittedDeck=chambers.flatMap((r,i)=>!r.hatch&&!standardDeck.includes(i)?[i]:[]);
 const baseVisitDeck=[...standardDeck,...omittedDeck],repeatStart=baseVisitDeck.length+1;
 // All omitted designs remain available on the first Endless extension;
@@ -66112,7 +66859,7 @@ visitAssets(scene,o=>sharedAssets.add(o));
 for(const m of [...plantSurfaces.values(),shaftMat,moteMat,...Object.values(materials),...Object.values(interiorPlantMats),mallTurf,mallGravel,mallStone,hallQuartz,mallTravertine,mallTerrazzo,mallGranite,monumentGold,monumentCream,monumentBlue,softShade,opalWash,pineWood,pineLeaf,inlay,ivory,bronze,indoorWaterMat,...Object.values(waterFamilyMats),...planterHalos,...planterRims,fallsMat,ceramicTreeMat]){
  sharedAssets.add(m);if(m.map)sharedAssets.add(m.map)
 }
-for(const g of [...Object.values(scenicForms),pedestalGate,shaftGeo,mallHillGeo,monumentSpike,monumentCore,twistMonumentGeo,...Object.values(geo),...echoForms,tileTrim,ceramicBole,pineStem,pineMirror,cloudGeo,pineBough,narrowArch,planterGlowGeometry])sharedAssets.add(g);
+for(const g of [...far251.values(),...Object.values(scenicForms),pedestalGate,shaftGeo,mallHillGeo,monumentSpike,monumentCore,twistMonumentGeo,...Object.values(geo),...echoForms,tileTrim,ceramicBole,pineStem,pineMirror,cloudGeo,pineBough,narrowArch,planterGlowGeometry])sharedAssets.add(g);
 function detachRoom(r){
  const root=r.group,under=o=>{while(o){if(o===root)return true;o=o.parent}return false};
  const lists=[];
@@ -66166,9 +66913,72 @@ function realizeHall(n,i){
  const off=sectionOffset(l);placeSection(l,off?.dx||0,off?.dz||0);
  l.group.visible=false;indexAssets(l,l.group);lastLightZ=Infinity;preloadRoute=-1
 }
+// One construction phase per idle callback. Keep the active room and its
+// doorway untouched until the new section has lighting, bounds and buffers.
+let idleBuild251=false;
+function advance251(i){
+ const job=waiting251.get(i);if(!job)return true;
+ const r=chambers[i],l=links[i],saved=seed;
+ const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
+ const phase=job.phase||0,s=phase===0?l:r;
+ seed=job.seed??(r.detailSeed||worldSeed);
+ try{
+  if(phase===0){
+   l.group.removeFromParent();seed=l.detail;
+   addLink(l,r,roomRecipes[i]?.raw||chambers[i+1]);applyWaterFamilies(l.group,l);bake();
+   seed=r.detailSeed||worldSeed
+  }else if(phase===1){
+   r.group.removeFromParent();Object.assign(r,job.raw);
+   addRoom(r,i)
+  }else if(phase===2){
+   architecturalReveal(r);echoGarden(r,i);pineCourt(r)
+  }else if(phase===3){
+   chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,'screens')
+  }else if(phase===4)mallLandscape(r);
+  else if(phase===5){richerChamber(r);compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r)}
+  else if(phase===6){prepareSafeGuide(r);applyWaterFamilies(r.group,r);bake()}
+  s.group.visible=false;
+  for(let k=nf;k<indoorFloors.length;k++)individual.add(indoorFloors[k]);
+  for(let k=nw;k<indoorWater.length;k++)individual.add(indoorWater[k]);
+  for(let k=nc;k<crystals.length;k++)dynamicParents.add(crystals[k].obj);
+  const lights=job.lights??=[];for(const light of fixedLights.splice(nl))lights.push(light);
+  if(phase===0||phase===7){
+   s.group.updateMatrixWorld(true);
+   for(const light of lights){
+    light.intensity*=s.kind?1.1:.92;
+    if(s.kind&&light.decay===2){light.decay=1.5;light.intensity/=3}
+    staticSources.push({p:light.getWorldPosition(new V()),source:light,section:s,entry:false});
+    light.removeFromParent()
+   }
+   lights.length=0;fixtureIndexDirty=true;
+   batchSection(s);bakeField(s);visitAssets(s.group,o=>sharedAssets.add(o));
+   indexAssets(s,s.group);delete s.pending251;preloadRoute=-1;lastLightZ=Infinity;
+   if(phase===7){waiting251.delete(i);return true}
+  }
+  job.phase=phase+1;job.seed=seed;return false
+ }finally{seed=saved}
+}
+function queue251(leg){
+ if(idleBuild251||restarting||spaceEntered||leg!==routeNumber)return;
+ let i=-1;
+ for(let n=max(2,leg+2);n<=min(leg+4,exitAt-1,repeatStart-1);n++){
+  if(waiting251.has(deckIndex(n))){i=deckIndex(n);break}
+ }
+ if(i<0)return;
+ idleBuild251=true;
+ const work=()=>{
+  idleBuild251=false;
+  if(restarting||spaceEntered)return;
+  if(routeNumber===leg&&leg+2<exitAt&&waiting251.has(i))advance251(i);
+  queue251(routeNumber)
+ };
+ if(window.requestIdleCallback)window.requestIdleCallback(work,{timeout:300});else setTimeout(work,28)
+}
+
 function realizeRoom(n){
  if(n<=1||n>=exitAt)return;
  const i=deckIndex(n),r=chambers[i];
+ if(waiting251.has(i))while(!advance251(i)){}
  realizeHall(n,i);
  if(!r||r.landmark||r.hatch||n<repeatStart&&!r.visit||r.visit===n)return;
  const saved=seed;
@@ -66180,7 +66990,7 @@ function realizeRoom(n){
  }else{
   const detailSeed=(worldSeed^Math.imul(n,0x9e3779b1))>>>0;
   seed=detailSeed;
-  const themes=['river','gallery','ring','terrace','hanging','stack','lagoon','rose','portal','grove','canyon','cascade','lilies','promenade','balcony','fountain'];
+  const themes=['violet','river','gallery','ring','terrace','hanging','stack','lagoon','rose','portal','grove','canyon','cascade','lilies','promenade','balcony','fountain'];
   const cycle=Math.floor((n-repeatStart)/themes.length);
   const kind=themes[(n+worldSeed+cycle*3)%themes.length],palette=choose(palettes),overlook=kind==='grove'||kind==='terrace';
   Object.assign(r,{visit:n,lowCourt:false,layeredMaze:false,china:kind==='terrace'&&old.len>138?['round','zig',null,null][cycle%4]:null,tiledMaze:kind==='terrace'&&cycle%2===0,kind,detailSeed,front:old.front,back:old.back,cx:old.cx,len:old.len,
@@ -66196,6 +67006,7 @@ function realizeRoom(n){
    if((r.kind==='portal'||r.kind==='promenade')&&detailSeed%3!==0){r.lowCourt=true;r.h=16.5+detailSeed%5;r.fixture=r.kind==='portal'?'lightboxes':'coves'}
    if(r.kind==='terrace'&&!r.china&&!r.tiledMaze){r.layeredMaze=true;r.fixture='lightboxes';r.h=24+detailSeed%5}
   }
+  if(r.kind==='violet')Object.assign(r,{color:'#96b6bf',accent:0xb591cf,light:0xffae69,fill:0x8b9aff});
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
   addRoom(r,i);r.recipeRaw=recipeRaw;architecturalReveal(r);echoGarden(r,n);pineCourt(r);chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,"screens");mallLandscape(r);richerChamber(r);compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r);prepareSafeGuide(r);applyWaterFamilies(r.group,r);bake();
   for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
@@ -66220,6 +67031,8 @@ function prepareLeg(){
  builtLeg=routeNumber;builtExit=exitAt;
  for(let n=max(2,routeNumber-1);n<=min(exitAt-1,routeNumber+1);n++)realizeRoom(n);
  const leg=routeNumber,next=leg+2;
+ queue251(leg);
+ if(next<repeatStart&&waiting251.has(deckIndex(next)))return;
  if(next>=exitAt||next<repeatStart&&!baseGardens.size)return;
  const buildAhead=()=>{if(!restarting&&routeNumber===leg&&next<exitAt)realizeRoom(next)};
  if(window.requestIdleCallback)window.requestIdleCallback(buildAhead);else setTimeout(buildAhead,0)
@@ -66310,7 +67123,7 @@ listen(window,'pageshow',reviveLighting);
 listen(document,'resume',reviveLighting);
 function verifyWorld(){
  uploadTreeMaps();
- const groups=[small,large,ghoulith,...doors,...robes.map(r=>r.actor),...sections.map(s=>s.group)];
+ const groups=[small,large,ghoulith,...doors,...robes.map(r=>r.actor),...sections.filter(s=>!s.pending251).map(s=>s.group)];
  if(robes.length!==3||doors.length!==2||rooms.length!==chambers.length-1)throw Error('Incomplete scene layout');
  for(const root of groups){
   let found=false;
@@ -66932,7 +67745,8 @@ function chamberStudio(standalone){
  <h2>Design notes</h2><textarea id="feedback" placeholder="What should change in the game?" rows="3"></textarea><button id="copy">Copy design notes</button><textarea id="manual" rows="8" hidden readonly></textarea>
  <h2>My designs</h2><div class="row"><input id="name" type="text" aria-label="Design name" maxlength="40" placeholder="Design name"><button id="save">Save</button></div>
  <div class="row" style="margin-top:8px"><select id="saved" aria-label="Saved designs"></select><button id="load">Load</button></div>
- <p><button id="import">Import JSON</button><input type="file" hidden id="file" accept="application/json,.json"></p><p id="message" role="status"></p></section>
+ <p><button id="import">Import JSON</button><input type="file" hidden id="file" accept="application/json,.json"></p><p id="message" role="status"></p>
+ ${document.querySelector('#start-screen .fw-credits').outerHTML}</section>
  <footer><button id="compare">Game original</button><button id="shuffle">Shuffle</button><button id="reset">Reset</button><button id="export">Export</button><small>Temple · <span style="font-family:monospace">${seedWords(worldSeed)}</span></small></footer></aside></main>`;
  const $=id=>ui.getElementById(id),main=ui.querySelector('main'),look=$('look');
  shareSeed($('shareRoom'),'builder',()=>worldSeed);
@@ -66953,7 +67767,7 @@ function chamberStudio(standalone){
    else{message.textContent='New tab blocked. Copy this link to open the builder separately.';$('builderSeed').value=url.href;$('builderSeed').focus();$('builderSeed').select()}
   }
  };
- const types={cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court',rotunda:'Amber Rotunda',lowcourt:'Low Botanical Court',midnight:'Midnight Ceramic Arcade',layered:'Layered Jade Labyrinth',original:'Rose Palm Atrium'};
+ const types={violet:'Violet Lantern Conservatory',cascade:'Cascade Steps',lagoon:'Sunken Lagoon',gallery:'Mirror Gallery',hanging:'Hanging Gardens',rose:'Raised Rose Arcade',canyon:'Canyon Falls',promenade:'Orbit Court',portal:'Ceramic Arches',river:'Palm River',fountain:'Fountain Court',terrace:'Hedge Maze',balcony:'Mezzanine',lilies:'Water Lily Falls',stack:'Sky Terraces',grove:'Cypress Canopy',ring:'Ring Garden',sculpture:'Sculpture Court',tile:'Tile Labyrinth',round:'Porcelain Spirals',zig:'Ceramic Switchbacks',conservatory:'Coral & Blue Conservatory',oculus:'Rose Oculus Passage',terraces:'Jade Botanical Terraces',tree:'Topiary Court',waterveil:'Water Veil Court',spire:'Lantern Court',halo:'Oculus Court',garden:'Bonsai Court',rotunda:'Amber Rotunda',lowcourt:'Low Botanical Court',midnight:'Midnight Ceramic Arcade',layered:'Layered Jade Labyrinth',original:'Rose Palm Atrium'};
  for(const [id,h] of Object.entries(hybridDefs))types[id]=h.title;
  const sourceFor=a=>a.lowCourt?(a.kind==='portal'?'midnight':'lowcourt'):a.layeredMaze?'layered':a.hybrid||a.landmark||a.china||(a.tiledMaze?'tile':a.design?({cascade:'waterveil',oculus:'halo'}[a.design.focus]||a.design.focus):a.kind);
  const sources=new Map();
@@ -66986,7 +67800,7 @@ function chamberStudio(standalone){
  const cssColor=x=>'#'+new C(x).getHexString();
  function gameDefaults(kind){
   const src=signature(kind),r=src.raw;
-  return {width:Math.round(src.w*2),length:Math.round(r.len),height:Math.round(src.h),color:cssColor(r.color),accent:cssColor(r.accent),floor:r.kind==='original'?'#fff2e1':r.kind==='portal'?'#607c9e':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':'#e1d3c1',fixture:['lanterns','skylight','lightboxes','coves','oculi'].includes(r.fixture)?r.fixture:'circles',pattern:r.pattern||'bands',depth:0,vertical:0,treeScale:100,detail:r.detailSeed>>>0||1,density:50,scale:100}
+  return {width:Math.round(src.w*2),length:Math.round(r.len),height:Math.round(src.h),color:cssColor(r.color),accent:cssColor(r.accent),floor:r.kind==='violet'?'#86b8ba':r.kind==='original'?'#fff2e1':r.kind==='portal'?'#607c9e':r.landmark==='conservatory'?'#8da1c3':r.landmark==='oculus'?'#ce9ba9':r.landmark==='terraces'?'#d19d9f':'#e1d3c1',fixture:['lanterns','skylight','lightboxes','coves','oculi'].includes(r.fixture)?r.fixture:'circles',pattern:r.pattern||'bands',depth:0,vertical:0,structure:r.kind==="violet"?5:3,treeScale:100,detail:r.detailSeed>>>0||1,density:50,scale:100}
  }
  const initial={waterFamily:'auto',hallWater:'auto',submergedMode:'auto',blend:false,layers:[['cascade',60],['lagoon',35],['grove',25]],width:60,length:108,height:34,vertical:0,treeScale:100,depth:0,density:60,scale:100,color:'#85a9ae',accent:'#e7a17a',floor:'#e3d1bc',light:'#ffdfbd',fog:10,exposure:105,ambient:100,spots:100,fixture:'circles',pattern:'bands',hall:'arcade',bend:29,span:16,bays:11,tint:'#bd90a2',speed:10,loops:2,detail:42791};
  const fromRoom=!!(currentKind&&types[currentKind]);
@@ -67136,7 +67950,11 @@ function chamberStudio(standalone){
   }
   const shape=(...a)=>control('shape',...a);
   $('shape').innerHTML='<h2>Chamber</h2>';
-  shape('density','Feature density',0,1100,'%');shape('vertical','Vertical density',0,1100,'%');shape('treeScale','Tree scale',25,1100,'%');shape('scale','Plant scale',25,300,'%');
+  if(expandable(signature(d.layers[0][0]).raw)){
+   shape('structure','Architectural verticality',0,5);
+   $('shape').insertAdjacentHTML('beforeend','<small>Higher levels add galleries and crossings where height allows.</small>')
+  }
+  shape('density','Feature density',0,1100,'%');shape('vertical','Vertical feature density',0,1100,'%');shape('treeScale','Tree scale',25,1100,'%');shape('scale','Plant scale',25,300,'%');
   $('shape').insertAdjacentHTML('beforeend','<small>Game defaults · 50% density, 100% plants and trees · Vertical adds floating and hanging gardens</small><div class="row" style="margin:8px 0"><button id="normalBeds">Default</button><button id="denseBeds">Lush</button><button id="maxBeds">Overgrown</button></div><small id="plantStats"></small>');
   for(const [id,density,scale] of [['normalBeds',50,100],['denseBeds',165,150],['maxBeds',300,235]]){
    $(id).onclick=()=>{for(const [k,v] of [['density',density],['scale',scale],['treeScale',id==='normalBeds'?100:id==='denseBeds'?135:220],['vertical',id==='normalBeds'?0:id==='denseBeds'?55:165]]){$(k).value=v;$(k).oninput()}}
@@ -67226,7 +68044,7 @@ function chamberStudio(standalone){
     terraceGarden(local,boxRoom,u,h,u,2.4,2.3,tile,1);
     for(const a of [-1,1])pipe(local,bronze,[[u+a*2.1,H+h,u],[u+a*2.1,H+r.h/size,u]],.06)
    }
-  }else if(['river','conservatory'].includes(kind)){placePalm(local,0,0,2.8,9,tile);for(const a of [-1,1])terraceGarden(local,boxRoom,0,0,a*4,1.75,1.7,tile,0)}
+  }else if(['river','conservatory','violet'].includes(kind)){placePalm(local,0,0,2.8,9,tile);for(const a of [-1,1])terraceGarden(local,boxRoom,0,0,a*4,1.75,1.7,tile,0)}
   else if(kind==='rose'){
    for(let j=0;j<6;j++)flowerIsland(local,boxRoom,cos(j*PI/3)*3.6,sin(j*PI/3)*3.6,1.6,trim);
    terraceGarden(local,boxRoom,0,0,0,1.8,1.8,tile,2)
@@ -67239,7 +68057,7 @@ function chamberStudio(standalone){
  function generate(){
   const root=group(lab),w=d.width/2,L=d.length,height=d.height+d.depth;
   const primary=d.layers[0][0],src=signature(primary),base=src.raw;
-  const room={...base,visit:1,detailSeed:d.detail,preview:true,previewSize:{w,h:max(height,base.hatch||base.lowCourt||base.layeredMaze?d.depth+13:height),depth:d.depth,len:L,front:L},back:0,cx:0,
+  const room={...base,structure:d.structure,visit:1,detailSeed:d.detail,preview:true,previewSize:{w,h:max(height,base.hatch||base.lowCourt||base.layeredMaze?d.depth+13:height),depth:d.depth,len:L,front:L},back:0,cx:0,
    color:d.color,accent:parseInt(d.accent.slice(1),16),floorColor:d.floor,fixture:d.fixture,pattern:d.pattern,submergedMode:d.submergedMode};
   if(base.design)room.design={...base.design,color:[...base.design.color]};
   const baseSeed=seed=d.detail;
@@ -67822,7 +68640,7 @@ function chamberStudio(standalone){
    'Density: '+d.density+'% · Plant scale: '+d.scale+'%',
    'Hallway (preview): '+d.hall+', '+d.span+' m wide, '+d.bend+' m radius, arches every '+d.bays+' m',
    'Test flight: '+d.loops+' return passes, '+d.speed+' m/s, '+(direction>0?'forward':'reverse')];
-  for(const k of ['width','height','depth','length','density','vertical','treeScale','scale','color','accent','floor','fixture','pattern','detail','light','ambient','spots','fog','exposure']){
+  for(const k of ['width','height','depth','length','density','vertical','structure','treeScale','scale','color','accent','floor','fixture','pattern','detail','light','ambient','spots','fog','exposure']){
    const a=['light','ambient','spots','fog','exposure'].includes(k)?initial[k]:ref[k];
    if(a!==d[k])report.push(k+': '+a+' → '+d[k])
   }
@@ -67891,7 +68709,7 @@ function chamberStudio(standalone){
   const limits={ambient:[45,165],spots:[40,185],exposure:[70,138],fog:[0,23],
    density:[30,250],vertical:[0,180],treeScale:[65,220],scale:[70,180]};
   for(const k of Object.keys(next)){
-   if(['layers','detail','blend','width','length','height','depth'].includes(k))continue;
+   if(['structure','layers','detail','blend','width','length','height','depth'].includes(k))continue;
    const el=$(k);
    if(el.type==='range'){
     const [a,b]=limits[k]||[+el.min,+el.max];
@@ -67919,8 +68737,8 @@ function chamberStudio(standalone){
    const file=$('file').files[0];if(!file||file.size>32768)throw Error();
    const data=JSON.parse(await file.text()),clean=structuredClone(initial);
    for(const k of Object.keys(clean)){
-    if(!(k in data)&&["treeScale","depth","vertical"].includes(k))continue;const value=data[k],input=$(k);
-    if(k==='blend'){if(typeof value!=='boolean')throw Error()}else if(k==='layers'){
+    if(!(k in data)&&["treeScale","depth","vertical","structure"].includes(k))continue;const value=data[k],input=$(k);
+    if(k==='structure'){if(!Number.isInteger(value)||value<0||value>5)throw Error()}else if(k==='blend'){if(typeof value!=='boolean')throw Error()}else if(k==='layers'){
      if(!Array.isArray(value)||value.length!==3||!value.every((x,i)=>Array.isArray(x)&&(Object.hasOwn(types,x[0])||(i&&x[0]===""))&&Number.isInteger(x[1])&&x[1]>0&&x[1]<=100))throw Error()
     }else if(k==='detail'){if(!Number.isInteger(value)||value<1||value>4294967295)throw Error()}
     else if(input.type==='range'){if(!Number.isInteger(value)||value<+input.min||value>+input.max)throw Error()}
@@ -68791,7 +69609,8 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  <details class="song-info" id="studio-export"><summary>Export song · 5 minutes</summary>
  <p>A complete arrangement from the current seed and settings, with a short garden introduction, flight, Crescendo, Galactic and a final fade. Includes your phase tuning, independent of listening volume. Render locally; MP3 needs internet for the encoder, WAV works offline.</p>
  <div class="export-row"><select id="exportFormat" aria-label="Export format"><option value="mp3">MP3 · 160 kbps</option><option value="wav">WAV · lossless PCM</option></select><button type="button" id="exportTrack">Render song</button><button type="button" id="cancelExport" hidden>Cancel</button></div><small id="exportStatus" role="status" class="export-status"></small><a id="downloadExport" hidden>Download song</a></details>
- <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset song-wide defaults</button></footer></main></div>`;
+ <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset song-wide defaults</button></footer>
+ ${document.querySelector('#start-screen .fw-credits').outerHTML}</main></div>`;
  const $=id=>holder?host.getElementById(id):document.getElementById(id);
  function updateSongInfo(){renderSongInfo($('studio-song-facts'),previewSeed,p)}
  function save(){updateSongInfo();$('seedInfo').textContent='Seed '+previewSeed+' · '+p.tempo+' BPM';if(!holder)rememberMix(previewSeed,p);if(holder){$('saved').textContent='Preview · '+seedWords(previewSeed);return}try{const {phaseTuning,...globalMix}=p;localStorage.setItem(key,JSON.stringify(globalMix));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Storage unavailable · preview only'}}
@@ -70488,12 +71307,14 @@ function liveScore(c,out,preview=null,gameOptions=null){
  function cosmicRhythm(step){
   const age=step-crescendoStart,k=step%16,measure=Math.floor(step/16),extreme=suiteMode==='extreme';
   const ed=extreme?Math.max(0,Math.min(1,(p.extremeDrive??86)/100)):0;
-  const introFill=extreme&&age>=32&&age<48;
+  const introBreath=extreme&&age>=32&&age<40;
+  const introFill=extreme&&age>=40&&age<48;
   const firstMeasure=Math.ceil((crescendoStart+48)/32)*2;
   const relative=measure-firstMeasure;
   let solo=false,soloStart=-1,soloLength=0,major=false,minor=false,drumSolo=false,drumAge=0,drumLength=0,breakdown=false;
   let kind='intro',energy=extreme?.96+.34*Math.min(1,Math.max(0,age)/48):1,themeOnly=false,climax=false,arrival=false,arrivalPos=0,arrivalLimit=0,sectionProgress=0,sectionLocal=0,sectionLength=0,rebuildStyle=0;
-  if(extreme&&relative<0&&age>=0&&!introFill){
+  if(introBreath)kind="handoff";
+  if(extreme&&relative<0&&age>=0&&!introFill&&!introBreath){
    arrival=true;arrivalPos=age<32?age:age-48;arrivalLimit=age<32?32:firstMeasure*16-(crescendoStart+48);
    solo=true;soloStart=Math.floor(step/32)*2;soloLength=2;kind=age<32?'arrival':'reveal';climax=true;
    energy=1.06+.22*Math.sin(Math.PI*Math.min(1,(arrivalPos+1)/Math.max(1,arrivalLimit)))
@@ -71326,6 +72147,18 @@ function liveScore(c,out,preview=null,gameOptions=null){
    }
    if(slot.lead.length)lastLead=slot.lead.at(-1)[0]
   }
+  // Use the drummer's setup measure for a chord-tone landing and a
+  // measured breath. Keep the previous solo intact across the barline.
+  for(const slot of slots){
+   const s=states[slot.q];
+   if(!s?.extreme||s.roll||!(s.kind==='handoff'||s.kind==='drum'))continue;
+   slot.clear=true;slot.feature=true;slot.handoff=true;slot.lead=[];
+   if(s.kind==='drum'&&s.k===0&&s.sectionLocal===0&&p.lead>0){
+    const beats=drumRandom(s.measure+0x751)()<.5?1:2;
+    const landing=bandChordTone(ch,theme[(bar+7)%8],60,79);
+    slot.lead=[[landing,0,beats-.08,.84]]
+   }
+  }
   const leadList=slots.flatMap(s=>s.lead.map(e=>({q:s.q,e,pos:s.q/4+e[1]}))).sort((a,b)=>a.pos-b.pos);
   for(let i=0;i<leadList.length;i++){
    const a=leadList[i],b=leadList[i+1],boundary=slots.slice(a.q+1).find(x=>states[x.q]?.roll||states[x.q]?.breakdown)?.q??32;
@@ -71357,6 +72190,11 @@ function liveScore(c,out,preview=null,gameOptions=null){
     addBass(q,notes[i],(pos-q)/4,Math.max(.058,gap*(accent?.85:.96)),.071+.019*i/Math.max(1,positions.length-1)+(accent?.009:0),!accent)
    }
    bandRuns++
+  }
+  // Maintain the pocket through the space between the answer and fill.
+  for(const slot of slots){
+   if(slot.handoff&&p.bass>0&&states[slot.q].k%4===0&&!slot.bass.length)
+    addBass(slot.q,ch.bass[states[slot.q].k===4?2:0],.004,0,.084)
   }
   const events=slots.flatMap(s=>s.bass.map(e=>({q:s.q,e,pos:s.q/4+e.offset}))).sort((a,b)=>a.pos-b.pos);
   for(let i=0;i<events.length;i++){
@@ -71449,8 +72287,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   else if(!roll)openAcousticGroove(t,step,state,build);
   if(state.drumSolo)featuredDrum(t,step,state);
   else if(roll&&k!==4&&k!==12){
-   const i=introFill?age-32:major?k-8:k-12;
-   const span=introFill?16:major?8:4;
+   const i=introFill?age-40:major?k-8:k-12;
+   const span=introFill||major?8:4;
    const shapes=[[194,178,158,132,112,91,79,67],[184,168,129,111,148,104,82,71],[190,181,194,165,136,112,92,76],[120,160,186,159,114,145,98,70]];
    const shape=shapes[Math.floor(phraseRand()*shapes.length)];
    const f=shape[Math.min(7,Math.floor(i*8/span))],snare=i<span*.27;
@@ -71960,7 +72798,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    if(state){
     const {age,k,roll,drumSolo,drumAge,drumLength,introFill,major,arrival,arrivalPos,arrivalLimit,kind}=state;
     phase=state.breakdown?'breakdown':drumSolo?'drumSolo':roll?'fill':arrival?'peak':age<32?'rising':kind==='peak'?'peak':kind==='rise'?'rise':kind==='theme'?'theme':kind==='ease'?'easing':kind==='rebuild'?'rebuild':'full';
-    sectionProgress=introFill?(age-32)/16:drumSolo?drumAge/Math.max(1,drumLength*16):roll?(k-(major?8:12))/(major?8:4):arrival?arrivalPos/Math.max(1,arrivalLimit):kind==='intro'?age/Math.max(1,Math.ceil((crescendoStart+48)/32)*32-crescendoStart):state.sectionProgress
+    sectionProgress=introFill?(age-40)/8:drumSolo?drumAge/Math.max(1,drumLength*16):roll?(k-(major?8:12))/(major?8:4):arrival?arrivalPos/Math.max(1,arrivalLimit):kind==='intro'?age/Math.max(1,Math.ceil((crescendoStart+48)/32)*32-crescendoStart):state.sectionProgress
    }
    return {audibleMode:preview?.offline?previewMode:audiblePreviewMode,audibleModeSince,pendingMode:queuedPreviewPhase?.mode??modeEvents.at(-1)?.mode??null,pendingStep:queuedPreviewPhase?.step??modeEvents.at(-1)?.step??null,phaseSwitchCount,lastPhaseSwitchStep,blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase,sectionProgress:Math.max(0,Math.min(1,sectionProgress)),phraseProgress:(audible%32)/32,richLead:richLeadActive,groove:grooveMaturity,flightAge:flightStreak,baseRemaining:Math.max(0,(p.baseTime??55)-flightStreak),ensembleRole:suiteMode==='extreme'?bandRole:null}
   }
