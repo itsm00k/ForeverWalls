@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 283</title>
+<title>ForeverWalls · Beta 286</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -154,7 +154,15 @@ body.light-preview #hud,body.light-preview #opts,body.light-preview #full-view{v
 #launch[hidden],#retry-launch[hidden]{display:none}
 #launch strong{font:italic 34px Georgia,serif}
 #launch-version{font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#d2dfda;letter-spacing:.12em;margin-top:-7px}
-#launch-status{color:#d2dfda;line-height:1.5;max-width:30em}
+#activity284{color:#b8d6de;font:14px/1.45 system-ui;max-width:100%}
+#task284{min-height:1.5em}
+#elapsed284{font:12px ui-monospace,monospace;letter-spacing:.04em;color:#b2c6cf}
+#pulse284{display:flex;justify-content:center;gap:9px;margin:16px 0}
+#pulse284 i{width:7px;height:7px;border-radius:50%;background:#926c51;transition:background .18s}
+#pulse284 i.on{background:#ffbd79;box-shadow:0 0 11px #ff933caa}
+@media(prefers-reduced-motion:reduce){#pulse284{display:none}#elapsed284{margin-top:10px}}
+@media(max-height:390px){#launch{gap:8px;padding:12px}#pulse284{margin:9px 0}}
+#launch-status{overflow-wrap:anywhere;color:#d2dfda;line-height:1.5;max-width:30em}
 #hud.hide-point #beam-standalone,#hud.hide-point #beam-touch{display:none!important}
 /* One safe-area inset for the room title and both groups of actions. */
 body{--bar-y:calc(8px + env(safe-area-inset-top));--edge-l:calc(8px + env(safe-area-inset-left));--edge-r:calc(8px + env(safe-area-inset-right))}
@@ -562,19 +570,19 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 }
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 283</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 286</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 <button id="start-cinema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Cinematic</button>
 </div><div class="start-links"><button id="start-settings">Options</button><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
 <p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
-<div id="launch" role="status"><strong>ForeverWalls</strong><small id="launch-version">Beta 283</small><span id="launch-status">Loading engine…</span><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 286</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 283</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 286</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
@@ -53682,7 +53690,30 @@ function retrySafe(){
  url.searchParams.set('fwSafe','1');
  location.replace(url.href)
 }
+const panel284=document.getElementById('launch'),activity284=document.getElementById('activity284'),
+ task284=document.getElementById('task284'),elapsed284=document.getElementById('elapsed284'),
+ dots284=[...document.querySelectorAll('#pulse284 i')];
+let start284=0,interval284=0,detail284='';
+function tick284(){
+ if(panel284.hidden||!bootRetry.hidden){stop284();return}
+ const ms=performance.now()-start284,secs=Math.floor(ms/1000);
+ const label='Elapsed '+Math.floor(secs/60)+'m '+String(secs%60).padStart(2,'0')+'s';
+ if(elapsed284.textContent!==label)elapsed284.textContent=label;
+ dots284.forEach((d,i)=>d.classList.toggle('on',i===Math.floor(ms/320)%3));
+ if(task284.textContent!==detail284)task284.textContent=detail284
+}
+function stop284(){
+ window.clearInterval(interval284);interval284=0;if(!activity284.hidden)activity284.hidden=true;detail284=''
+}
+function begin284(){
+ stop284();start284=performance.now();activity284.hidden=false;
+ interval284=window.setInterval(tick284,160);tick284()
+}
+new MutationObserver(()=>{if(panel284.hidden||!bootRetry.hidden)stop284()})
+ .observe(panel284,{subtree:true,attributes:true,attributeFilter:['hidden']});
 function startupStage(label){
+ if(!interval284)begin284();
+ detail284='';tick284();
  bootStatus.textContent=label;
  return new Promise(resolve=>setTimeout(resolve,32))
 }
@@ -53802,6 +53833,7 @@ const fill=new T.PointLight(0xffd7b7,112,24,2);scene.add(fill);fill.position.set
 // Both closed and open shapes share exactly the same vertices.
 const templeLift=.70,skyTilt=.145,templeTurn=-.105;
 const throatRise=z=>(templeLift+6.9*sin(skyTilt))*smooth(-z,5,11.6)*clamp((z+20)/7.8);
+detail284='Sculpting the temples';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const large=group(sculpt,0,2.3+templeLift,-20),small=group(out,9.1,1.75,18.8);small.rotation.y=-.58;large.rotation.set(-skyTilt,templeTurn,0,'YXZ');
 const rearTransform=large.quaternion.clone().invert();
 // Keep the molded face lit by the court lights. Fade projected occlusion
@@ -54081,6 +54113,7 @@ for(const left of [true,false]){
 // Follow the inclined chin with a curved ceramic plinth.
 mesh(out,grid(72,1,(u,v)=>{const a=PI*(u-.5),d=6.9*cos(a);const x=10.1*sin(a);return [x*cos(templeTurn)+d*sin(templeTurn),v*(3.12+d*sin(skyTilt)),-20+d*cos(templeTurn)-x*sin(templeTurn),null,u*6,v]}),baseStone);
 box(out,baseStone,0,1.14,-17.5,23,2.3,8.8);
+detail284='Building the garden gate';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const gateZ=16.5,cinemaCourtX=3.45,cinemaCourtZ=13.70,mainTop=3.13,stairZ=-4.15,step=.30,steps=12,landing=stairZ-step*steps;
 const stairX=-.32,stairHalf=1.48,bendR=2.78,bendX=stairX+bendR,upperZ=landing-bendR,fanN=15,runN=19,runStep=.36,deckX=bendX+runN*runStep,deckH=6.44,rise=deckH/(steps+fanN+runN);
 function stairPoint(i,d=0){
@@ -54278,6 +54311,7 @@ for(let [z,rx,rz] of basins){
 // Every patch combines veined leaf blades, palm fronds and clusters of small leaves.
 // Retain compact CPU pixels for the whole run, including WebGL context restores.
 const treeTextures=new Set();
+detail284='Growing the forest';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 function treeMap(name,paint,cutout=false){
  const n=256,data=new Uint8Array(n*n*4);
  let state=17043;
@@ -54351,7 +54385,7 @@ const blade=(curl,segments)=>grid(2,segments,(u,v)=>[(u-.5)*(1-v*.12),v-curl*v*v
 const geo={frond:blade(.72,9),broad:blade(.38,5),twig:new T.PlaneGeometry(1,1),boulder:new T.IcosahedronGeometry(1,1),bush:new T.IcosahedronGeometry(1,0),petal: new T.SphereGeometry(1,5,4),trunk:new T.CylinderGeometry(.65,1,1,9)};
 const plantMat=map=>new T.MeshPhongMaterial({map,alphaTest:.42,side:T.DoubleSide,specular:0x829b8d,shininess:28,emissiveMap:map,emissive:0x517356,emissiveIntensity:.54});
 const materials={frond:plantMat(leafMap(true)),broad:plantMat(leafMap(false)),twig:plantMat(sprigMap),boulder:rockMat,bush:lam(0x466341,{map:soilTex,flatShading:true}),petal:lam(0xffffff),trunk:bark};
-const interiorPlantMats={};for(let type of ['frond','broad','twig']){interiorPlantMats[type]=materials[type].clone();interiorPlantMats[type].emissiveIntensity=.13}const patches=new Map(),dummy=new T.Object3D(),palette=[0x4d925c,0x488568,0x6ca761,0x429776,0x7cab49,0x3a7758,0x376f5c];
+const interiorPlantMats={};for(let type of ['frond','broad','twig']){interiorPlantMats[type]=materials[type].clone();interiorPlantMats[type].emissiveIntensity=.13}let patches=new Map();const dummy=new T.Object3D(),palette=[0x4d925c,0x488568,0x6ca761,0x429776,0x7cab49,0x3a7758,0x376f5c];
 // Ferns share the palm texture, but belong to the understory controls.
 geo.fern=geo.frond;materials.fern=materials.frond.clone();
 interiorPlantMats.fern=interiorPlantMats.frond.clone();
@@ -58765,6 +58799,9 @@ function soaring266(r,tile){
 }
 
 function addRoom(r,index,describeOnly=false){
+ for(const step of roomSteps286(r,index,describeOnly)){}
+}
+function* roomSteps286(r,index,describeOnly=false){
  // For existing set pieces the authored route stays intact. Adapt only compatible
  // light, spacing and landscape choices, keyed to the room rather than the visit.
  if(!r.hatch&&!r.landmark&&!r.design){
@@ -58826,10 +58863,10 @@ function addRoom(r,index,describeOnly=false){
  if(layout&&eligible253(r)&&!r.previewSize?.depth&&r.w>=22&&r.w<=40&&r.len>=max(125,4*r.w)&&r.len<=305&&r.h>=30&&r.h<=118){
   r.sweep253={shape:layout,side:r.preview?-1:r.detailSeed&1?1:-1,rare:(r.detailSeed>>>12)%5===0};
  }
- buildRoom(r,index,edge);
+ buildRoom(r,index,edge);yield;
  if(study266(r))soaring266(r,r.featureTile);
  if(r.sweep253){delete r.featureTile;return}
- chamberArcades(r,r.featureTile,edge);
+ chamberArcades(r,r.featureTile,edge);yield;
  if(r.landmark&&r.h>=(r.landmark==='oculus'?17:24)&&r.w>=16&&!r.previewSize?.depth){
   const saved270=seed;
   try{landmark270(r,r.featureTile,edge)}finally{seed=saved270}
@@ -58840,7 +58877,7 @@ function addRoom(r,index,describeOnly=false){
  if(!r.hatch&&!r.landmark&&(r.hybrid||scenicTheme(r)))scenicVistas(r,r.featureTile,edge);
  delete r.featureTile;
  if(!r.design)upperGardens(r,edge);
- wallGardens(r,edge);
+ wallGardens(r,edge);yield;
  // Change the rail only after all scenery, ceiling lights and bridges are placed.
  if(r.returnVisit){
   r.routeProfile=r.kind==='gallery'?
@@ -60371,7 +60408,7 @@ function placeholder251(section){
  section.group.visible=false;section.group.userData.interior=true
 }
 for(let i=1;i<chambers.length;i++){
- if(!run)bootStatus.textContent='3 / 5 · Building atriums '+i+' / '+(chambers.length-1);
+ detail284='Planning the route · '+i+' of '+(chambers.length-1);
  const r=chambers[i],design=hallDesign(i,prev,r);seed=design.detail;
  const link={...design,front:prev.back,back:prev.back-design.len,w:linkW,h:linkH,narrow:i===1,x1:prev.cx||0,x2:r.cx||0,color:prev.color};
  links.push(link);r.front=link.back;r.back=r.front-r.len;
@@ -60385,10 +60422,14 @@ for(let i=1;i<chambers.length;i++){
  roomRecipes.push({raw,index:i,spatial:r.sweep253?.shape||0,w:r.w,h:r.h});prev=r;
  await yieldBuild251()
 }
+const passNames284=['Shaping galleries','Planting gardens','Growing pines','Carving basins','Building wells','Filling ponds','Placing landmarks','Adding screens','Building terraces','Planting balconies','Finishing gardens','Edging planters','Checking supports','Checking flight paths','Setting water surfaces'];
+let pass284=0;
 async function pass251(fn){
+ const title=passNames284[pass284++],total=chambers.filter(r=>!r.pending251).length;
+ let count=0;
  for(let i=0;i<chambers.length;i++){
   const r=chambers[i];if(r.pending251)continue;
-  fn(r,i);await yieldBuild251()
+  fn(r,i);detail284=title+' · '+(++count)+' of '+total;await yieldBuild251()
  }
 }
 seed=672941;
@@ -63365,7 +63406,7 @@ function loadSeed(n,cinema=false,explicit=true){
  restarting=true;
  const next={skip:finale.locked&&choices[2].checked,seed:n,explicit,cinema:!!cinema&&!xrActive,endless:endless.checked,sources:ctrls.map(s=>s.source),sound:soundOn};
  // Finish any active frame or XR select callback before retiring the run.
- bootPanel.hidden=false;bootRetry.hidden=true;bootStatus.textContent='Restarting ForeverWalls…';
+ bootPanel.hidden=false;bootRetry.hidden=true;bootStatus.textContent='Restarting ForeverWalls…';begin284();
  window.setTimeout(()=>restartEngine(next).catch(reportBootError),0)
 }
 function freshRun(cinema=false){
@@ -63481,10 +63522,13 @@ const mixLevels={ambient:90,music:24,wind:38,bank:60,rush:65};
 for(const key of Object.keys(mixLevels)){
  const el=document.getElementById('mix-'+key),storage='foreverwalls.volume.'+key;
  try{const v=localStorage.getItem(storage);if(v!==null&&/^([0-9]{1,2}|100)$/.test(v))mixLevels[key]=+v}catch{}
+ // guardRange wraps touch inputs after setup. Keep the original readout.
+ const levelOutput=el.closest('label')?.querySelector('output');
+ if(levelOutput)levelOutput.htmlFor.add(el.id);
  el.value=mixLevels[key];
  function applyLevel(){
   mixLevels[key]=+el.value;
-  el.nextElementSibling.textContent=el.value+'%';
+  if(levelOutput)levelOutput.textContent=el.value+'%';
   const node=key==='ambient'?ambientBus:key==='music'?musicBus:key==='wind'?windBus:null;
   if(key==='music')musicListening?.setVolume(+el.value);
   else if(node)node.gain.setTargetAtTime(el.value/100,audioCtx.currentTime,.035);
@@ -64062,6 +64106,7 @@ for(let id of ['beam-touch','beam-standalone']){let button=document.getElementBy
 
 // An original pearlescent celestial carrier, with a star-like mantle and flowing veils.
 // Her model is built from geometry, not a copied image or texture from the supplied film.
+detail284='Preparing Ghoulith';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const ghoulith=group(scene),ghBody=group(ghoulith);
 const ghPearl=new T.MeshPhysicalMaterial({color:0xf6e1c1,roughness:.25,metalness:.09,clearcoat:1,clearcoatRoughness:.072,iridescence:.58,iridescenceIOR:1.25,envMap:env,envMapIntensity:.65,emissive:0x858075,emissiveIntensity:.29,side:T.DoubleSide});
 const ghVeil=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:.8,clearcoatRoughness:.15,iridescence:.75,iridescenceIOR:1.32,envMap:env,envMapIntensity:.5,transparent:true,opacity:.82,depthWrite:false,side:T.DoubleSide,emissive:0x9e8b75,emissiveIntensity:.25});
@@ -65754,6 +65799,7 @@ function direct(dt){
 // original location, with its original range, color and intensity.
 const sections=[...rooms,...links].sort((a,b)=>b.front-a.front);
 chamberBounce(inside,chambers[0]);
+detail284='Mapping chamber lighting';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const staticSources=[],slots=[],initialSceneLights=[];
 const fixtureBuckets=new Map();let fixtureIndexDirty=true;
 function rebuildFixtureIndex(){
@@ -67190,6 +67236,9 @@ function sprayAtFalls276(s){
  const o=mesh(g,geo,spray276,0,0,0,false);o.receiveShadow=false;o.renderOrder=2;g.userData.spray276=true
 }
 function batchSection(s){
+ for(const step of batchSteps286(s)){}
+}
+function* batchSteps286(s){
  sprayAtFalls276(s);
  lanternLight268(s);
  s.group.traverse(o=>{
@@ -67223,7 +67272,7 @@ function batchSection(s){
   }
   for(const c of o.children)collect(c)
  }
- collect(root);
+ collect(root);yield;
  // Bake individual bent rails and branches with identical materials into
  // local indexed meshes. Keep animated, moving and transparent objects separate.
  for(const parts of pipes271.values()){
@@ -67249,6 +67298,7 @@ function batchSection(s){
   const a=parts[0],batch=new T.Mesh(g,a.material);batch.castShadow=a.castShadow;batch.receiveShadow=a.receiveShadow;
   batch.renderOrder=a.renderOrder;batch.layers.mask=a.layers.mask;root.add(batch)
  }
+ yield;
  const m=new T.Matrix4();
  for(const arr of buckets.values()){
   if(arr.length<2)continue;
@@ -67266,7 +67316,9 @@ function batchSection(s){
  // Skip the scene's recursive matrix pass for static architecture.
  root.updateMatrixWorld=()=>{};
 }
-for(const s of sections)if(!s.pending251){batchSection(s);await yieldBuild251()}
+const batchTotal284=sections.filter(s=>!s.pending251).length;
+let batched284=0;
+for(const s of sections)if(!s.pending251){batchSection(s);detail284='Grouping scene geometry · '+(++batched284)+' of '+batchTotal284;await yieldBuild251()}
 // Keep shared geometry, texture and shader work in the renderer's existing caches.
 const preloadLists=new Map(),entranceAssets={},castAssets={},skyAssets={};
 function indexAssets(section,root,skipSections=false){
@@ -67323,6 +67375,7 @@ function planAhead(){
  const addLeg=n=>{
   if(n<1||n>exitAt)return;
   const room=destinationFor(n);if(!room)return;
+  if(room.pending251||room!==finalRoom&&(room.visit||0)!==(n<repeatStart?0:n))return;
   if(room!==chambers[0])order.add(room);
   if(room===finalRoom)order.add(skyAssets);else order.add(links[chambers.indexOf(room)])
  };
@@ -67335,7 +67388,8 @@ function planAhead(){
   // ahead; the current chamber's remaining buffers get a share, not priority.
   const current=destinationFor(routeNumber);
   if(current&&current!==finalRoom)order.add(links[chambers.indexOf(current)]);
-  addLeg(routeNumber+1);addLeg(routeNumber+2);addLeg(routeNumber)
+  addLeg(routeNumber+travel286);addLeg(routeNumber+2*travel286);addLeg(routeNumber);
+  if(travel286<0)addLeg(routeNumber+1)
  }
  preloadPlan=Array.from(order,s=>preloadLists.get(s)).filter(list=>list&&list.cursor<list.jobs.length)
 }
@@ -68183,7 +68237,10 @@ function detachRoom(r){
  extract(fountainJets,f=>under(f.group));extract(crystals,c=>under(c.obj));
  extract(waterSoundPositions,q=>q.z<r.front&&q.z>r.back);
  if(!baseGardens.has(r)){
-  baseGardens.set(r,{old:{...r},lists})
+  const first285=Math.max(0,Math.ceil(-r.front/fieldStep-.5))*256;
+  const end285=Math.min(fieldRows,Math.ceil(-r.back/fieldStep-.5))*256;
+  const spill285=r.kind?gladeBytes283.slice(first285,end285):null;
+  baseGardens.set(r,{old:{...r},lists,first285,spill285})
  }else if(r.visit){
   for(const o of lists[1][1].concat(lists[2][1]))individual.delete(o);
   for(const c of lists[4][1])dynamicParents.delete(c.obj);
@@ -68226,34 +68283,54 @@ function realizeHall(n,i){
 }
 // One construction phase per idle callback. Keep the active room and its
 // doorway untouched until the new section has lighting, bounds and buffers.
-let idleBuild251=false;
+let idleBuild251=false, travel286=1, resume286=false, deferred286=0;
+function* detailSteps286(r,index){
+ architecturalReveal(r);yield;
+ echoGarden(r,index);yield;
+ pineCourt(r);yield;
+ chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);yield;
+ architecturalReveal(r,'screens');yield;
+ mallLandscape(r);yield;
+ richerChamber(r);yield;
+ compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r);yield;
+ prepareSafeGuide(r);applyWaterFamilies(r.group,r);yield;
+ bake()
+}
+// A partial build may be overtaken by a nearer room, the builder or a
+// reversal. Keep its instance batches and random stream private between steps.
 function advance251(i){
  const job=waiting251.get(i);if(!job)return true;
- const r=chambers[i],l=links[i],saved=seed;
+ const r=chambers[i],l=links[i],saved=seed,priorPatches286=patches;
+ patches=job.plants??=new Map();
  const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
  const phase=job.phase||0,s=phase===0?l:r;
  seed=job.seed??(r.detailSeed||worldSeed);
  try{
-  if(phase===0){
+  if(phase===0&&!job.steps){
    l.group.removeFromParent();seed=l.detail;
    addLink(l,r,roomRecipes[i]?.raw||chambers[i+1]);applyWaterFamilies(l.group,l);bake();
    seed=r.detailSeed||worldSeed
   }else if(phase===1){
-   r.group.removeFromParent();Object.assign(r,job.raw);
-   addRoom(r,i)
+   if(!job.steps){
+    r.group.removeFromParent();
+    if(!job.visit)Object.assign(r,job.raw);
+    job.steps=roomSteps286(r,i)
+   }
+   if(job.steps.next().done){
+    job.steps=null;
+    if(job.visit)r.recipeRaw=job.raw
+   }
   }else if(phase===2){
-   architecturalReveal(r);echoGarden(r,i);pineCourt(r)
-  }else if(phase===3){
-   chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,'screens')
-  }else if(phase===4)mallLandscape(r);
-  else if(phase===5){richerChamber(r);compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r)}
-  else if(phase===6){prepareSafeGuide(r);applyWaterFamilies(r.group,r);bake()}
+   job.steps??=detailSteps286(r,job.visit||i);
+   if(job.steps.next().done)job.steps=null
+  }
   s.group.visible=false;
   for(let k=nf;k<indoorFloors.length;k++)individual.add(indoorFloors[k]);
   for(let k=nw;k<indoorWater.length;k++)individual.add(indoorWater[k]);
   for(let k=nc;k<crystals.length;k++)dynamicParents.add(crystals[k].obj);
   const lights=job.lights??=[];for(const light of fixedLights.splice(nl))lights.push(light);
-  if(phase===0||phase===7){
+  if(phase===0||phase===3){
+   if(!job.steps){
    s.group.updateMatrixWorld(true);
    for(const light of lights){
     light.intensity*=s.kind?1.1:.92;
@@ -68262,41 +68339,83 @@ function advance251(i){
     light.removeFromParent()
    }
    lights.length=0;fixtureIndexDirty=true;
-   batchSection(s);bakeField(s);visitAssets(s.group,o=>sharedAssets.add(o));
+   job.steps=batchSteps286(s)
+   }
+   if(!job.steps.next().done){job.seed=seed;return false}
+   job.steps=null;
+   bakeField(s);
+   if(!job.visit)visitAssets(s.group,o=>sharedAssets.add(o));
+   else{const off=sectionOffset(s);placeSection(s,off?.dx||0,off?.dz||0)}
    indexAssets(s,s.group);delete s.pending251;preloadRoute=-1;lastLightZ=Infinity;
-   if(phase===7){waiting251.delete(i);return true}
+   if(phase===3){waiting251.delete(i);return true}
   }
-  job.phase=phase+1;job.seed=seed;return false
- }finally{seed=saved}
+  job.phase=job.steps?phase:phase+1;job.seed=seed;return false
+ }finally{patches=priorPatches286;seed=saved}
 }
-function queue251(leg){
- if(idleBuild251||restarting||spaceEntered||leg!==routeNumber)return;
- let i=-1;
- for(let n=max(2,leg+2);n<=min(leg+4,exitAt-1,repeatStart-1);n++){
-  if(waiting251.has(deckIndex(n))){i=deckIndex(n);break}
+function needs286(n){
+ const i=deckIndex(n),visit=n<repeatStart?0:n;
+ return waiting251.has(i)||(chambers[i].visit||0)!==visit||(links[i]?.visit||0)!==visit
+}
+// Keep a physical slot reserved for its closest use. In particular the
+// end of the shuffled itinerary can border the first recycled slots.
+function candidate286(){
+ const leg=routeNumber,protectedSlots=new Set();
+ for(let n=max(1,leg-1);n<=min(exitAt-1,leg+1);n++)protectedSlots.add(deckIndex(n));
+ for(const d of [2,-2,3,4]){
+  const n=leg+d*travel286;
+  if(n<2||n>=exitAt)continue;
+  const i=deckIndex(n);
+  if(protectedSlots.has(i))continue;
+  protectedSlots.add(i);
+  if(needs286(n))return n
  }
- if(i<0)return;
+ return 0
+}
+function queue251(){
+ if(idleBuild251||restarting||spaceEntered)return;
+ if(document.hidden||contextPaused){resume286=true;return}
+ resume286=false;
+ if(!candidate286())return;
  idleBuild251=true;
- const work=()=>{
+ const work=deadline=>{
   idleBuild251=false;
   if(restarting||spaceEntered)return;
-  if(routeNumber===leg&&leg+2<exitAt&&waiting251.has(i))advance251(i);
-  queue251(routeNumber)
+  if(document.hidden||contextPaused){resume286=true;return}
+  // Resolve the live destination after each yield, including exit toggles.
+  const target=candidate286();
+  if(!target)return;
+  // A stream of very short idle deadlines must not starve a doorway.
+  const now=performance.now();
+  if(!deadline||deadline.didTimeout||deadline.timeRemaining()>=2||
+     (deferred286&&now-deferred286>=110)){
+   deferred286=0;
+   realizeRoom(target,true)
+  }else if(!deferred286)deferred286=now;
+  queue251()
  };
- if(window.requestIdleCallback)window.requestIdleCallback(work,{timeout:300});else setTimeout(work,28)
+ if(window.requestIdleCallback)window.requestIdleCallback(work,{timeout:110});
+ else setTimeout(work,24)
 }
 
-function realizeRoom(n){
+function realizeRoom(n,slice=false){
  if(n<=1||n>=exitAt)return;
  const i=deckIndex(n),r=chambers[i];
- if(waiting251.has(i))while(!advance251(i)){}
- realizeHall(n,i);
+ if(waiting251.has(i)){
+  if(slice){advance251(i);return}
+  while(!advance251(i)){}
+ }
+ if((links[i]?.visit||0)!==(n<repeatStart?0:n)){
+  realizeHall(n,i);
+  if(slice)return
+ }
  if(!r||r.landmark||r.hatch||n<repeatStart&&!r.visit||r.visit===n)return;
  const saved=seed;
  detachRoom(r);
- const {old,lists}=baseGardens.get(r);
+ const {old,lists,first285,spill285}=baseGardens.get(r);
  if(n<repeatStart){
   Object.assign(r,old);inside.add(r.group);
+  // Cached rooms bypass batchSection and its foliage light bake.
+  if(spill285){gladeBytes283.set(spill285,first285);glade283.needsUpdate=true}
   for(const [arr,items] of lists)arr.push(...items)
  }else{
   const detailSeed=(worldSeed^Math.imul(n,0x9e3779b1))>>>0;
@@ -68312,24 +68431,19 @@ function realizeRoom(n){
    const ordinal=Math.floor((n-repeatStart)/8),order=hybridOrder(1+Math.floor(ordinal/8));
    applyHybrid(r,order[ordinal%order.length],detailSeed,palette)
   }else if((n-repeatStart)%4===1)applyDesign(r,designFor(5+Math.floor((n-repeatStart)/4)));
-  const nf=indoorFloors.length,nw=indoorWater.length,nl=fixedLights.length,nc=crystals.length;
   if(!r.hybrid&&!r.design){
    if((r.kind==='portal'||r.kind==='promenade')&&detailSeed%3!==0){r.lowCourt=true;r.h=16.5+detailSeed%5;r.fixture=r.kind==='portal'?'lightboxes':'coves'}
    if(r.kind==='terrace'&&!r.china&&!r.tiledMaze){r.layeredMaze=true;r.fixture='lightboxes';r.h=24+detailSeed%5}
   }
   if(r.kind==='violet')Object.assign(r,{color:'#96b6bf',accent:0xb591cf,light:0xffae69,fill:0x8b9aff});
   const recipeRaw={...r,design:r.design?structuredClone(r.design):undefined};
-  addRoom(r,i);r.recipeRaw=recipeRaw;architecturalReveal(r);echoGarden(r,n);pineCourt(r);chamberWallBasins(r);mallWells(r);mallPonds(r);mallMonuments(r);architecturalReveal(r,"screens");mallLandscape(r);richerChamber(r);compactGardenFinish(r);mallFinishBeds(r);clearSupportCables(r);prepareSafeGuide(r);applyWaterFamilies(r.group,r);bake();
-  for(const o of indoorFloors.slice(nf).concat(indoorWater.slice(nw)))individual.add(o);
-  for(const c of crystals.slice(nc))dynamicParents.add(c.obj);
-  r.group.updateMatrixWorld(true);
-  for(const light of fixedLights.splice(nl)){
-   light.intensity*=1.10;
-   if(light.decay===2){light.decay=1.5;light.intensity/=3}
-   staticSources.push({p:light.getWorldPosition(new V()),source:light,section:r,entry:false});
-   light.removeFromParent()
-  }
-  batchSection(r)
+  // Use exactly the same phases for idle and forced completion.
+  r.pending251=true;r.group=group(inside,r.cx||0,0,0);r.group.visible=false;
+  waiting251.set(i,{visit:n,raw:recipeRaw,phase:1,seed});
+  seed=saved;
+  if(slice)advance251(i);
+  else while(!advance251(i)){}
+  return
  }
  seed=saved;
  bakeField(r);
@@ -68338,15 +68452,16 @@ function realizeRoom(n){
 }
 let builtLeg=-1,builtExit=-1;
 function prepareLeg(){
- if(builtLeg===routeNumber&&builtExit===exitAt)return;
- builtLeg=routeNumber;builtExit=exitAt;
+ if(builtLeg===routeNumber&&builtExit===exitAt){
+  if(resume286&&!document.hidden&&!contextPaused)queue251();
+  return
+ }
+ if(routeNumber!==builtLeg)travel286=routeNumber<builtLeg&&routeNumber>0?-1:1;
+ // If no idle time was available, finish the sections needed for this
+ // frame before exposing a doorway. Never display the placeholder.
  for(let n=max(2,routeNumber-1);n<=min(exitAt-1,routeNumber+1);n++)realizeRoom(n);
- const leg=routeNumber,next=leg+2;
- queue251(leg);
- if(next<repeatStart&&waiting251.has(deckIndex(next)))return;
- if(next>=exitAt||next<repeatStart&&!baseGardens.size)return;
- const buildAhead=()=>{if(!restarting&&routeNumber===leg&&next<exitAt)realizeRoom(next)};
- if(window.requestIdleCallback)window.requestIdleCallback(buildAhead);else setTimeout(buildAhead,0)
+ builtLeg=routeNumber;builtExit=exitAt;
+ queue251()
 }
 function shiftDoor(from,to){
  if(from===to)return;
@@ -68400,7 +68515,7 @@ renderer.debug.onShaderError=(gl,program,vs,fs)=>{
  console.error('Garden shader',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
 };
 listen(canvas,'webglcontextlost',e=>{
- e.preventDefault();contextPaused=true;launchMessage('Restoring ForeverWalls…')
+ e.preventDefault();contextPaused=true;launchMessage('Restoring ForeverWalls…');begin284()
 });
 listen(canvas,'webglcontextrestored',()=>{
  contextPaused=false;shaderFailed=false;firstDraw=true;lastLightZ=Infinity;viewDirty=true;
@@ -68449,9 +68564,10 @@ function verifyWorld(){
  }
 }
 function checkedDraw(){
- if(contextPaused||launchFailed)return;
+ if(contextPaused||launchFailed||renderer.getContext().isContextLost())return;
  for(let attempt=0;attempt<4;attempt++){
   try{renderGarden();const neutral=nightOrb.visible&&!xrActive;if(renderPrint(time,neutral)&&neutral)renderNeutralOrbStars()}catch(err){
+   if(renderer.getContext().isContextLost())return;
    if(!shaderFailed)throw err
   }
   if(contextPaused||renderer.getContext().isContextLost())return;
@@ -68698,7 +68814,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)reveal
 settings.addEventListener('close',revealControls);dlg.addEventListener('close',revealControls);
 syncFull();
 if(minimalBoot){trimLights(6);vintageEnabled=false;vintageSwitch.checked=false}
-await startupStage('5 / 5 · Lighting the garden…');
+await startupStage('5 / 5 · Preparing the first view…');
 function debugChamber(){
  const lab=new T.Scene(),view=new T.PerspectiveCamera(43,innerWidth/innerHeight,.025,110),ray=new T.Raycaster();
  lab.background=new C(0x111b29);lab.fog=new T.FogExp2(0x182337,.018);
@@ -70135,11 +70251,16 @@ if(!minimalBoot&&!renderer.xr.isPresenting){
  let tick280=performance.now();
  const warmSets=questStartup?[orangeAssets]:[orangeAssets,castAssets,wizardAssets,entranceAssets,links[0]];
  if(eager280)warmSets.push(destinationFor(2));
- for(const section of warmSets){
+ const labels284=['Orange figures','Ghoulith','Wizard','Temple entrance','First hallway','Next chamber'];
+ for(const [index284,section] of warmSets.entries()){
   if(renderer.getContext().isContextLost())break;
   const jobs280=preloadLists.get(section)?.jobs;
   if(!jobs280)continue;
+  let job284=0;
   for(const {object,key,texture,buffer} of jobs280){
+   ++job284;
+   if(job284===1||key||job284%16===0||job284===jobs280.length)
+    detail284=labels284[index284]+' · '+job284+' of '+jobs280.length;
    if(eager280&&performance.now()-tick280>12){
     await new Promise(resolve=>window.setTimeout(resolve,0));tick280=performance.now()
    }
@@ -70188,8 +70309,15 @@ function firstFrame(){
   }
  }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. '+e.message)}
 }
+detail284='Drawing the first frame';tick284();
 engineFrame=firstFrame;
-if(!run)renderer.setAnimationLoop((...args)=>engineFrame?.(...args));
+if(!run)renderer.setAnimationLoop((...args)=>{
+ if(renderer.getContext().isContextLost())return;
+ try{engineFrame?.(...args)}catch(error){
+  // Only discard an interrupted frame. Genuine renderer failures still surface.
+  if(!renderer.getContext().isContextLost())throw error
+ }
+});
 }
 function reportBootError(err){
  console.error(err);
