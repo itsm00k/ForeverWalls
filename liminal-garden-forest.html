@@ -624,7 +624,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 </dialog>
 <script>
 // Notice belongs to each world.
-window.addEventListener('error',e=>{if(!document.getElementById('launch').hidden){document.getElementById('launch-status').textContent='ForeverWalls could not start. '+e.message;document.getElementById('retry-launch').hidden=false}else{const message=document.getElementById("notice");message.hidden=false;message.textContent=e.message}});
+window.addEventListener('error',e=>{if(!document.getElementById('launch').hidden){document.getElementById('launch-status').textContent='ForeverWalls could not start. Please retry.';document.getElementById('retry-launch').hidden=false}else{const message=document.getElementById("notice");message.hidden=false;message.textContent=e.message}});
 const THREE=(()=>{
 /**
  * @license
@@ -53757,7 +53757,7 @@ if(!renderer)try{
  renderer=minimalBoot?new T.WebGLRenderer({antialias:false,stencil:false}):new T.WebGLRenderer({antialias:!desktop,powerPreference:'high-performance'})
 }catch(error){
  console.error(error);
- bootStatus.textContent='1 / 5 · WebGL unavailable. '+error.message;
+ bootStatus.textContent='1 / 5 · WebGL unavailable. Check graphics settings and retry.';
  bootRetry.textContent=minimalBoot?'Retry':'Retry with reduced graphics';
  if(!minimalBoot)bootRetry.onclick=retrySafe;
  bootRetry.hidden=false;return
@@ -53806,7 +53806,7 @@ function noise(base,strength=1,n=256){return texture((ctx,w,h)=>{
  for(let k=0;k<n*n;k++){for(let l=0;l<3;l++)im.data[k*4+l]=base[l]+strength*f[k];im.data[k*4+3]=255}ctx.putImageData(im,0,0)},n)}
 function repeat(m,x,y){m=m.clone();m.repeat.set(x,y);return m}
 const std=(color,roughness=.65,ex={})=>new T.MeshStandardMaterial({color,roughness,...ex}),basic=color=>new T.MeshBasicMaterial({color}),lam=(color,ex={})=>new T.MeshLambertMaterial({color,...ex});
-await startupStage('2 / 5 · Sculpting the garden…');
+await startupStage('2 / 5 · Shaping the landscape…');
 const env=texture((c,w,h)=>{let grad=c.createLinearGradient(0,0,0,h);for(const [stop,val] of [[0,'#80badf'],[.26,'#98b1c5'],[.47,'#f4dbcd'],[.52,'#283741'],[.8,'#182825'],[1,'#696450']])grad.addColorStop(stop,val);c.fillStyle=grad;c.fillRect(0,0,w,h);for(let i=0;i<180;i++){let x=rand()*w,y=rr(.29,.55)*h;c.fillStyle=choose(['#1a372f','#375744','#294438']);c.beginPath();c.ellipse(x,y,rr(5,34),rr(15,76),0,0,TAU);c.fill()}c.fillStyle='#fff';for(let i of [90,249,274,300,586,710,878])c.fillRect(i,72,18,100)},1024,512);env.mapping=T.EquirectangularReflectionMapping;
 const stoneTex=noise([190,191,194],1.45),pathTex=noise([191,190,191],.92),soilTex=noise([63,76,47],1.22),barkTex=noise([95,73,53],1.9),cream=std(0xe7e8e9,.55,{map:stoneTex,bumpMap:stoneTex,bumpScale:.055}),rockMat=std(0xe6e7e9,.9,{map:stoneTex,bumpMap:stoneTex,bumpScale:.16,flatShading:true}),shadowGreen=lam(0x203923,{map:soilTex}),bark=lam(0xddd8b9,{map:repeat(barkTex,2,6)}),ink=basic(0x060d15),black=basic(0x040307);
 const pathMat=std(0xeff0f0,.81,{vertexColors:true,map:repeat(pathTex,6,12),bumpMap:repeat(pathTex,6,12),bumpScale:.042});
@@ -53833,7 +53833,7 @@ const fill=new T.PointLight(0xffd7b7,112,24,2);scene.add(fill);fill.position.set
 // Both closed and open shapes share exactly the same vertices.
 const templeLift=.70,skyTilt=.145,templeTurn=-.105;
 const throatRise=z=>(templeLift+6.9*sin(skyTilt))*smooth(-z,5,11.6)*clamp((z+20)/7.8);
-detail284='Sculpting the temples';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
+detail284='Modeling structures';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const large=group(sculpt,0,2.3+templeLift,-20),small=group(out,9.1,1.75,18.8);small.rotation.y=-.58;large.rotation.set(-skyTilt,templeTurn,0,'YXZ');
 const rearTransform=large.quaternion.clone().invert();
 // Keep the molded face lit by the court lights. Fade projected occlusion
@@ -54113,7 +54113,7 @@ for(const left of [true,false]){
 // Follow the inclined chin with a curved ceramic plinth.
 mesh(out,grid(72,1,(u,v)=>{const a=PI*(u-.5),d=6.9*cos(a);const x=10.1*sin(a);return [x*cos(templeTurn)+d*sin(templeTurn),v*(3.12+d*sin(skyTilt)),-20+d*cos(templeTurn)-x*sin(templeTurn),null,u*6,v]}),baseStone);
 box(out,baseStone,0,1.14,-17.5,23,2.3,8.8);
-detail284='Building the garden gate';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
+detail284='Adding architectural details';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const gateZ=16.5,cinemaCourtX=3.45,cinemaCourtZ=13.70,mainTop=3.13,stairZ=-4.15,step=.30,steps=12,landing=stairZ-step*steps;
 const stairX=-.32,stairHalf=1.48,bendR=2.78,bendX=stairX+bendR,upperZ=landing-bendR,fanN=15,runN=19,runStep=.36,deckX=bendX+runN*runStep,deckH=6.44,rise=deckH/(steps+fanN+runN);
 function stairPoint(i,d=0){
@@ -54311,7 +54311,7 @@ for(let [z,rx,rz] of basins){
 // Every patch combines veined leaf blades, palm fronds and clusters of small leaves.
 // Retain compact CPU pixels for the whole run, including WebGL context restores.
 const treeTextures=new Set();
-detail284='Growing the forest';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
+detail284='Placing vegetation';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 function treeMap(name,paint,cutout=false){
  const n=256,data=new Uint8Array(n*n*4);
  let state=17043;
@@ -54863,7 +54863,7 @@ trimCourtLanding();
  seed=saved
 }
 // The tiled hall opens continuously into the conservatory.
-await startupStage('3 / 5 · Building the atriums…');
+await startupStage('3 / 5 · Building environments…');
 const tile=texture((c,w)=>{c.fillStyle='#ffebe9';c.fillRect(0,0,w,w);for(let i=0;i<8;i++)for(let j=0;j<8;j++){let x=i*64,y=j*64;c.fillStyle='hsl(344 68% '+rr(69,78)+'%)';c.fillRect(x,y,62,62);c.fillStyle='#ffffff4d';c.fillRect(x,y,62,2);c.fillStyle='#75354345';c.fillRect(x,y+60,62,2)}});
 tile.name='fwGridOffset';
 const tiled=(a,b)=>std(0xffffff,.32,{map:repeat(tile,a,b),envMap:env,envMapIntensity:.095}),hall=tiled(4,2),porcelain=glaze(0x8bb3cc,.28),peach=glaze(0xfb7643),pearl=std(0xfff2e1),glow=basic(0x91603f),trim=glaze(0xfab2ac,.27);
@@ -60408,7 +60408,7 @@ function placeholder251(section){
  section.group.visible=false;section.group.userData.interior=true
 }
 for(let i=1;i<chambers.length;i++){
- detail284='Planning the route · '+i+' of '+(chambers.length-1);
+ detail284='Laying out spaces · '+i+' of '+(chambers.length-1);
  const r=chambers[i],design=hallDesign(i,prev,r);seed=design.detail;
  const link={...design,front:prev.back,back:prev.back-design.len,w:linkW,h:linkH,narrow:i===1,x1:prev.cx||0,x2:r.cx||0,color:prev.color};
  links.push(link);r.front=link.back;r.back=r.front-r.len;
@@ -60422,7 +60422,7 @@ for(let i=1;i<chambers.length;i++){
  roomRecipes.push({raw,index:i,spatial:r.sweep253?.shape||0,w:r.w,h:r.h});prev=r;
  await yieldBuild251()
 }
-const passNames284=['Shaping galleries','Planting gardens','Growing pines','Carving basins','Building wells','Filling ponds','Placing landmarks','Adding screens','Building terraces','Planting balconies','Finishing gardens','Edging planters','Checking supports','Checking flight paths','Setting water surfaces'];
+const passNames284=['Shaping geometry','Placing vegetation','Adding detail','Modeling surfaces','Building structures','Setting materials','Placing objects','Adding partitions','Layering geometry','Arranging foliage','Finishing surfaces','Adding trim','Checking supports','Checking clearances','Setting reflections'];
 let pass284=0;
 async function pass251(fn){
  const title=passNames284[pass284++],total=chambers.filter(r=>!r.pending251).length;
@@ -62137,7 +62137,7 @@ await pass251(prepareSafeGuide);
 await pass251(r=>applyWaterFamilies(r.group,r));
 
 
-await startupStage('4 / 5 · Preparing foliage and characters…');
+await startupStage('4 / 5 · Preparing models and lighting…');
 clearMouthPlanting();bake();
 // A procession follows the physical step profile, including stair landings.
 // Soft reflected fill in the folds, tighter highlights on the molded pieces.
@@ -64106,7 +64106,7 @@ for(let id of ['beam-touch','beam-standalone']){let button=document.getElementBy
 
 // An original pearlescent celestial carrier, with a star-like mantle and flowing veils.
 // Her model is built from geometry, not a copied image or texture from the supplied film.
-detail284='Preparing Ghoulith';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
+detail284='Setting up animations';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const ghoulith=group(scene),ghBody=group(ghoulith);
 const ghPearl=new T.MeshPhysicalMaterial({color:0xf6e1c1,roughness:.25,metalness:.09,clearcoat:1,clearcoatRoughness:.072,iridescence:.58,iridescenceIOR:1.25,envMap:env,envMapIntensity:.65,emissive:0x858075,emissiveIntensity:.29,side:T.DoubleSide});
 const ghVeil=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:.8,clearcoatRoughness:.15,iridescence:.75,iridescenceIOR:1.32,envMap:env,envMapIntensity:.5,transparent:true,opacity:.82,depthWrite:false,side:T.DoubleSide,emissive:0x9e8b75,emissiveIntensity:.25});
@@ -65799,7 +65799,7 @@ function direct(dt){
 // original location, with its original range, color and intensity.
 const sections=[...rooms,...links].sort((a,b)=>b.front-a.front);
 chamberBounce(inside,chambers[0]);
-detail284='Mapping chamber lighting';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
+detail284='Mapping light and shadow';tick284();await new Promise(resolve=>window.setTimeout(resolve,0));
 const staticSources=[],slots=[],initialSceneLights=[];
 const fixtureBuckets=new Map();let fixtureIndexDirty=true;
 function rebuildFixtureIndex(){
@@ -70251,7 +70251,7 @@ if(!minimalBoot&&!renderer.xr.isPresenting){
  let tick280=performance.now();
  const warmSets=questStartup?[orangeAssets]:[orangeAssets,castAssets,wizardAssets,entranceAssets,links[0]];
  if(eager280)warmSets.push(destinationFor(2));
- const labels284=['Orange figures','Ghoulith','Wizard','Temple entrance','First hallway','Next chamber'];
+ const batchLabel284='Graphics batch ';
  for(const [index284,section] of warmSets.entries()){
   if(renderer.getContext().isContextLost())break;
   const jobs280=preloadLists.get(section)?.jobs;
@@ -70260,7 +70260,7 @@ if(!minimalBoot&&!renderer.xr.isPresenting){
   for(const {object,key,texture,buffer} of jobs280){
    ++job284;
    if(job284===1||key||job284%16===0||job284===jobs280.length)
-    detail284=labels284[index284]+' · '+job284+' of '+jobs280.length;
+    detail284=batchLabel284+(index284+1)+' of '+warmSets.length+' · '+job284+' of '+jobs280.length;
    if(eager280&&performance.now()-tick280>12){
     await new Promise(resolve=>window.setTimeout(resolve,0));tick280=performance.now()
    }
@@ -70307,7 +70307,7 @@ function firstFrame(){
    engineFrame=animate;
    if(!run&&!startCinema&&!xrActive&&!firstDraw&&!startScreen.open)startScreen.showModal()
   }
- }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. '+e.message)}
+ }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. Please retry.')}
 }
 detail284='Drawing the first frame';tick284();
 engineFrame=firstFrame;
@@ -70321,7 +70321,7 @@ if(!run)renderer.setAnimationLoop((...args)=>{
 }
 function reportBootError(err){
  console.error(err);
- bootStatus.textContent+=' '+err.message;
+ bootStatus.textContent='Loading interrupted. Please retry.';
  bootRetry.hidden=false;
  if(!minimalBoot){bootRetry.textContent='Retry with reduced graphics';bootRetry.onclick=retrySafe}
 }
