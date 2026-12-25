@@ -54143,6 +54143,12 @@ const smallWorldX378=(u,v)=>smallX378+smallCos378*u-smallSin378*v;
 const smallWorldZ378=(u,v)=>smallZ378+smallSin378*u+smallCos378*v;
 const large=group(sculpt,0,2.3+templeLift,-20),small=group(out,smallX378,.985,smallZ378);small.rotation.y=-smallAngle378;large.rotation.set(-skyTilt,templeTurn,0,'YXZ');
 const rearTransform=large.quaternion.clone().invert();
+// Hold height until the trailing robe is inside. The rear of the passage
+// retains its original connection to the first chamber.
+function entryHeight420(z){
+ const inside=smooth(-z,12.38,21.2);
+ return mix(8.68,H+1.58,inside)
+}
 // Keep the molded face lit by the court lights. Fade projected occlusion
 // above the brows so hard foliage silhouettes cannot cut across the dome.
 const jawDepth401={value:0};
@@ -54234,9 +54240,11 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  const open=middle+.008*x/mw*(1-smooth(r,.8,1.1))+.5*sign*processionGap/h*arc401;
  return mix(closed,open,t)
  }
- if(releasePose396){
+ if(releasePose396||t===1){
   const round396=pow(max(0,1-r*r),sign>0?.63:.57);
-  return .174+.002*r*r+round396*(sign>0?.034+.003*gauss((r-.28)/.20,0):-.060);
+  // Same smile and corners on both passes. Give the lower lip most of the extra travel.
+  const edge420=sign>0?.034+.003*gauss((r-.28)/.20,0):-.060;
+  return .174+.002*r*r+round396*(edge420+(releasePose396?0:sign>0?.008:-.025));
  }
  return mouth-.034*(1-t)*(1-.46*r*r)+mix(.010-.079*pow(smooth(r,.19,1.24),1.52)+.001*gauss((r-.26)/.16,0),(.020*r*r+.012*smooth(r,.50,1)),t)+(sign>0?.006*gauss((r-.28)/.17,0):0)*q*t+sign*q*t*(sign>0?.058:.181)}
  function profile(x,y,t=0){
@@ -54348,7 +54356,7 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
   shade*=1-.13*max(0,-oldMaskDrape(x,y,t))-.12*max(0,-maskFrown(x,y,t));
   shade*=1-age*(.12*max(0,-oldMaskFolds(x,y))+.008*(.5+.5*sin(32*x+11*y)*cos(29*y-6*x)));
  }
- const widen406=releasePose396?1+.205*(1-smooth(a,.25,.57))*(1-smooth(v,.02,.125)):1;
+ const widen406=!little&&(releasePose396||t===1)?1+.205*(1-smooth(a,.25,.57))*(1-smooth(v,.02,.125)):1;
  return [p[0]*widen406,faceY(y,x),z,col.multiplyScalar(shade)]}
  function morph(nx,ny,calc,mat,flip,cast=true){const build=t=>grid(nx,ny,(u,v)=>calc(u,v,t),flip);const g=build(0),o=build(1);for(let attr of ['position','normal'])g.morphAttributes[attr]=[o.attributes[attr]];if(!little){
   releasePose396=true;
@@ -54417,7 +54425,8 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
    `);
   };
  }
- morph(72,10,(u,v,t)=>{let x=(2*u-1)*mw,a=aperture(x,sign,t),s=surface(x,a,sign,t),q=sqrt(max(0,1-pow(abs(2*u-1),6))),targetY=little?a*h:3.05+sign*2.22*q;const rear=little?new V((2*u-1)*.575,targetY,.36):new V((2*u-1)*3.55,targetY-templeLift+(releasePose396?5.86:0),0).applyQuaternion(rearTransform);return [mix(s[0],rear.x,v),mix(s[1],rear.y,v),mix(s[2],rear.z,v),new C(little?0x6f1414:0xb85258).lerp(new C(little?0x0b0204:0xf4a6ac),v)]},inner,sign>0,false);
+ morph(72,10,(u,v,t)=>{let x=(2*u-1)*mw,a=aperture(x,sign,t),s=surface(x,a,sign,t),q=sqrt(max(0,1-pow(abs(2*u-1),6))),targetY=little?a*h:3.05+sign*2.22*q;const rear=little?new V((2*u-1)*.575,targetY,.36):new V((2*u-1)*3.55,targetY-templeLift+(releasePose396?5.86:0),0).applyQuaternion(rearTransform);const depth420=!little&&!releasePose396&&sign>0?v*v*v*v:v;
+ return [mix(s[0],rear.x,v),mix(s[1],rear.y,depth420)+(!little&&!releasePose396&&sign>0?.18*t*q*smooth(v,0,.2)*(1-smooth(v,.27,.70)):0),mix(s[2],rear.z,v),new C(little?0x6f1414:0xb85258).lerp(new C(little?0x0b0204:0xf4a6ac),v)]},inner,sign>0,false);
  }
  if(little){
   const backing=box(parent,mouthVoid,0,1.95,.29,2.95,3.78,.12,false);
@@ -66375,8 +66384,8 @@ function airCap(x,z){
   if(abs(z-l.back)<.85)cap=min(cap,raised338(l)+(l.delta338||0)+doorwayCap(x-linkCenter(l,z)));return cap
  }
  if(z< -22.7)return H+4.1;
- if(z< -9.4)return H+1.94+throatRise(z);
- if(z< -5)return mix(H+1.94+throatRise(z),9.3,smooth(z,-9.4,-5));return 9.3;
+ if(z< -9.4)return max(H+1.94+throatRise(z),entryHeight420(z)+.25);
+ if(z< -5)return mix(entryHeight420(z)+.25,9.3,smooth(z,-9.4,-5));return 9.3;
 }
 function blocked(x,z,y=0,air=false){
  const seam=crossing338(z);if(seam)return abs(x-seam[0])>entryW-.48||air&&(y<seam[1]||y>airCap(x,z));
@@ -68244,13 +68253,15 @@ function flyTemple(dt){
    const ramp=.86,u=clamp(ride.passTime/ramp);
    const travel=ride.exitSpeed*(ramp*u*u*u*(1-.5*u)+max(0,ride.passTime-ramp));
    const z=ride.launch.z-travel,drop=smooth(travel,0,9.6);
-   const channel=H+1.58+throatRise(z);
+   const channel=entryHeight420(z);
    const arc=mix(ride.launch.y,H+4.10,drop);
-   const y=mix(arc,channel,smooth(-z,8.7,11.65))+1.62*smooth(-z,21.2,27);
+   const y=mix(arc,channel,smooth(-z,7.4,10.25))+1.62*smooth(-z,21.2,27);
    // The scripted eye stop sits above the free-flight ceiling. Descend
    // continuously from there while still above the center of the pool.
    const abovePool=z>=-5&&z<=pond+.001&&y>9.3&&y<=player.y;
-   if(abovePool||!blocked(0,z,y,true))player.set(0,y,z)
+   // The temple is turned left, so its lips are offset from the tunnel axis.
+   const entryX420=lip404.x*smooth(-z,1,10)*(1-smooth(-z,14,21.7));
+   if(abovePool||!blocked(entryX420,z,y,true))player.set(entryX420,y,z)
   }
   if(player.z<=-26.99){
    templeRide=null;guided=true;guideManualTimer=0;guideWasActive=false;clearKeys();setCruise(true);
@@ -69383,6 +69394,10 @@ function gardenPose(){
  })
 }
 
+function duck420(){
+ if(!templeRide||talkStep!==5)return 0;
+ return smooth(-player.z,4,9.4)*(1-smooth(-player.z,15.9,21.4))
+}
 function dressWizard(){
  gardenPose();
  const ride=ghMounted&&flying&&stage==='ride';
@@ -69392,9 +69407,11 @@ function dressWizard(){
   if(!third())return;
   mage.visible=true;hood.visible=false;
   mage.position.copy(ghoulith.position).add(new V(0,-.47,.32).applyAxisAngle(new V(0,1,0),ghHeading));
-  mage.rotation.set(-.24,ghHeading,0,'YXZ');mage.scale.setScalar(.87);
-  cloak.rotation.x=.24;cloak.scale.setScalar(1/.87);
-  cloak.position.set(0,.47,-.32).applyAxisAngle(new V(1,0,0),.24).multiplyScalar(1/.87);
+  const tuck=duck420(),lean=.24+.35*tuck;
+  mage.rotation.set(-lean,ghHeading,0,'YXZ');mage.scale.setScalar(.87);
+  // Keep the collar on the shoulders and let the loose fabric trail up.
+  cloak.rotation.x=lean-.236*tuck;cloak.scale.setScalar(1/.87);
+  cloak.position.set(0,.47-.135*tuck,-.32-.22*tuck).applyAxisAngle(new V(1,0,0),lean).multiplyScalar(1/.87);
   cloak.morphTargetInfluences[0]=.5+.32*sin(ghAnimation*2.15)+.16*sin(ghAnimation*3.8);
   wizardArms.forEach((a,i)=>{
    rideLimbs[i].grip.getWorldPosition(armEnd);
@@ -73523,8 +73540,8 @@ function canopyTilt319(){
 }
 function flatPitch(){return clamp(pitch+neutralWeight()*(neutralDegrees*PI/180-canopyTilt319()),-1.52,1.52)}
 function flatRiderView(){
- const forward=flatMountForward-riderForward;
- camera.position.set(-sin(ghHeading)*forward,flatMountHeight+riderEyeGap+.12*neutralWeight(),-cos(ghHeading)*forward)
+ const forward=flatMountForward-riderForward+.39*duck420();
+ camera.position.set(-sin(ghHeading)*forward,flatMountHeight+riderEyeGap+.12*neutralWeight()-.18*duck420(),-cos(ghHeading)*forward)
 }
 // Keep the opening lens fixed for the entire garden, including turns, steps,
 // eye activation and dialogue. Widen only during the separate mounting sequence.
