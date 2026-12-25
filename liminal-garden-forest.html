@@ -55216,6 +55216,9 @@ const revealX410=(templeEyes[0].center.x+templeEyes[1].center.x)*.5+.62;
 const revealZ410=(templeEyes[0].center.z+templeEyes[1].center.z)*.5;
 const seam410=mix(openingStation378.x,revealX410,(openingStation378.z-gateZ)/(openingStation378.z-revealZ410));
 const gateCenter410=g=>seam410*(1-smooth(g));
+// Place the flower's center directly on the reveal ray, including its depth.
+const bloomDepth420=1.74,bloomX420=mix(seam410,openingStation378.x,bloomDepth420/(openingStation378.z-gateZ));
+const bloomY420=2.62+Math.tan(.096)*hypot(openingStation378.x-bloomX420,openingStation378.z-gateZ-bloomDepth420);
 const doors=[];
 for(let s of [-1,1]){
  const door=group(out,seam410,.94,gateZ);doors.push(door);
@@ -55450,7 +55453,7 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
  // The reveal needs a foreground plane on both sides of the paving.
  // Low lush clumps frame the open gate from the viewer side; their roots
  // remain clear of the existing x~2.0 walking line and figure formation.
- for(const [x,z,r,h] of [[.40,17.75,.82,.57],[.00,18.5,.86,.54],[.62,18.95,.57,.38],[3.65,17.9,.78,.68],[3.87,18.66,.83,.60],[3.93,19.45,.49,.37],[-2.65,12.03,.73,.40],[-3.65,11.75,.78,.45],[4.15,11.85,.79,.50],[4.46,12.42,.78,.50]]){
+ for(const [x,z,r,h] of [[-2.92,17.75,.82,.57],[-3.32,18.5,.86,.54],[-2.70,18.95,.57,.38],[5.48,17.9,.78,.68],[5.70,18.66,.83,.60],[5.76,19.45,.49,.37],[-2.65,12.03,.73,.40],[-3.65,11.75,.78,.45],[4.15,11.85,.79,.50],[4.46,12.42,.78,.50]]){
   const y=groundHeight(z,x);
   moss(dressing,x,y+.035,z,r);
   tuft(dressing,x,y+h*.66,z,r*.82,12);
@@ -65333,7 +65336,10 @@ function clearGreeting401(){
   new T.Box3(new V(x-.22,.88,z-1.55),new V(x+1.62,3.12,z+.59)),
   new T.Box3(new V(x+.50,.88,z-4.21),new V(x+3.98,2.99,z+.14)),
   // From the landing to the three farewell marks, including the close-up.
-  new T.Box3(new V(1.32,.70,13.31),new V(4.12,2.54,16.06))
+  new T.Box3(new V(1.32,.70,13.31),new V(4.12,2.54,16.06)),
+  // Manual players can turn back through the open gate to the fallback trio.
+  // Catch detached leaf tips as well as the roots, leaving the ground cover.
+  new T.Box3(new V(-2.08,1.12,14.15),new V(4.44,2.75,19.94))
  ];
  const box401=new T.Box3(),world401=new T.Matrix4();
  for(const [parent,batch] of patches){
@@ -65345,7 +65351,7 @@ function clearGreeting401(){
    batch[type]=batch[type].filter(([a,b,c,w,h,d,rx,ry,rz])=>{
     dummy.position.set(a,b,c);dummy.rotation.set(rx,ry,rz,'YXZ');dummy.scale.set(w,h,d);dummy.updateMatrix();
     box401.copy(g.boundingBox).applyMatrix4(world401.multiplyMatrices(parent.matrixWorld,dummy.matrix));
-    return !box401.intersectsBox(zones[0])&&!box401.intersectsBox(zones[1])&&!box401.intersectsBox(zones[2])
+    return !box401.intersectsBox(zones[0])&&!box401.intersectsBox(zones[1])&&!box401.intersectsBox(zones[2])&&!box401.intersectsBox(zones[3])
    })
   }
  }
@@ -65380,6 +65386,15 @@ for(const rows of Object.values(patches.get(doors[1])||{})){
  for(const row of rows)if(row[0]>.42&&row[0]<3.2&&row[1]<2.25&&row[2]>0){
   row[2]*=.61;for(let j=3;j<=5;j++)row[j]*=.78
  }
+}
+// Use the same five-petal shape as the surrounding pink flowers. Keep the
+// random stream and all other hedge plantings unchanged.
+{
+ const saved=seed;
+ const x=bloomX420-seam410,y=bloomY420-doors[1].position.y;
+ flower(doors[1],x,y,bloomDepth420-.05,.20,0xffdd24);
+ inst(doors[1],'petal',x,y,bloomDepth420+.012,.058,.058,.037,0,0,0,0xcc6b10);
+ seed=saved
 }
 clearMouthPlanting();clearGreeting401();bake();
 // A procession follows the physical step profile, including stair landings.
@@ -65717,7 +65732,7 @@ function updateWalkCue(){
   const {x,y,z}=seedFace420;
   setWalkCue('The figures',z>=0||abs(x)>abs(y)?(x<0?'← Left':'→ Right'):(y<0?'↓ Lower':'↑ Higher'));return
  }
- if(manualGarden()&&talkStep===2&&!gateGlanced&&gateCeremonyTime>4.8&&gateHint420){
+ if(manualGarden()&&talkStep===2&&!gateGlanced&&gateCeremonyTime>3.65&&gateHint420){
   setWalkCue('The gate',gateHint420);return
  }
  if(updateSurfaceCue364())return;
@@ -66923,14 +66938,12 @@ function revealReady420(){
  const elevation=Math.atan2(v.y,hypot(v.x,v.z));
  const azimuth=Math.atan2(-v.x,-v.z);
  const delta=a=>Math.atan2(sin(a),cos(a));
- const manual=!movie||xrActive;
+ // Aim at the same point as the cinematic pan. Measure tolerance in screen space.
  const half=Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect);
- const h=xrActive?.21:manual?clamp(half*.53,.065,.22):clamp(half*.34,.05,.15);
- const dx=delta(revealYaw420(gateEye420,h)-azimuth);
- const target=revealPitch420(gateEye420);
- // A level glance can frame the face. Keep the floor and high canopy out.
- const low=manual?max(-.018,target-.119):target-.063;
- const high=target+(manual?.125:.063);
+ const h=xrActive?.08:clamp(half*.15,.032,.052);
+ const aim=revealYaw420(gateEye420,.05),target=revealPitch420(gateEye420);
+ const dx=delta(aim-azimuth),margin=xrActive?.073:.043;
+ const low=target-margin,high=target+margin;
  gateHint420=abs(dx)>h?(dx>0?'← Left':'→ Right'):elevation<low?'↑ Higher':elevation>high?'↓ Lower':'';
  return !gateHint420
 }
