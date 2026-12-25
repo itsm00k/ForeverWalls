@@ -65709,6 +65709,9 @@ function setWalkCue(context,hint='',speaker=false){
 function updateWalkCue(){
  walkCue.hidden=true;
  if(talkStep===6)counsel.hidden=waitingForTurn||xrActive;
+ if(manualGarden()&&talkStep===2&&!gateGlanced&&gateCeremonyTime>4.8&&gateHint420){
+  setWalkCue('The gate',gateHint420);return
+ }
  if(updateSurfaceCue364())return;
  if(manualGarden()&&stage==='wait'&&stageTime>.65){
   const q=ghoulithGaze();if(!q.ready)setWalkCue('Ghoulith',q.hint);return
@@ -66895,6 +66898,7 @@ function revealYaw420(p,h){
  const face=Math.atan2(p.x-revealX410,p.z-revealZ410);
  return seam+clamp(Math.atan2(sin(face-seam),cos(face-seam)),-h*.6,h*.6)
 }
+let gateHint420='';
 function revealReady420(){
  const head=xrActive?xrWorldView():camera;
  head.getWorldPosition(gateEye420);head.getWorldQuaternion(gateQuat420);
@@ -66902,9 +66906,16 @@ function revealReady420(){
  const elevation=Math.atan2(v.y,hypot(v.x,v.z));
  const azimuth=Math.atan2(-v.x,-v.z);
  const delta=a=>Math.atan2(sin(a),cos(a));
- const h=xrActive?.15:clamp(Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect)*.34,.05,.15);
- const target=revealYaw420(gateEye420,h);
- return abs(delta(azimuth-target))<h&&abs(elevation-revealPitch420(gateEye420))<(xrActive?.076:.063)
+ const manual=!movie||xrActive;
+ const half=Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect);
+ const h=xrActive?.21:manual?clamp(half*.53,.065,.22):clamp(half*.34,.05,.15);
+ const dx=delta(revealYaw420(gateEye420,h)-azimuth);
+ const target=revealPitch420(gateEye420);
+ // A level glance can frame the face. Keep the floor and high canopy out.
+ const low=manual?max(-.018,target-.119):target-.063;
+ const high=target+(manual?.125:.063);
+ gateHint420=abs(dx)>h?(dx>0?'← Left':'→ Right'):elevation<low?'↑ Higher':elevation>high?'↓ Lower':'';
+ return !gateHint420
 }
 function updateDoors(dt){
  if(movie&&talkStep===1){gateDwell=0;gateGlanced=false;return}
