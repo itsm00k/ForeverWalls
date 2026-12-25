@@ -69954,7 +69954,8 @@ let movie=false,paused=false,shot='',shotAge=0,savedSpeed=16,savedGuide=true;
 let openingStall371=0,openingAlternate371=null,cinemaRecoveries371=0,cinemaFallback371=false;
 let strollPhase371=0,strollWeight371=0;
 const validShots371=new Set(['garden','procession','seed','reveal','path','left','right','opening','water','home','summon','farewell','tear','lookBack','boarding','pond','emerge','approach','unfold','galleries','dome','orbit','end']);
-function cutTo(name){shot=name;shotAge=0;openingStall371=0;openingAlternate371=null;filmText.hidden=true}
+let farewellYaw420=null;
+function cutTo(name){farewellYaw420=null;shot=name;shotAge=0;openingStall371=0;openingAlternate371=null;filmText.hidden=true}
 function repairCinemaShot371(){
  // The opening controller must follow the real procession state, not a shot
  // carried over from a lost focus event or unfinished launch.
@@ -70153,9 +70154,18 @@ function direct(dt){
  function farewellLook420(x,y,z,duration){
   const prior=smooth(max(0,shotAge-dt),0,duration),next=smooth(shotAge,0,duration);
   if(prior>=1){look(x,y,z,3);return}
-  const dx=x-player.x,dz=z-player.z,turn=Math.atan2(-dx,-dz)-yaw;
+  const dx=x-player.x,dz=z-player.z,target=Math.atan2(-dx,-dz);
+  // Positive Y rotation turns left. Choose the arc once, then unwrap the
+  // moving target relative to itself so crossing the seam cannot flip it.
+  const ref=farewellYaw420??yaw;
+  let arc=Math.atan2(sin(target-ref),cos(target-ref));
+  if(farewellYaw420===null){
+   if(shot==='farewell'&&arc<-.08)arc+=TAU;
+   if(shot==='lookBack'&&arc>.08)arc-=TAU
+  }
+  farewellYaw420=ref+arc;
   const f=clamp((next-prior)/(1-prior));
-  yaw+=Math.atan2(sin(turn),cos(turn))*f;
+  yaw+=(farewellYaw420-yaw)*f;
   pitch=mix(pitch,Math.atan2(y-player.y-1.68,hypot(dx,dz)),f)
  }
  function look(x,y,z,rate=3){
