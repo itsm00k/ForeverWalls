@@ -65433,9 +65433,9 @@ for(const phase of [1,-1]){
 // the temple's frontal plane. The first arrival occupies viewer-right,
 // the second takes the forward apex, and the third arrives viewer-left.
 const processionSlots=[
- {side:1,x:.42,z:8.44,armHeight:1.66,armSpread:.65},
- {side:0,x:-.77,z:8.95,armHeight:1.32,armSpread:.24},
- {side:-1,x:-1.26,z:8.07,armHeight:1.39,armSpread:.48}
+ {side:1,start420:.52,arrive420:7.55,x:.42,z:8.44,armHeight:1.66,armSpread:.65},
+ {side:0,start420:1.86,arrive420:8.46,x:-.77,z:8.95,armHeight:1.32,armSpread:.24},
+ {side:-1,start420:3.15,arrive420:8.18,x:-1.26,z:8.07,armHeight:1.39,armSpread:.48}
 ];
 // Smooth orange masks with a small raised vermilion mark and inset violet eyes.
 const vermilion=lam(0xc4321c,{emissive:0x540902,emissiveIntensity:.18});
@@ -65518,7 +65518,7 @@ function smallFloor(z){return .94+smallRise*clamp(Math.ceil((smallFront-z)/small
 // Stretch a band of the lower facial shell itself. Both sides of the
 // extended lip share its rounded edge, the chin and the mouth seam.
 let gardenWingSwap=false,farewellSlots=null,farewellSpeaker=null;
-let introSettle=0,openingGaze378=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
+let openingGaze378=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
 const lipStart=2.49,lipEnd=5.78,lipHalf346=.433;
 function carpetOffset384(z){return .31*smooth(z,2.89,5.57)*(1-smooth(z,lipEnd,6.48))}
 function lipTip346(edge){return lipEnd-.31*clamp(edge)**2.10}
@@ -65621,7 +65621,7 @@ function resetSmall(){
  farewellSpeaker=null;
  for(const r of robes){r.grieving=false;r.body.rotation.set(0,0,0);r.body.position.y=0;r.mouth.scale.y=.013}
  gardenWingSwap=false;farewellSlots=null;
- introSettle=0;openingGaze378=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
+ openingGaze378=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
  updateSmallJaw(0);
  stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.targetX=r.targetZ=undefined;r.gatherStall=0;r.gatherProgress=undefined;r.stride=0;r.gaitBlend=0;r.ceremonyFrom=null;r.ceremonyDelta=0;r.ceremonyStartPose=0;r.actor.rotation.set(0,0,0);r.actor.scale.set(robeWidth376,robeScale,robeWidth376);r.pose=0;animateRobed(r,0,false);poseArms(r,0)}
 }
@@ -65731,7 +65731,7 @@ function poseArms(r,pose,point=false,beckon=0,gesture=null){
   const t=gesture?(primary?smooth(pose):0):point&&sign>0?0:smooth(pose);
   arm.rotation.x=mix(-.20,gesture?-(primary?gesture.height:1.16):-1.49,t)-.84*beckon*t;
   arm.rotation.z=mix(sign*.04,sign*(gesture?(primary?gesture.spread:.16):.15),t);
-  if(primary&&r.ceremonyFrom!==null&&r.slot.curve412&&talkStep===2){
+  if(primary&&r.ceremonyFrom!==null&&talkStep===2){
    const p=r.actor.position;
    const aim=new V(seam410-p.x,0,gateZ-p.z).normalize().applyAxisAngle(new V(0,1,0),-r.actor.rotation.y);
    aim.x=min(-.40,aim.x);aim.z=max(.12,aim.z);aim.y=.025+.042*r.slot.side;
@@ -65806,7 +65806,8 @@ function greetingWalk413(slot,u,v){
  }
  const end=steps+turnSteps;
  const marks=Array.from({length:end+1},(_,n)=>pose(n));
- const seconds=(length-carpet)/1.52+.13;
+ // Keep the descent cadence, then vary the floor strides to land the speaker last.
+ const seconds=slot.arrive420-slot.start420-3.21,speed=(length-carpet)/(seconds-.13);
  return {end,pose,marks,at(t){
   if(t<=3.21){
    const a=clamp(t/3.21),phase=slot.side*1.73;
@@ -65815,7 +65816,7 @@ function greetingWalk413(slot,u,v){
   const q=t-3.21;
   if(q>=seconds)return min(end+.5,steps+(q-seconds)/.216);
   const left=seconds-q;
-  return steps-1.52*(left<.26?left*left/.52:left-.13)/stride
+  return steps-speed*(left<.26?left*left/.52:left-.13)/stride
  }}
 }
 function plant413(r,walk,step){
@@ -66101,13 +66102,8 @@ function process(dt){
  const speaking=talkStep===4?0:lineTimes[talkStep]||0;
  const voice=!waitingForTurn&&speaking&&(talkStep!==6||age<.55||age>=1)?smooth(age,0,.13)*(1-smooth(age,speaking-.25,speaking))*(.5+.5*sin(age*25+.8*sin(age*7))):0;
  for(const r of robes)r.mouth.scale.y=.011+(r===(talkStep===6?farewellSpeaker:robes[1])?.023*voice:0);
- if(!talkStep&&stage==='eyes'&&processionStarted&&robes.every(r=>r.escaped))introSettle+=dt;else introSettle=0;
- if(introSettle>=.65&&!talkStep&&stage==='eyes'){
-   // Cinematic tracking eases onto the actual leading figure first; never
-   // snap the manual or XR viewpoint to force the exchange.
-   const c=robes[1].actor.position,heading=Math.atan2(player.x-c.x,player.z-c.z);
-   if(!movie||xrActive||abs(Math.atan2(sin(heading-yaw),cos(heading-yaw)))<.075||introSettle>2.2)setTalk(1)
- }
+ // The last half-step of the center turn already includes its settle.
+ if(!talkStep&&stage==='eyes'&&processionStarted&&robes[1].escaped)setTalk(1);
  if(talking()){counsel.hidden=xrActive||!!returnToSpeaker415||(!movie&&talkStep===2&&age>lineTimes[2]+1.06);talkVR.visible=xrActive;
  if(xrActive){let view=xrWorldView();view.getWorldQuaternion(talkVR.quaternion);talkVR.position.set(0,-.4,-2.2).applyQuaternion(talkVR.quaternion).add(view.getWorldPosition(new V()))}}
 
@@ -66125,19 +66121,13 @@ function process(dt){
  }
  if(near&&!processionStarted&&openingGaze378>=.13){
   processionStarted=true;
-  // Freeze the formation at activation so small changes in gaze cannot re-route the procession.
-  const center=clamp(u*.68,-1.04,1.04),apex=clamp((movie&&!xrActive?min(v,10.02):v)-2.65,6.90,7.65);
+  // Share the cinematic hedge marks. Only the final turn uses the viewer's position.
   for(const slot of processionSlots){
-   slot.curve412=movie&&!xrActive&&hypot(player.x-openingStation378.x,player.z-openingStation378.z)<.35;
-   if(slot.curve412){
-    // The first arrival takes the far mark. Keep the next two paths clear.
-    const side=-slot.side;
-    const x=side===0?4.01:side>0?5.09:4.08,z=side===0?19.51:side>0?19.15:18.08;
-    const gx=mix(x,player.x,.185)+side*.035,gz=mix(z,player.z,.185)+side*.023;
-    slot.x=smallLocalX378(gx,gz);slot.z=smallLocalZ378(gx,gz);slot.walk413=greetingWalk413(slot,u,v);continue
-   }
-   slot.x=center+1.00*slot.side;
-   slot.z=max(6.57,apex-(slot.side?.51:0)+slot.side*(u-center)*.09);
+   const side=-slot.side;
+   const x=side===0?4.01:side>0?5.09:4.08,z=side===0?19.51:side>0?19.15:18.08;
+   const gx=mix(x,openingStation378.x,.185)+side*.035,gz=mix(z,openingStation378.z,.185)+side*.023;
+   slot.x=smallLocalX378(gx,gz);slot.z=smallLocalZ378(gx,gz);
+   slot.walk413=greetingWalk413(slot,u,v)
   }
  }
  if(processionStarted&&!robes.every(r=>r.escaped)){
@@ -66205,27 +66195,13 @@ function process(dt){
      else followGarden(r,i,dt,formation);
      r.pose=max(0,r.pose-dt*2.4);poseArms(r,r.pose);continue
    }
-   const {actor,slot}=r,elapsed=parade-[.52,1.86,3.15][i],start=1.73,end=slot.z;
-   let progress;
-   if(slot.curve412){
-    const walk=slot.walk413,step=walk.at(elapsed),pose=walk.pose(step);
-    progress=step/(walk.end+.5);
-    actor.position.copy(pose.p);actor.rotation.y=pose.yaw;actor.scale.set(robeWidth376,robeScale,robeWidth376);
-    actor.visible=elapsed>0&&pose.p.z>1.925&&smallJaw>.68;
-    animateRobed(r,dt,elapsed>0&&progress<1,1,true,step)
-   }else{
-    const speed=1.16,travel=3.21+(end-lipEnd)/speed;
-    progress=clamp(elapsed/travel);
-    const z=elapsed<3.21?mix(start,lipEnd,clamp(elapsed/3.21)):min(end,lipEnd+(elapsed-3.21)*speed);
-    const route=d=>slot.x*smooth(d,lipEnd-.22,end)+entry417(d);
-    const lateral=route(z);
-    const surface=z<lipStart?mix(1,lipHeight(lipStart),smooth(z,1.73,lipStart)):z<lipEnd?lipHeight(z,lateral-carpetOffset384(z)):smallFloor(z)-small.position.y;
-    actor.position.set(lateral,surface,z);actor.scale.set(robeWidth376,robeScale,robeWidth376);
-    const follow=Math.atan2(route(z+.025)-route(z-.025),.05),greet=Math.atan2(u-lateral,v-z);
-    actor.rotation.y=follow+Math.atan2(sin(greet-follow),cos(greet-follow))*smooth(z,lipEnd-.45,end)*.93;
-    actor.visible=elapsed>0&&z>1.925&&smallJaw>.68;
-    animateRobed(r,dt,elapsed>0&&progress<1,speed,true)
-   }
+   if(!processionStarted)continue;
+   const {actor,slot}=r,elapsed=parade-slot.start420;
+   const walk=slot.walk413,step=walk.at(elapsed),pose=walk.pose(step);
+   const progress=step/(walk.end+.5);
+   actor.position.copy(pose.p);actor.rotation.y=pose.yaw;actor.scale.set(robeWidth376,robeScale,robeWidth376);
+   actor.visible=elapsed>0&&pose.p.z>1.925&&smallJaw>.68;
+   animateRobed(r,dt,elapsed>0&&progress<1,1,true,step)
    if(progress>=1){actor.visible=true;small.updateMatrixWorld(true);out.attach(actor);actor.position.y=groundHeight(actor.position.z,actor.position.x);r.escaped=true}
  }
 }
@@ -66957,7 +66933,7 @@ function updateDoors(dt){
   if(gateCeremonyTime<1.06&&gateCeremonyTime+dt>=1.06)cue338(1,.35,1.24,.80,.91);
   gateCeremonyTime+=dt;
   // Start following the gesture while the sleeves are still outstretched.
-  const begin412=movie&&!xrActive&&processionSlots[1].curve412?1.36:beckonDuration+1.25;
+  const begin412=movie&&!xrActive?1.36:beckonDuration+1.25;
   const f=smooth(gateCeremonyTime,begin412,beckonDuration+1.25+gateDuration);
   const ready=gateCeremonyTime>=beckonDuration+3&&robes.every(r=>r.escaped&&r.pose===0);
   // No look credit until the arms and turn have both settled.
@@ -70278,7 +70254,7 @@ function direct(dt){
  }else if(shot==='procession'){
   // Once the mouth starts opening the cinematic viewpoint stays on its
   // original mark. Only the camera's aim follows the descending figures.
-  const down357=smooth(parade,2.0,5.35),q=processionSlots[1].curve412?smooth(parade,5.10,7.65):smooth(parade,6.12,7.47);
+  const down357=smooth(parade,2.0,5.35),q=smooth(parade,5.10,7.65);
   const slot=processionSlots[1],focus=gardenPoint357(mix(.49+.11*down357-.73*smooth(parade,4.25,5.85),slot.x,q),mix(1.62,slot.z,q));
   look(focus.x,mix(3.03-1.52*down357,groundHeight(focus.z,focus.x)+figureHeight*.81,q),focus.z,5);
   if(talkStep===1)cutTo('seed')
