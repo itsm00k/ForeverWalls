@@ -65595,7 +65595,7 @@ const beckonDuration=1.85,gateAfterPoint415=2.06;
 let returnToSpeaker415=null;
 let speechStart=0,waitingForTurn=false;
 let firstFarewellView=null,firstFarewellTime=0;
-const centerGrace=.95,quietLook=1.48;
+const centerGrace=.95,quietLook=1.48,turnToFigures420=1.65,returnToPool420=1.95;
 const farewellEye=new V(),farewellRotation=new T.Quaternion(),farewellInverse=new T.Quaternion(),farewellAim=new V();
 const farewellSamples=[new V(0,1.66,.26),new V(0,1.28,.12)];
 function currentSpeaker(){return farewellSpeaker||robes[1]}
@@ -68256,7 +68256,8 @@ function flyTemple(dt){
   const f=1-exp(-dt*2.7),turn=heading-yaw;
   yaw+=Math.atan2(sin(turn),cos(turn))*f;
   const rise396=movie&&talkStep===3?.047*sin(PI*clamp(ride.age/ride.span))+.078*(1-smooth(ride.age,0,1.22)):0;
-  const down=ride.skip420?mix(.024,-.24,smooth(jaw,.70,1)):-.24*smooth(jaw,.02,.55);
+  const gap420=jawParts[0].morphTargetInfluences[0];
+  const down=ride.skip420?mix(.024,-.24,smooth(gap420,.79,1)):mix(ride.eyePitch420??pitch,-.24,smooth(gap420,.18,.83));
   pitch=mix(pitch,talkStep===5?down*(1-smooth(ride.passTime??0,.12,.88)):rise396,f)
  }
 }
@@ -68343,7 +68344,7 @@ function advanceDialogue(){
     }
    }
   }
-  if(farewellSpeaker&&time-(movie&&!xrActive?speechStart:firstFarewellTime)>=quietLook&&farewellGatherReady()){
+  if(farewellSpeaker&&time-(movie&&!xrActive?speechStart:firstFarewellTime)>=(movie&&!xrActive?turnToFigures420+.12:quietLook)&&farewellGatherReady()){
    waitingForTurn=false;speechStart=time;clearKeys(true)
   }
  }
@@ -68402,7 +68403,7 @@ function reply(source){
   }
  }
  else if(talkStep===2)return;
- else if(talkStep===4){setTalk(5);if(templeRide){templeRide.age=0;if(movie)cutTo("unfold")}guided=true;guideWasActive=false;guideManualTimer=0;clearKeys();refreshGuide()}
+ else if(talkStep===4){setTalk(5);if(templeRide){templeRide.age=0;templeRide.eyePitch420=pitch;if(movie)cutTo("unfold")}guided=true;guideWasActive=false;guideManualTimer=0;clearKeys();refreshGuide()}
 }
 agree.onclick=()=>reply(playerAnswer419);
 
@@ -69702,7 +69703,7 @@ function encounter(dt){
    cue338(6,.012,.25,.52,1.08,.82*sin((xrActive?headsetHeading():yaw)-a))
   }
   ghoulith.position.y=depart420.y+.026*sin(ghAnimation*1.9)+.045*lift;
-  if(!storyPaused416()&&boardingGaze(dt)&&(!movie||t>=.85)){
+  if(!storyPaused416()&&(!movie||xrActive||t>=returnToPool420)&&boardingGaze(dt)){
    clearKeys();beginBoarding();if(movie)cutTo('boarding')
   }
   return
@@ -70141,12 +70142,22 @@ function direct(dt){
   shotAge+=dt;
   resetFocus416();
   if(prompt==='home')look(0,mix(2.23,2.53,smooth(stageTime,.93,2.54)),surfacePoolZ,4);
-  if(prompt==='farewell'&&waitingForTurn){const c=robes[1].actor.position;look(c.x,c.y+figureHeight*.84,c.z,2.8)}
+  if(prompt==='farewell'&&waitingForTurn&&!xrActive){const c=(farewellSpeaker||robes[1]).actor.position;farewellLook420(c.x,c.y+figureHeight*.84,c.z,turnToFigures420)}
   return
  }
  repairCinemaShot371();shotAge+=dt;const t=shotAge;
  if(shot==='left'||shot==='right'||stage==='opening'||stage==='dive'||stage==='rise'||stage==='wait'||stage==='summon'||stage==='lookBack'||stage==='boarding')restoreAim416(dt);
  if(shot!=='path')strollWeight371*=exp(-dt*9);
+ // Advance by the remaining fraction of the eased turn. This tracks the
+ // live face across the wrap at ±pi without the initial exponential lurch.
+ function farewellLook420(x,y,z,duration){
+  const prior=smooth(max(0,shotAge-dt),0,duration),next=smooth(shotAge,0,duration);
+  if(prior>=1){look(x,y,z,3);return}
+  const dx=x-player.x,dz=z-player.z,turn=Math.atan2(-dx,-dz)-yaw;
+  const f=clamp((next-prior)/(1-prior));
+  yaw+=Math.atan2(sin(turn),cos(turn))*f;
+  pitch=mix(pitch,Math.atan2(y-player.y-1.68,hypot(dx,dz)),f)
+ }
  function look(x,y,z,rate=3){
   const dx=x-player.x,dz=z-player.z,dy=y-player.y-1.68,turn=Math.atan2(-dx,-dz)-yaw,f=1-exp(-dt*rate);
   yaw+=Math.atan2(sin(turn),cos(turn))*f;pitch=mix(pitch,Math.atan2(dy,hypot(dx,dz)),f)
@@ -70207,7 +70218,16 @@ function direct(dt){
   look((l.center.x+r.center.x)*.5,(l.center.y+r.center.y)*.5-2.12,(l.center.z+r.center.z)*.5,3.7);
   if(stage==='opening')cutTo('opening')
  }else if(shot==='opening'){
-  if(!xrActive)look(lip404.x,lip404.y,lip404.z,3.8);if(stage==='dive')cutTo('water')
+  // Wait for a visible gap before following the lips. Keep the leap on its existing clock.
+  if(!xrActive&&stage==='opening'){
+   const opening=jawParts[0].morphTargetInfluences[1];
+   const follow=smooth(opening,.18,.84);
+   if(follow>0){
+    const l=templeEyes[0].center,r=templeEyes[1].center;
+    look(mix((l.x+r.x)*.5,lip404.x,follow),mix((l.y+r.y)*.5-2.12,lip404.y,follow),mix((l.z+r.z)*.5,lip404.z,follow),5)
+   }
+  }
+  if(stage==='dive')cutTo('water')
  }else if(shot==='water'){
   if(stage==='dive'||stage==='rise'&&stageTime<.32){
    const waterTime=stage==='rise'?leapTime+swimTime+stageTime:stageTime;
@@ -70238,14 +70258,14 @@ function direct(dt){
  }else if(shot==='summon'){
   if(stage==='farewell')cutTo('farewell');else if(stage==='tear')cutTo('tear')
  }else if(shot==='farewell'){
-  if(!xrActive){const c=(farewellSpeaker||robes[1]).actor.position;look(c.x,c.y+figureHeight*.84,c.z,2.8)}
+  if(!xrActive&&waitingForTurn){const c=(farewellSpeaker||robes[1]).actor.position;farewellLook420(c.x,c.y+figureHeight*.84,c.z,turnToFigures420)}
   if(stage==='tear')cutTo('tear')
  }else if(shot==='tear'){
   if(t<1.75)subtitle('No, you cannot.');else filmText.hidden=true;
   if(stage==='boarding')cutTo('boarding')
  }else if(shot==='lookBack'){
   const p=boardingFace420();
-  look(p.x,p.y,p.z,3.8);
+  if(!xrActive)farewellLook420(p.x,p.y,p.z,returnToPool420);
   if(stage==='boarding')cutTo('boarding')
  }else if(shot==='boarding'){
   if(stage==='ride')cutTo(talkStep===5?'unfold':'pond')
