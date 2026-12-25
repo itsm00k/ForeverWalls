@@ -69709,7 +69709,7 @@ function encounter(dt){
   return
  }
  if(farewellScene()){if(stage==='farewell')approachBoard420(t);else ghoulith.position.y=depart420.y+.026*sin(ghAnimation*1.9);farewell(dt);return}
- if(stage==='opening'&&settled416(inView416(lip404,.68,.70),dt,.16)&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();t=0}
+ if(stage==='opening'&&settled416(movie&&!xrActive?inView416(lip404,.90,.92):inView416(lip404,.68,.70),dt,.16)&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();t=0}
  if(stage==='dive'){
 
   ghoulith.visible=t<leapTime;
@@ -70218,31 +70218,21 @@ function direct(dt){
   look((l.center.x+r.center.x)*.5,(l.center.y+r.center.y)*.5-2.12,(l.center.z+r.center.z)*.5,3.7);
   if(stage==='opening')cutTo('opening')
  }else if(shot==='opening'){
-  // Wait for a visible gap before following the lips. Keep the leap on its existing clock.
-  if(!xrActive&&stage==='opening'){
-   const opening=jawParts[0].morphTargetInfluences[1];
-   const follow=smooth(opening,.18,.84);
-   if(follow>0){
-    const l=templeEyes[0].center,r=templeEyes[1].center;
-    look(mix((l.x+r.x)*.5,lip404.x,follow),mix((l.y+r.y)*.5-2.12,lip404.y,follow),mix((l.z+r.z)*.5,lip404.z,follow),5)
-   }
-  }
+  // Stay in the eye-lighting composition through the opening and launch.
   if(stage==='dive')cutTo('water')
  }else if(shot==='water'){
   if(stage==='dive'||stage==='rise'&&stageTime<.32){
    const waterTime=stage==='rise'?leapTime+swimTime+stageTime:stageTime;
    const j=jumpPose(min(waterTime,leapTime)),u=smooth(waterTime,leapTime+.56,leapTime+swimTime+.32);
-   const follow354=smooth(waterTime,0,pushTime+.12);
-   // Interpolate the viewing angles across the water, avoiding a fast
-   // pitch change when the near pool passes underneath the sightline.
-   const startX=mix(lip404.x,j.x,follow354),startZ=mix(lip404.z,j.z,follow354);
-   const startY=mix(lip404.y,max(1.1,j.y+1.25),follow354);
+   // Let her clear the lip and crest before easing into the descent.
+   const follow354=smooth(waterTime,pushTime+.48,pushTime+.96);
+   const startX=j.x,startZ=j.z,startY=max(1.1,j.y+1.25);
    const bearing=Math.atan2(player.x-startX,player.z-startZ);
    const delta=Math.atan2(player.x-washBank363.x,player.z-washBank363.z)-bearing;
    const aim=bearing+u*Math.atan2(sin(delta),cos(delta));
    const from=Math.atan2(startY-player.y-1.68,hypot(startX-player.x,startZ-player.z));
    const to=Math.atan2(.68-player.y-1.68,hypot(washBank363.x-player.x,washBank363.z-player.z));
-   const blend=1-exp(-dt*mix(3.2,4.6,u));
+   const blend=1-exp(-dt*mix(3.2,4.6,u)*follow354);
    yaw+=Math.atan2(sin(aim-yaw),cos(aim-yaw))*blend;
    pitch=mix(pitch,mix(from,to,u),blend);
   }else if(stage==='rise'||stage==='ask'){
