@@ -523,7 +523,13 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
  display:flex;position:static;transform:none;margin:6px auto 0;white-space:normal;
  width:fit-content;max-width:100%;height:auto;min-height:40px;line-height:1.22;
  box-sizing:border-box;justify-content:center;align-items:center;pointer-events:auto;
- background:#f3d49d;color:#1d2124;text-align:center;overflow-wrap:anywhere
+ border:2px solid #c6a1e1;border-radius:14px;padding:9px 16px;
+ background:linear-gradient(90deg,#c6a1e1 0 var(--reply-fill,0%),#b6ead4 var(--reply-fill,0%) 100%);
+ color:#171628;text-align:center;overflow-wrap:anywhere;font-weight:600;
+ box-shadow:inset 0 1px 0 #ffffff40,0 2px 7px #0003;transition:box-shadow .15s
+}
+#hud :is(#counsel,#invite) :is(#agree,#accept).confirmed420:not([hidden]){
+ opacity:1;box-shadow:0 0 12px #c6a1e168;cursor:default
 }
 #hud #counsel.gate-caption:not([hidden]){opacity:var(--gate-alpha,1);pointer-events:none}
 #hud :is(#counsel,#invite) :is(#speech,#question){font:italic clamp(17px,2.1vw,21px)/1.23 Georgia;margin:0}
@@ -54421,7 +54427,7 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
    shader.uniforms.emergence353=emergence353;
    shader.fragmentShader='uniform float emergence353;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`
     #include <fog_fragment>
-    if(emergence353>.5)gl_FragColor.rgb=vec3(.006,.002,.004);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.006,.002,.004),emergence353);
    `);
   };
  }
@@ -54545,6 +54551,22 @@ const back353=mesh(large,grid(72,1,(u,v)=>{
  return [p.x,p.y,p.z]
 }),new T.MeshBasicMaterial({color:0x030104,fog:false,side:T.DoubleSide}),0,0,0,false);
 back353.name='Emergence lining';back353.visible=false;
+// At entry the rear throat is lower. Use its own edge profile, behind the lips.
+const shade420=mesh(large,grid(72,1,(u,v)=>{
+ const t=2*u-1,q=sqrt(max(0,1-t**6));
+ const p=new V(t*3.58,3.05-templeLift+(2*v-1)*(2.23*q+.035),.015).applyQuaternion(rearTransform);
+ return [p.x,p.y,p.z]
+}),new T.MeshBasicMaterial({color:0x030104,fog:false,side:T.DoubleSide,transparent:true,depthWrite:false}),0,0,0,false);
+shade420.visible=false;shade420.name='Entry shadow';
+// The lining curves differently above and below. Seal the exposed side triangles.
+const throat420=jawParts.filter(m=>m.geometry.attributes.position.count===803);
+for(const col of [0,72]){
+ const side420=grid(10,1,(u,v)=>{
+  const wall=throat420[v].geometry.morphAttributes.position[0],i=73*Math.round(u*10)+col;
+  return [wall.getX(i),wall.getY(i),wall.getZ(i)]
+ });
+ mesh(shade420,side420,shade420.material,0,0,0,false)
+}
 // Shield the masks from garden shadow maps while retaining modeled form and glints.
 for(const temple of [large,small])temple.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
 const neonWall=std(0x161b40,.63),neonCore=new T.MeshBasicMaterial({color:0xff8150,toneMapped:false}),neonHalo=new T.MeshBasicMaterial({color:0xff431f,toneMapped:false,transparent:true,opacity:.20,blending:T.AdditiveBlending,depthWrite:false});
@@ -68313,7 +68335,18 @@ function letters(line,age,duration){
 }
 const replyPause=.38,replyFade=.42;
 function replyOpacity(elapsed){return smooth(elapsed,replyPause,replyPause+replyFade)}
+let confirmed420=null;
+const replyHold420=.38;
+function replyProgress420(elapsed){
+ if(confirmed420)return 1;
+ if(!movie||!autoAccept372||xrActive)return 0;
+ const delay=talkStep===1?clamp(blessing.length/20,1.45,2.65):1.45;
+ return clamp(min(elapsed-replyPause-replyFade,time-autoAcceptArmed372)/delay)
+}
 function showReply(button,elapsed){
+ const fill=(100*replyProgress420(elapsed)).toFixed(1)+'%';
+ if(button.style.getPropertyValue('--reply-fill')!==fill)button.style.setProperty('--reply-fill',fill);
+ button.classList.toggle('confirmed420',!!confirmed420);
  const alpha=replyOpacity(elapsed);
  button.hidden=false;button.disabled=alpha<1;
  button.style.visibility=alpha?'visible':'hidden';
@@ -68380,6 +68413,7 @@ function advanceDialogue(){
  if(stage==='summon'&&stageTime>=offeringCue.start)typeLine(linePanel.lastElementChild,orbLine,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)
 }
 function setTalk(n){
+ confirmed420=null;
  counsel.classList.remove('gate-caption','upper-caption','temple-line');
  speechStart=time;waitingForTurn=n===6;firstFarewellView=null;firstFarewellTime=0;
  if(n===0||n===6){
@@ -68407,7 +68441,8 @@ function pendingShot419(){
  if(talkStep===4)return 'emerge';
  return ''
 }
-function reply(source){
+function reply(source){return acceptDialogue372(source)}
+function commitReply420(source){
  if(storyPaused416()||!canAnswer419(source))return;
  if(seekingSpeaker()||waitingForTurn||!talking()||replyOpacity(time-speechStart-lineTimes[talkStep])<1)return;
  if(talkStep===6){setTalk(3);clearKeys();changeStage('tear');return}
@@ -68688,7 +68723,8 @@ function speechBubble(){
  const text=visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)):letters(full,dialogueAge(),lineTimes[talkStep]);
  const response=visitor?(stage==='ask'?'Meadow Run.':''):talkStep===1?blessing:talkStep===4?'Unfold.':talkStep===6?'No, you cannot.':'';
  const alpha=response?replyOpacity(visitor?stageTime-homeTime:dialogueAge()-lineTimes[talkStep]):0;
- if(bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha){
+ if(bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha||vrBubble.userData.confirmed420!==!!confirmed420){
+  vrBubble.userData.confirmed420=!!confirmed420;
   vrBubble.userData.alpha=alpha;
   bubbleText=full;vrBubble.userData.shown=text;
   const map=vrBubble.material.map,c=map.image.getContext('2d');
@@ -68708,7 +68744,9 @@ function speechBubble(){
   }else rich(c,full,600,visitor?177:155,text.length);
   if(response&&alpha>0){
    c.globalAlpha=alpha;
-   c.fillStyle='#ffe1ab';c.font='39px sans-serif';rich(c,!visitor&&talkStep===4?response:'Trigger · '+response,600,307);c.globalAlpha=1
+   c.beginPath();c.roundRect(53,241,1094,90,28);c.fillStyle=confirmed420?'#c6a1e1':'#b6ead4';c.fill();
+   c.strokeStyle='#c6a1e1';c.lineWidth=5;c.stroke();
+   c.fillStyle='#171628';c.font='bold 36px sans-serif';c.fillText('Trigger · '+response,600,299,1040);c.globalAlpha=1
   }
   if(robeTalk)c.translate(0,-65);
   map.needsUpdate=true
@@ -69026,6 +69064,11 @@ function placeFlatCaption(){
 }
 function renderGarden(){
  for(const m of plantSurfaces.values())m.uniforms.mistDensity.value=scene.fog.density;
+ // Fade by the actual viewpoint so a trailing camera never sees a hard cut.
+ const view420=xrActive?xrWorldView():camera;
+ const dark420=stage==='ride'&&talkStep===5&&jaw>0?1-smooth(-view420.getWorldPosition(eye416).z,13.15,18.65):0;
+ shade420.visible=dark420>0;shade420.material.opacity=dark420;
+ emergence353.value=back353.visible?1:dark420;
  speechBubble();placeFlatCaption();
  dressWizard();syncHandView();syncActorLights();
  if(flight308.trace){flight308.beginR=performance.now();phase306='reflection'}
@@ -69492,7 +69535,8 @@ function takeOrb(t){
  if(lineVR.visible){lineVR.quaternion.copy(q);lineVR.position.set(0,-.72,-2.2).applyQuaternion(q).add(eye)}
 }
 
-function board(source){
+function board(source){return acceptDialogue372(source)}
+function commitHome420(source){
  if(!canAnswer419(source)||storyPaused416()||stage!=='ask'||replyOpacity(stageTime-homeTime)<1)return;
  // Remember the answer independently of the player's viewing direction.
  invite.hidden=true;askVR.visible=false;clearKeys(true);clearLasers();changeStage('wait')
@@ -69734,7 +69778,7 @@ function encounter(dt){
   return
  }
  if(farewellScene()){if(stage==='farewell')approachBoard420(t);else ghoulith.position.y=depart420.y+.026*sin(ghAnimation*1.9);farewell(dt);return}
- if(stage==='opening'&&settled416(movie&&!xrActive?inView416(lip404,.90,.92):inView416(lip404,.68,.70),dt,.16)&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();locateWake420();t=0}
+ if(stage==='opening'&&settled416(movie&&!xrActive?inView416(lip404,.90,.92):inView416(lip404,.68,.70),dt,.16)&&jaw>=1&&t>=1/.46+.71){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();locateWake420();t=0}
  if(stage==='dive'){
 
   ghoulith.visible=t<leapTime;
@@ -69929,7 +69973,7 @@ function updateGhoulith(dt){
  eyeSpeech(dt);
  // A cinematic cast completes only in the landing shot.
  if(stage==='eyes'&&templeEyes.every(e=>e.lit)&&(!movie||eyeTime<=0&&!eyeQueue.length))finishEyes348();
- encounter(dt);advanceDialogue();
+ encounter(dt);finishAnswer420();advanceDialogue();
  if(!ghMounted||!flying||stage!=='ride'){ghBank=0;seatHeight=null}
  if(ghMounted&&stage==='ride'){
    if(flying){
@@ -70131,7 +70175,7 @@ function storyPaused416(){
  return paused||document.hidden||contextPaused||settings.open||dlg.open||menuVR||startScreen.open
 }
 function dialogueReady372(){
- if(storyPaused416())return '';
+ if(confirmed420||storyPaused416())return '';
  if(talking()&&talkStep!==2&&!waitingForTurn&&!seekingSpeaker()&&replyOpacity(dialogueAge()-lineTimes[talkStep])>=1)return 'reply';
  if(stage==='ask'&&replyOpacity(stageTime-homeTime)>=1)return 'home';
  return ''
@@ -70139,8 +70183,15 @@ function dialogueReady372(){
 function acceptDialogue372(source){
  if(!canAnswer419(source))return false;
  const kind=dialogueReady372();
- if(kind==='reply')reply(source);else if(kind==='home')board(source);
- return !!kind
+ if(!kind)return false;
+ confirmed420={kind,at:time};
+ showReply(kind==='home'?homeReply:agree,replyPause+replyFade);
+ return true
+}
+function finishAnswer420(){
+ if(!confirmed420||storyPaused416()||time-confirmed420.at<replyHold420)return;
+ const {kind}=confirmed420;confirmed420=null;
+ if(kind==='home')commitHome420(playerAnswer419);else commitReply420(playerAnswer419)
 }
 function dialogueInteraction372(e){
  return !!e?.target?.closest?.('#agree,#accept,#counsel,#invite')
@@ -70149,13 +70200,8 @@ function movieAnswers338(){
  if(!movie||paused||!autoAccept372||xrActive||settings.open||dlg.open||testingMusic||document.hidden)return;
  const kind=dialogueReady372();
  if(!kind)return;
- // Count displayed reply time, not only the time since the spoken line began.
- // Give the one long response more reading time; preserve the film's existing
- // delay for short answers. Turning auto accept back on re-arms this delay.
- const delay=kind==='reply'&&talkStep===1?clamp(blessing.length/20,1.45,2.65):1.45;
- const readyAt=kind==='reply'?dialogueAge()-lineTimes[talkStep]-replyPause-replyFade:
-  stage==='wait'?stageTime:stageTime-homeTime-replyPause-replyFade;
- if(min(readyAt,time-autoAcceptArmed372)>=delay)acceptDialogue372(timedAnswer419)
+ const elapsed=kind==='reply'?dialogueAge()-lineTimes[talkStep]:stageTime-homeTime;
+ if(replyProgress420(elapsed)>=1)acceptDialogue372(timedAnswer419)
 }
 function direct(dt){
  if(inExit&&stage==='ride'&&catFlight418(dt,1))return;
@@ -70286,7 +70332,7 @@ function direct(dt){
   if(!xrActive&&waitingForTurn){const c=(farewellSpeaker||robes[1]).actor.position;farewellLook420(c.x,c.y+figureHeight*.84,c.z,turnToFigures420)}
   if(stage==='tear')cutTo('tear')
  }else if(shot==='tear'){
-  if(t<1.75)subtitle('No, you cannot.');else filmText.hidden=true;
+  filmText.hidden=true;
   if(stage==='boarding')cutTo('boarding')
  }else if(shot==='lookBack'){
   const p=boardingFace420();
