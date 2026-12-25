@@ -68160,14 +68160,22 @@ let ghAwake=false,ghMounted=false,ghRevealed=0,ghHeading=0,ghAnimation=0,ghLastF
 const ghPreviousPlayer=new V(0,.94,28);
 const invite=document.getElementById('invite'),flyLabel=flightButton.title;
 let hintShown=false,stage='eyes',stageTime=0,trackDive=true,boardingStart=new V(),boardYaw=0;
-const landingPoolZ=basins[1][0],surfacePoolZ=basins[0][0],pushTime=.16,impactTime=pushTime+1.52,leapTime=impactTime+.37,swimTime=1.55;let diveZ=surfacePoolZ;const poolFX=group(out,0,.18,diveZ);
+const landingPoolZ=basins[1][0],surfacePoolZ=basins[0][0],pushTime=.16,impactTime=pushTime+1.52,leapTime=impactTime+.37,swimTravel420=1.90,swimTime=swimTravel420+.94;let diveZ=surfacePoolZ;const poolFX=group(out,0,.18,diveZ);
 const rings=Array.from({length:4},()=>{let o=mesh(poolFX,new T.RingGeometry(.96,1,80),new T.MeshBasicMaterial({color:0xc5faff,transparent:true,depthWrite:false,side:T.DoubleSide}),0,.012,0,false);o.rotation.x=-PI/2;return o});
 const sprayWater365=new T.MeshBasicMaterial({color:0xc8e8ff,transparent:true,opacity:.77,depthWrite:false,toneMapped:false});
 const wakeRings420=rings.slice(0,3).map(r=>{
  const wave=r.clone();wave.material=r.material.clone();wave.visible=false;out.add(wave);return wave
 });
+// Invert the submerged smoothstep at the first ripple, then leave time
+// below the surface for the viewer to notice the disturbance.
+let wakeArrival420=swimTravel420;
+function locateWake420(){
+ const distance=washBank363.z-landingPoolZ;
+ const progress=clamp(1-.89/distance);
+ wakeArrival420=swimTravel420*(.5-Math.sin(Math.asin(1-2*progress)/3))
+}
 function wake420(){
- const age=stage==='dive'?stageTime-leapTime-.22:stage==='rise'?swimTime-.22+stageTime:-1;
+ const age=stage==='dive'?stageTime-leapTime-wakeArrival420:stage==='rise'?swimTime-wakeArrival420+surfaceClock364:-1;
  wakeRings420.forEach((o,i)=>{
   const u=(age-i*.24)/1.28;
   o.visible=u>0&&u<1;if(!o.visible)return;
@@ -69709,15 +69717,15 @@ function encounter(dt){
   return
  }
  if(farewellScene()){if(stage==='farewell')approachBoard420(t);else ghoulith.position.y=depart420.y+.026*sin(ghAnimation*1.9);farewell(dt);return}
- if(stage==='opening'&&settled416(movie&&!xrActive?inView416(lip404,.90,.92):inView416(lip404,.68,.70),dt,.16)&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();t=0}
+ if(stage==='opening'&&settled416(movie&&!xrActive?inView416(lip404,.90,.92):inView416(lip404,.68,.70),dt,.16)&&jaw>.965){diveZ=poolFX.position.z=landingPoolZ;changeStage('dive');swimGoal363();locateWake420();t=0}
  if(stage==='dive'){
 
   ghoulith.visible=t<leapTime;
   if(t>=leapTime){
-   const swim=smooth(t,leapTime,leapTime+swimTime);
+   const swim=smooth(t,leapTime,leapTime+swimTravel420);
    ghoulith.position.set(washBank363.x*swim,-2.45,mix(landingPoolZ,washBank363.z,swim));
    
-   if(swim>=1){diveZ=surfacePoolZ;poolFX.position.set(washBank363.x,.18,washBank363.z);clearSurface364();surfaceManual364=!movie;changeStage('rise');t=0}
+   if(t>=leapTime+swimTime){diveZ=surfacePoolZ;poolFX.position.set(washBank363.x,.18,washBank363.z);clearSurface364();surfaceManual364=!movie;changeStage('rise');t=0}
   }else{
   const jump=jumpPose(t);
   ghoulith.position.set(jump.x,jump.y,jump.z);
@@ -69749,15 +69757,15 @@ function encounter(dt){
   ghHeading=heading;
   if(u===1){changeStage('ride');if(talkStep===5){if(!movie)setCruise(true)}else startTempleRide()}
  }
- const wakeStart420=leapTime+(movie?.22:.83);
+ const wakeStart420=leapTime+wakeArrival420;
  if(!movie&&stage==='dive'&&t>wakeStart420){
   // A travelling disturbance above the submerged swim, arriving at the actual mark.
-  const approach414=smooth(t,wakeStart420,leapTime+swimTime);
-  poolFX.position.set(washBank363.x,.18,washBank363.z-.92*(1-approach414));
+  const approach414=smooth(t,wakeStart420,leapTime+swimTravel420);
+  poolFX.position.set(washBank363.x,.18,washBank363.z-.89*(1-approach414));
   anticipateSurface364(t-wakeStart420);
   for(const o of rings){o.scale.multiplyScalar(.39+.61*approach414);o.material.opacity*=smooth(approach414,0,.23)}
   if(approach414<.16)for(const o of spray)o.visible=false;
- }else if(stage==='rise'&&!surfaceReady364&&(!movie||stageTime>=surfaceHold364))anticipateSurface364(surfaceClock364+swimTime-.83);
+ }else if(stage==='rise'&&!surfaceReady364&&(!movie||stageTime>=surfaceHold364))anticipateSurface364(surfaceClock364+swimTime-wakeArrival420);
  else if(surfaceManual364&&stage==='rise'&&stageTime>=washStart361&&stageTime<washStart361+.39)splash(stageTime-.12+wait414);
  else splash(stage==='dive'?t-impactTime:stage==='rise'?(t<washStart361+.39?t-.12:washClock(t-.39)):-1)
 }
@@ -70233,7 +70241,7 @@ function direct(dt){
  }else if(shot==='water'){
   if(stage==='dive'||stage==='rise'&&stageTime<.32){
    const waterTime=stage==='rise'?leapTime+swimTime+stageTime:stageTime;
-   const j=jumpPose(min(waterTime,leapTime)),u=smooth(waterTime,leapTime+.56,leapTime+swimTime+.32);
+   const j=jumpPose(min(waterTime,leapTime)),u=smooth(waterTime,leapTime+wakeArrival420+.34,leapTime+swimTime+.32);
    // Let her clear the lip and crest before easing into the descent.
    const follow354=smooth(waterTime,pushTime+.48,pushTime+.96);
    const startX=j.x,startZ=j.z,startY=max(1.1,j.y+1.25);
