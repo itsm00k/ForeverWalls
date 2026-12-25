@@ -68152,6 +68152,19 @@ let hintShown=false,stage='eyes',stageTime=0,trackDive=true,boardingStart=new V(
 const landingPoolZ=basins[1][0],surfacePoolZ=basins[0][0],pushTime=.16,impactTime=pushTime+1.52,leapTime=impactTime+.37,swimTime=1.55;let diveZ=surfacePoolZ;const poolFX=group(out,0,.18,diveZ);
 const rings=Array.from({length:4},()=>{let o=mesh(poolFX,new T.RingGeometry(.96,1,80),new T.MeshBasicMaterial({color:0xc5faff,transparent:true,depthWrite:false,side:T.DoubleSide}),0,.012,0,false);o.rotation.x=-PI/2;return o});
 const sprayWater365=new T.MeshBasicMaterial({color:0xc8e8ff,transparent:true,opacity:.77,depthWrite:false,toneMapped:false});
+const wakeRings420=rings.slice(0,3).map(r=>{
+ const wave=r.clone();wave.material=r.material.clone();wave.visible=false;out.add(wave);return wave
+});
+function wake420(){
+ const age=stage==='dive'?stageTime-leapTime-.22:stage==='rise'?swimTime-.22+stageTime:-1;
+ wakeRings420.forEach((o,i)=>{
+  const u=(age-i*.24)/1.28;
+  o.visible=u>0&&u<1;if(!o.visible)return;
+  o.position.set(washBank363.x,.192,washBank363.z-.89+.39*i);
+  o.scale.set(.14+1.15*u,.11+.76*u,1);
+  o.material.opacity=.72*smooth(u,0,.13)*(1-smooth(u,.25,1))
+ })
+}
 const spray=Array.from({length:42},(_,i)=>{const r=.020+.007*(i%5)/4;return ball(poolFX,sprayWater365,0,0,0,r,r*(1.5+.55*(i%7)/6),r)});
 poolFX.visible=false;
 function splash(t){
@@ -68563,7 +68576,7 @@ function selectFarewellSpeaker(r){
  facePlayer(r,.35)
 }
 const farewellScene=()=>stage==='farewell'||stage==='tear';
-const closeScene=()=>movie&&farewellScene();
+const closeScene=()=>false; // Keep the live first-person camera throughout the farewell.
 const farewellPan365={active:false,age:0,start:new V(),rot:new T.Quaternion(),fov:50,near:.045,far:90};
 const farewellGoal365=new V(),farewellRot365=new T.Quaternion();
 function resetFarewellPan365(){farewellPan365.active=false;farewellPan365.age=0}
@@ -68576,7 +68589,7 @@ function farewell(dt){
  const crying=stage==='tear',elapsed404=crying?stageTime:0;
  // Let the meniscus fill, settle into a bead, then resume the existing gravity curve.
  const t=elapsed404<1.43?elapsed404:max(1.43,elapsed404-.72);
- hud.classList.toggle('portrait',movie&&!xrActive&&!waitingForTurn);faceLamp.visible=!!farewellSpeaker;
+ hud.classList.remove('portrait');faceLamp.visible=!!farewellSpeaker;
  const speakerBody=currentSpeakerBody();
  const gather=smooth(t,.08,1.14),bead=smooth(elapsed404,.89,1.66),release=smooth(t,1.43,1.94);
  const u=smooth(t,1.43,2.98),fall=max(0,t-2.98);
@@ -68594,32 +68607,6 @@ function farewell(dt){
  neck401.scale.y=.74+.26*release;neck401.position.y=.019*neck401.scale.y;
  speakerBody.rotation.x=.048*smooth(elapsed404,.42,3.62);
  speakerBody.rotation.z=-.038*smooth(elapsed404,.6,3.42);
- if(!xrActive){
- const a=camera.aspect;
- // Enter the portrait using precisely the live camera's pose. The same
- // camera completes the pan, push-in and framing; no end-of-pan cut.
- if(movie){
-  if(!farewellPan365.active){
-   camera.updateWorldMatrix(true,false);
-   camera.getWorldPosition(farewellPan365.start);camera.getWorldQuaternion(farewellPan365.rot);
-   farewellPan365.fov=camera.fov;farewellPan365.near=camera.near;farewellPan365.far=camera.far;
-   farewellPan365.active=true;farewellPan365.age=0
-  }else farewellPan365.age+=dt
- }else resetFarewellPan365();
- const push=smooth(elapsed404,0,1.66),dist=mix(max(1.96,1.23/max(.1,a)),.34*max(1,.57/a),push);
- const fallAim412=.125*smooth(elapsed404,2.3,3.84);
- portrait.position.copy(speakerBody.localToWorld(new V(mix(-.1,-.103,push),1.66-fallAim412,.32+dist)));
- portrait.lookAt(speakerBody.localToWorld(new V(-.078*push,1.51+.168*push-fallAim412,.316)));
- filmView(portrait);
- if(movie&&farewellPan365.active){
-  const into=smooth(farewellPan365.age,0,quietLook);
-  farewellGoal365.copy(portrait.position);farewellRot365.copy(portrait.quaternion);
-  portrait.position.lerpVectors(farewellPan365.start,farewellGoal365,into);
-  portrait.quaternion.copy(farewellPan365.rot).slerp(farewellRot365,into);
-  portrait.fov=mix(farewellPan365.fov,38,into);
-  portrait.near=mix(farewellPan365.near,.025,into);portrait.far=mix(farewellPan365.far,90,into)
- }else{portrait.fov=38;portrait.near=.025;portrait.far=90}
- portrait.aspect=a;portrait.updateProjectionMatrix()}
  if(crying&&t>=4.05){
   currentSpeaker().grieving=true;endPortrait(true);setTalk(3);changeStage('lookBack');
   if(movie&&!xrActive)cutTo('lookBack')
@@ -69405,17 +69392,17 @@ function clearOffering(){
 clearOffering();
 function takeOrb(t){
  const {reveal,hover,take,palm:catchAt}=offeringCue;
- const lift=smooth(t,reveal,hover),reach=smooth(t,.16,2.24),move=smooth(t,take,catchAt),draw=smooth(t,catchAt,5.72);
+ const lift=smooth(t,reveal,hover),reach=smooth(t,.16,2.24),move=smooth(t,take,catchAt),draw=smooth(t,catchAt,5.12);
  const view=xrActive?xrWorldView():camera;
  let eye=view.getWorldPosition(new V()),q=view.getWorldQuaternion(new T.Quaternion());
 
  ghoulith.position.copy(visitorStart);ghoulith.position.y+=.055*sin(t*2.6);
  ghoulith.rotation.x=.06+reach*.1;
  const arm=sleeves[0].arm;
- const hold404=1-smooth(t,5.91,6.88);
+ const hold404=1-smooth(t,6.53,6.9);
  const raise404=reach*hold404;
- arm.rotation.y=(-.63*reach-.48*draw)*hold404;
- arm.rotation.z=mix(arm.rotation.z,-.66+.28*draw,raise404);
+ arm.rotation.y=(-.63*reach-.20*draw)*hold404;
+ arm.rotation.z=mix(arm.rotation.z,-.66-.17*draw,raise404);
  let palm=arm.localToWorld(new V(-1.02,-.407,-.22));palm.y+=.215;
  // Lock the arc in world space when the pull starts, so the orb never follows a head turn.
  if(t>=reveal&&!orbAnchored){
@@ -69450,7 +69437,7 @@ function takeOrb(t){
   const safe=smooth(depth,.29,.68);
   // Allow the crown of the sphere to crop at the top of a narrow view.
   const appear=smooth(lift,.36,.94);
-  const size=mix(orbHalfAngle<.7?1.88:2.08,1.7,move)*appear*safe*(1-smooth(t,5.72,6.48));
+  const size=mix(orbHalfAngle<.7?1.88:2.08,1.7,move)*appear*safe*(1-smooth(t,5.72,6.27));
   nightOrb.scale.setScalar(size);
   nightOrb.visible=size>.001
  }else nightOrb.visible=false;
@@ -69668,7 +69655,7 @@ function swimGoal363(){
 }
 function encounter(dt){
  const previous=stageTime;stageTime=advanceSurfaceClock364(dt);let t=stageTime;
- encounterWaterSound(stage,previous,t);
+ wake420();encounterWaterSound(stage,previous,t);
  hud.classList.toggle('aimEyes',eyeCourt());
  askVR.visible=xrActive&&stage==='ask';invite.hidden=xrActive||stage!=='ask';
  if(askVR.visible){let view=xrWorldView();view.getWorldQuaternion(askVR.quaternion);askVR.position.set(0,-.65,-2.35).applyQuaternion(askVR.quaternion).add(view.getWorldPosition(new V()))}
@@ -69735,11 +69722,12 @@ function encounter(dt){
   ghHeading=heading;
   if(u===1){changeStage('ride');if(talkStep===5){if(!movie)setCruise(true)}else startTempleRide()}
  }
- if(!movie&&stage==='dive'&&t>leapTime+.83){
+ const wakeStart420=leapTime+(movie?.22:.83);
+ if(!movie&&stage==='dive'&&t>wakeStart420){
   // A travelling disturbance above the submerged swim, arriving at the actual mark.
-  const approach414=smooth(t,leapTime+.83,leapTime+swimTime);
+  const approach414=smooth(t,wakeStart420,leapTime+swimTime);
   poolFX.position.set(washBank363.x,.18,washBank363.z-.92*(1-approach414));
-  anticipateSurface364(t-leapTime-.83);
+  anticipateSurface364(t-wakeStart420);
   for(const o of rings){o.scale.multiplyScalar(.39+.61*approach414);o.material.opacity*=smooth(approach414,0,.23)}
   if(approach414<.16)for(const o of spray)o.visible=false;
  }else if(stage==='rise'&&!surfaceReady364&&(!movie||stageTime>=surfaceHold364))anticipateSurface364(surfaceClock364+swimTime-.83);
@@ -70195,9 +70183,10 @@ function direct(dt){
  }else if(shot==='opening'){
   if(!xrActive)look(lip404.x,lip404.y,lip404.z,3.8);if(stage==='dive')cutTo('water')
  }else if(shot==='water'){
-  if(stage==='dive'){
-   const j=jumpPose(stageTime),u=smooth(stageTime,impactTime,leapTime+swimTime);
-   const follow354=smooth(stageTime,0,pushTime+.12);
+  if(stage==='dive'||stage==='rise'&&stageTime<.32){
+   const waterTime=stage==='rise'?leapTime+swimTime+stageTime:stageTime;
+   const j=jumpPose(min(waterTime,leapTime)),u=smooth(waterTime,leapTime+.56,leapTime+swimTime+.32);
+   const follow354=smooth(waterTime,0,pushTime+.12);
    // Interpolate the viewing angles across the water, avoiding a fast
    // pitch change when the near pool passes underneath the sightline.
    const startX=mix(lip404.x,j.x,follow354),startZ=mix(lip404.z,j.z,follow354);
@@ -70223,7 +70212,7 @@ function direct(dt){
  }else if(shot==='summon'){
   if(stage==='farewell')cutTo('farewell');else if(stage==='tear')cutTo('tear')
  }else if(shot==='farewell'){
-  if(waitingForTurn){const c=robes[1].actor.position;look(c.x,c.y+figureHeight*.84,c.z,2.8)}
+  if(!xrActive){const c=(farewellSpeaker||robes[1]).actor.position;look(c.x,c.y+figureHeight*.84,c.z,2.8)}
   if(stage==='tear')cutTo('tear')
  }else if(shot==='tear'){
   if(t<1.75)subtitle('No, you cannot.');else filmText.hidden=true;
@@ -73491,7 +73480,7 @@ function updateViewLens(){
  const approach396=movie&&talkStep!==5&&stage==='boarding'||movie&&!!templeRide;
  const mountedTime=ghMounted?(stage==='boarding'?stageTime:stage==='ride'?(approach396?1.75:1.25)+stageTime:3.2):0;
  const courtLens396=approach396?mix(min(64,flightFov),flightFov,smooth(templeRide?.passTime??0,0,1.27)):flightFov;
- const transfer412=movie&&stage==='summon'?smooth(stageTime,0,1.16)*(1-smooth(stageTime,5.82,6.89)):0;
+ const transfer412=movie&&stage==='summon'?smooth(stageTime,0,1.16)*(1-smooth(stageTime,6.45,6.9)):0;
  const target=mix(50,courtLens396,smooth(mountedTime,0,3.2))+transfer412*clamp(12/camera.aspect,6,27);
  if(abs(camera.fov-target)>.025){camera.fov=target;camera.updateProjectionMatrix()}
 }
@@ -73509,7 +73498,7 @@ function positionView(){
    camera.rotation.z+=.0015*sin(strollPhase371)*strollWeight371
   }
   if(movie&&stage==='summon'){
-   const reach412=smooth(stageTime,1.95,4.45)*(1-smooth(stageTime,5.75,6.87));
+   const reach412=smooth(stageTime,1.95,4.45)*(1-smooth(stageTime,6.45,6.9));
    camera.rotation.y-=.208*reach412;
    camera.rotation.x+=.072*reach412
   }
