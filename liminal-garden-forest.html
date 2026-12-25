@@ -65433,10 +65433,11 @@ for(let i=0;i<3;i++){
    const z=.042+.028*sin(PI*v)+.008*v*v+dz*(.048+.008*pad-.011*v+.013*thumb)*base;
    return [x,y,z]
   },true);
-  mesh(arm,mitten401,sandals,0,0,0,false);
+  const wrist=group(arm,s*.048,-.548,.042);
+  mesh(wrist,mitten401,sandals,-s*.048,.548,-.042,false);
   const drapeMat=sleeve.clone();drapeMat.side=T.DoubleSide;
   const g=grid(10,14,()=>[0,0,0]),drape=mesh(body,g,drapeMat,0,0,0,false);drape.frustumCulled=false;drape.visible=false;
-  arms.push({arm,drape,sign:s});feet.push(ball(actor,sandals,s*.117,.082,.012,.088,.082,.185))
+  arms.push({arm,drape,wrist,sign:s});feet.push(ball(actor,sandals,s*.117,.082,.012,.088,.082,.185))
  }
  robes.push({actor,feet,body,gown,arms,mouth,slot:processionSlots[i],pose:0,gaitBlend:0,ceremonyFrom:null});
 }
@@ -65676,7 +65677,7 @@ function updateWalkCue(){
 }
 function dialogueAge(){return waitingForTurn?0:time-speechStart}
 function poseArms(r,pose,point=false,beckon=0,gesture=null){
- for(let {arm,drape,sign} of r.arms){
+ for(let {arm,drape,wrist,sign} of r.arms){
   const primary=gesture&&sign===gesture.sign;
   const t=gesture?(primary?smooth(pose):0):point&&sign>0?0:smooth(pose);
   arm.rotation.x=mix(-.20,gesture?-(primary?gesture.height:1.16):-1.49,t)-.84*beckon*t;
@@ -65698,6 +65699,9 @@ function poseArms(r,pose,point=false,beckon=0,gesture=null){
    const goal=new T.Quaternion().setFromUnitVectors(new V(-.045,-.615,.05).normalize(),aim.normalize());
    arm.rotation.set(-.2,0,-.04);arm.quaternion.slerp(goal,t)
   }else arm.rotation.y=0;
+  const offer=primary&&talkStep===1?t:0;
+  wrist.rotation.set(-.53*offer,-.98*offer,.68*offer);
+  if(offer)arm.rotation.z+=.32*offer;
   if(!t&&drape.userData.last359===0)continue;
   drape.userData.last359=t;
   drape.visible=true;
@@ -65822,7 +65826,7 @@ function gateHeading(actor){
 function visibleGesture(r,delta=null){
  // The character faces local +Z, so local -X is its anatomical right.
  // Do not swap hands depending on the angle of the player or gate.
- return delta===null?{sign:-1,height:1.12,spread:.22}:
+ return delta===null?{sign:-1,height:1.30,spread:.09}:
  {sign:-1,height:1.48+.045*r.slot.side,spread:.47+.045*r.slot.side}
 }
 function prepareGateTurn(r){
@@ -65837,7 +65841,7 @@ function prepareGateTurn(r){
 }
 function poseGateTurn(r,t){
  if(r.ceremonyFrom===null)prepareGateTurn(r);
- const turn=smooth(t,.12,1.89),rise=smooth(t,.54,1.65),release=1-smooth(t,3.45,4.72);
+ const turn=smooth(t,.12,1.89),rise=smooth(t,.96,1.96),release=1-smooth(t,3.45,4.72);
  r.actor.rotation.y=r.ceremonyFrom+r.ceremonyDelta*turn;
  const previous=r.ceremonyStartPose*(1-smooth(t,0,.57));
  r.pose=mix(previous,1,rise)*release;
@@ -66079,12 +66083,12 @@ function process(dt){
    if(slot.curve412){
     // The first arrival takes the far mark. Keep the next two paths clear.
     const side=-slot.side;
-    const x=side===0?4.01:side>0?4.81:3.79,z=side===0?19.51:side>0?19.37:18.73;
+    const x=side===0?4.01:side>0?5.09:4.08,z=side===0?19.51:side>0?19.15:18.08;
     const gx=mix(x,player.x,.185)+side*.035,gz=mix(z,player.z,.185)+side*.023;
     slot.x=smallLocalX378(gx,gz);slot.z=smallLocalZ378(gx,gz);slot.walk413=greetingWalk413(slot,u,v);continue
    }
-   slot.x=center+.69*slot.side;
-   slot.z=max(6.57,apex-(slot.side?.33:0)+slot.side*(u-center)*.09);
+   slot.x=center+1.00*slot.side;
+   slot.z=max(6.57,apex-(slot.side?.51:0)+slot.side*(u-center)*.09);
   }
  }
  if(processionStarted&&!robes.every(r=>r.escaped)){
@@ -66117,7 +66121,7 @@ function process(dt){
      // Once on the ground, the figures remain in the scene throughout the pan and follow.
      if(talkStep<2){
        let p=r.actor.position;turnToward(r.actor,player.x-p.x,player.z-p.z,dt);animateRobed(r,dt,false);
-       r.pose=mix(r.pose,talkStep===1&&i===1?.57:0,clamp(dt*6));poseArms(r,r.pose,false,0,visibleGesture(r));continue
+       r.pose=mix(r.pose,talkStep===1&&i===1?.92*smooth(dialogueAge(),.52,2.98)*(1-smooth(dialogueAge(),3.14,3.95)):0,clamp(dt*6));poseArms(r,r.pose,false,0,visibleGesture(r));continue
      }
      if(farewellScene()||stage==='lookBack'||(stage==='summon'&&stageTime>=6.1)){
        if(finalGather&&formation&&!gardenArrived(r,formation[i])&&(!farewellSpeaker||waitingForTurn||movie&&stage==='farewell'||r!==farewellSpeaker)){
@@ -66852,19 +66856,30 @@ function moveFlight(x,y,up,dt,ang){if(watching())return;
  else{guideWasActive=false;if(autoGlide)setCruise(false);climb(up*dt*min(22,travelSpeed()*.48));walk(x,y,ang,dt*travelSpeed())}
 }
 let gateDwell=0;
-const hedgeFocus=new V(seam410,2.6,gateZ),hedgeDir=new V();
 let gateYaw=0,gateTurn=0,gatePitch=0,gateDuration=0;
-// On narrow screens, require a visible section of the moving seam with
-// room on both sides. Use the rendered view, including tilt and film pan.
-const seamPoint=new V();
-function portraitGateVisible(){
- if(xrActive||camera.aspect>=1)return true;
- camera.updateWorldMatrix(true,false);
- for(const height of [2.6,1.55,4.25,5.9]){
-  seamPoint.set(seam410,height,gateZ).project(camera);
-  if(seamPoint.z>=-1&&seamPoint.z<=1&&abs(seamPoint.x)<.72&&abs(seamPoint.y)<.73)return true
- }
- return false
+// Preserve the established eye-line at the starting mark, corrected for viewer height and distance.
+const gateEye420=new V(),gateForward420=new V(),gateQuat420=new T.Quaternion();
+function revealPitch420(p){
+ const height=(templeEyes[0].center.y+templeEyes[1].center.y)*.5;
+ const baseline=Math.atan2(height-2.62,hypot(revealX410-openingStation378.x,revealZ410-openingStation378.z));
+ const current=Math.atan2(height-p.y,hypot(revealX410-p.x,revealZ410-p.z));
+ return clamp(.096+current-baseline,.058,.24)
+}
+function revealYaw420(p,h){
+ const seam=Math.atan2(p.x-seam410,p.z-gateZ);
+ const face=Math.atan2(p.x-revealX410,p.z-revealZ410);
+ return seam+clamp(Math.atan2(sin(face-seam),cos(face-seam)),-h*.6,h*.6)
+}
+function revealReady420(){
+ const head=xrActive?xrWorldView():camera;
+ head.getWorldPosition(gateEye420);head.getWorldQuaternion(gateQuat420);
+ const v=gateForward420.set(0,0,-1).applyQuaternion(gateQuat420);
+ const elevation=Math.atan2(v.y,hypot(v.x,v.z));
+ const azimuth=Math.atan2(-v.x,-v.z);
+ const delta=a=>Math.atan2(sin(a),cos(a));
+ const h=xrActive?.15:clamp(Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect)*.34,.05,.15);
+ const target=revealYaw420(gateEye420,h);
+ return abs(delta(azimuth-target))<h&&abs(elevation-revealPitch420(gateEye420))<(xrActive?.076:.063)
 }
 function updateDoors(dt){
  if(movie&&talkStep===1){gateDwell=0;gateGlanced=false;return}
@@ -66884,38 +66899,34 @@ function updateDoors(dt){
   for(const r of robes)if(r.escaped)prepareGateTurn(r);
   gateDwell=0;gateGlanced=false;
   // One pan, complete before activation. Stay aimed through the opening.
-  const delta=(movie&&!xrActive?Math.atan2(player.x-revealX410,player.z-revealZ410):Math.atan2(player.x-seam410,player.z-gateZ))-yaw;
+  const delta=(movie&&!xrActive?revealYaw420(player,.05):Math.atan2(player.x-seam410,player.z-gateZ))-yaw;
   gateTurn=Math.atan2(sin(delta),cos(delta));
   gateDuration=max(2.45,abs(gateTurn)*1.04);
   if(movie)centerFilm()
  }
  if(gateCeremonyTime>=0){
-  if(gateCeremonyTime<.68&&gateCeremonyTime+dt>=.68)cue338(1,.35,1.24,.80,.91);
+  if(gateCeremonyTime<1.06&&gateCeremonyTime+dt>=1.06)cue338(1,.35,1.24,.80,.91);
   gateCeremonyTime+=dt;
   // Start following the gesture while the sleeves are still outstretched.
-  const begin412=movie&&!xrActive&&processionSlots[1].curve412?1.02:beckonDuration+1.25;
+  const begin412=movie&&!xrActive&&processionSlots[1].curve412?1.36:beckonDuration+1.25;
   const f=smooth(gateCeremonyTime,begin412,beckonDuration+1.25+gateDuration);
   const ready=gateCeremonyTime>=beckonDuration+3&&robes.every(r=>r.escaped&&r.pose===0);
   // No look credit until the arms and turn have both settled.
   const pointed415=gateCeremonyTime>=gateAfterPoint415;
   if(!pointed415){gateDwell=0;gateGlanced=false}
   const manualGate=xrActive||!movie;
-  if(manualGate){
-   const head=xrActive?xrWorldView():camera;
-   head.getWorldPosition(armEnd);
-   vrForward.set(0,0,-1).applyQuaternion(head.quaternion);
-   const facing=target=>hedgeDir.subVectors(target,armEnd).normalize().dot(vrForward);
-   const lookingAtGate=facing(hedgeFocus)>cos(PI*58/180)||
-    (Number.isFinite(gatePalm.base)&&max(facing(gatePalm.trunk),facing(gatePalm.crown))>cos(PI*40/180));
-   gateDwell=pointed415&&!menuVR&&lookingAtGate&&portraitGateVisible()?gateDwell+min(dt,.05,gateCeremonyTime-gateAfterPoint415):0;
-   if(gateDwell>=.09)gateGlanced=true;
-  }else{
-   yaw=gateYaw+gateTurn*f;pitch=mix(gatePitch,.096,f)
+  if(!manualGate){
+   yaw=gateYaw+gateTurn*f;pitch=mix(gatePitch,revealPitch420(camera.getWorldPosition(gateEye420)),f)
+  }
+  if(!gateGlanced){
+   const aligned=pointed415&&!menuVR&&(manualGate||f>=1)&&revealReady420();
+   gateDwell=aligned?gateDwell+min(dt,.05,gateCeremonyTime-gateAfterPoint415):0;
+   if(gateDwell>=.18)gateGlanced=true
   }
   // A glance starts the doors immediately. Let the spoken line and arm
   // animation finish independently, without asking for a second look.
   if(gateGlanced&&talkStep===2&&gateCeremonyTime>=lineTimes[2]){setTalk(3);clearKeys(true)}
-  if(ready&&(gateGlanced||(!manualGate&&f>=1&&(portraitGateVisible()||gateCeremonyTime>beckonDuration+gateDuration+2.5)))){
+  if(ready&&gateGlanced){
    gateCeremonyDone=true;gateCeremonyTime=-1;
    if(talkStep===2){setTalk(3);clearKeys(true)}
   }
@@ -69396,8 +69407,8 @@ function takeOrb(t){
  const view=xrActive?xrWorldView():camera;
  let eye=view.getWorldPosition(new V()),q=view.getWorldQuaternion(new T.Quaternion());
 
- ghoulith.position.copy(visitorStart);ghoulith.position.y+=.055*sin(t*2.6);
- ghoulith.rotation.x=.06+reach*.1;
+ ghoulith.position.copy(visitorStart);ghoulith.position.y+=.055*sin(t*2.6)*smooth(t,0,.48);
+ ghoulith.rotation.x=.055+reach*.105;
  const arm=sleeves[0].arm;
  const hold404=1-smooth(t,6.53,6.9);
  const raise404=reach*hold404;
@@ -70207,7 +70218,7 @@ function direct(dt){
   if(stage==='ask')cutTo('home');else if(stage==='summon')cutTo('summon')
  }else if(shot==='home'){
   if(stage==='ask')look(0,mix(2.23,2.53,smooth(stageTime,.93,2.54)),surfacePoolZ,4);
-  if(stage==='wait')look(ghoulith.position.x,ghoulith.position.y+.9,ghoulith.position.z,4);
+  if(stage==='wait')look(0,mix(2.53,2.79,smooth(stageTime,.06,.95)),surfacePoolZ,4);
   if(stage==='summon')cutTo('summon')
  }else if(shot==='summon'){
   if(stage==='farewell')cutTo('farewell');else if(stage==='tear')cutTo('tear')
@@ -73480,7 +73491,7 @@ function updateViewLens(){
  const approach396=movie&&talkStep!==5&&stage==='boarding'||movie&&!!templeRide;
  const mountedTime=ghMounted?(stage==='boarding'?stageTime:stage==='ride'?(approach396?1.75:1.25)+stageTime:3.2):0;
  const courtLens396=approach396?mix(min(64,flightFov),flightFov,smooth(templeRide?.passTime??0,0,1.27)):flightFov;
- const transfer412=movie&&stage==='summon'?smooth(stageTime,0,1.16)*(1-smooth(stageTime,6.45,6.9)):0;
+ const transfer412=movie&&stage==='summon'?smooth(stageTime,0,1.72)*(1-smooth(stageTime,6.15,6.9)):0;
  const target=mix(50,courtLens396,smooth(mountedTime,0,3.2))+transfer412*clamp(12/camera.aspect,6,27);
  if(abs(camera.fov-target)>.025){camera.fov=target;camera.updateProjectionMatrix()}
 }
@@ -73521,7 +73532,7 @@ function panView(dx,dy,limit=1.48){
  if(third()){orbitOffset+=dx;orbitLift=clamp(orbitLift-dy,-1,1)}
  else if(movie){
   if(stage==='summon'||stage==='boarding'||stage==='dive'||stage==='rise'&&washReady414){
-   panX=clamp(panX+dx,-.065,.065);panY=clamp(panY+dy,-.09,.09)
+   panX=clamp(panX+dx,min(-.065,panX),max(.065,panX));panY=clamp(panY+dy,min(-.09,panY),max(.09,panY))
   }else{panX+=dx;panY=clamp(panY+dy,-1.5,1.5)}
  }
  else{yaw+=dx;pitch=clamp(pitch+dy,-limit,limit);if(abs(dx)+abs(dy)>.005){lastManualLook=performance.now();if(watching())trackDive=false}}
@@ -78910,6 +78921,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   grooveGain.linearRampToValueAtTime(1,entryAt+.105);
   const random=drumRandom(0x8d91+gridStep),voices=drumVoices(c,entryBus,random);
   voices.hit(entryAt,148,.207,.29,54);
+  // The game queues the ensemble ahead of the live temple threshold.
+  // Use the accent's own clock and the harmony sounding at that instant.
+  if(p.arp>0&&p.activity>0){
+   const first=Math.max(0,forcedTime===null?gridStep:step+Math.round((entryAt-at)/span));
+   const strength=Math.min(1,Math.sqrt(p.activity/52));
+   for(const [q,i,v] of [[0,0,.96],[2,2,.62],[4,1,.49],[6,3,.60]]){
+    const tones=chordAt(Math.floor((first+q)/32)).flightArp;
+    sparkle(entryAt+q*span,soloRegister(tones[i%tones.length],68,83),q*.5,v*strength)
+   }
+  }
   voices.hat(entryAt,.021,true,1);
   voices.rustle(entryAt+.009,true,.033);
  }
@@ -79000,7 +79021,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  arpReturn.Q.value=.35;
  const arpDelay=link(c.createDelay(1.25),filter('highpass',320,arpReturn));
  arpDelay.delayTime.value=repeatTime*beat;
- arpReturn.connect(amp([.14,.39,.69][repeatType],arpDelay));
+ const arpFeedback420=amp([.14,.39,.69][repeatType],arpDelay);arpReturn.connect(arpFeedback420);
  arpReturn.connect(amp(.42,wash));
  const echoFeed=amp([.095,.26,.45][repeatType],arpDelay);
  stars.connect(echoFeed);stars.connect(amp(.44,wash));
@@ -79231,6 +79252,17 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const start=tail?Math.max(9,answerStart):answerStart;
    const rest=shape()<.22||cycle%4===3;
    const reply=chordAnchor(b,chordAt(bar),a);
+   // Short upper-register answers alternate with the ordinary sustained replies.
+   // Keep the fourth call open, and leave rolls, solos and the exterior alone.
+   if(pulseInFlight&&crescendoStart<0&&amount>0&&cycle%4===0){
+    const top=soloRegister(reply+12,76,88);
+    const suspended=drumRandom(0x8200+cycle)()<.42;
+    const landing=suspended?scaleStep(top,1):top;
+    if(j===start)return [scaleStep(top,-1),0,.68,.49];
+    if(j===start+3)return [scaleStep(top,suspended?2:1),0,.71,.56];
+    if(j===start+6)return [landing,0,1.66,.53];
+    return null
+   }
    if(rest)return null;
    if(j===start)return [reply,0,cycle%2?3.45:2.18,.68];
    if(!(cycle%2)&&j===start+9&&shape()<amount*.84)return [a,0,1.52,.61]
@@ -80241,7 +80273,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  let pickupMemo=null,pickupKey='';
  function pickupPlan(bar){
-  const key=[bar,crescendoStart,suiteMode,richLeadActive,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive].join('/');
+  const key=[bar,pulseInFlight,crescendoStart,suiteMode,richLeadActive,p.activity,p.motion,p.soloDrive,p.drumDrive,p.drums,p.extremeDrive].join('/');
   if(key===pickupKey&&pickupMemo)return pickupMemo;
   const contexts=[lastBar===bar?flightPhrase:flightContext(bar),flightContext(bar+1)];
   const states=Array.from({length:33},(_,q)=>ensembleStateAt(bar*32+q));
@@ -81300,7 +81332,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const cutoff=Math.min(18000,c.sampleRate*.46);
   setMixTarget(distant.frequency,cutoff*Math.pow(.046,retreat),now,.19);
   const send=[.095,.26,.45][repeatType];
-  setMixTarget(echoFeed.gain,send+(pulseInFlight?[.075,.105,0][repeatType]:0)+retreat*.13,now,.25);
+  // Leave space for the original arrangement as the first eight measures pass.
+  const age420=(now-entryAt)/beat;
+  const bloom420=pulseInFlight&&entryPlayed&&!cosmic?1-Math.min(1,Math.max(0,(age420-16)/16)):0;
+  const feedback420=[.14,.39,.69][repeatType];
+  setMixTarget(arpFeedback420.gain,feedback420+(.70-feedback420)*bloom420,now,.18);
+  const baseSend420=send+(pulseInFlight?[.075,.105,0][repeatType]:0)+retreat*.13;
+  setMixTarget(echoFeed.gain,baseSend420+(.64-baseSend420)*bloom420,now,.08);
   const grooveDynamics=extremeActive?Math.max(.86,profile.electronic*Math.min(1.1,energy)):1-.18*breath;
   if(!preview?.offline)drumMeter=menuPaused?0:level*Math.min(1,p.drums/80)*Math.min(1,Math.max(grooveDynamics,drumDynamics));
   setMixTarget(earlyTone.frequency,(extremeActive?7100:4900)*(1-.33*breath-.42*retreat),now,.45);
