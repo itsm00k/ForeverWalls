@@ -65387,13 +65387,14 @@ for(const rows of Object.values(patches.get(doors[1])||{})){
   row[2]*=.61;for(let j=3;j<=5;j++)row[j]*=.78
  }
 }
+const flowerSize420=.20,flowerMark420=new V(bloomX420-seam410,bloomY420-doors[1].position.y,bloomDepth420);
 // Use the same five-petal shape as the surrounding pink flowers. Keep the
 // random stream and all other hedge plantings unchanged.
 {
  const saved=seed;
- const x=bloomX420-seam410,y=bloomY420-doors[1].position.y;
- flower(doors[1],x,y,bloomDepth420-.05,.20,0xffdd24);
- inst(doors[1],'petal',x,y,bloomDepth420+.012,.058,.058,.037,0,0,0,0xcc6b10);
+ const {x,y,z}=flowerMark420;
+ flower(doors[1],x,y,z-.05,flowerSize420,0xffdd24);
+ inst(doors[1],'petal',x,y,z+.012,.058,.058,.037,0,0,0,0xcc6b10);
  seed=saved
 }
 clearMouthPlanting();clearGreeting401();bake();
@@ -65533,7 +65534,7 @@ function smallFloor(z){return .94+smallRise*clamp(Math.ceil((smallFront-z)/small
 // Stretch a band of the lower facial shell itself. Both sides of the
 // extended lip share its rounded edge, the chin and the mouth seam.
 let gardenWingSwap=false,farewellSlots=null,farewellSpeaker=null;
-let seedLook420=0,seedWait420=0;
+let seedLook420=0;
 const seedFace420=new V();
 let openingGaze378=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
 const lipStart=2.49,lipEnd=5.78,lipHalf346=.433;
@@ -65638,7 +65639,7 @@ function resetSmall(){
  farewellSpeaker=null;
  for(const r of robes){r.grieving=false;r.body.rotation.set(0,0,0);r.body.position.y=0;r.mouth.scale.y=.013}
  gardenWingSwap=false;farewellSlots=null;
- seedLook420=seedWait420=0;openingGaze378=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
+ seedLook420=0;openingGaze378=0;smallJaw=lipReach=parade=0;nearSmall=false;lastReach=-1;processionStarted=false;gateGathered=false;gateCeremonyTime=-1;gateCeremonyDone=false;gateGlanced=false;
  updateSmallJaw(0);
  stretchLip(0);for(let r of robes){small.add(r.actor);r.actor.visible=false;r.escaped=false;r.rethink=0;r.path=[];r.targetX=r.targetZ=undefined;r.gatherStall=0;r.gatherProgress=undefined;r.stride=0;r.gaitBlend=0;r.ceremonyFrom=null;r.ceremonyDelta=0;r.ceremonyStartPose=0;r.actor.rotation.set(0,0,0);r.actor.scale.set(robeWidth376,robeScale,robeWidth376);r.pose=0;animateRobed(r,0,false);poseArms(r,0)}
 }
@@ -65726,15 +65727,6 @@ function setWalkCue(context,hint='',speaker=false){
 function updateWalkCue(){
  walkCue.hidden=true;
  if(talkStep===6)counsel.hidden=waitingForTurn||xrActive;
- if(manualGarden()&&!talkStep&&seedWait420>2&&seedLook420===0){
-  seedFace420.copy(robes[1].actor.position);seedFace420.y+=1.25;
-  camera.worldToLocal(seedFace420);
-  const {x,y,z}=seedFace420;
-  setWalkCue('The figures',z>=0||abs(x)>abs(y)?(x<0?'← Left':'→ Right'):(y<0?'↓ Lower':'↑ Higher'));return
- }
- if(manualGarden()&&talkStep===2&&!gateGlanced&&gateCeremonyTime>3.65&&gateHint420){
-  setWalkCue('The gate',gateHint420);return
- }
  if(updateSurfaceCue364())return;
  if(manualGarden()&&stage==='wait'&&stageTime>.65){
   const q=ghoulithGaze();if(!q.ready)setWalkCue('Ghoulith',q.hint);return
@@ -66134,11 +66126,8 @@ function process(dt){
   // Count a steady look during the last turn, but wait for the final foot plant.
   speaker.body.localToWorld(seedFace420.set(0,1.66,.25));
   seedLook420=inView416(seedFace420,.64,.65)?seedLook420+min(.05,dt):0;
-  if(speaker.escaped){
-   if(seedLook420>=.12)setTalk(1);
-   else if(!storyPaused416())seedWait420+=dt
-  }
- }else seedLook420=seedWait420=0;
+  if(speaker.escaped&&seedLook420>=.12)setTalk(1);
+ }else seedLook420=0;
  if(talking()){counsel.hidden=xrActive||!!returnToSpeaker415||(!movie&&talkStep===2&&age>lineTimes[2]+1.06);talkVR.visible=xrActive;
  if(xrActive){let view=xrWorldView();view.getWorldQuaternion(talkVR.quaternion);talkVR.position.set(0,-.4,-2.2).applyQuaternion(talkVR.quaternion).add(view.getWorldPosition(new V()))}}
 
@@ -66930,7 +66919,7 @@ function revealYaw420(p,h){
  const face=Math.atan2(p.x-revealX410,p.z-revealZ410);
  return seam+clamp(Math.atan2(sin(face-seam),cos(face-seam)),-h*.6,h*.6)
 }
-let gateHint420='';
+const flowerRay420=new V();
 function revealReady420(){
  const head=xrActive?xrWorldView():camera;
  head.getWorldPosition(gateEye420);head.getWorldQuaternion(gateQuat420);
@@ -66938,14 +66927,21 @@ function revealReady420(){
  const elevation=Math.atan2(v.y,hypot(v.x,v.z));
  const azimuth=Math.atan2(-v.x,-v.z);
  const delta=a=>Math.atan2(sin(a),cos(a));
+ if(!movie||xrActive){
+  // The seam sits behind the flower. Use the actual moving panel transform.
+  const to=doors[1].localToWorld(flowerRay420.copy(flowerMark420)).sub(gateEye420);
+  const distance=to.length(),forward=v.dot(to);
+  // Petals extend .57 + .67 radii. Add a little room for touch and head motion.
+  const cone=Math.atan2(flowerSize420*1.24,distance)+(xrActive?.036:.024)+(gateDwell>0?.012:0);
+  return forward>0&&forward>=distance*cos(cone)
+ }
  // Aim at the same point as the cinematic pan. Measure tolerance in screen space.
  const half=Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect);
- const h=xrActive?.08:clamp(half*.15,.032,.052);
+ const h=clamp(half*.15,.032,.052);
  const aim=revealYaw420(gateEye420,.05),target=revealPitch420(gateEye420);
- const dx=delta(aim-azimuth),margin=xrActive?.073:.043;
+ const dx=delta(aim-azimuth),margin=.043;
  const low=target-margin,high=target+margin;
- gateHint420=abs(dx)>h?(dx>0?'← Left':'→ Right'):elevation<low?'↑ Higher':elevation>high?'↓ Lower':'';
- return !gateHint420
+ return abs(dx)<=h&&elevation>=low&&elevation<=high
 }
 function updateDoors(dt){
  if(movie&&talkStep===1){gateDwell=0;gateGlanced=false;return}
@@ -66987,7 +66983,7 @@ function updateDoors(dt){
   if(!gateGlanced){
    const aligned=pointed415&&!menuVR&&(manualGate||f>=1)&&revealReady420();
    gateDwell=aligned?gateDwell+min(dt,.05,gateCeremonyTime-gateAfterPoint415):0;
-   if(gateDwell>=(manualGate?.11:.18))gateGlanced=true
+   if(gateDwell>=(manualGate?.09:.18))gateGlanced=true
   }
   // A glance starts the doors immediately. Let the spoken line and arm
   // animation finish independently, without asking for a second look.
