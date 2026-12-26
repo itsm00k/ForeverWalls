@@ -68537,10 +68537,18 @@ function ghoulithGaze(){
   const face=boardingFace420();
   boardNDC.subVectors(face,boardEye).applyQuaternion(boardQ.invert());
   const d=boardNDC.length(),dx=Math.atan2(boardNDC.x,-boardNDC.z),dy=Math.atan2(boardNDC.y,hypot(boardNDC.x,boardNDC.z));
-  const h=xrActive?.11:min(.10,Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect*.35));
+  // Keep the face-height check, but allow the gaze to follow the mantle's
+  // centerline when the mask is offset. Only widen while the face is visible.
+  const center=boardPoint.subVectors(ghoulith.position,boardEye);
+  center.y=face.y-boardEye.y;
+  center.applyQuaternion(boardQ);
+  const mid=Math.atan2(center.x,-center.z);
+  const half=xrActive?.72:Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect/camera.zoom);
+  const h=min(boardFocus>0?.225:.195,half*(boardFocus>0?.81:.70));
+  const horizontal=abs(dx)<h||(abs(dx)<half*.86&&center.z<-.3&&abs(mid)<h);
   const v=xrActive?.083:.065;
-  const ready=boardNDC.z<-.3&&abs(dx)<h&&abs(dy)<v;
-  const hint=ready?'':abs(dx)>2.65?'↶ Turn around':abs(dx)>h?(dx<0?'← Turn left':'Turn right →'):dy>0?'↑ Look up':'↓ Look down';
+  const ready=boardNDC.z<-.3&&horizontal&&abs(dy)<v;
+  const hint=ready?'':abs(dx)>2.65?'↶ Turn around':!horizontal?(dx<0?'← Turn left':'Turn right →'):dy>0?'↑ Look up':'↓ Look down';
   return {ready,hint,d}
  }
  boardLook.set(0,0,-1).applyQuaternion(boardQ);
