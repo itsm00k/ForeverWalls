@@ -65699,7 +65699,7 @@ function farewellViewTarget(eye,rotation,vtan,htan){
  return {...q,figure:visible?.figure||null,ready:!!visible,hint}
 }
 function farewellTarget(){
- if(farewellSpeaker)return {figure:farewellSpeaker,ready:true,hint:'',d:farewellSpeaker.actor.position.distanceTo(player)};
+ if(farewellSpeaker&&!waitingForTurn)return {figure:farewellSpeaker,ready:true,hint:'',d:farewellSpeaker.actor.position.distanceTo(player)};
  if(xrActive){
   const head=xrWorldView();
   if(menuVR)return {figure:null,ready:false,hint:'',d:Infinity};
@@ -66911,7 +66911,14 @@ function moveFlight(x,y,up,dt,ang){if(watching())return;
  else{guideWasActive=false;if(autoGlide)setCruise(false);climb(up*dt*min(22,travelSpeed()*.48));walk(x,y,ang,dt*travelSpeed())}
 }
 let gateDwell=0;
-let gateYaw=0,gateTurn=0,gatePitch=0,gateDuration=0;
+let gateYaw=0,gateTurn=0,gatePitch=0,gateDuration=0,gatePanStart420=0;
+function planGatePan420(resume){
+ gateYaw=yaw;gatePitch=pitch;
+ const delta=revealYaw420(player,.05)-yaw;
+ gateTurn=Math.atan2(sin(delta),cos(delta));
+ gatePanStart420=max(1.36,gateCeremonyTime);
+ gateDuration=resume?max(.55,abs(gateTurn)*1.04,abs(gatePitch-.096)*.9):beckonDuration+1.25+max(2.45,abs(gateTurn)*1.04)-1.36
+}
 // Preserve the established eye-line at the starting mark, corrected for viewer height and distance.
 const gateEye420=new V(),gateForward420=new V(),gateQuat420=new T.Quaternion();
 function revealPitch420(p){
@@ -66967,23 +66974,20 @@ function updateDoors(dt){
   for(const r of robes)if(r.escaped)prepareGateTurn(r);
   gateDwell=0;gateGlanced=false;
   // One pan, complete before activation. Stay aimed through the opening.
-  const delta=(movie&&!xrActive?revealYaw420(player,.05):Math.atan2(player.x-seam410,player.z-gateZ))-yaw;
-  gateTurn=Math.atan2(sin(delta),cos(delta));
-  gateDuration=max(2.45,abs(gateTurn)*1.04);
+  planGatePan420(false);
   if(movie)centerFilm()
  }
  if(gateCeremonyTime>=0){
   if(gateCeremonyTime<1.06&&gateCeremonyTime+dt>=1.06)cue338(1,.35,1.24,.80,.91);
   gateCeremonyTime+=dt;
   // Start following the gesture while the sleeves are still outstretched.
-  const begin412=movie&&!xrActive?1.36:beckonDuration+1.25;
-  const f=smooth(gateCeremonyTime,begin412,beckonDuration+1.25+gateDuration);
+  const f=smooth(gateCeremonyTime,gatePanStart420,gatePanStart420+gateDuration);
   const ready=gateCeremonyTime>=beckonDuration+3&&robes.every(r=>r.escaped&&r.pose===0);
   // The direction is readable once the pointing arm is about two thirds raised.
   const pointed415=gateCeremonyTime>=gateAfterPoint415;
   if(!pointed415){gateDwell=0;gateGlanced=false}
   const manualGate=xrActive||!movie;
-  if(!manualGate){
+  if(!manualGate&&!gateGlanced){
    yaw=gateYaw+gateTurn*f;pitch=mix(gatePitch,revealPitch420(camera.getWorldPosition(gateEye420)),f)
   }
   if(!gateGlanced){
@@ -68283,11 +68287,12 @@ function startTempleRide(){
  clearKeys();absoluteFlight=false;
  const eyes=templeEyes[0].center.y;
  const height=xrActive?clamp(renderer.xr.getCamera().position.y+xrLift,.7,2.4):flatMountHeight+riderEyeGap;
- templeRide={age:0,passTime:null,start:player.clone(),top:eyes-height,span:max(3.6,player.distanceTo(new V(0,eyes-height,basins[1][0]))/3.1)};
+ templeRide={cinemaCurve:movie&&!xrActive,age:0,passTime:null,start:player.clone(),top:eyes-height,span:max(3.6,player.distanceTo(new V(0,eyes-height,basins[1][0]))/3.1)};
  if(movie)cutTo('pond')
 }
 function flyTemple(dt){
  if(movie){
+  if(!filmDrag)restoreAim416(dt);
   movieAnswers338();
   if(talkStep===4){if(shot!=='emerge')cutTo('emerge');return}
  }
@@ -68296,7 +68301,7 @@ function flyTemple(dt){
  const pond=basins[1][0];
  if(talkStep===3){
   const a417=clamp(ride.age/ride.span);
-  const t=smooth(movie&&!xrActive?a417+.59*a417*(1-a417):a417);
+  const t=smooth(ride.cinemaCurve?a417+.59*a417*(1-a417):a417);
   player.set(mix(ride.start.x,0,t),mix(ride.start.y,ride.top,t-.10*sin(PI*t)**2),mix(ride.start.z,pond,t));
   if(t>=1){setTalk(4);if(movie)cutTo('emerge')}
  }else if(talkStep===5){
@@ -68415,8 +68420,13 @@ function farewellGatherReady(){
  const groupReady=robes.every((r,i)=>gardenArrived(r,farewellSlots[i],.42));
  return (center&&groupReady)||time-speechStart>=4.5
 }
+const sightCue420=new V();
 function advanceDialogue(){
  if(waitingForTurn){
+  // A passing glimpse cannot commit dialogue once the group has left view.
+  if((!movie||xrActive)&&!farewellTarget().ready){
+   firstFarewellView=farewellSpeaker=null;firstFarewellTime=0;
+  }
   if(!farewellSpeaker){
    if(movie&&!xrActive)selectFarewellSpeaker(robes[1]);
    else{
@@ -68433,7 +68443,10 @@ function advanceDialogue(){
     }
    }
   }
-  if(farewellSpeaker&&time-(movie&&!xrActive?speechStart:firstFarewellTime)>=(movie&&!xrActive?turnToFigures420+.12:quietLook)&&farewellGatherReady()){
+  const facing420=movie&&!xrActive?shotAge>=turnToFigures420+.12&&farewellSpeaker&&
+    inView416(farewellSpeaker.actor.localToWorld(sightCue420.set(0,1.6,0)),.9,.95)
+    :firstFarewellView&&time-firstFarewellTime>=quietLook;
+  if(farewellSpeaker&&facing420&&farewellGatherReady()){
    waitingForTurn=false;speechStart=time;clearKeys(true)
   }
  }
@@ -68696,7 +68709,7 @@ function lightEye(e){
 function finishEyes348(){
  if(stage==='eyes'&&templeEyes.every(a=>a.lit)&&(!movie||cinematicEyes348())){
   diveZ=landingPoolZ;
-  poolFX.position.set(0,.18,diveZ);ghAwake=true;changeStage('opening');clearKeys();trackDive=true;notice.hidden=true;clearTimeout(messageTimer)
+  poolFX.position.set(0,.18,diveZ);ghAwake=true;recoverOpening420=false;changeStage('opening');clearKeys();trackDive=true;notice.hidden=true;clearTimeout(messageTimer)
  }
 }
 const portrait=new T.PerspectiveCamera(38,1,.025,90);
@@ -69652,9 +69665,9 @@ function settleEyes402(f){
   e.halo.visible=f<1;
  }
 }
-let mountPitch420=0,mountYaw420=0;
+let mountPitch420=0,mountYaw420=0,mountFilm420=false,mountStart420=0;
 function beginBoarding(){
- mountPitch420=pitch;mountYaw420=yaw;
+ mountPitch420=pitch;mountYaw420=yaw;mountFilm420=movie&&!xrActive;mountStart420=.08;
  settleEyes402(1);
  setOrbGone(true);
  clearKeys();boardingStart.copy(ghoulith.position);boardYaw=ghoulith.rotation.y;
@@ -69881,14 +69894,14 @@ function encounter(dt){
   if(stage==='rise'){if(t>=hoverLift+1.51){changeStage('ask');markGardenCue(5);flightLabel();clearKeys(true);invite.hidden=xrActive}}
  }else if(stage==='boarding'){
   const filmed=movie&&!xrActive,heading=talkStep!==5||filmed?Math.atan2(player.x,player.z+15):yaw;
-  let u=filmed?smooth(t,.57,1.75):talkStep!==5?smooth(t,.42,1.72):smooth(t,0,1.25),end=new V(player.x-sin(heading),floorHeight(player.x,player.z)+1.35,player.z-cos(heading));
+  let u=mountFilm420?smooth(t,.57,1.75):talkStep!==5?smooth(t,.42,1.72):smooth(t,0,1.25),end=new V(player.x-sin(heading),floorHeight(player.x,player.z)+1.35,player.z-cos(heading));
   ghoulith.position.lerpVectors(boardingStart,end,u);ghoulith.position.y+=(talkStep===5?.45:.34)*sin(PI*u);
   const turn=filmed||talkStep!==5?smooth(t,.12,1.14):u;
   ghoulith.rotation.y=boardYaw+Math.atan2(sin(heading-boardYaw),cos(heading-boardYaw))*turn;
   player.y=mix(floorHeight(player.x,player.z),end.y-.08,u);
   if(filmed){
    // Carry the face gaze through her turn, then settle on the temple.
-   const u420=smooth(t,.08,1.75);
+   const u420=smooth(t,mountStart420,max(mountStart420+.55,1.75));
    yaw=mountYaw420+Math.atan2(sin(heading-mountYaw420),cos(heading-mountYaw420))*u420;
    pitch=mix(mountPitch420,.078,u420)-.052*sin(PI*u420)**2
   }
@@ -70186,6 +70199,7 @@ function cycleTravel(){
  else{if(!guided)toggleGuide();setCruise(true)}
  refreshGuide();updateGlideButton()
 }
+let recoverOpening420=false;
 function beginMovie(){
  dismissStart();releaseMouse();
  if(xrActive){syncFlightMenu();return}
@@ -70199,14 +70213,23 @@ function beginMovie(){
  if(stage==='ride'&&!flying)setFlight(true);
  filmStart.checked=true;hud.classList.add('movie');filmPause.textContent='Ⅱ Pause';cutTo(currentShot());
  if(shot==='tear')shotAge=stageTime;
- if(shot==='seed'){const p=robes[1].actor.position;yaw=Math.atan2(player.x-p.x,player.z-p.z);pitch=-.11}
+ if(shot==='farewell'&&waitingForTurn){farewellSpeaker=null;firstFarewellView=null;firstFarewellTime=0}
+ if(stage==='boarding'){mountPitch420=pitch;mountYaw420=yaw;mountStart420=max(.08,stageTime)}
+ if(shot==='reveal'&&!gateGlanced&&gateCeremonyTime>=0)planGatePan420(true);
+ recoverOpening420=stage==='opening'&&!inView416(lip404,.9,.92);
  clearTimeout(messageTimer);notice.hidden=true;filmPause.blur();synchronizeFilmCamera();updateGlideButton();syncFlightMenu()
 }
 function endMovie(){
  if(!movie){syncFlightMenu();return}
  resetFocus416();
  if(!finale.locked&&!xrActive)rememberCinema371(false);
- if(farewellScene())resetFarewellPan365();
+ if(farewellScene()){
+  resetFarewellPan365();
+  if(waitingForTurn){farewellSpeaker=firstFarewellView=null;firstFarewellTime=0}
+ }
+ // Hand the actual view back to the player, including any free-look offset.
+ if((stage!=='ride'||templeRide)&&!xrActive){yaw+=panX;pitch=clamp(pitch+panY,-1.54,1.54);panX=panY=0;filmDrag=null}
+ recoverOpening420=false;
  movie=false;paused=false;strollWeight371=0;shot='';shotAge=openingStall371=0;openingAlternate371=null;filmStart.checked=false;hud.classList.remove('movie');filmText.hidden=true;
  flightSpeed=savedSpeed;guided=savedGuide;guideWasActive=false;clearKeys();clearLasers();filmExit.blur();synchronizeFilmCamera();updateGlideButton();syncFlightMenu();viewDirty=true
 }
@@ -70291,12 +70314,17 @@ function direct(dt){
   if(shot!==prompt)cutTo(prompt);
   shotAge+=dt;
   resetFocus416();
+  if(prompt==='seed'){
+   const speaker=robes[1].actor.position;
+   look(speaker.x,speaker.y+figureHeight*.81,speaker.z,4)
+  }
+  if(prompt==='farewell'&&!filmDrag)restoreAim416(dt);
   if(prompt==='home')look(0,mix(2.23,2.53,smooth(stageTime,.93,2.54)),surfacePoolZ,4);
   if(prompt==='farewell'&&waitingForTurn&&!xrActive){const c=(farewellSpeaker||robes[1]).actor.position;farewellLook420(c.x,c.y+figureHeight*.84,c.z,turnToFigures420)}
   return
  }
  repairCinemaShot371();shotAge+=dt;const t=shotAge;
- if(shot==='left'||shot==='right'||stage==='opening'||stage==='dive'||stage==='rise'||stage==='wait'||stage==='summon'||stage==='lookBack'||stage==='boarding')restoreAim416(dt);
+ if((!filmDrag&&(shot==='garden'||shot==='procession'))||shot==='left'||shot==='right'||stage==='opening'||stage==='dive'||stage==='rise'||stage==='wait'||stage==='summon'||stage==='lookBack'||stage==='boarding')restoreAim416(dt);
  if(shot!=='path')strollWeight371*=exp(-dt*9);
  // Advance by the remaining fraction of the eased turn. This tracks the
  // live face across the wrap at ±pi without the initial exponential lurch.
@@ -70377,7 +70405,12 @@ function direct(dt){
   look((l.center.x+r.center.x)*.5,(l.center.y+r.center.y)*.5-2.12,(l.center.z+r.center.z)*.5,3.7);
   if(stage==='opening')cutTo('opening')
  }else if(shot==='opening'){
-  // Stay in the eye-lighting composition through the opening and launch.
+  // Only recover if Cinematic was enabled while looking away. The normal
+  // eye-lighting composition stays still through the opening and launch.
+  if(recoverOpening420){
+   const p=eyesMid416.lerpVectors(templeEyes[0].center,templeEyes[1].center,.5);
+   look(p.x,p.y-2.12,p.z,3.7)
+  }
   if(stage==='dive')cutTo('water')
  }else if(shot==='water'){
   if(stage==='dive'||stage==='rise'&&stageTime<.32){
