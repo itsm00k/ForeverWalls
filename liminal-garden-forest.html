@@ -55215,7 +55215,13 @@ function flower(p,x,y,z,s,color=null){let col=color??choose([0xde6ca1,0xf3a3bf,0
 const revealX410=(templeEyes[0].center.x+templeEyes[1].center.x)*.5+.62;
 const revealZ410=(templeEyes[0].center.z+templeEyes[1].center.z)*.5;
 const seam410=mix(openingStation378.x,revealX410,(openingStation378.z-gateZ)/(openingStation378.z-revealZ410));
-const gateCenter410=g=>seam410*(1-smooth(g));
+// Both panels slide equally about the flower seam. Retract far enough
+// to clear the original path on the longer (left) side as well.
+const gateCenter410=()=>seam410;
+// Halfway through the shot, leaves still frame the temple. Finish the
+// remaining travel into the side hedges after the central view clears.
+const gateRevealSpan420=2.61;
+const gateTravel420=g=>gateRevealSpan420*smooth(g)+(5.12+abs(seam410)-gateRevealSpan420)*smooth(g,.64,1);
 // Place the flower's center directly on the reveal ray, including its depth.
 const bloomDepth420=1.74,bloomX420=mix(seam410,openingStation378.x,bloomDepth420/(openingStation378.z-gateZ));
 const bloomY420=2.62+Math.tan(.096)*hypot(openingStation378.x-bloomX420,openingStation378.z-gateZ-bloomDepth420);
@@ -66497,7 +66503,7 @@ function blocked(x,z,y=0,air=false){
  if(hitsStone(x,z))return true;
  if(z< -4.25)return air?a>4.4:true;
  for(let [p,rx,rz] of basins)if(hypot(x/(rx+.5),(z-p)/(rz+.5))<1&&(!air||y<.56))return true;
- if(abs(z-gateZ)<1.52)return a>4.04||abs(x-gateCenter410(gate))>smooth(gate)*5.12-.64;
+ if(abs(z-gateZ)<1.52)return a>4.04||abs(x-gateCenter410(gate))>gateTravel420(gate)-.64;
  if(z<=17.8)return a>5.68;
  if(x< -5.42||x>11.43)return true;
  let u=abs(sx(x,z)),v=sz(x,z);if(v<2.95&&u<3.68)return true;if(v<smallFront+.13&&u>=1.23&&u<3.47)return true;
@@ -66997,10 +67003,10 @@ function updateDoors(dt){
   cue338(7,2.37,1.58,1.16,.96);
   cue338(0,6.56,1.55,1.13,1.06)
  }
- gate=clamp(gate+(open&&(gateGlanced||gateCeremonyDone)?.72:-.56)*dt);let ease=smooth(gate);
+ gate=clamp(gate+(open&&(gateGlanced||gateCeremonyDone)?1/1.8:-.56)*dt);const travel420=gateTravel420(gate);
  if(gate>0&&!gardenCue)markGardenCue(1);
  const center410=gateCenter410(gate);
- doors[0].position.x=center410-5.12*ease;doors[1].position.x=center410+5.12*ease;
+ doors[0].position.x=center410-travel420;doors[1].position.x=center410+travel420;
  if(!templeRide&&(talkStep===4||talkStep===5&&jaw<.99)&&!xrActive&&!drag&&movie&&player.z> -10){
  let delta=Math.atan2(player.x,player.z+14)-yaw;
  yaw+=Math.atan2(sin(delta),cos(delta))*(1-exp(-dt*2.8));pitch=mix(pitch,.14,1-exp(-dt*2.8))
@@ -68607,7 +68613,7 @@ function resetGhoulith(){
 }
 function aimEye(o,d){
  if((movie&&!cinematicEyes348())||!eyeCourt()||d.z>=-.025)return null;
- if(o.z>gateZ){let dx=o.x+d.x*(gateZ-o.z)/d.z;if(abs(dx-gateCenter410(gate))>smooth(gate)*5.12-.15)return null}
+ if(o.z>gateZ){let dx=o.x+d.x*(gateZ-o.z)/d.z;if(abs(dx-gateCenter410(gate))>gateTravel420(gate)-.15)return null}
  for(let e of templeEyes){
   let t=(e.center.z-o.z)/d.z;if(t<=0)continue;
   let hit=o.clone().addScaledVector(d,t);
@@ -69584,7 +69590,7 @@ skipFlight.onclick=()=>{
  reset();centerFilm();paused=false;filmPause.textContent='Ⅱ Pause';
  if(movie)cutTo('boarding');
  gardenCue=6;gate=1;gateCeremonyDone=true;gateGathered=true;
- doors[0].position.x=-5.12;doors[1].position.x=5.12;
+ doors[0].position.x=seam410-gateTravel420(1);doors[1].position.x=seam410+gateTravel420(1);
  for(const e of templeEyes)e.lit=true;
  ghAwake=true;diveZ=basins[1][0];poolFX.position.set(0,.18,diveZ);
  // Enter at the same elevated stop as Unfold, bypassing dialogue and the ground mount.
