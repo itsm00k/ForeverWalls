@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 421</title>
+<title>ForeverWalls · Beta 430</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#081812;color:#fff;font:13px system-ui,sans-serif;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#hud{pointer-events:none;position:fixed;inset:0;z-index:5;display:flex;justify-content:space-between;flex-direction:column;padding:24px 28px;background:linear-gradient(#030d153d,transparent 17%,transparent 81%,#000b1544);text-shadow:0 1px 5px #0008}header,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}#name{font:italic 25px Georgia,serif;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}button,.keyrow{color:#fff;background:#0317119e;border:1px solid #ffffff40;border-radius:32px;padding:10px 16px;backdrop-filter:blur(12px);font:500 12px system-ui,sans-serif}button{pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}button:hover{background:#11362a}button[disabled]{cursor:default;opacity:.8}footer{justify-content:center}.keyrow{display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:12px}.keyrow span{white-space:nowrap}.keyrow b{letter-spacing:.06em;margin-right:5px}#notice{max-width:80vw;text-align:center;position:absolute;top:46%;align-self:center;font-size:16px;background:#041d15c9;padding:15px 24px;border-radius:16px}.touch{display:none}#stick{position:absolute;left:23px;bottom:32px;width:112px;height:112px;border:1px solid #fff6;background:#12251d66;border-radius:50%;pointer-events:auto;touch-action:none}#nub{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#ffffffad}
 @media(pointer:coarse){.touch{display:block}.keyrow{display:none}}@media(max-width:600px){#hud{padding:14px}#name{font-size:19px;gap:6px}.keyrow{font-size:10px;gap:8px;padding:8px}.keyrow span:last-child{display:none}button{padding:9px}}
@@ -382,11 +382,18 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 #audio-mix output{text-align:right;font-variant-numeric:tabular-nums}
 </style><style>
 #cosmic-end:not([hidden]){display:flex;position:fixed;z-index:500;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(94vw,890px);box-sizing:border-box;align-items:center;justify-content:center;gap:12px 24px;flex-wrap:wrap;background:#08131de6;border:1px solid #b3dedb50;box-shadow:0 12px 44px #0005;color:#effffc;padding:16px;border-radius:20px;text-align:center;font:14px system-ui;max-height:55vh;overflow:auto;touch-action:pan-y;animation:arrive 1s ease}
-@keyframes arrive{from{opacity:0}to{opacity:1}}
+#cosmic-end{overscroll-behavior:contain;touch-action:pan-y}
+@media(max-height:480px) and (min-width:540px){
+ #cosmic-end:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:4px 12px;padding:9px 14px;font-size:12px;max-height:65vh}
+ #cosmic-end aside{grid-column:1/3;gap:2px 12px}
+ #cosmic-end button{grid-column:3;grid-row:1/3;padding:12px 16px}
+ #cosmic-end a{margin-top:4px}
+}
+@media(max-width:365px){#cosmic-end:not([hidden]){max-height:60vh}}@keyframes arrive{from{opacity:0}to{opacity:1}}
 #cosmic-end a{display:block;color:#b3efde;font-size:12px;margin-top:7px;padding:6px 10px;border:1px solid #b3efde55;border-radius:12px;text-decoration:none;min-height:24px;box-sizing:border-box}
 #cosmic-end a:hover,#cosmic-end a:focus-visible{background:#b3efde22}
 #cosmic-end small{display:block;letter-spacing:.2em;color:#96d7ce;text-transform:uppercase;font-size:10px;margin-bottom:4px}
-#cosmic-end strong{font:clamp(16px,2vw,21px) Georgia;color:#ffe4b8}
+#cosmic-end>div{min-width:0;max-width:100%}#cosmic-end strong{overflow-wrap:anywhere;user-select:text;font:clamp(16px,2vw,21px) Georgia;color:#ffe4b8}
 #cosmic-end aside{display:flex;gap:2px 16px;justify-content:center;flex-wrap:wrap}
 #cosmic-end label{display:flex;align-items:center;gap:5px;min-height:34px;cursor:pointer}
 #cosmic-end input{width:17px;height:17px;accent-color:#97e6d1}
@@ -562,7 +569,7 @@ canvas.fixed315{position:fixed;top:50%;left:50%;transform-origin:center;max-widt
 #scores302 table{width:100%;border-collapse:collapse;font:13px/1.45 system-ui;font-variant-numeric:tabular-nums}#scores302 td,#scores302 th{padding:5px 3px;border-bottom:1px solid #92b2ae33;text-align:right}#scores302 :first-child:is(td,th){text-align:left}#text302{width:100%;height:140px;user-select:text;-webkit-user-select:text}
 body.bench302 :is(#toggle-ui,#enter-headset,#opts,#full-view,#quick-camera,#quick-tilt){display:none!important}
 </style></head>
-<body><section id="cosmic-end" hidden>
+<body><section id="cosmic-end" aria-label="Journey complete" hidden>
 <div><small>Temple seed</small><strong id="temple-phrase"></strong><a id="space-builder" href="#builder">Open Builder</a></div>
 <div><small>Music seed</small><strong id="song-phrase"></strong><a id="space-music" href="#music">Open Music Studio</a></div>
 <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
@@ -636,7 +643,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 }
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 421</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 430</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
@@ -650,6 +657,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <div id="choices302">
 <label for="pace303">Flight speed<select id="pace303"><option value="16">16 m/s · Standard</option><option value="32">32 m/s · Boost</option><option value="65" selected>65 m/s · Max cruise</option><option value="100">100 m/s · Max boost</option></select></label>
 <button id="quick302"><b>Quick test</b><span>4 chambers · ~16 seconds</span></button>
+<button id="deep302"><b>Graphics diagnostic · Extended</b><span></span></button>
 <button id="compare302"><b>Compare settings</b><span>12 passes · 5 chambers · reflections and AA</span></button>
 <button id="reflect302"><b>Compare reflections</b><span>4 passes · 100% · current AA preference</span></button>
 <button id="full302"><b>Full test</b><span>20 chambers · ~1m 22s</span></button>
@@ -659,12 +667,12 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <small role="status" id="note302"></small><textarea id="text302" aria-label="Test report" readonly hidden></textarea>
 </dialog>
 <div id="bar302" hidden><div><b id="pass302"></b><span id="track302"></span><progress id="progress302" max="1" value="0"></progress></div><button id="stop302">End test</button></div>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 421</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 430</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <button id="full-view" aria-label="Enter fullscreen"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path/></svg></button>
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 421</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 430</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -53865,11 +53873,11 @@ const clamp=(x,a=0,b=1)=>max(a,min(x,b)),mix=(x,y,t)=>x+(y-x)*t,smooth=(x,a=0,b=
 let previewDensity=null,previewScale=1,previewTree=1;let seed=45387;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),rr=(a,b)=>mix(a,b,rand()),choose=a=>a[~~(rand()*a.length)];
 const scene=new T.Scene(),rig=new T.Group(),camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.045,275);scene.add(rig);rig.add(camera);camera.rotation.order='YXZ';
 const desktop=!/Android|OculusBrowser|Quest|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
-const E302=id=>document.getElementById(id),match302=location.hash.toLowerCase().match(/^#perf-(quick|full|compare|msaa|reflect)-(\d+|[a-z]+(?:-[a-z]+){3})(?:-(16|32|65|100))?(?:-seed-(\d+))?$/),
+const E302=id=>document.getElementById(id),match302=location.hash.toLowerCase().match(/^#perf-(quick|full|compare|msaa|reflect|deep|deepaa)-(\d+|[a-z]+(?:-[a-z]+){3})(?:-(16|32|65|100))?(?:-seed-(\d+))?$/),
  testSeed338=Number(match302?.[4])||(/^[a-z]/.test(match302?.[2]||"")?parsePhrase(match302[2]):0)||28372901,
-mode302=match302?.[1],reflect306=mode302==='reflect',compare302=reflect306||mode302==='compare'||mode302==='msaa',
+mode302=match302?.[1],deep428=mode302==='deep'||mode302==='deepaa',second428=mode302==='deepaa'||mode302==='msaa',reflect306=mode302==='reflect',compare302=deep428||reflect306||mode302==='compare'||second428,
 course302=mode302==='full'?[0,2,4,5,7,8,9,12,15,16,17,19,20,21,23,24,25,26,27,28]:compare302?[0,7,20,28,9]:[0,7,20,28],
-speed303=Number(match302?.[3])||65,testKey302='fw365-profile-'+testSeed338+'-'+speed303,panel302=E302('panel302');
+speed303=Number(match302?.[3])||65,testKey302=(deep428?'fw428-deep-':'fw365-profile-')+testSeed338+'-'+speed303,panel302=E302('panel302');
 function read302(key,fallback){try{return localStorage.getItem('fw302-'+key)??fallback}catch{return fallback}}
 function write302(key,value){try{localStorage.setItem('fw302-'+key,value)}catch{}}
 const resList302=[0,50,75,100,125],bounds302=[40,50,60,62,70,75,80,85,90,95,100];
@@ -53880,7 +53888,7 @@ const keyAA314='auto-aa-314-'+(desktop?'desktop':'mobile');
 let learned314=read302(keyAA314,'');
 const autoAA314=()=>learned314==='on'||(learned314!=='off'&&!desktop);
 const request302=()=>aa302==='auto'?autoAA314():aa302==='on';
-const contextAA302=compare302&&!reflect306?mode302==='msaa':run?.contextAA316??(sharedRenderer?.getContext().getContextAttributes()?.antialias??request302());
+const contextAA302=compare302&&!reflect306?second428:run?.contextAA316??(sharedRenderer?.getContext().getContextAttributes()?.antialias??request302());
 let running302=false;
 const mobile315=!questStartup&&(!desktop||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 function capture315(){
@@ -53891,7 +53899,7 @@ function capture315(){
 function recover315(){
  if(!mode302||!mobile315)return null;
  let saved=history.state?.view315;
- if(mode302==='msaa'&&!saved)try{saved=JSON.parse(sessionStorage.getItem(testKey302+'-view'))}catch{}
+ if(second428&&!saved)try{saved=JSON.parse(sessionStorage.getItem(testKey302+'-view'))}catch{}
  if(saved&&[saved.w,saved.h,saved.dpr].every(n=>Number.isFinite(n)&&n>0)&&Number.isFinite(saved.angle)&&
     /^(portrait|landscape)(-primary|-secondary)?$/.test(saved.type))return saved;
  return capture315()
@@ -55115,6 +55123,7 @@ function bake(){const instanceTint251=new C();for(let [p,batch] of patches)for(l
   p.add(o)
  }
 }patches.clear()}
+let poolLeaves430=null;
 let captureCourtPlants=true;
 const courtPlantSets=[];
 function courtStart(p,z,types){
@@ -55394,13 +55403,13 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
  }
  seed=saved278;
  // Low planting islands at the shoulders of the two pools. Preserve the central crossing.
- const gardenSeed355=seed;seed=355017;
+ const gardenSeed355=seed;seed=355017;poolLeaves430=group(dressing);
  for(const side of [-1,1])for(const [z,rx,rz] of basins){
   for(let j=-4;j<=4;j++){
    const a=j*.17+.035*side,x=side*(rx+(z<5?.87:.45))*cos(a),zz=z+(rz+.44)*sin(a);
    const size=rr(.38,.67)*(z<5?.69:1);
    moss(dressing,x,.045,zz,size);
-   broad(dressing,x,.07,zz,size,5);
+   broad(z>5&&abs(j)<=3?poolLeaves430:dressing,x,.07,zz,size,5);
   }
  }
  for(const side of [-1,1])for(let i=0;i<8;i++){
@@ -62837,7 +62846,13 @@ function standardItinerary(catalog,seed){
  for(const i of candidates){if(kept.size>=wanted)break;const k=type(catalog[i]);if(!represented.has(k)){represented.add(k);kept.add(i)}}
  for(const i of candidates){if(kept.size>=wanted)break;kept.add(i)}
  if(kept.size<wanted)for(let i=1;i<catalog.length&&kept.size<wanted;i++)if(i!==final)kept.add(i);
- return [...kept].sort((a,b)=>a-b)
+ const route=[...kept].sort((a,b)=>a-b);
+ // Keep two intervening rooms before a deliberate return.
+ for(const i of returns){
+  const k=route.indexOf(i),j=route.indexOf(catalog[i].returnTo);
+  if(k>j&&j>=0&&k-j<3){route.splice(k,1);route.splice(j+3,0,i)}
+ }
+ return route
 }
 const standardDeck=standardItinerary(chambers.map((r,i)=>{if(!i)return r;const spec={...r};addRoom(spec,i,true);return spec}),worldSeed);
 
@@ -63275,14 +63290,23 @@ function helixDraw294(p,l,mat,trim,ink,far,lamp,band){
 }
 
 // Assign a free procedural slot without moving fixed scenes or the performance course.
+ // Borrow an optional slot only when no ordinary procedural slot fits.
+ function spare422(start,end){
+  return standardDeck.slice(start,end).filter(i=>{
+   const r=chambers[i];return r!==wood319&&!r.hatch&&!r.landmark&&!r.returnVisit&&
+    !['violet','lanternwood','astral'].includes(r.kind)&&!chambers.some(q=>q.returnVisit&&q.returnTo===i)
+  }).sort((a,b)=>cost(a)-cost(b));
+  function cost(i){const r=chambers[i];return r.hybrid?1:r.kind==='grove'||r.lowCourt||r.layeredMaze?2:0}
+ }
 if(!mode302){
  const candidates=standardDeck.filter((i,k)=>{
-  const r=chambers[i];return k>=3&&k<=12&&r.len>=95&&!r.hatch&&!r.landmark&&!r.returnVisit&&!r.hybrid&&!r.lowCourt&&!r.layeredMaze&&r.kind!=='grove'&&!chambers.some(q=>q.returnVisit&&q.returnTo===i)
+  const r=chambers[i];return k>=3&&k<=12&&r.len>=95&&r.kind!=='violet'&&!r.hatch&&!r.landmark&&!r.returnVisit&&!r.hybrid&&!r.lowCourt&&!r.layeredMaze&&r.kind!=='grove'&&!chambers.some(q=>q.returnVisit&&q.returnTo===i)
  });
  if(!candidates.length)for(const i of standardDeck.slice(2,13)){
   const r=chambers[i];
   if(!r.landmark&&!r.hatch&&!r.returnVisit&&!r.hybrid&&!r.lowCourt&&!r.layeredMaze&&!['grove','violet'].includes(r.kind)&&!chambers.some(q=>q.returnVisit&&q.returnTo===i))candidates.push(i)
  }
+ if(!candidates.length)candidates.push(...spare422(3,13).slice(0,1));
  if(candidates.length){
   const i=candidates[worldSeed%candidates.length],src=chambers[i];
   chambers[i]={kind:'lanternwood',name:'Lanternwood Walk',w:34,h:36,len:max(158,src.len),cx:src.cx||0,
@@ -63320,7 +63344,7 @@ if(!mode302){
   return k>=4&&r!==wood319&&!r.hatch&&!r.landmark&&!r.returnVisit&&!r.layeredMaze&&!r.lowCourt&&!r.hybrid&&r.kind!=='violet'&&r.kind!=='grove'&&!chambers.some(a=>a.returnVisit&&a.returnTo===i)
  });
  const choices=free.filter(i=>!bendSlots253.has(i)&&standardDeck.indexOf(i)>=canopyVisit319);
- const pool=choices.length?choices:free;
+ const pool=choices.length?choices:free.length?free:spare422(4,standardDeck.length).slice(0,1);
  if(pool.length){
   const i=pool[(worldSeed>>>12)%pool.length];bendSlots253.delete(i);
   chambers[i]=astralSpec339(i,chambers[i].detailSeed||worldSeed)
@@ -63562,7 +63586,9 @@ function catFlight418(dt,demand){
  player.copy(p);t.last.copy(p);
  const dir=catPoint418(t.distance+7).sub(catPoint418(t.distance-1)).normalize();
  const beyond=smooth(t.distance,length-34,length);
- dir.lerp(new V(12,spaceRoof+21,spaceZ-84).sub(p).normalize(),beyond).normalize();
+ // Ease out of the climb looking just above the garden so the island
+ // remains visible above the foreground crest.
+ dir.lerp(new V(13,spaceRoof+17,spaceZ-86).sub(p).normalize(),beyond).normalize();
  t.tilt=Math.asin(clamp(dir.y,-.999,.999));
  if(movie&&!xrActive){
   const turn=Math.atan2(-dir.x,-dir.z)-yaw;
@@ -66281,8 +66307,13 @@ function refreshGuide(){
  let active=guideActive(),gText=guided?'Path':'Free',cText=movie?'Cinematic':autoGlide?'Auto':'Manual';
  if(guideButton.textContent!==gText)guideButton.textContent=gText;
  if(cruiseButton.textContent!==cText)cruiseButton.textContent=cText;
- guideButton.setAttribute('aria-pressed',String(guided));cruiseButton.setAttribute('aria-pressed',String(autoGlide));cruiseButton.disabled=movie||!active;
- let note=talkStep!==5?(stage==='ride'?'Fly over the pool nearest the temple.':'Auto unlocks at the second pool.'):active?(autoGlide?'Auto · drag to look, S returns to Manual':'WASD fixed axes · Arrows follow route · T for Auto'):(guided?'Path engages inside the temple.':'WASD uses fixed world directions.');
+ if(guideButton.getAttribute('aria-pressed')!==String(guided))guideButton.setAttribute('aria-pressed',String(guided));
+ if(cruiseButton.getAttribute('aria-pressed')!==String(autoGlide||movie))cruiseButton.setAttribute('aria-pressed',String(autoGlide||movie));
+ if(cruiseButton.disabled!==(movie||!active))cruiseButton.disabled=movie||!active;
+ let note=spaceEntered?'Space · Look around':talkStep!==5?'Auto unlocks after you answer the temple.':
+ movie?'Cinematic controls flight. Drag to look around.':!guided?'Select Path to enable Auto.':
+ !active?'Path engages inside the temple.':autoGlide?'Auto · Drag to look around':
+ desktop?'WASD fixed axes · Arrows follow route · T for Auto':'Use the stick to fly or select Auto.';
  if(guideNote.textContent!==note)guideNote.textContent=note
 }
 function setCruise(value){
@@ -66311,7 +66342,17 @@ for(let [id,dir] of [['rise',1],['sink',-1]]){const el=document.getElementById(i
 
 function reset(){gardenCue=0;releaseHands();lastManualLook=-Infinity;templeMusic=false;runPhase=null;templeBeatHeard=false;if(score){score();score=soundOn?newGameScore():null}absoluteFlight=false;resetRoute();setTalk(0);seedReply=null;doors[0].position.x=doors[1].position.x=seam410;player.copy(introStart);yaw=openingYaw;pitch=openingPitch;vertical=0;gate=jaw=0;spaceEntered=false;indoorFlight=false;resetSmall();resetGhoulith();setFlight(false,true);onGround=true;clearKeys();clearLasers()}
 function clearKeys(keepLook=false){if(!xrActive)beamSound338(0);boostRamp=0;padBoost=false;pendingLight=null;autoGlide=false;guideVelocity=0;refreshGuide();for(let k in keys)keys[k]=false;if(keepLook!==true)drag=null;touch.x=touch.y=0;touchVertical=0;fireMouse=fireTouch=false}
-addEventListener('blur',clearKeys);
+// Interrupt input without silently switching Auto flight to Manual.
+function releaseInput426(){
+ const keepCruise=autoGlide&&ghMounted&&flying&&stage==='ride'&&!finale.locked;
+ const velocity=guideVelocity;
+ clearKeys();filmDrag=null;zoomTouches.clear();pinchSpan=0;
+ stickId=null;nub.style.transform='';zeroPhone();resetFocus416();
+ handKeyMask=handPointerMask=handPadMask=0;updateHands();
+ if(keepCruise){autoGlide=true;guideVelocity=velocity;refreshGuide()}
+ viewDirty=true
+}
+
 addEventListener('keydown',e=>{if(document.getElementById('start-screen').open||settings.open||dlg.open||e.target instanceof HTMLInputElement&&e.target!==speedSlider)return;if(freeHands&&e.code==='KeyE'){keys.KeyE=true;if(!e.repeat)queueLight();return}if(talking()&&!seekingSpeaker()){if(!e.repeat&&['Digit1','Enter'].includes(e.code)){e.preventDefault();reply()}return}if(e.code==='Enter'&&stage==='ask'&&e.target.tagName!=='BUTTON'){board();return}if(e.code==='KeyE'&&!e.repeat)queueLight();keys[e.code]=true;if(e.code==='KeyF'&&!e.repeat)setFlight(!flying);if(e.code==='KeyG'&&!e.repeat)toggleGuide();if(e.code==='KeyT'&&!e.repeat)setCruise(!autoGlide);if(['Space','ControlLeft','ControlRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!freeHands&&!flying&&onGround&&!renderer.xr.isPresenting){vertical=5.5;onGround=false}});
 addEventListener('keyup',e=>keys[e.code]=false);
 // Camera distance is independent of both the flight path and headset pose.
@@ -66375,9 +66416,9 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerup=canvas.onpointercancel=e=>{if(document.pointerLockElement===canvas||e.button===2||e.type==='pointercancel')fireMouse=false;if(drag?.id===e.pointerId){if(e.type==='pointerup'&&drag.kind==='view'&&!drag.moved&&hypot(e.clientX-drag.startX,e.clientY-drag.startY)<8){const eye=pointerEye(e);if(eye)queueLight(eye)}drag=null}};listen(canvas,'lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null});listen(canvas,'contextmenu',e=>e.preventDefault());
 const stick=document.getElementById('stick'),nub=document.getElementById('nub');
-stick.onpointerdown=e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);stick.onpointermove(e)};
+stick.onpointerdown=e=>{if(stickId!=null&&stickId!==e.pointerId)return;stickId=e.pointerId;stick.setPointerCapture(e.pointerId);stick.onpointermove(e)};
 stick.onpointermove=e=>{if(stickId!==e.pointerId)return;const b=stick.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,r=min(b.width,b.height)*40/112,q=max(r,hypot(x,y));touch.x=x/q;touch.y=y/q;nub.style.transform='translate('+r*touch.x+'px,'+r*touch.y+'px)'};
-stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{touch.x=touch.y=0;nub.style.transform='';stickId=null};
+stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(e.pointerId!==stickId)return;touch.x=touch.y=0;nub.style.transform='';stickId=null};
 const sx=smallLocalX378,sz=smallLocalZ378;
 function floorHeight(x,z,atY=player.y){
  const floor=surfaceHeight(x,z,atY);
@@ -66518,13 +66559,29 @@ nextRun.onclick=()=>{endless.checked=choices[1].checked;freshRun(choices[0].chec
 function enterCosmos(){
  spaceEntered=true;templeMusic=true;runPhase=null;
  if(finale.active)return;
- finale.active=true;finale.until=performance.now()+12000*60/tuning.tempo;
+ finale.active=true;finale.reveal425=time;finale.until=performance.now()+12000*60/tuning.tempo;
  document.getElementById('new-song').disabled=true;elBy('audio-test').setAttribute('aria-disabled','true');elBy('audio-test').tabIndex=-1;elBy('enter-song').disabled=true;score?.handoff?.()
 }
 function checkEnding(){
- if((movie||autoGlide)&&trip418&&trip418.distance<finalRoom.cat418.length-.01&&performance.now()<finale.until+3000)return;
- if(!finale.active||finale.locked)return;
- const done=finale.ctx?.state==='running'?finale.ctx.currentTime>=finale.end:performance.now()>=finale.until;
+ if(!finale.active||finale.locked||document.hidden||contextPaused||paused||settings.open||dlg.open||menuVR)return;
+ // Let the player see the destination after an interruption. The music clock
+ // can finish in the background, whereas world time only advances in play.
+ if(time-finale.reveal425<3)return;
+ // The final arc decelerates. At minimum speed it lasts longer than the score.
+ // Time out only a stalled path, never a rider who is still advancing.
+ if((movie||autoGlide)&&trip418){
+  const remaining=finalRoom.cat418.length-trip418.distance;
+  if(remaining>.01){
+   if(finale.left427==null||remaining<finale.left427-.001){
+    finale.left427=remaining;finale.moved427=time
+   }
+   if(time-finale.moved427<4)return
+  }else{
+   finale.arrived427??=time;
+   if(time-finale.arrived427<1.35)return
+  }
+ }
+ const done=finale.ctx?.state==='running'?finale.ctx.currentTime>=finale.end||performance.now()>=finale.until+3000:performance.now()>=finale.until;
  if(!done)return;
  finale.locked=true;choices[0].checked=movie&&!xrActive;choices[0].disabled=xrActive;choices[1].checked=endless.checked;
  if(movie)endMovie();
@@ -66533,7 +66590,7 @@ function checkEnding(){
  card.querySelector('#temple-phrase').textContent=seedWords(worldSeed);
  card.querySelector('#song-phrase').textContent=seedWords(songSeed);
  card.querySelector('#space-music').href='#music-'+seedWords(songSeed);card.querySelector('#space-builder').href='#builder-'+seedWords((roomSnapshot(roomByZ(player.z))||lastVisitedRoom)?.raw?.detailSeed??worldSeed);
- card.hidden=xrActive;hud.style.display='none';
+ card.scrollTop=0;card.hidden=xrActive;hud.style.display='none';
  if(xrActive){toggleVRMenu(true);drawVRMenu()}
 }
 function drawCosmicMenu(){
@@ -67107,16 +67164,24 @@ setVR('Checking VR…');
 detectHeadset();
 listen(navigator.xr,'devicechange',detectHeadset);
 vr.onclick=async()=>{try{if(xrActive)await renderer.xr.getSession().end();else{let session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});await renderer.xr.setSession(session)}}catch(e){setVR('Retry VR',true);if(startScreen.open){startMessage.hidden=false;startMessage.textContent='Could not enter VR. Check your headset and try again.'}notice.textContent=e.message;notice.hidden=false;setTimeout(()=>notice.hidden=true,4300)}};
-function resumeHeadset(){dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
+function resetXRInput424(c){
+ if(c.handedness==='right')vrGuidePressed=vrFlightPressed=false;
+ else vrGlidePressed=false;
+ c.pending=c.down=c.trigger=c.firing=c.gripping=c.boostHeld=c.connected=false;
+ c.pointPose=c.cooldown=0;c.dragRow=-1;c.source=null;c.handedness='none';
+ c.dot.visible=c.line.visible=c.mark.visible=false;
+ if(c.cursor)c.cursor.visible=false
+}
+function resumeHeadset(){vrGlidePressed=vrGuidePressed=vrFlightPressed=false;resetFocus416();dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
 listen(renderer.xr,'sessionstart',resumeHeadset);
-listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);for(let c of ctrls){c.mark.visible=c.line.visible=c.dot.visible=c.trigger=c.down=c.firing=c.gripping=false}clearLasers()});
+listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);ctrls.forEach(resetXRInput424);vrGuidePressed=vrGlidePressed=false;resetFocus416();clearLasers()});
 for(let i=0;i<2;i++){
  const c=renderer.xr.getController(i),line=new T.Line(new T.BufferGeometry().setFromPoints([new V(),new V(0,0,-1)]),new T.LineBasicMaterial({color:0xaefde4})),mark=mesh(scene,new T.RingGeometry(.23,.33,28),basic(0xbdf8ea),0,0,0,false);mark.rotation.x=-PI/2;mark.visible=line.visible=false;rig.add(c);c.add(line);
  const dot=mesh(scene,aimForms[aimShape],new T.MeshBasicMaterial({color:0xedffff,transparent:true,opacity:.3,fog:false,toneMapped:false,depthWrite:false,depthTest:false}),0,0,0,false);
  dot.visible=false;dot.renderOrder=480;
  const state={c,mark,line,dot,rayOrigin:new V(),rayDir:new V(),connected:false,firing:false,cooldown:0,gripping:false,handedness:'none',pointPose:0};ctrls.push(state);
  listen(c,'connected',e=>{state.connected=true;state.source=e.data;state.handedness=e.data?.handedness||'none'});
- listen(c,'disconnected',()=>{state.source=null;state.boostHeld=false;state.down=state.trigger=state.pending=state.connected=state.firing=state.gripping=dot.visible=false;state.pointPose=0});
+ listen(c,'disconnected',()=>resetXRInput424(state));
  listen(c,'selectstart',()=>{if(soundOn&&(!audioCtx||audioCtx.state!=='running'))unlockAudio();beginPoint(state)});listen(c,'selectend',()=>endPoint(state));
  listen(c,'squeezestart',()=>state.gripping=!menuVR);
  listen(c,'squeezeend',()=>{if(xrActive&&!watching()&&state.gripping&&mark.visible&&!blocked(mark.position.x,mark.position.z)){player.copy(mark.position);player.y-=.055;onGround=!flying}state.gripping=false;mark.visible=line.visible=false})
@@ -67170,13 +67235,13 @@ function cycleVRTravel(){
  menuDirty=true
 }
 function updateVR(dt){
+ if(finale.locked)return;
  let mx=0,my=0,up=0;
  for(let src of renderer.xr.getSession()?.inputSources||[]){let axes=src.gamepad?.axes;if(!axes)continue;let x=axes.length>=4?axes[2]:axes[0]||0,y=axes.length>=4?axes[3]:axes[1]||0;if(src.handedness==='right'){
   if(abs(x)>.23)yaw-=viewSign.x*x*dt*1.9;let btn=src.gamepad.buttons[3];if(btn?.pressed&&!vrFlightPressed)setFlight(!flying);vrFlightPressed=!!btn?.pressed;
   let mode=src.gamepad.buttons[4];if(mode?.pressed&&!vrGuidePressed)toggleGuide();vrGuidePressed=!!mode?.pressed;
   if(flying&&abs(y)>.19)up=-y
  }else{if(hypot(x,y)>.16){mx=x;my=y}let glide=src.gamepad.buttons[4];if(glide?.pressed&&!vrGlidePressed)cycleVRTravel();vrGlidePressed=!!glide?.pressed}}
- if(finale.locked)return;
  const ang=headsetHeading();
  if(hypot(mx,my)>.16){
   if(autoGlide)setCruise(false);
@@ -67273,7 +67338,7 @@ const soundButton=document.getElementById('sound');
 let musicBus,ambientBus,gardenFX344,musicListening;
 // Brief swells reuse the two wind streams, with no extra noise sources.
 let windView=null,windReady=false,windArmed=true,windNext=0,windPulse=-10,windSide=0,windStrength=0;
-let windBus,windVoices=[],lastWindUpdate=-Infinity,lastAmbientUpdate=-Infinity;
+let windAngle425=null,windBus,windVoices=[],lastWindUpdate=-Infinity,lastAmbientUpdate=-Infinity;
 function buildWind(c){
  windBus=c.createGain();windBus.gain.value=mixLevels.wind/100;windBus.connect(audioMaster);
  for(const side of [-1,1]){
@@ -67299,7 +67364,9 @@ function flightWind(speed,bank,ramp){
  const moving=speed>1.2&&mixLevels.wind>0;
  const view=camera.quaternion;
  if(!windView)windView=view.clone();
- const shift=moving&&windReady&&!xrActive&&elapsed<.18?windView.angleTo(view)/elapsed:0;
+ // An edit between lenses is silent. Only physical turns add a gust.
+ const shift=moving&&windReady&&!xrActive&&windAngle425===angleMode&&elapsed<.18?windView.angleTo(view)/elapsed:0;
+ windAngle425=angleMode;
  windView.copy(view);windReady=moving;
  const tilt=Math.abs(bank)/.36,gesture=Math.max(tilt,shift*.32);
  if(!moving||elapsed>.25){windPulse=-10;windArmed=true}
@@ -67314,12 +67381,15 @@ function flightWind(speed,bank,ramp){
  const flow=1-Math.exp(-Math.max(0,speed-.12)/18);
  const lean=Math.max(-1,Math.min(1,bank/.36))*mixLevels.bank/100;
  const push=ramp*mixLevels.rush/100;
+ const enclosure425=linkByZ(player.z);
+ const echo425=enclosure425&&!scenic294[enclosure425.mode]?smooth(min(enclosure425.front-player.z,player.z-enclosure425.back),0,10):0;
+ const air425=spaceEntered?1-.86*smooth(time-finale.reveal425,0,2.4):1;
  for(const voice of windVoices){
   const {side,air,gain,pan}=voice;
   const turn=Math.abs(lean)-side*lean*.74;
   const flutter=1+.075*Math.sin(now*2.3+side)+.045*Math.sin(now*4.7-side);
   const gust=swell*(1-.52*side*windSide);
-  const level=flow*(.059+.055*turn+.053*push+.122*gust)*flutter;
+  const level=air425*(1+.09*echo425)*flow*(.059+.055*turn+.053*push+.122*gust)*flutter;
   if(level<.00015||mixLevels.wind===0){
    if(voice.lastLevel!==0){gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.16);voice.lastLevel=0;voice.quietSince=now}
    if(voice.linked&&now-voice.quietSince>.85){try{pan.disconnect(windBus)}catch{}voice.linked=false}
@@ -67327,7 +67397,7 @@ function flightWind(speed,bank,ramp){
   }
   if(!voice.linked){pan.connect(windBus);voice.linked=true}
   voice.lastLevel=level;
-  air.frequency.setTargetAtTime(340+flow*(530+620*turn+1320*push+1040*gust)*flutter,now,.115);
+  air.frequency.setTargetAtTime(340+flow*(530+620*turn+1320*push+1040*gust)*flutter*(1-.23*echo425),now,.115);
   gain.gain.cancelScheduledValues(now);
   gain.gain.setTargetAtTime(level,now,flow?.115:.22);
   // Let air die away if rendering pauses in a menu or a background tab.
@@ -68206,10 +68276,11 @@ const mask=group(visage,0,-.021,-.147);mask.scale.set(.79,.86,.74);
 turned(mask,complexion,[[.016,-.258,.065],[.117,-.19,.16],[.19,-.04,.211],[.19,.12,.181],[.132,.205,.13],[.001,.25,.001]]);
 ball(mask,complexion,0,-.043,-.207,.027,.069,.033);
 ball(mask,lips,0,-.13,-.184,.051,.011,.014);
+const eyes430=[];
 for(let s of [-1,1]){
- ball(mask,iris,s*.081,.001,-.195,.043,.013,.01);
+ eyes430.push(ball(mask,iris,s*.081,.001,-.195,.043,.013,.01));
  pipe(mask,browPearl396,[[s*.036,.008,-.21],[s*.085,.028,-.20],[s*.134,.018,-.163]],.012);
- ball(mask,ghGlow,s*.08,.003,-.206,.005,.004,.004);
+ eyes430.push(ball(mask,ghGlow,s*.08,.003,-.206,.005,.004,.004));
  let arm=group(ghBody,s*.34,.57,0);
  function limb(a,b,r1,r2,mat){
  let va=new V(...a),vb=new V(...b),mid=va.clone().lerp(vb,.5),m=mesh(arm,new T.CylinderGeometry(r2,r1,va.distanceTo(vb),18),mat,...mid.toArray(),false);m.quaternion.setFromUnitVectors(new V(0,1,0),vb.sub(va).normalize())
@@ -68653,7 +68724,35 @@ function flightLabel(){
  flightButton.textContent=locked()?'✦ Locked':flying?'✦ Flying':'✦ Fly';
  
 }
+// Keep contact with a moving visitor without moving the pool mark.
+const attention430={on:false,body:0,face:0,age:0,eye:0};
+const rest430=eyes430.map(o=>o.position.x);
+function release430(){
+ const a=attention430;if(!a.on)return;
+ a.on=false;a.age=a.eye=0;visage.rotation.y=mask.rotation.y=0;
+ for(let i=0;i<eyes430.length;i++)eyes430[i].position.x=rest430[i]
+}
+function attend430(dt){
+ const a=attention430,active=stage==='rise'||stage==='ask'||stage==='wait';
+ if(movie||!active||!ghoulith.visible){release430();return}
+ const goal=ghoulith.rotation.y;
+ if(!a.on){a.on=true;a.body=a.face=goal}
+ const delta=(x,y)=>Math.atan2(sin(x-y),cos(x-y));
+ const step=clamp(dt,0,.08);a.age+=step;
+ const still=smooth(a.age,1.1,1.9);
+ // Follow with the eyes first, the mask second and the mantle last.
+ const glance=still*.024*sin(a.age*3.6)*(.5+.5*cos(a.age*1.54))**5;
+ a.body+=delta(goal,a.body)*(1-exp(-step*4.9));
+ a.face+=delta(goal+glance*.35,a.face)*(1-exp(-step*11));
+ const residual=clamp(delta(a.face,a.body),-.22,.22);
+ a.eye=mix(a.eye,clamp(delta(goal+glance,a.face),-.11,.11),1-exp(-step*24));
+ ghoulith.rotation.y=a.body;
+ visage.rotation.y=residual*.52;
+ mask.rotation.y=residual*.48;
+ for(let i=0;i<eyes430.length;i++)eyes430[i].position.x=rest430[i]-a.eye*(i%2?.056:.039)
+}
 function resetGhoulith(){
+ release430();
  stopSplashes();templeRide=null;
  setOrbGone(false);
  clearOffering();
@@ -69957,7 +70056,7 @@ function rinse(t,lean){
   // The hands sweep under the surface, then meet just in front of the chest.
   foreTarget.set(s*(-.25+.032*lift),-.245+.635*lift,-.445+.107*lift-.09*sin(PI*lift)).normalize();
   const press386=smooth(t,.55,.79)*(1-smooth(t,1.24,1.55));
-  foreTarget.lerp(new V(-s*.12,.365,-.303).normalize(),press386).normalize();
+  foreTarget.lerp(new V(-s*.12,.365,-.170).normalize(),press386).normalize();
   foreQ.copy(arm.quaternion).invert();
   foreTarget.applyQuaternion(foreQ);
   foreQ.setFromUnitVectors(reach,foreTarget);
@@ -70102,6 +70201,8 @@ function updateGhoulith(dt){
   ghoulith.position.x-=sin(ghHeading)*(riderForward*(cos(a)-1)+riderEyeGap*sin(a));
   ghoulith.position.z-=cos(ghHeading)*(riderForward*(cos(a)-1)+riderEyeGap*sin(a))
  }
+ if(poolLeaves430)poolLeaves430.scale.y=movie?1:.76;
+ attend430(dt);
  if(ghoulith.visible)animateGhoulith(dt);drip353(dt);if(stage==='summon')takeOrb(stageTime);ghPreviousPlayer.copy(player)
 }
 
@@ -70272,10 +70373,15 @@ function centerFilm(){orbitOffset=orbitLift=0;viewDirty=true;panX=panY=0;filmDra
 document.getElementById('center-view').onclick=()=>recenter.onclick();
 for(let event of ['pointerdown','pointermove','pointerup','pointercancel'])listen(canvas,event,e=>{
  if(!movie)return;
- e.stopImmediatePropagation();if(talkStep===2)return;
- if(event==='pointerdown'&&e.button===0){canvas.setPointerCapture(e.pointerId);filmDrag={id:e.pointerId,x:e.clientX,y:e.clientY}}
+ e.stopImmediatePropagation();
+ if(event==='pointerup'||event==='pointercancel'){
+  if(filmDrag?.id===e.pointerId)filmDrag=null;
+  return
+ }
+ if(talkStep===2)return;
+ if(event==='pointerdown'&&e.button===0&&!filmDrag){canvas.setPointerCapture(e.pointerId);filmDrag={id:e.pointerId,x:e.clientX,y:e.clientY}}
  else if(filmDrag?.id===e.pointerId){
-  if(event!=='pointermove'){filmDrag=null;return}
+  if(event!=='pointermove')return;
   viewDirty=true;panView(- (e.clientX-filmDrag.x)*(third()?.005:.004),-(e.clientY-filmDrag.y)*(third()?.004:.004),1.36);filmDrag.x=e.clientX;filmDrag.y=e.clientY
  }
 },true);
@@ -73010,7 +73116,7 @@ function stageAhead(){
  // GPU jobs when the hardware is backed up or the scene is already late.
  const quiet=quietIntroWarm()||(desktop&&!xrActive&&ghMounted&&routeNumber===0);
  const interval=quiet?(xrActive?55:20):xrActive?52:frameCost>.029?85:30;
- if((desktop&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
+ if(contextPaused||restarting||(desktop&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
  planAhead();if(!preloadPlan.length)return;
  warmPending=true;lastWarmAt=performance.now();
  const ticket279=context279,task300=epoch300;
@@ -73024,7 +73130,8 @@ function stageAhead(){
 }
 
 faceLamp.layers.disableAll();pearlLight.layers.disableAll();
-const actorSlots=[faceLamp,pearlLight].map(()=>{const l=new T.PointLight(0,0,1);scene.add(l);return l});
+const actorSources423=[faceLamp,pearlLight],faceKey423=new V();
+const actorSlots=actorSources423.map(()=>{const l=new T.PointLight(0,0,1);scene.add(l);return l});
 
 // Close foreground surfaces need their own exposure shoulder. Apply last,
 // after the studio glints and flight fill, in linear light before grading.
@@ -73052,12 +73159,13 @@ for(const [index,finish] of [...new Set([handSkin,cuffMat,cuffTrim,silk,satin,gh
 function syncActorLights(){
  nearRider420.value=ghMounted&&stage==="ride"&&!third()?1:0;
  flightLegibility365.value=ghMounted&&flying&&stage==='ride'?1:0;
- for(const [i,src] of [faceLamp,pearlLight].entries()){
+ for(let i=0;i<actorSources423.length;i++){
+  const src=actorSources423[i];
   let l=actorSlots[i];
   // The pearl light is idle in flight. Keep the speaker's light anchored at the hedge.
   if(i===1&&third()&&angleMode===5&&mage.visible){
    l.color.setHex(0xffe1c5);l.intensity=flightLegibility365.value>.5?.28:.52;l.distance=2;
-   l.position.copy(sage.localToWorld(new V(.43,.54,-.99)));continue
+   l.position.copy(sage.localToWorld(faceKey423.set(.43,.54,-.99)));continue
   }
   l.intensity=src.visible&&(i===0?out.visible:ghoulith.visible)?src.intensity:0;
   if(l.intensity){l.color.copy(src.color);l.distance=src.distance;src.getWorldPosition(l.position)}
@@ -73272,7 +73380,9 @@ async function compile311(objects,reduced,stats,progress,alive,chunk=64,main342=
  return valid()
 }
 
-const glossy251=[];
+// Only gather reflective slabs when a mirror actually draws. On reuse frames
+// the search can stop at the first qualifying surface.
+function glossySlab423(o){return !!o.material?.userData?.floorGloss}
 const tmp342={eye:new V(),pos:new V(),scale:new V(),dir:new V(),q:new T.Quaternion(),plane:new T.Plane(),corner:new T.Vector4(),clip:new T.Vector4(),hidden:[]};
 function hide342(o){if(o.visible){tmp342.hidden.push(o);o.visible=false}}
 function updatePoolReflections(scan311=null){
@@ -73299,9 +73409,8 @@ function updatePoolReflections(scan311=null){
   poolBounds.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);
   return poolBounds.distanceToPoint(eye)<55&&poolFrustum.intersectsSphere(poolBounds)
  }
- const glossy=glossy251;glossy.length=0;for(const o of indoorFloors)if(o.material?.userData?.floorGloss)glossy.push(o);
- let visible=allowFloor&&interior&&hardGain.value>0?glossy.find(o=>{
-  if(!isVisible(o))return false;
+ let visible=allowFloor&&interior&&hardGain.value>0?indoorFloors.find(o=>{
+  if(!glossySlab423(o)||!isVisible(o))return false;
   const pos=tmp342.pos.setFromMatrixPosition(o.matrixWorld),scale=tmp342.scale.setFromMatrixScale(o.matrixWorld);
   return abs(eye.x-pos.x)<=scale.x*.5+2&&abs(eye.z-pos.z)<=scale.z*.5+2&&eye.y-pos.y-scale.y*.5>(xrActive?2.8:.04)
  }):null;
@@ -73356,7 +73465,7 @@ function updatePoolReflections(scan311=null){
  // Avoid any feedback from materials sampling a reflection target during its render.
  hide342(waterGroup);hide342(walkingBody);hide342(desktopHand);hide342(leftGrip);hide342(rideArms);
  for(const o of indoorWater)hide342(o);
- for(const o of glossy)hide342(o);
+ for(const o of indoorFloors)if(glossySlab423(o))hide342(o);
  try{
   renderer.xr.enabled=false;
   renderer.setRenderTarget(reflection);
@@ -73525,6 +73634,7 @@ function phoneRate(e){
  phoneQ.copy(gyroPose);applyPhone('gyroscope')
 }
 function applyPhone(source){
+ if(document.hidden||xrActive||startScreen.open||paused||finale.locked){tiltReady=false;return}
  clearTimeout(tiltTimer);
  if(source!==tiltSource){zeroPhone();tiltSource=source;tiltStatus.textContent='Active · '+source}
  const rad=PI/180,angle=screen.orientation?.angle??window.orientation??0,now=performance.now();
@@ -73614,7 +73724,7 @@ function updateGlideButton(){
  if(routeNow.getAttribute('aria-pressed')!==String(guided))routeNow.setAttribute('aria-pressed',String(guided));
  const text=movie?'Cinematic':autoGlide?'Auto':'Manual';
  if(glideNow._mode!==text){glideNow._mode=text;glideNow.textContent=text;glideNow.setAttribute('aria-label','Movement, '+text)}
- if(glideNow.getAttribute('aria-pressed')!==String(autoGlide))glideNow.setAttribute('aria-pressed',String(autoGlide))
+ if(glideNow.getAttribute('aria-pressed')!==String(autoGlide||movie))glideNow.setAttribute('aria-pressed',String(autoGlide||movie))
 }
 glideNow.onclick=()=>{
  cycleTravel();glideNow.blur()
@@ -73685,9 +73795,10 @@ const shot420={last:new V(),room:null,side:1,travel:0,total:0,portrait:-200,prob
 let lastCut421=0,quiet421=0,faceWait421=18;
 function resetDirector420(){
  lastCut421=quiet421=0;faceWait421=18;
- Object.assign(shot420,{room:null,side:1,travel:0,total:0,portrait:-200,probe:0,history:[],decision:0,candidate:0,since:0});
+ Object.assign(shot420,{room:null,lastProfile428:0,side:1,travel:0,total:0,portrait:-200,probe:0,history:[],decision:0,candidate:0,since:0});
  shot420.last.copy(player)
 }
+const shotProbes423=Array.from({length:6},()=>new V());
 function directFlight420(dt){
  const d=shot420,z=player.z,r=roomByZ(z),step=d.last.distanceTo(player);
  d.last.copy(player);
@@ -73695,6 +73806,7 @@ function directFlight420(dt){
   d.candidate=0;
   if(mode===angleMode)return;
   if(angleMode){d.history.unshift(angleMode);d.history.length=Math.min(3,d.history.length)}
+  if(mode===2)d.lastProfile428=side;
   d.side=side;angleMode=mode;angleTime=0;d.travel=0;
   lastCut421=quiet421=0;
   if(mode===5){d.portrait=d.total;faceWait421=0}
@@ -73704,7 +73816,7 @@ function directFlight420(dt){
  // a much shorter boom, so it can work where a wide tracking shot would clip.
  const moving421=step>.0001&&step<=max(10,dt*70);
  if(moving421){lastCut421+=dt;faceWait421+=dt;if(!angleMode)quiet421+=dt}
- const corridor421=!r&&movie&&!inExit&&!approach418()?linkByZ(z):null;
+ const corridor421=!r&&(movie||autoGlide&&guided)&&!inExit&&!approach418()?linkByZ(z):null;
  if(angleMode===5&&(r&&r===d.room||corridor421&&corridor421===d.hall421)&&!inExit&&!approach418()&&lastCut421<3.12)return;
  // Use only the middle of a long passage. Reserve both thresholds for the rider.
  if(corridor421&&moving421&&!angleMode&&quiet421>24&&faceWait421>30&&
@@ -73733,10 +73845,10 @@ function directFlight420(dt){
  d.total+=step;d.travel+=step;angleTime+=dt;d.probe-=step;
  if(d.probe>0)return;
  d.probe=1.5;
- const speed=clamp(step/max(.001,dt),2,38),left=z-r.back;
+ const speed=clamp(step/max(.001,dt),2,65),left=z-r.back;
  const wing=r.wing253;
  const broad=r.overlook||r.drop||r.curve||r.h>26;
- const end=max(10,speed*.85);
+ const end=max(10,min(speed,38)*.85);
  if(left<end){cut(0);return}
  const steep420=abs(routeElevation(z-7)-routeElevation(z))>3.6;
  if(angleMode&&boomRadius<1.65&&angleMode!==5){cut(0);return}
@@ -73757,16 +73869,19 @@ function directFlight420(dt){
    (r.lowArches||[]).some(g=>g.z<z&&z-g.z<reach+4);
  if(tight||abs(rise)>6){cut(0);return}
  if([...(r.gates||[]),...(r.lowArches||[])].some(g=>g.z<z&&z-g.z<speed*hold+12+(g.rz||0))){d.candidate=0;return}
+ // Match the mounted camera pivot, including the rearward offset.
  const focus=ghoulith.position.clone();focus.y+=.67;
+ const dx428=.43*sin(ghHeading),dz428=.43*cos(ghHeading);
+ focus.x+=dx428;focus.z+=dz428;
  const next=focus.clone().add(new V(bend,rise,-reach));
  const mid=focus.clone().lerp(next,.5);
  // Check the full shot before committing. Only evaluate while considering a cut.
  const runway420=(speed+.8)*(hold+.18);
- const ahead420=[];
+ const ahead420=shotProbes423;
  for(let k=1;k<=6;k++){
   const zz=z-runway420*k/6;
   if(boomLimit(zz)<5||abs(routeElevation(zz)-routeElevation(zz-6))>3.6){d.candidate=0;return}
-  ahead420.push(new V(routeCenter(zz),routeElevation(zz)+.67,zz))
+  ahead420[k-1].set(routeCenter(zz)+dx428,routeElevation(zz)+.67,zz+dz428)
  }
  const returning420=r.secondPass||r.returnVisit||r===wood319&&routeNumber===canopyVisit319;
  const nearWing=wing&&abs(z-reach*.5-wing.mid)<wing.span*.56;
@@ -73775,15 +73890,17 @@ function directFlight420(dt){
  let best=angleMode,side=d.side,score=angleMode?4.2:2.8;
  function consider(mode,sign,base){
   if(mode===angleMode)return;
-  let value=base;
+  // Alternate comparable profiles, but keep a strong vista or bend preference.
+  let value=base-(mode===2&&sign===d.lastProfile428 ? .95:0);
   for(let i=0;i<d.history.length;i++)if(d.history[i]===mode)value-=2.4/(1+i);
   if(value+1.2<=score)return;
   if(mode!==5){
    const a=ghHeading+(mode===1?0:mode===2?1.24*sign:PI);
-   const dir=new V(sin(a),mode===1?.33:.19,cos(a)).normalize();
-   const limit=mode===1?8:5;
+   const lift428=mode===1?.32:mode===2?.19:.13;
+   const dir=new V(sin(a)*cos(lift428),sin(lift428),cos(a)*cos(lift428));
+   const limit=mode===1?8.6:mode===2?6.4:4.7;
    const gap=min(safeRadius(focus,dir,limit),safeRadius(mid,dir,limit),safeRadius(next,dir,limit));
-   const required420=mode===1?4:3.6;
+   const required420=mode===1?4.3:3.6;
    if(gap<required420||ahead420.some(p=>safeRadius(p,dir,required420+.45)<required420))return;
    value+=gap/limit;
   }
@@ -74438,7 +74555,8 @@ function queue251(){
    deferred286=0;
    realizeRoom(target,true);
    // Advance another small phase only when there is genuinely idle time.
-   const budget=xrActive?1.25:3;
+   // Never stack extra build phases on a late frame.
+   const budget=(gpuBusy||frameCost>1.16/(xrActive?72:flatFrameLimit()))?0:xrActive?1.25:desktop?3:1.7;
    for(let j=0;j<2&&deadline&&!deadline.didTimeout&&deadline.timeRemaining()>2.5&&performance.now()-now<budget;j++){
     const next=candidate286();if(!next)break;
     realizeRoom(next,true)
@@ -76875,7 +76993,8 @@ listen(opts,'click',sync302);sync302();
 
 const reportBox302=E302('scores302'),hint302=E302('hint302'),note302=E302('note302'),manual302=E302('text302');
 let result302='',passes302=[],part302=0,run302=null,previous302=null;
-const sweep302=reflect306?[100,100,100,100]:[50,75,100,100,100,100],tracks303=[];
+const names428=['Baseline','Half','Three-quarter','FX off','Floor only','Water only','Economy','Balanced','Full','Baseline repeat'];
+const sweep302=deep428?[100,50,75,100,100,100,100,100,100,100]:reflect306?[100,100,100,100]:[50,75,100,100,100,100],tracks303=[];
 const pace303=E302('pace303');
 pace303.value=String(speed303);
 function timeLabels303(){
@@ -76883,6 +77002,7 @@ function timeLabels303(){
   const seconds=Math.round(meters/Number(pace303.value));
   return '~'+(seconds>=60?Math.floor(seconds/60)+'m ':'')+seconds%60+'s'
  };
+ E302('deep302').querySelector('span').textContent='20 passes · '+duration(26380)+' + warmup and loading · scale, FX, floor, water, reflection tiers, AA and sustained load. Flat browser · keep visible · restarts once.';
  E302('quick302').querySelector('span').textContent='4 chambers · '+duration(1023);
  E302('reflect302').querySelector('span').textContent='4 passes · '+duration(5276)+' + loading · 100% · '+(request302()?'MSAA requested':'AA off')+' · Off, Economy, Balanced, Full';
  E302('full302').querySelector('span').textContent='20 chambers · '+duration(5310)+' · tests streaming and handoffs';
@@ -76905,7 +77025,7 @@ let launching314=false;
 function launch302(kind){
  if(launching314)return;
  if(kind==='reflect'&&minimalBoot){note302.textContent='Restart without Safe mode for a reflection comparison.';return}
- if(kind==='compare'){
+ if(kind==='compare'||kind==='deep'){
   const testKey302='fw365-profile-'+pace303.value;
   if(minimalBoot){note302.textContent='Restart without Safe mode for the full comparison.';return}
   try{sessionStorage.setItem(testKey302,'[]');if(sessionStorage.getItem(testKey302)!=='[]')throw Error()}
@@ -76914,16 +77034,16 @@ function launch302(kind){
  const destination='#perf-'+kind+'-'+return302+'-'+pace303.value+(mode302?'-seed-'+worldSeed:'');
  launching314=true;
  E302('name302').textContent='Starting performance test…';
- hint302.textContent=({quick:'Quick test',full:'Full test',compare:'Compare settings',reflect:'Compare reflections'})[kind]+' · '+pace303.value+' m/s · Loading course…';
+ hint302.textContent=({deep:'Extended graphics diagnostic',quick:'Quick test',full:'Full test',compare:'Compare settings',reflect:'Compare reflections'})[kind]+' · '+pace303.value+' m/s · Loading course…';
  for(const button of panel302.querySelectorAll('button,select'))button.disabled=true;
  // Show acknowledgment before the WebGL context and document are torn down.
  const state=mobile315?{view315:capture315()}:null;
  setTimeout(()=>jump302(destination,state),60)
 }
-for(const id of ['full','quick','compare','reflect'])E302(id+'302').onclick=()=>launch302(id);
+for(const id of ['full','quick','compare','reflect','deep'])E302(id+'302').onclick=()=>launch302(id);
 E302('back302').onclick=()=>mode302?jump302('#seed='+seedWords(return302)):panel302.close();
 panel302.oncancel=e=>{if(launching314||mode302)e.preventDefault()};
-E302('again302').onclick=()=>{pace303.value=String(speed303);timeLabels303();launch302(reflect306?'reflect':compare302?'compare':mode302)};
+E302('again302').onclick=()=>{pace303.value=String(speed303);timeLabels303();launch302(deep428?'deep':reflect306?'reflect':compare302?'compare':mode302)};
 E302('other302').onclick=()=>show302(false);
 E302('opts302').onclick=()=>{panel302.close();opts.click()};
 listen(settings,'close',()=>{if(mode302&&!running302&&result302&&!panel302.open)show302(true)});
@@ -76967,7 +77087,7 @@ function summarize304(snap,title,reason){
 E302('save304').onclick=()=>{
  const url=URL.createObjectURL(new Blob([result302],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-365-'+mode302+'-'+speed303+'mps-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-430-'+mode302+'-'+speed303+'mps-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -76985,6 +77105,27 @@ async function copyTest302(automatic){
 }
 E302('copy302').onclick=()=>copyTest302(false);
 E302('stop302').onclick=()=>finish302('Stopped early');
+// Nonblocking sampled GPU duration. Discard pending samples on disjoint.
+const gl428=deep428?renderer.getContext():null;
+const timer428=gl428?.createQuery?gl428.getExtension('EXT_disjoint_timer_query_webgl2'):null;
+function sample428(b){
+ if(!timer428||!b.measuring||frame%8)return null;
+ const gl=gl428,ext=timer428,queue=b.pending428;
+ const bad=gl.getParameter(ext.GPU_DISJOINT_EXT);
+ while(queue.length&&(bad||gl.getQueryParameter(queue[0],gl.QUERY_RESULT_AVAILABLE))){
+  const q=queue.shift();
+  if(!bad)b.gpu428.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);
+  gl.deleteQuery(q)
+ }
+ if(bad||queue.length>=4||gl.getQuery(ext.TIME_ELAPSED_EXT,gl.CURRENT_QUERY))return null;
+ const q=gl.createQuery();if(q)gl.beginQuery(ext.TIME_ELAPSED_EXT,q);return q
+}
+function stats428(b){
+ const m=renderer.info.memory,g=b.gpu428.sort((a,b)=>a-b);
+ const gpu=g.length?g[Math.ceil(g.length*.95)-1].toFixed(2):'n/a';
+ b.events.unshift('GPU p95 ms '+gpu+' samples '+g.length+' | geometries/textures/programs '+[m.geometries,m.textures,renderer.info.programs?.length].join('/')+' | JS heap MiB '+(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):'n/a')+' | background interruptions '+(b.hidden428||0));
+ return {gpu}
+}
 const parallel306=renderer.extensions.has('KHR_parallel_shader_compile');
 let phase306='main',created306=null;
 function note306(mat,obj,prog,key){
@@ -77030,9 +77171,11 @@ function summarize302(s){
  draw:p(s.d,.5),draw95:p(s.d,.95),update95:p(s.u,.95),calls:Math.round(s.calls/(n||1)),tris:Math.round(s.tris/(n||1)),width:n?s.low+'–'+s.high:'—'}
 }
 function seal302(){
- const b=run302;if(!b||!b.all.g.length)return;
+ const b=run302;
+ if(deep428&&b)for(const q of b.pending428)gl428.deleteQuery(q);
+ if(!b||!b.all.g.length)return;
  if(b.tier!=='Off')b.events.push('Reflection prep draws '+b.draws311+' | first '+(b.first311??0).toFixed(1)+' ms | total '+b.draw311.toFixed(1)+' ms | max '+b.max311.toFixed(1)+' ms | new programs during prep draws '+b.miss311);
- passes302.push({...summarize302(b.all),batch311:b.new311==null?null:[b.new311,Math.round(b.submit311),parallel306?Math.round(b.wait311):'-',Math.round(b.max311),b.miss311].join('/'),events:b.events,parallel306,tier:b.tier,profile303:b.profile303+' | adaptive reflections '+(adaptive308.checked?'on':'off')+' | ending tier '+active308()+' | tier changes '+changes308,setup303:Math.round(b.setup303||0),label:b.label,actual:b.actual,buffer:b.buffer+(b.resized?' | VIEWPORT CHANGED':'')+' | DPR '+dpr315(),seconds:(b.all.total/1000).toFixed(2),waits:desktop?misses:'n/a',
+ passes302.push({...summarize302(b.all),diag428:deep428?stats428(b):undefined,batch311:b.new311==null?null:[b.new311,Math.round(b.submit311),parallel306?Math.round(b.wait311):'-',Math.round(b.max311),b.miss311].join('/'),events:b.events,parallel306,tier:b.tier,profile303:b.profile303+' | adaptive reflections '+(adaptive308.checked?'on':'off')+' | ending tier '+active308()+' | tier changes '+changes308,setup303:Math.round(b.setup303||0),label:b.label,actual:b.actual,buffer:b.buffer+(b.resized?' | VIEWPORT CHANGED':'')+' | DPR '+dpr315(),seconds:(b.all.total/1000).toFixed(2),waits:desktop?misses:'n/a',
   forced:perf296.forced,build:perf296.build.toFixed(1),handoff:perf296.leg.toFixed(1),warm:warmMax.toFixed(1),rows:b.rows.map((v,i)=>({...summarize302(v),name:chambers[course302[i]].name+' ('+(tracks303[i]?.ms/1000).toFixed(1)+' s planned)'})).filter(r=>r.n)});
  run302=null
 }
@@ -77054,14 +77197,14 @@ function learn314(reason){
 function finish302(reason){
  if(!running302)return;
  running302=false;syncScreenLock();engineFrame=()=>{};E302('bar302').hidden=true;seal302();clearQueue();
- const title=reflect306?'Compare reflections':compare302?'Compare settings':mode302==='full'?'Full test':'Quick test';
+ const title=deep428?'Extended graphics diagnostic':reflect306?'Compare reflections':compare302?'Compare settings':mode302==='full'?'Full test':'Quick test';
  const lines=['ForeverWalls '+buildVersion+' | Performance hall v4 | '+title+' | '+reason,
  seedWords(worldSeed)+' ('+worldSeed+') | '+course302.length+' chambers | '+speed303+' m/s along path | '+(compare302?'previsited course':'on-demand course')+' | 72° camera | audio off | '+new Date().toISOString(),
  'Draw = CPU submission. Frame intervals include browser scheduling and rendering.','1% low uses the mean of the slowest 1% of intervals. Streak and excess over budget count only frames >120% of target interval. Prep and warmup are separate.'];
  let snap='';
  try{snap=snapshot301()}catch(e){snap='Hardware unavailable '+e.message}
  if(compare302){
-  lines.push('Locked profile · Balanced 60 FPS · Revised Atrium Print defaults · fixed native percentages · baseline reflections off · Economy, Balanced and Full enable both mirrors. Actual AA and buffer size shown per pass.');
+  lines.push('Locked profile · Balanced 60 FPS · Revised Atrium Print defaults · fixed native percentages · baseline reflections off · Both mirrors enabled for live tiers except passes labeled Floor only or Water only. Actual AA and buffer size shown per pass.');
   if(minimalBoot||postDisabled||!renderer.copyFramebufferToTexture||passes302.some(v=>v.actual.includes('⚠')||v.buffer.includes('VIEWPORT CHANGED')))lines.push('LIMITED COMPARISON · check graphics fallback, viewport and actual AA.');
   snap=snap.replace('SETTINGS AT COPY','SHARED SETTINGS · see each pass for reflections and AA').replace(/live-(floor-)?mirrors=(on|off)/g,'')
  }
@@ -77077,9 +77220,20 @@ function finish302(reason){
  const autoNote314=learn314(reason);
  if(autoNote314)lines.push(autoNote314);
  brief304=summarize304(snap,title,reason);
+ if(deep428){
+  const info=['Flat WebGL · audio off · 60 FPS target · GPU samples cover reflection + main + FX when available. No headset compositor timing.',
+   'Browser '+navigator.userAgent,'Pass | actual AA | FPS / 1% low | frame p95 / p99 / max ms | >50 ms | GPU p95 ms'];
+  for(const v of passes302)info.push([v.label,v.actual,v.fps+'/'+v.lowFPS,v.p95+'/'+v.p99+'/'+v.worst,v.over,v.diag428?.gpu??'n/a'].join(' | '));
+  for(let j=0;j<passes302.length;j+=10){
+   const a=passes302[j],b=passes302[j+9];
+   if(b)info.push(a.actual+' baseline repeat p95 change '+(b.p95-a.p95).toFixed(1)+' ms. Drift can include heat, background load or cache effects.')
+  }
+  brief304=[lines[0],lines[1],...snap.split('\n').filter(x=>/^(GPU |Model |Viewport |CPU )/.test(x)),...info].join('\n');
+  lines.splice(2,0,...info)
+ }
  result302=lines.join('\n');
  show302(true);
- hint302.textContent=title+' · '+speed303+' m/s'+(compare302?' · both surfaces on for live tiers':'')+' · '+reason+' · '+passes302.length+' pass'+(passes302.length===1?'':'es')+' · Ash-Anchor-Tunnel-Temple';
+ hint302.textContent=title+' · '+speed303+' m/s'+(deep428?' · flat browser':compare302?' · both surfaces on for live tiers':'')+' · '+reason+' · '+passes302.length+' pass'+(passes302.length===1?'':'es')+' · '+seedWords(worldSeed);
  reportBox302.replaceChildren();
  const table=document.createElement('table');
  function row(values,head=false){const tr=table.insertRow();for(const t of values){const e=document.createElement(head?'th':'td');e.textContent=t;tr.append(e)}}
@@ -77094,19 +77248,19 @@ function finish302(reason){
  }
  if(compare302){res302=+read302('res',0);adaptiveQuality=adaptiveSwitch.checked=true;try{adaptiveQuality=adaptiveSwitch.checked=localStorage.getItem('fw-adaptive-resolution')!=='0'}catch{}sync302()}
  release315();
- if(compare302&&reason==='Complete')copyTest302(true)
+ if(!deep428&&compare302&&reason==='Complete')copyTest302(true)
 }
 function startPass302(){
  resetAdapt308();
- const tier=reflect306?['Off','Economy','Balanced','Full'][part302]:compare302?['Off','Off','Off','Economy','Balanced','Full'][part302]:quality306;
+ const tier=deep428?(['Off','Off','Off','Off','Balanced','Balanced','Economy','Balanced','Full','Off'][part302]):reflect306?['Off','Economy','Balanced','Full'][part302]:compare302?['Off','Off','Off','Economy','Balanced','Full'][part302]:quality306;
  cache306.valid=false;
  if(compare302){
   res302=sweep302[part302];adaptiveQuality=adaptiveSwitch.checked=false;
-  selectReflection306(tier,true,true)
+  selectReflection306(tier,!deep428||part302!==5,!deep428||part302!==4)
  }
  resolutionScale=adaptiveQuality&&!minimalBoot?hi302/100:1;clearQueue();resize();lastQualityChange=-Infinity;frame=0;
  const actual=aaActual302?'MSAA '+samples302+'×':'Off';
- const profile303='Reflection material '+(tier==='Off'?'none':tier==='Full'?'original':'diffuse')+' | Quality '+tier+(tier!=='Off'?' '+tiers306[tier].w+'x'+tiers306[tier].h:'')+' | Floor reflections '+(liveFloorMirrors?'on':'off')+' | water reflections '+(liveMirrors?'on':'off')+' | FX '+(postDisabled||minimalBoot||!renderer.copyFramebufferToTexture?'unavailable':activeGrade)+' | shadows '+(renderer.shadowMap.enabled?'enabled':'off');
+ const profile303='Reflection material '+(tier==='Off'?'none':tier==='Full'?'original':'diffuse')+' | Quality '+tier+(tier!=='Off'?' '+tiers306[tier].w+'x'+tiers306[tier].h:'')+' | Floor reflections '+(liveFloorMirrors?'on':'off')+' | water reflections '+(liveMirrors?'on':'off')+' | FX '+(deep428&&part302===3?'bypassed':postDisabled||minimalBoot||!renderer.copyFramebufferToTexture?'unavailable':activeGrade)+' | shadows '+(renderer.shadowMap.enabled?'enabled':'off');
  const views308=[];
  if(compare302){
   // Deep preparation for the first main and first reflection passes in each context.
@@ -77117,7 +77271,7 @@ function startPass302(){
    if(tier!=='Off'&&i===2)views308.push([i,.012])
   }
  }
- run302={tier,events:[],draw311:0,max311:0,draws311:0,miss311:0,views308,profile303,prepStart:performance.now(),label:(tier==='Off'?'':tier+' ')+(res302?res302+'%':pcMode)+' '+(contextAA302?'MSAA':'AA off'),actual:actual+(contextAA302!==!!aaActual302?' ⚠':''),
+ run302={tier,gpu428:[],pending428:[],events:[],draw311:0,max311:0,draws311:0,miss311:0,views308,profile303,prepStart:performance.now(),label:(deep428&&(part302<6||part302===9)?names428[part302]+' · ':'')+(tier==='Off'?'':tier+' ')+(res302?res302+'%':pcMode)+' '+(contextAA302?'MSAA':'AA off'),actual:actual+(contextAA302!==!!aaActual302?' ⚠':''),
  buffer:canvas.width+'x'+canvas.height+' '+(adaptiveQuality?'adaptive '+lo302+'–'+hi302+'%':'fixed')+' base DPR '+qualityBase().toFixed(2),
  rows:course302.map(blank302),all:blank302(),elapsed:0,leg303:0,base303:0,last:0,warm:0,prep:compare302?0:course302.length,ui:0};
  if(compare302&&tier!=='Off'){
@@ -77132,7 +77286,7 @@ function boot302(){
  document.body.classList.add('bench302');bootPanel.hidden=true;notice.hidden=true;firstDraw=false;hintsForCopy301();
  inside.visible=true;out.visible=sculpt.visible=false;camera.removeFromParent();camera.near=.06;camera.far=275;
  exitAt=course302.length+1;running302=true;syncScreenLock();if(pinned315){fit315();lock315()}E302('bar302').hidden=false;
- if(mode302==='msaa'){
+ if(second428){
   // A WebGL context change requires a document reload. Retain an independent
   // copy on this exact history entry in case the browser drops session storage.
   const valid=a=>Array.isArray(a)&&a.length===sweep302.length&&a.every(v=>v.rows?.length===course302.length);
@@ -77206,6 +77360,7 @@ function draw302(i,p,now,delta,scan311=null){
  if(scan311){cache306.valid=false;updatePoolReflections(scan311);return}
  created306=[];phase306='reflection';renderer.trace306=note306;
  const prog305=renderer.info.programs?.length||0;
+ const query428=deep428?sample428(run302):null;
  const start=performance.now();
  updatePoolReflections();
  const reflected303=performance.now(),floor303=floorMirrorStrength.value>0,water303=indoorWaterMat.uniforms.useMirror.value>0;
@@ -77214,8 +77369,9 @@ function draw302(i,p,now,delta,scan311=null){
  phase306='main';
  renderMainScene(camera);
  const drawn303=performance.now();phase306='FX';
- renderPrint(time);
+ if(!deep428||part302!==3)renderPrint(time);
  const end303=performance.now();renderer.trace306=null;
+ if(query428){gl428.endQuery(timer428.TIME_ELAPSED_EXT);run302.pending428.push(query428)}
  if(!run302.measuring&&rendered306){
   const b=run302,ms=reflected303-start;
   if(!b.draws311)b.first311=ms;
@@ -77275,36 +77431,43 @@ function benchFrame302(){
  if(idx>=course302.length){
   seal302();
   if(compare302&&++part302<sweep302.length){startPass302();return}
-  if(mode302==='compare'){
+  if(mode302==='compare'||mode302==='deep'){
    try{sessionStorage.setItem(testKey302,JSON.stringify(passes302))}
    catch{finish302('Storage unavailable · MSAA pending');return}
    if(pinned315)try{sessionStorage.setItem(testKey302+'-view',JSON.stringify(view315))}catch{}
-   running302=false;E302('pass302').textContent='Restarting with MSAA…';jump302('#perf-msaa-'+return302+'-'+speed303+'-seed-'+worldSeed,{[testKey302]:passes302,view315});return
+   running302=false;E302('pass302').textContent='Restarting with MSAA…';jump302((deep428?'#perf-deepaa-':'#perf-msaa-')+return302+'-'+speed303+'-seed-'+worldSeed,{[testKey302]:passes302,view315});return
   }
   finish302(passes302.every(x=>x.rows.length===course302.length)?'Complete':'Incomplete · missed chambers');return
  }
  const length=tracks303[idx].ms,p=(b.elapsed-b.base303)/length;
  if(now>b.ui){
   b.ui=now+200;
-  E302('pass302').textContent=(compare302?'Pass '+(part302+1+(mode302==='msaa'?sweep302.length:0))+(reflect306?'/4 · ':'/12 · '):'')+b.label+' · '+Math.ceil((1-p)*length/1000)+'s in leg';
+  E302('pass302').textContent=(compare302?'Pass '+(part302+1+(second428?sweep302.length:0))+(deep428?'/20 · ':reflect306?'/4 · ':'/12 · '):'')+b.label+' · '+Math.ceil((1-p)*length/1000)+'s in leg';
   E302('track302').textContent=speed303+' m/s · '+(idx+1)+'/'+course302.length+' · '+chambers[course302[idx]].name;
   E302('progress302').value=(idx+p)/course302.length
  }
  draw302(idx,p,now,delta)
 }
-listen(document,'visibilitychange',()=>{if(running302&&run302){run302.last=0;previous302=null;clearQueue()}});
+listen(document,'visibilitychange',()=>{if(running302&&run302){if(deep428&&document.hidden)run302.hidden428=(run302.hidden428||0)+1;run302.last=0;previous302=null;clearQueue()}});
 listen(window,'resize',()=>{if(!pinned315&&running302&&run302){run302.last=0;previous302=null;run302.resized=true}});
 
 listen(canvas,'webglcontextrestored',()=>{if(running302){bootPanel.hidden=true;finish302('Interrupted · graphics context restored')}});
 listen(window,'keydown',e=>{if(!running302)return;if(e.key==='Escape')finish302('Stopped early');if(!['Tab','Enter',' '].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
 
+addEventListener('blur',releaseInput426);
+listen(document,'visibilitychange',()=>{if(document.hidden)releaseInput426()});
+listen(canvas,'webglcontextlost',releaseInput426);
+listen(canvas,'lostpointercapture',e=>{
+ if(filmDrag?.id===e.pointerId)filmDrag=null;
+ if(drag?.id===e.pointerId)drag=null
+});
 function resumeCinema371(){
  resetFocus416();
  if(document.hidden||restarting||contextPaused||xrActive||mode302||labName||testingMusic||finale.locked)return;
  // Clear a gesture that started before the browser lost focus. The director
  // owns movement in Cinematic, so no stale touch/drag state may suppress it.
  if(movie){
-  filmDrag=drag=null;zoomTouches.clear();pinchSpan=0;clearKeys();
+  releaseInput426();
   if(startScreen.open)dismissStart();
   repairCinemaShot371();openingStall371=0;
   synchronizeFilmCamera();updateGlideButton();clock.getDelta();viewDirty=true
