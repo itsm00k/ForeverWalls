@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 487</title>
+<title>ForeverWalls · Beta 488</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
@@ -728,7 +728,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-height:500px){#start-screen[open]{align-items:safe center}#start-screen .start-panel{margin:auto 0}#choices478 label{font-size:12px;min-height:32px}#start-screen .start-row button{min-height:40px}}
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 487</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 488</small>
 <div id="choices478" role="group" aria-label="Journey options">
 <label><input type="checkbox" id="start-cinema" autocomplete="off">Cinematic</label>
 <label><input type="checkbox" id="start-skip" autocomplete="off">Skip intro</label>
@@ -766,7 +766,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <p><b>First run · Let it finish.</b> Choose Start test below. No gameplay checkboxes are needed. Keep the tab visible and the window size unchanged. Save the full TXT report at the end. The test runs the garden at 2× and flies through 20 chambers at 65 m/s with audio off.</p>
 <p><b>Second run · Inspect the route.</b> Pause when something breaks the illusion. Back up, drag to look around, then choose <b>Mark view</b> and take a screenshot. Save this report separately. Revisiting a room can warm the graphics cache.</p>
 <!-- Update these priorities with each release using repeatable reports and unresolved visual issues. -->
-<h3>Current priorities · Beta 487</h3>
+<h3>Current priorities · Beta 488</h3>
 <p>Send one uninterrupted report first. Check the reported device, OS, browser, GPU and CPU. Correct missing or inaccurate models and add optional notes before saving. Note browser, hardware and any longer wait before motion starts. Check whether a pause has shifted to a neighboring room.</p>
 <ul>
 <li><b>Hallway continuity.</b> In halls 2, 4, 9, 15 and 19, look back from the far arch. Mark any sconces that start halfway down a wall, panels that turn into discs, or fixtures that pop in as you approach. Check both sides of the planted bays.</li>
@@ -804,7 +804,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 487</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 488</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -857,7 +857,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-width:540px){#bar302{gap:6px;padding:7px 9px;font-size:12px}#bar302 button{padding:8px 9px;font-size:13px}#bar302 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-height:490px){#tray477{padding:5px 9px;bottom:4px}#tray477 strong{padding:1px 0}#tray477 small{display:none}}
 </style>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 487</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 488</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -870,7 +870,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 487</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 488</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -54584,7 +54584,14 @@ function contact340(p,x,z,rx,rz){
  g.addColorStop(0,'rgba(29,17,32,.58)');g.addColorStop(min(rx,rz)/(min(rx,rz)+bleed)*.985,'rgba(34,20,30,.43)');g.addColorStop(1,'rgba(34,20,30,0)');
  c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
 }
+const screens488=new WeakMap();
+function register488(p,kind,x,z,rx,rz,bottom,top){
+ if(!p.userData.room482&&!p.userData.hall488)return;
+ let a=screens488.get(p);if(!a)screens488.set(p,a=[]);
+ if(a.length<180)a.push([kind,x,z,rx,rz,bottom,top])
+}
 function drum(p,m,x,y,z,w,h,d,cast=false){
+ if(h>=5&&w>.45&&w<4&&h>3*w&&!m.transparent)register488(p,'pillar',x,z,w*.86,d*.86,y-h*.5,y+h*.5);
  if(p.userData.floor340&&h>.24&&abs(y-h*.5-H)<.045&&!m.transparent)contact340(p,x,z,w,d);
  const o=mesh(p,disc,m,x,y,z,cast);o.scale.set(w,h,d);return o}
 function pipe(p,m,path,r=.04,sides=7){return mesh(p,new T.TubeGeometry(new T.CatmullRomCurve3(path.map(a=>new V(...a))),max(path.length*2,10),r,sides),m,0,0,0,false)}
@@ -55709,7 +55716,8 @@ function hitsStone(x,z,pad=.36){
  return !!stoneRows.get(Math.floor(z))?.some(b=>abs(z-b.z)<b.r+pad&&(x-b.x)**2+(z-b.z)**2<(b.r+pad)**2)
 }
 const gatePalm={base:Infinity,trunk:new V(),crown:new V()};
-function palm(p,x,y,z,h,r){h*=previewTree;r*=previewTree;const frame389=x===-3.55&&z===2.75,set=frame389?null:courtStart(p,z,['trunk','frond']);let lean=rr(-.2,.2);if(frame389){
+function palm(p,x,y,z,h,r){h*=previewTree;r*=previewTree;
+ register488(p,'leaves',x,z,.65*r,.65*r,y+h-.34*r,y+h+.16*r);const frame389=x===-3.55&&z===2.75,set=frame389?null:courtStart(p,z,['trunk','frond']);let lean=rr(-.2,.2);if(frame389){
  lean=-.023;
  for(let i=0;i<19;i++){
   const u=i/18,L=1.90+1.66*u+.30*sin(i*2.3);
@@ -56817,6 +56825,7 @@ function groveIsland(p,x,z,y,rx,rz,rise,mat,height,freeform=false){
 }
 function placePalm(p,x,z,r,h,mat){groveIsland(p,x,z,0,r,r,.64,mat,h);shadowOval(p,x,z,r+1.1,r+1.1);palm(p,x,H+.64,z,h,min(3.3,h*.70));for(let j=0;j<6;j++){let a=j*TAU/6;tuft(p,x+cos(a)*r*.62,H+.77,z+sin(a)*r*.62,.55,5);broad(p,x+cos(a)*r*.65,H+.64,z+sin(a)*r*.65,.75,4)}}
 function cypress(p,x,z,r,h,mat){
+ register488(p,'leaves',x,z,r*.65,r*.65,H+1,H+h*.76);
  if(previewTree!==1){
   const k=previewTree,branch=group(p,x,H*(1-k),z);
   branch.userData.interior=true;branch.scale.setScalar(k);previewTree=1;
@@ -57333,6 +57342,7 @@ function buildOculus(p,r,portalMat,edge){
 }
 // Layered circular botanical islands recall elaborate indoor gardens suspended over tiled concourses.
 function topiary(p,x,y,z,h,r){
+ register488(p,'leaves',x,z,.85*r,.85*r,y+h-.68*r,y+h+.58*r);
  if(previewTree!==1){
   const k=previewTree,branch=group(p,x,y,z);
   branch.userData.interior=true;branch.scale.setScalar(k);previewTree=1;
@@ -58336,6 +58346,13 @@ function waterfall(p,low,high,thickness,path){
   const [x,z]=path(u,back?-half:half);
   return [x,H+mix(low,high,v),z,null,u,v]
  });
+ if(p.userData.room482||p.userData.hall488){
+  const a=g.attributes.position;
+  for(let j=0;j<n;j+=4){
+   const x=a.getX(j+2),z=a.getZ(j+2);
+   register488(p,'water',x,z,half+abs(a.getX(j)-a.getX(j+4))*.5,half+abs(a.getZ(j)-a.getZ(j+4))*.5,H+low,H+high)
+  }
+ }
  return mesh(p,g,fallsMat,0,0,0,false)
 }
 // Two seed-specific hedge labyrinths with open entrances and a reflecting court.
@@ -63676,7 +63693,7 @@ function moldedHall288(p,l){
  }
 
 }
-function buildPassage277(l,prev,next){let p=group(inside);p.userData.interior=true;l.group=p;
+function buildPassage277(l,prev,next){let p=group(inside);p.userData.interior=p.userData.hall488=true;l.group=p;
  l.downlights468=null;l.frames=[];l.plants=[];l.ponds=[];l.wallPonds=[];l.basinStations=[];l.approachRocks=[];l.destinationPlan=null;l.destinationGarden=null;
  l.molded288=l.mode==='vault'&&l.len>=55&&l.rose289===true;
  if(scenic294[l.mode]){draw294(p,l);return}
@@ -74117,10 +74134,11 @@ const glowFilter=new T.ShaderMaterial({
 });
 mesh(glowScene,filmPlane,glowFilter,0,0,0,false).frustumCulled=false;
 const emulsion=new T.ShaderMaterial({
- uniforms:{garden338:{value:0},...filmAmounts,toneA,toneB,printWeights,doFilm:{value:true},doTone:{value:false},atriumLook:{value:false},sourceFrame:{value:null},texel:{value:new T.Vector2()},tick:{value:0},nearGlow:{value:glowSizes[0].texture},farGlow:{value:glowSizes[1].texture}},
+ uniforms:{previous488:{value:null},mix488:{value:new T.Vector3()},garden338:{value:0},...filmAmounts,toneA,toneB,printWeights,doFilm:{value:true},doTone:{value:false},atriumLook:{value:false},sourceFrame:{value:null},texel:{value:new T.Vector2()},tick:{value:0},nearGlow:{value:glowSizes[0].texture},farGlow:{value:glowSizes[1].texture}},
  depthTest:false,depthWrite:false,toneMapped:false,vertexShader:filmVertex,
  fragmentShader:`varying vec2 screenUV;
- uniform sampler2D sourceFrame,nearGlow,farGlow;
+ uniform sampler2D sourceFrame,nearGlow,farGlow,previous488;
+ uniform vec3 mix488;
  uniform vec4 toneA,printWeights;
  uniform vec2 toneB;
  uniform bool doFilm,doTone,atriumLook;
@@ -74193,6 +74211,7 @@ const emulsion=new T.ShaderMaterial({
    c+=(mist-1.)*.88*luma(broad)*(1.-clamp(luma(c),0.,1.));
    c+=halation*mix(1.1,.66,garden338)*(.51*halo*vec3(1.,.70,.49)+.22*broad*vec3(1.,.35,.13))*(1.-clamp(c,0.,1.));
   }
+  if(mix488.x>0.)c=mix(c,texture2D(previous488,screenUV).rgb,mix488.x);
   vec3 film=clamp(c,0.,1.);
   vec3 curve=film*film*(3.-2.*film);
   c+=(response-1.)*.75*(curve-film);
@@ -74232,7 +74251,9 @@ const emulsion=new T.ShaderMaterial({
    dye+=vec3(.009,.003,-.006)*smoothstep(.10,.36,y)*(1.-smoothstep(.48,.86,y));
    c=mix(c,dye,garden338);
   }
-  gl_FragColor=vec4(clamp(c,0.,1.),1.);
+  if(!doFilm&&mix488.x>0.)c=mix(c,texture2D(previous488,screenUV).rgb,mix488.x);
+  c+=mix488.z*max(vec3(0.),1.-c)*smoothstep(.18,.82,luma(c));
+  gl_FragColor=vec4(clamp(c,0.,1.)*(1.-mix488.y),1.);
  }`
 });
 mesh(printScene,filmPlane,emulsion,0,0,0,false).frustumCulled=false;
@@ -74319,6 +74340,7 @@ function renderPrint(printTime=time,preserveDepth=false,source331=null){
  const w=canvas.width,h=canvas.height;if(!w||!h)return;
  if(!source331)capture331(w,h);
  emulsion.uniforms.sourceFrame.value=source331||filmBuffer;
+ develop488(source331||filmBuffer);
  emulsion.uniforms.texel.value.set(1/w,1/h);
  if(film&&(filmAmounts.halation.value>0||filmAmounts.mist.value!==1||filmAmounts.diffusion.value!==1))printGlow(w,h);
  emulsion.uniforms.tick.value=Math.floor(printTime*24)%4096;
@@ -76415,7 +76437,7 @@ function frame457(l,aspect,fov,early=0){
   }
  }
  const start=edge(1),end=edge(-1);
- return start-end>=(early?17:20)&&(!early||l.front-start<=17)?{l,eye,aim,start,end,aspect}:null
+ return start-end>=(early?17:20)&&(!early||l.front-start<=17)?{l,eye,aim,start,end,aspect,piers488:piers}:null
 }
 // A stationary three-quarter view across the pool. Check the approach,
  // the bank, framing and the return to clear water before committing.
@@ -76491,7 +76513,172 @@ function valid486(a){
  if(a.kind486==='hall')return (roomByZ(z)===a.depart||linkByZ(z)===a.l)&&z<=a.from+1;
  return roomByZ(z)===a.r&&z<=(a.kind486==='arrival'?a.r.front:a.from+1)
 }
+// Editing runs on the flight clock. No scene traversal or framebuffer reads.
+// Save the last raw print input only at an edit, then grade both views together.
+const edit488={serial:0,age:0,span:0,kind:'cut',last:null,spare:null,small:null,hold:null,wait:0,
+ eye:new V(),axis:new V(),loc:new V(),lastZ:NaN,space:null,feature:'',lead:0,stamp:-1};
+function clear488(release=false){
+ const e=edit488;
+ e.last=null;e.span=0;e.hold=null;e.tried=null;e.space=null;e.kind='cut';e.lastZ=NaN;e.feature='';e.lead=0;
+ emulsion.uniforms.mix488.value.set(0,0,0);
+ emulsion.uniforms.previous488.value=null;
+ if(release){e.spare?.dispose();e.small?.dispose();e.spare=e.small=null}
+}
+listen(canvas,'webglcontextlost',()=>clear488(true));
+listen(document,'visibilitychange',()=>clear488());
+listen(window,'resize',()=>clear488(true));
+function active488(){
+ return !xrActive&&!renderer.xr.isPresenting&&!postDisabled&&!minimalBoot&&!document.hidden&&
+ (saver457||(!mode302&&!labName&&director420&&autoCamera&&automated486()&&!drag&&!filmDrag&&!pinchSpan&&flightCameraReady()))
+}
+function transition488(kind,span){
+ const e=edit488,u=emulsion.uniforms;
+ e.kind=kind;e.age=0;e.span=0;e.hold=null;
+ if(kind==='cut'||kind==='match'||kind==='pillar'||kind==='arch'||!e.last||!active488())return;
+ if(e.last===filmBuffer){
+  // The next normal frame capture writes to the spare, never to the held image.
+  const prev=filmBuffer;filmBuffer=e.spare;e.spare=prev;u.previous488.value=prev
+ }else if(buffer331&&e.last===buffer331.texture&&!renderer.getRenderTarget()){
+  // With live AA overrides, keep one small resolved image, never another MSAA scene.
+  const scale=min(1,1280/max(canvas.width,canvas.height));
+  const small=e.small??=new T.WebGLRenderTarget(max(1,Math.round(canvas.width*scale)),max(1,Math.round(canvas.height*scale)),{depthBuffer:false});
+  // Read the resolved RGBA8 texture through a single-sample attachment.
+  // This avoids compiling another presentation shader on the first edit.
+  const gl=renderer.getContext(),tex=renderer.properties.get(buffer331.texture).__webglTexture;
+  if(!tex||!gl.blitFramebuffer||gl.isContextLost())return;
+  const read=gl.createFramebuffer();if(!read)return;
+  try{
+   renderer.setRenderTarget(small);
+   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,read);
+   gl.framebufferTexture2D(gl.READ_FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+   gl.blitFramebuffer(0,0,buffer331.width,buffer331.height,0,0,small.width,small.height,gl.COLOR_BUFFER_BIT,gl.LINEAR)
+  }finally{
+   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.deleteFramebuffer(read);renderer.setRenderTarget(null)
+  }
+  u.previous488.value=small.texture
+ }else return;
+ e.last=null;e.span=span
+}
+function develop488(source){
+ const e=edit488,u=emulsion.uniforms,k=u.mix488.value;
+ if(!active488()){
+  if(e.last||e.span||e.space)clear488();
+  return
+ }
+ e.last=source;
+ // Cache the outgoing lens before the next simulation step moves the rig.
+ camera.getWorldPosition(e.eye);camera.getWorldDirection(e.axis);e.lastZ=player.z;
+ e.space=roomByZ(player.z)||linkByZ(player.z);
+ if(!e.span)return;
+ const t=clamp(e.age/e.span);
+ if(t>=1){e.span=0;k.set(0,0,0);u.previous488.value=null;return}
+ if(e.kind==='shadow'){
+  k.set(1-smooth(t,.32,.43),smooth(t,.0,.32)*(1-smooth(t,.43,1)),0)
+ }else{
+  const f=1-smooth(t,0,1);
+  k.set(f,0,e.kind==='light'?.085*4*f*(1-f):0)
+ }
+}
+// Test the outgoing line of sight against a small set of authored features.
+// World positions use the current section transform, including upper flights.
+function cover488(s,speed){
+ const e=edit488;
+ e.lead=0;e.feature='';
+ if(!s||s!==e.space||!s.group?.visible||abs(player.z-e.lastZ)>5)return;
+ const v=e.loc.copy(e.eye).sub(s.group.position),d=e.axis;
+ const forward=!shot420.lock457&&d.z<-.4;
+ const maxLead=forward?min(9,speed*.65):0;
+ let soon=Infinity;
+ function mark(name,dist){
+  if(dist<0||dist>maxLead||dist>=soon)return;
+  soon=dist;e.lead=dist;e.feature=name
+ }
+ function screen(name,x,z,rx,rz,bottom,top){
+  if(abs(z-v.z)>rz+maxLead+11||abs(x-v.x)>rx+11)return;
+  // Test several depths through the central part of the image.
+  for(let depth=.55;depth<=10;depth+=.8){
+   const y=v.y+d.y*depth;
+   if(y<bottom||y>top)continue;
+   const side=abs(v.x+d.x*depth-x);
+   if(side>rx||depth>max(2.6,rx*6))continue;
+   const dz=v.z+d.z*depth-z;
+   if(abs(dz)<=rz){mark(name,0);return}
+   if(dz>rz)mark(name,dz-rz)
+  }
+ }
+ for(const a of screens488.get(s.group)||[])screen(...a);
+ if(!s.kind&&forward){
+  for(const a of s.frames||[]){
+   const along=v.z-a.z;
+   if(along>=-.35&&along<maxLead+1.8&&abs(v.x-a.x)<entryW*a.scale)
+    mark('arch',max(0,along-1.1))
+  }
+ }
+ if(s.kind){
+  const arch=(z,w,h)=>{
+   const along=v.z-z;
+   if(along<-.7||along>maxLead+2.4||!forward)return;
+   const y=v.y+d.y*max(0,along)-H;
+   if(y>h*.59||abs(v.x+d.x*max(0,along))>w*.54||abs(v.x)<w&&along>-.35)mark('arch',max(0,along-.85))
+  };
+  for(const a of s.lowArches||[])arch(a.z,entryW*a.scale,entryH*a.ys);
+  if(!s.lowCourt&&(s.kind==='portal'||s.kind==='arcade')){
+   const count=s.archCount||5;
+   for(let j=1;j<=count;j++)arch(s.front-j*s.len/(count+1),entryW*archScale(s),entryH)
+  }
+  if(s.kind==='oval')for(let j=1;j<=(s.archCount||5);j++)arch(ovalZ(s,j),ovalInnerW,ovalInnerH);
+  for(const a of s.gates||[])arch(a.z,entryW,entryH)
+ }
+}
+function direct488(dt){
+ const e=edit488,d=shot420,before=angleMode,old=d.lock457,age=lastCut421;
+ if(!active488()){directFlight420(dt);return}
+ const s=roomByZ(player.z)||linkByZ(player.z),speed=d.last.distanceTo(player)/max(.001,dt);
+ e.age+=dt;e.wait-=dt;
+ if(e.hold)e.hold.left-=dt;
+ if(e.wait<=0||e.hold||e.space!==s){
+  cover488(s,speed);e.wait=.065
+ }
+ if(e.hold&&(e.hold.r!==s||e.hold.mode!==before||old||speed<3||speed>32))e.hold=null;
+ directFlight420(dt);
+ const plan=d.lock457;
+ if(before===angleMode&&old===plan)return;
+ e.hold=null;
+ const roll=mix487(worldSeed^Math.imul(++e.serial,2654435761)^routeNumber)/4294967296;
+ const dest=plan?.kind486==='arrival'?plan.r:s?.kind?s:null;
+ const night=dest&&motif322(dest)===2,bright=dest&&motif322(dest)===0;
+ const kind=e.space===s&&e.feature&&e.lead<.9?e.feature:'';
+ // Never stretch a recovery, a portrait reaction or a change of control.
+ if(age<1.45||speed>32||speed<2||before===5||angleMode===5||e.span)return;
+ if(kind)return transition488(kind,kind==='water'?.42:.27);
+ if(plan?.kind486==='arrival'&&bright&&roll<.56)return transition488('light',.83);
+ if(night&&roll<.31||!s?.kind&&roll<.14)return transition488('shadow',.88);
+ if(plan?.match488&&before===0)return transition488('match',0);
+ if(roll>.79&&age>2.6&&(!plan||!plan.next486))return transition488('dissolve',.84+.38*(1-roll)*4);
+ transition488('cut',0)
+}
+
+// Look back through a run of aligned openings. Keep the lens and the entire
+// sightline inside the known clear central lane, even when the hall curves.
+function reverse488(l,speed){
+ if(!l.frames?.length||l.narrow||l.canopyExit370||
+   !['arcade','lagoon','overlook','vault'].includes(l.mode))return null;
+ const start=player.z,span=min(start-l.back-25,clamp(speed*2.6,21,39)),end=start-span,ez=end-13;
+ if(span<speed*2||ez<l.back+11||start>l.front-4)return null;
+ const eye=new V(linkCenter(l,ez),H+raised338(l)+5.3,ez);
+ const aim=new V(linkCenter(l,start-span*.56),player.y+1.1,start-span*.56);
+ const half=Math.tan(camera.fov*PI/360)*camera.aspect;
+ if(abs(eye.y-aim.y)>3.7)return null;
+ for(let j=0;j<=12;j++){
+  const z=mix(ez,start,j/12),dz=z-ez;
+  const x=eye.x+(aim.x-eye.x)*dz/(aim.z-ez);
+  if(abs(linkCenter(l,z)-x)>1.7||dz>=12&&abs(routeCenter(z)-x)+2.2>dz*half*.88)return null
+ }
+ return {l,kind486:'hall',eye,aim,start,end,aspect:camera.aspect,match488:true}
+}
+
 function resetDirector420(){
+ clear488();edit488.serial=0;
  shot420.lastAhead486=-4;shot420.tried486='';shot420.halls486=0;
  shot420.eyeRoom472=null;shot420.eyeAge472=-1;shot420.eyeVisit472=-1;
  shot420.lock457=shot420.plan457=shot420.hall457=shot420.water457=null;shot420.lastPool457=-5;
@@ -76520,6 +76707,19 @@ function directFlight420(dt){
  const corridor421=!r&&(movie||autoGlide&&guided)&&!inExit&&!approach418()?linkByZ(z):null;
  if(d.lock457){
   const a=d.lock457;
+  // A fixed exterior lens can see a pier pass across the rider rather than
+  // across the lens. Finish inside the final interruption if one is available.
+  if(!mode302&&a.piers488&&a.l===corridor421&&z>a.end&&z-a.end<min(12,(a.start-a.end)*.31)&&
+     lastCut421>1.65&&moving421&&active488()){
+   const dx=player.x-a.eye.x,dz=z-a.eye.z;
+   for(const [x,pz,radius] of a.piers488){
+    const f=((x-a.eye.x)*dx+(pz-a.eye.z)*dz)/(dx*dx+dz*dz);
+    if(f>0&&f<1&&hypot(x-a.eye.x-f*dx,pz-a.eye.z-f*dz)<radius*.89){
+     edit488.feature='pillar';edit488.lead=0;
+     d.lock457=null;d.plan457=null;d.hall457=corridor421;cut(0);return
+    }
+   }
+  }
   if(a.kind486){
    if(valid486(a)||(a.next486&&z<=a.end+1&&r===a.r&&valid486(a.next486))){
     // Cut directly from a reverse view inside the room to the outside
@@ -76543,7 +76743,17 @@ function directFlight420(dt){
   if(r&&r!==finalRoom&&r===destinationFor(n)){
    const l=links[chambers.indexOf(r)],left=z-r.back;
    const openHall=l&&(l.mode==='bridge'||l.mode==='crescent');
-   if(openHall&&left<=60&&left>56&&r.front-z>28&&lastCut421>2.1&&l.group?.visible&&d.tried486!=='p'+n&&d.halls486%2===0){
+   // Match the vanishing point of a passage with a reverse view of the same arch.
+   // Re-use the full rider and clearance tests for the entire incoming shot.
+   const e=edit488;
+   if(!mode302&&!angleMode&&lastCut421>4.8&&left>76&&e.space===r&&e.tried!==n&&
+      e.feature&&e.lead<.92&&d.eyeAge472<0&&n-d.lastAhead486>=2&&
+      r.front-z>19&&abs(e.axis.z)>.82&&speed<21){
+    e.tried=n;
+    plan=ahead486(r,z,false,true)
+   }
+   if(plan){plan.match488=true}
+   else if(openHall&&left<=60&&left>56&&r.front-z>28&&lastCut421>2.1&&l.group?.visible&&d.tried486!=='p'+n&&d.halls486%2===0){
     d.tried486='p'+n;
     const exterior=exterior486(l);
     if(exterior){
@@ -76567,12 +76777,25 @@ function directFlight420(dt){
      r.front-z>r.len*.28&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
     d.tried486='i'+n;plan=ahead486(r,z,false)
    }
+  }else if(corridor421&&!mode302&&edit488.space===corridor421&&edit488.feature==='arch'&&
+     edit488.lead<=.95&&!angleMode&&lastCut421>3.4&&speed<19&&n-d.lastAhead486>=2&&
+     edit488.tried!==n&&(edit488.reverseLink!==corridor421||z<edit488.reverseZ)&&corridor421.front-z>4&&z-corridor421.back>max(47,25+speed*2)&&edit488.axis.z<-.84){
+   edit488.reverseLink=corridor421;edit488.reverseZ=z-5;
+   plan=reverse488(corridor421,speed);
+   if(plan){d.hall457=corridor421;d.plan457=null}
   }else if(corridor421&&n+1<exitAt&&n-d.lastAhead486>=2&&lastCut421>2.4&&
     z-corridor421.back<=speed*1.65&&z-corridor421.back>speed*.75&&d.tried486!=='a'+n){
+   // A nearby pier or arch can cover the change. Never wait outside the arrival window.
+   const e=edit488;
+   if(!mode302&&e.space===corridor421&&e.feature&&e.lead>.88&&
+      z-corridor421.back>speed*.86+e.lead&&e.lead<speed*.56)return;
    d.tried486='a'+n;
    const dest=destinationFor(n+1);
    if(dest===approachRoom&&dest!==finalRoom){
-    plan=ahead486(dest,dest.front,true);
+    const axial=!mode302&&!angleMode&&e.axis.z<-.93&&abs(e.axis.y)<.26&&
+     abs(e.eye.x-corridor421.x2)<entryW*.7;
+    plan=axial?ahead486(dest,dest.front,true,true):null;
+    if(plan)plan.match488=true;else plan=ahead486(dest,dest.front,true);
     if(plan){plan.l=corridor421;plan.offset=new V(corridor421.x2-(dest.cx||0),delta338(n),corridor421.back-dest.front)}
    }
   }
@@ -76714,7 +76937,16 @@ function directFlight420(dt){
  if(best===angleMode){d.candidate=0;return}
  const proposed=best*side;
  if(d.candidate!==proposed){d.candidate=proposed;d.since=angleTime}
- if(angleTime-d.since>=.35)cut(best,side);
+ if(angleTime-d.since>=.35){
+  // Only an optional stable shot can wait. Recheck all clearance rules on every proposal.
+  const e=edit488;
+  if(active488()&&speed>=3&&speed<32&&e.feature&&e.lead>.7&&
+    left>end+runway420+e.lead+3&&(!e.hold||e.hold.left>0&&e.hold.proposed===proposed)){
+   e.hold??={r,mode:angleMode,left:.65,proposed};
+   d.probe=0;d.decision=d.total+max(.28,speed*.04);return
+  }
+  cut(best,side)
+ }
  else d.decision=d.total+max(1.5,speed*.36);
 }
 function flightView(dt){
@@ -76722,7 +76954,7 @@ function flightView(dt){
  skipFlight.hidden=ghMounted||xrActive;
 
  if(!templeRide?.skip420&&!(movie&&approach418())&&autoCamera&&flightCameraReady()&&!drag&&!filmDrag&&!pinchSpan&&!paused&&document.activeElement!==quickLens){
-  if(director420)directFlight420(dt);
+  if(director420)direct488(dt);
   else {angleTime+=dt;
   if(angleTime>=5){angleTime-=5;angleMode=(angleMode+1)%angles.length;showAngle();positionView()}}
  }
@@ -80031,7 +80263,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 487 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
+ list.push('Stage cache 488 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -80296,7 +80528,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-487-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-488-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -80743,7 +80975,7 @@ function report440(){
   lines.push(phase+' · freezes ≥1 s '+gaps.length+' · ≥3 s '+gaps.filter(r=>r.ms>=3000).length+' · total ≥1 s '+(gaps.reduce((n,r)=>n+r.ms,0)/1000).toFixed(2)+' s')
  }
  const q453=study453;lines.push(shaderLoad474());
- lines.push('487 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
+ lines.push('488 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
  stats('Flight with GPU wait polls',timeline440.filter(r=>r.name.startsWith('Flight')&&r.wait478));
  stats('Flight near an idle preview (>50 ms only)',timeline440.filter(r=>r.name.startsWith('Flight')&&r.preview478));
  for(const r of timeline440.filter(r=>r.ms>100&&/^(Garden|Flight)/.test(r.name)).sort((a,b)=>b.ms-a.ms).slice(0,16))
@@ -80909,7 +81141,7 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['487 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['488 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
  [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
@@ -81895,7 +82127,7 @@ function startSaver457(){
  }
  function advance(){
   if(cut||!shots.length)return;
-  cut=true;canvas.style.opacity=0;
+  clear488();cut=true;canvas.style.opacity=0;
   setTimeout(()=>{
    cancel459();restore459();index=(index+1)%shots.length;age=0;angle=0;cut=false;openShot()
   },1250)
@@ -81980,7 +82212,15 @@ function startSaver457(){
   if(age>=pref.roomSeconds-1.25&&!still){advance();return}
   const beat=min(2.999999,age*3/(pref.roomSeconds-1.25));
   const wanted=Math.floor(beat);
-  if(wanted!==angle){angle=wanted;openShot();last=now}
+  edit488.age+=delta;
+  if(wanted!==angle){
+   const old=scene457;angle=wanted;openShot();last=now;
+   if(old&&delta<.55&&!still){
+    const kind=angle===2&&(scene457.wide||motif322(old.r)===2)?'shadow':
+      angle===1&&motif322(old.r)===0?'light':'dissolve';
+    transition488(kind,min(pref.roomSeconds*.085,kind==='shadow'?1.55:kind==='light'?1.85:2.2))
+   }else clear488()
+  }
   const dt=min(.1,delta);time+=dt;frame++;
   const {wide,fly,first,eye,aim,r}=scene457;
   const u=clamp(beat-angle),t=.5*u+.25*(1-cos(PI*u));
