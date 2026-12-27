@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 479</title>
+<title>ForeverWalls · Beta 481</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
@@ -728,7 +728,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-height:500px){#start-screen[open]{align-items:safe center}#start-screen .start-panel{margin:auto 0}#choices478 label{font-size:12px;min-height:32px}#start-screen .start-row button{min-height:40px}}
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 479</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 481</small>
 <div id="choices478" role="group" aria-label="Journey options">
 <label><input type="checkbox" id="start-cinema" autocomplete="off">Cinematic</label>
 <label><input type="checkbox" id="start-skip" autocomplete="off">Skip intro</label>
@@ -737,7 +737,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <button id="start-first" autofocus>Start</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 
-</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 479</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
+</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 481</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
 <p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
 <style>
 #brief477a{width:min(654px,95vw);max-width:95vw;max-height:92vh;max-height:92dvh;padding:0;margin:auto;overflow:hidden;background:#0b2124;color:#e4f2ec;border:1px solid #56736e;border-radius:20px;box-shadow:0 18px 70px #0009;font:15px/1.52 system-ui;text-align:left}
@@ -766,9 +766,11 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <p><b>First run · Let it finish.</b> Choose Start test below. No gameplay checkboxes are needed. Keep the tab visible and the window size unchanged. Save the full TXT report at the end. The test runs the garden at 2× and flies through 20 chambers at 65 m/s with audio off.</p>
 <p><b>Second run · Inspect the route.</b> Pause when something breaks the illusion. Back up, drag to look around, then choose <b>Mark view</b> and take a screenshot. Save this report separately. Revisiting a room can warm the graphics cache.</p>
 <!-- Update these priorities with each release using repeatable reports and unresolved visual issues. -->
-<h3>Current priorities · Beta 479</h3>
+<h3>Current priorities · Beta 481</h3>
 <p>Send one uninterrupted report first. Check the reported device, OS, browser, GPU and CPU. Correct missing or inaccurate models and add optional notes before saving. Note browser, hardware and any longer wait before motion starts. Check whether a pause has shifted to a neighboring room.</p>
 <ul>
+<li><b>13 · Buttercup Cascade Steps.</b> Pause at 52.8% and look sideways toward the tiered waterfalls. Check both sides. Look for glowing blue foliage, white bands at the waterline or a change in brightness as you turn. The falling water should stay legible in shadow.</li>
+<li><b>10 · Jade Botanical Terraces.</b> On the inspection pass, check 32.3% from the room and 86.5% in the hall. Face both ways and move ±5 m. Look for a white band at the opening, a sudden dark patch under the lamps or a change as you turn. Tile edges should stay crisp. Check a dark doorway too.</li>
 <li><b>Garden and first atrium.</b> Watch startup, boarding, the glide over the pool, the dark passage and the first three seconds of the bright atrium. Report a dip, a sudden flash, a freeze or late scenery and where it happened. Compare with the gate and the first hallway. For sound, use Start with Cinematic checked after the test. Listen for the drums at flight handoff. The automated test is silent.</li>
 <li><b>3 · Mint Sorbet Cypress Canopy.</b> Watch for a hitch or late foliage on entry. Around 9%, look up. Does a beam cut through the two orange lights or just pass in front?</li>
 <li><b>9 · Midnight Ceramic Arcade.</b> Watch from the end of room 8 through room 10, especially 15–25% of room 9. Watch the tiled floor for a moving seam or reflection. Tell us if the hitch repeats. Near 92%, check the bright strip at the next doorway from both sides.</li>
@@ -799,7 +801,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 479</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 481</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -852,7 +854,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-width:540px){#bar302{gap:6px;padding:7px 9px;font-size:12px}#bar302 button{padding:8px 9px;font-size:13px}#bar302 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-height:490px){#tray477{padding:5px 9px;bottom:4px}#tray477 strong{padding:1px 0}#tray477 small{display:none}}
 </style>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 479</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 481</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -865,7 +867,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 479</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 481</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -58276,6 +58278,12 @@ const fallsMat=lam(0xffffff,{side:T.DoubleSide,transparent:true,depthWrite:false
 fallsMat.onBeforeCompile=function(shader,gl){
  T.Material.prototype.onBeforeCompile.call(this,shader,gl);
  shader.uniforms.fallClock=water.uniforms.time;
+ if(shader.fragmentShader.includes('float shade481=')){
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
+    float contact481=1.-smoothstep(0.,.16,fallST.y);
+    outgoingLight*=mix(vec3(1.),vec3(.52,.47,.43)+contact481*.17,shade481);
+    #include <opaque_fragment>`);
+ }
  shader.vertexShader='varying vec2 fallST;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n fallST=uv;');
  shader.fragmentShader='varying vec2 fallST; uniform float fallClock;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
  {
@@ -63382,7 +63390,7 @@ function moldedHall288(p,l){
 `+shader.fragmentShader.replace('#include <opaque_fragment>',`
     vec3 wp454=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz;
     float f454=doorway463(wp454);
-    outgoingLight+=pool463*(.085+.30*sqrt(max(diffuseColor.rgb,vec3(0.))))*smoothstep(.38,.93,(normal*mat3(viewMatrix)).y);
+    outgoingLight+=pool463*(.020+.24*sqrt(max(diffuseColor.rgb,vec3(0.))))*smoothstep(.38,.93,(normal*mat3(viewMatrix)).y);
     #include <opaque_fragment>`);
   }
   shader.uniforms.tileGeometry=tileGeometry;
@@ -63837,6 +63845,10 @@ function columnHit302(l,x,z){
 function draw294(p,l){
  const m=l.mode,side=l.hand,len=l.len,mid=(l.front+l.back)/2;
  const lamps476=p.userData.lamps476=[];
+ function recess480(x,y,z,r,power,reach){
+  glow476(x,y-.14,z,power*.68,reach,0xff8234);
+  (l.downlights468??=[]).push({x,z,h:y,r,tint:new C(0xffb678).multiplyScalar(.49)})
+ }
  function glow476(x,y,z,power,reach,tint=0xffa252){
   lamps476.push({x,y,z,power,reach,tint})
  }
@@ -64134,7 +64146,7 @@ function draw294(p,l){
   }
   for(let j=0;j<10;j++)tuft(p,x+2.35*cos(j*TAU/10),H+1,mid+2.35*sin(j*TAU/10),.76,6);
   l.plants.push({x,z:mid,r:7.55});
-  soffit(p,x,Y(mid),mid,6.8);glow476(x,Y(mid)-.14,mid,85,20,0xff8234);
+  soffit(p,x,Y(mid),mid,6.8);recess480(x,Y(mid),mid,2.25,85,20);
   for(const s of [-1,1])band(trim,(u,z)=>[s*((4+u*1.4)+abs(lane294(l,z))*.60),.024],.11,.89)
  }
  if(tree){
@@ -64171,10 +64183,10 @@ function draw294(p,l){
   else if(!hel&&!(split&&abs(z-mid)<11))lamp(x+(tree?(i%2?1.25:-1.25):0),min(h-1.12,b+(drop?9:tree?6.95:10.4)),z,drop?.86:.64,h);
   if(sky)for(const s of [-1,1])glow476(x+s*(W(z)-.17),2.23,z,22,8);
   if(low)for(const s of [-1,1]){
-   glow476(x+1.75*s,h-.14,z,14,7,0xff8234);
+   recess480(x+1.75*s,h,z,.65,14,7);
    if(i%2)glow476(x+s*(W(z)-.025),2.86,z,12,6,0xff8234)
   }
-  if(rose||fall)glow476(x+(fall?2:0),h-.14,z,48,16,0xff8234);
+  if(rose||fall)recess480(x+(fall?2:0),h,z,1.42,48,16);
   // Keep the existing approach fill outside the shaft. No alternating
   // pools along an imaginary path through the middle of the spiral.
   if(hel&&abs(z-mid)>27&&i%2===0)fixedPoint(p,0xffab73,67,17,x+lane294(l,z),H+b+5.3+(l.delta338?(z<mid?l.delta338:0):helixRise294(l,z)),z)
@@ -71976,7 +71988,7 @@ function rows455(tex,lo,hi){
 }
 fieldMap.minFilter=fieldMap.magFilter=T.LinearFilter;
 const crown335={value:new V()},groveState366={value:new T.Vector2()},printZones369={value:new V()};
-const fieldUniforms={levels457:{value:new T.Vector4()},gateY457:{value:0},airZones455:{value:[new T.Vector4(),new T.Vector4(),new T.Vector4()]},crown335,groveState366,printZones369,court331:{value:[new T.Vector4(),new T.Vector4(),new T.Vector4()]},tone313:{value:new T.Vector4(1,1,1,0)},gate303:{value:new T.Vector4()},sills463:{value:Array.from({length:17},()=>new T.Vector4())},tint303:{value:new C()},gardenMap:{value:fieldMap},gardenGain:{value:new T.Vector2(1,1)},gardenShift:{value:new T.Vector4()},rearShift280:{value:new T.Vector4()}};
+const fieldUniforms={levels457:{value:new T.Vector4()},gateY457:{value:0},airZones455:{value:[new T.Vector4(),new T.Vector4(),new T.Vector4()]},crown335,groveState366,printZones369,court331:{value:[new T.Vector4(),new T.Vector4(),new T.Vector4()]},tone313:{value:new T.Vector4(1,1,1,0)},gate303:{value:new T.Vector4()},sills463:{value:Array.from({length:21},()=>new T.Vector4())},tint303:{value:new C()},gardenMap:{value:fieldMap},gardenGain:{value:new T.Vector2(1,1)},gardenShift:{value:new T.Vector4()},rearShift280:{value:new T.Vector4()}};
 // Recessed emitters illuminate the corridor from above. Keep their visible
 // faces and bake their broad contribution without a bare bulb under the tile.
 function recessed457(s){
@@ -72183,7 +72195,7 @@ function bakeField(s){
      const shade461=max(shelter461*(.21+.41*towardDay324-.12*towardNight324),
        contrast461*recess461[i]*(1-.48*roof))*(1-opening*sky473);
      const lifted448=(amb+day448*rim448*max(0,1-amb)*.67)*(1-.27*under451)*(1-shade461);
-     const mouth448=opening*sky473;
+     const mouth448=opening*sky473*.32;
      fieldBytes[k]=Math.round(255*(1-.85*mix(lifted448,max(lifted448,.99),mouth448)));
      if(openCourt287){
       const fill=(1-roof)*(1-deep)*(1-edge281[i])*(.4+.6*doors)*(.72+.28*rhythm)*(1-.18*film369);
@@ -72224,12 +72236,7 @@ function bakeField(s){
       fieldBytes[k-2]*=1-.88*shade461;
       fieldBytes[k-1]*=1-.61*shade461
      }
-     // A soft strip of reflected light over the floor and jambs, without adding point lights.
-     if(opening>0){
-      fieldBytes[k-3]+=Math.round(14*mouth448);
-      fieldBytes[k-2]+=Math.round(11*mouth448);
-      fieldBytes[k-1]+=Math.round(10*mouth448)
-     }
+
     }
    }
   }
@@ -72306,7 +72313,7 @@ function bakeField(s){
   // Work only at bake time. A broad downward lobe lights the path and
   // walls. The ceiling receives a fraction of the scattered return.
   for(const {x,z,h,r,tint} of s.downlights468){
-   const spread=clamp(h*.48+r,5,11),reach=spread*1.55;
+   const spread=clamp(h*.55+r,5,13),reach=spread*1.60;
    const j0=max(start,Math.floor((-z-reach)/fieldStep)),j1=min(end,Math.ceil((-z+reach)/fieldStep));
    const i0=max(0,Math.floor((x+63-reach)*.5)),i1=min(64,1+Math.ceil((x+63+reach)*.5));
    const peak=clamp(13/max(5,h),.5,1.22)*clamp(r/1.46,.39,1.18)*53;
@@ -72328,7 +72335,7 @@ function bakeField(s){
     }
    }
   }
- }else if(!s.kind&&s.mode!=='helix'){
+ }else if(!s.kind&&s.mode!=='helix'&&!s.group?.userData.lamps476?.length){
   const hue=new C(s.light??s.tint??0xe6dfea);
   hue.multiplyScalar(1/max(.01,hue.r,hue.g,hue.b)).lerp(new C(0xfff0e7),.47);
   const period=clamp((s.bay||8)*1.7,10,19),phase=(s.front%period)*.13;
@@ -72340,10 +72347,10 @@ function bakeField(s){
     const x=2*i-63-cx,side=smooth(abs(x),w*.18,w*.91);
     const cross=.69+.31*cos(x*.29+PI*t);
     const uniform366=s.molded288||s.mode==='rose'||s.mode==='vault';
-    const mouth366=max(1-smooth(s.front-z,3,18),1-smooth(z-s.back,3,18));
+    // An opening is not a lamp. Scenic halls use their placed sources.
     const pool=recessed457(s)?
-     (23+13*band+6*mouth366)*(.86+.14*side)*(.82+.18*cross)*(level===1?1.22:level===2?.47:.12):
-     ((uniform366?3:6)+(uniform366?42:28)*band+10*mouth366)*(.50+.50*side)*cross*(level===3?.30:level===1?.87:1)*(level===1?.35:.88);
+     (19+10*band)*(.86+.14*side)*(.82+.18*cross)*(level===1?1.22:level===2?.47:.12):
+     ((uniform366?3:6)+(uniform366?34:23)*band)*(.50+.50*side)*cross*(level===3?.30:level===1?.87:1)*(level===1?.35:.88);
     const k=(768*j+64*level+i)*4;
     fieldBytes[k]=min(255,fieldBytes[k]+Math.round(pool*hue.r));
     fieldBytes[k+1]=min(255,fieldBytes[k+1]+Math.round(pool*hue.g));
@@ -72352,6 +72359,7 @@ function bakeField(s){
   }
  }
  // Sample the light just inside each end once, after baking fixtures.
+ contact481(s,start,end);
  // Keep baked irradiance separate from finish tint. White tile is not a source.
  s.lightEnds452=[];
  const sample465=(back,y)=>{
@@ -72402,40 +72410,44 @@ function sill463(i,hall,room,fade,visit,bank=0){
  const a=endTone313(room,ri),b=endTone313(hall,hi);if(!a||!b)return;
  const upper=room===wood319&&landing338(visit)>0;
  const ra=(upper?room.high465:room.lightEnds452)?.[ri]||a,hb=hall.lightEnds452?.[hi]||b;
- const ea=mix(energy463(room,ra),energy463(room,a),.18),eb=mix(energy463(hall,hb),energy463(hall,b),.18);
+ const ea=energy463(room,ra),eb=energy463(hall,hb);
  const diff=ea-eb,peak=max(ea,eb),strength=smooth(peak,.22,1.38);
+ // A shared irradiance sample, with a shoulder for very bright emitters.
+ const joint480=u[17+(bank?2:0)+(far?1:0)];
+ const sum480=.5*(ea+eb),scale480=.77/(1+.48*sum480);
+ joint480.set((ra.r+hb.r)*scale480,(ra.g+hb.g)*scale480,(ra.b+hb.b)*scale480,fade);
  // Dim pairs have less bounce. Keep the source hue, footprint and hard daylight reveal.
  const dim471=(1-smooth(peak,.52,.94))*(1-smooth(abs(diff),.29,.65));
  fade*=1-.24*dim471;
  // Similar exposures need little shared fill. Keep the directed tail
  // and the full opening width when a genuinely brighter source is present.
  const transfer473=smooth(abs(diff),.06,.75);
- const shared473=(.32+.60*transfer473)*(1-.20*dim471);
+ const shared473=(.12+.48*transfer473)*(1-.68*dim471);
  const sky=diff>0&&room.motif322===0&&room.kind!=='lanternwood';
  const power=abs(diff)/(.54+abs(diff))*(.50+.32*strength+(sky?.09:0));
- tint463.copy(diff>=0?ra:hb).lerp(diff>=0?a:b,.18);
- tint463.multiplyScalar(1/max(.01,tint463.r,tint463.g,tint463.b)).lerp(white303,.16);
+ tint463.copy(diff>=0?ra:hb).lerp(diff>=0?a:b,.24);
+ tint463.multiplyScalar(1/max(.01,tint463.r,tint463.g,tint463.b)).lerp(white303,.045);
  const z=far?hall.back:hall.front,x=far?hall.x2:hall.x1,dir=far?1:-1;
  const off=sectionOffset(hall),len=hall.front-hall.back;
  const h=(room.group?.position.y||0)+(room===wood319?landing338(visit):0);
  const width=min(entryW,hallHalfWidth(hall,z));
  const near=room.near465?.[ri+(upper?2:0)]||0;
  const hard=diff>0?max(near,sky?.82:0)*smooth(diff,.08,.82):0;
- const reach=min(len*.82,10+6*strength+5*hard+(sky?2:0));
+ const reach=min(len*.93,12+8*strength+6*hard+(sky?3:0));
  const heightAt=d=>hall.mode==='descent'?floor294(hall,z+dir*d)-floor294(hall,z):
   hall.mode==='helix'&&!hall.delta338&&!far?helixRise294(hall,z+dir*d):0;
  const midY=heightAt(.5*reach),endY=heightAt(reach);
  // Quadratic through the landing, midpoint and end of the beam.
- u[bank+(far?7:6)].set(4*midY-endY,2*endY-4*midY,hard,fade*(.065*strength*shared473+power*(diff>0?.79+.17*hard:.70)));
+ u[bank+(far?7:6)].set(4*midY-endY,2*endY-4*midY,hard,fade*(.03*strength*shared473+power*(diff>0?.48+.09*hard:.44)));
 
  const sample=z+dir*reach*.65;
  anchor.set(x+(off?.dx||0),z+(off?.dz||0),H+h,dir*width);
  shape.set((linkCenter(hall,sample)-x)/(reach*.65),reach,
-  fade*shared473*(.31+.095*strength)*smooth(peak,.20,.88),fade*(.50+.17*hard)*power*(diff>=0?1:-1));
+  fade*shared473*(.09+.06*strength)*smooth(peak,.30,1.08),fade*(.34+.09*hard)*power*(diff>=0?1:-1));
  // Carry a bright passage into the darker court. Preserve the original
  // energy at the sill and taper before the room's central light pool.
  const carry466=diff<0?smooth(power,.09,.42)*(.55+.45*strength):0;
- const depth466=min(9.2,5.4+4*power)+8.4*carry466;
+ const depth466=8+5*power+8*carry466;
  light.set(tint463.r,tint463.g,tint463.b,min(room.len*.32,depth466))
 }
 // Keep the two passages independent. Retire the distant one gradually
@@ -72506,7 +72518,7 @@ function portal303(){
   const weight=(bridge?.64:.49)*(.42+.58*neutral);
   hue313.lerp(white303,1-weight).multiplyScalar(1-(bridge?.22:.045)*contrast*neutral)
  }
- tone.set(hue313.r,hue313.g,hue313.b,fade);
+ tone.set(hue313.r,hue313.g,hue313.b,fade*.32*contrast);
  const x=r?r.cx:(entry?s.x1:s.x2);
  gate.set(x,z,0,side*reach)
 }
@@ -72556,44 +72568,50 @@ function syncField(){
  else v.set(0,0,0,0)
 }
 const sillProfile454=`
-uniform vec4 sills463[17];
+uniform vec4 sills463[21];
+vec4 join480=vec4(0.);
 vec3 wall465=vec3(0.);
 vec3 pool463=vec3(0.);
-float footprint454(vec3 p,vec4 a,vec4 shape,vec4 light,vec4 beam){
+float footprint454(vec3 p,vec4 a,vec4 shape,vec4 light,vec4 beam,vec4 bounce480){
  float d=(p.z-a.y)*sign(a.w);
  if(a.w==0.||d<=-light.w||d>=shape.y)return 0.;
  float hall=max(0.,d);
  float dx=abs(p.x-a.x-hall*shape.x);
  // Leave some light at the jambs. Feather the edge beyond the opening.
  float halfW=abs(a.w);
- float lateral=1.-smoothstep(.65*halfW,1.32*halfW+.13*abs(d),dx);
+ float lateral=1.-smoothstep(.76*halfW,1.39*halfW+.14*abs(d),dx);
  float u=hall/shape.y;
  float h=p.y-a.z-u*(beam.x+u*beam.y);
- if(h< -1.65||h>12.)return 0.;
+ if(h< -1.65||h>17.)return 0.;
  float vertical=1.-smoothstep(.32,1.65,abs(h));
  float depth=d<0.?-d/light.w:d/shape.y;
- float fall=1.-smoothstep(.16*beam.z,1.,depth);
+ float fall=1.-smoothstep(.07*beam.z,1.,depth);
  float side=d*sign(shape.w);
- float incident=smoothstep(-3.6,.8,side);
+ float incident=smoothstep(-10.,5.,side);
  float base=shape.z*fall;
  float tail=abs(shape.w)*incident*fall;
  // Side walls take a wider, lower-energy wash than the floor.
  float sideMask=1.-smoothstep(.86*halfW,1.48*halfW+.13*abs(d),dx);
  float heightMask=smoothstep(-1.65,.0,h)*(1.-smoothstep(3.+2.*beam.z,12.,h));
- wall465+=light.rgb*(beam.w*fall*sideMask*heightMask*(.14+.86*incident));
- float value=(base+tail)*lateral*vertical;
- pool463+=light.rgb*value;
+ float mix480=bounce480.a*sideMask*smoothstep(-1.65,-.25,h)*(1.-smoothstep(13.,17.,h))*
+   (1.-smoothstep(0.,min(7.5,d<0.?light.w:shape.y),abs(d)));
+ if(mix480>join480.a)join480=vec4(bounce480.rgb,mix480);
+ wall465+=light.rgb*(beam.w*fall*sideMask*heightMask*(.12+.88*incident)*smoothstep(.05,1.7,h));
+ float return480=max(0.,shape.w)*.58*(1.-smoothstep(-1.,4.,d))*fall*fall;
+ float value=(base+tail+return480)*lateral*vertical;
+ // Overlap through short passages without adding two full contributions.
+ pool463+=light.rgb*value*(1.-min(.85,max(pool463.r,max(pool463.g,pool463.b))));
  return value;
 }
 float doorway463(vec3 p){
  // Select by surface position, independent of which way the camera faces.
  if(p.z>sills463[16].x){
-  float rearA=footprint454(p,sills463[8],sills463[9],sills463[10],sills463[14]);
-  float rearB=footprint454(p,sills463[11],sills463[12],sills463[13],sills463[15]);
+  float rearA=footprint454(p,sills463[8],sills463[9],sills463[10],sills463[14],sills463[19]);
+  float rearB=footprint454(p,sills463[11],sills463[12],sills463[13],sills463[15],sills463[20]);
   return min(1.,rearA+rearB);
  }
- float first=footprint454(p,sills463[0],sills463[1],sills463[2],sills463[6]);
- float second=footprint454(p,sills463[3],sills463[4],sills463[5],sills463[7]);
+ float first=footprint454(p,sills463[0],sills463[1],sills463[2],sills463[6],sills463[17]);
+ float second=footprint454(p,sills463[3],sills463[4],sills463[5],sills463[7],sills463[18]);
  return min(1.,first+second);
 }`;
 const fieldShader=`
@@ -72627,6 +72645,7 @@ vec3 mist455(vec3 rgb,vec3 base,float density,float d){
  vec3 color=mix(base,localAir455.rgb,roomMix455);
  return mix(mix(rgb,color,haze455(d,density)),base,smoothstep(204.,273.,d));
 }
+float shade481=0.;
 float gardenExposure=1.0,plantLight282=1.0,blend313=0.,deckMask474=0.;
 vec3 plantCoord283=vec3(0.);float plantRoom283=0.;
 vec3 gardenBounce(vec3 pos){
@@ -72673,7 +72692,7 @@ vec3 gardenBounce(vec3 pos){
  if(p.z>-20.0 || p.z<${deepestZ.toFixed(4)})return vec3(0.0);
  if(p.z>-58.0){
   gardenExposure=mix(1.0,mix(gardenGain.x,gardenGain.y,smoothstep(33.0,35.0,-p.z)),smoothstep(20.0,22.0,-p.z));
-  return .18*wall465+.045*tint303*reveal365;
+  return .18*wall465;
  }
 
  float h=clamp((p.y-(${(H-14).toFixed(4)}))/12.0,0.0,11.0);
@@ -72697,7 +72716,7 @@ vec3 gardenBounce(vec3 pos){
  }
  float room280=smoothstep(.005,.149,f.a);
  f.a=min(1.,(1.-f.a)/.85);
- vec3 spill=f.rgb*(255.0/64.0);
+ vec3 spill=mix(f.rgb*(255.0/64.0),join480.rgb,.74*join480.a);
  float pocket280=smoothstep(.75,3.35,max(spill.r,max(spill.g,spill.b)));
  // Retain contact detail when flying alongside a dark wall. Leave bright
  // fixtures independent of the indirect lighting and its falloff.
@@ -72707,15 +72726,17 @@ vec3 gardenBounce(vec3 pos){
  gardenExposure=mix(gardenGain.x,gardenGain.y*shade280,room280);
  float corridor365=smoothstep(.22,1.20,max(spill.r,max(spill.g,spill.b)));
  gardenExposure*=mix(.65+.42*corridor365,1.,room280);
+ // Soften the atlas classification change, retaining local shadow detail.
+ gardenExposure=mix(gardenExposure,min(gardenExposure,.71+.18*corridor365),.84*join480.a);
  // Attenuate the canopy's broad sky fill separately from local lamp spill.
  plantCoord283=vec3(clamp((p.x+64.)/128.,.008,.992),uv.y,p.y-${H.toFixed(4)});
  plantRoom283=room280;
  plantLight282=mix(1.,(.12+.88*shade280)*(.34+.48*pocket280),room280);
  spill*=mix(1.,.76+.24*pocket280,room280*(1.-shade280));
- spill+=.43*wall465+.025*tint303*reveal365;
+ spill+=.42*wall465;
  // The floor already receives the colored pool. Avoid lifting every material toward a fixed exposure.
- spill+=.34*pool463;
- gardenExposure*=1.+.135*min(1.,max(wall465.r,max(wall465.g,wall465.b)));
+ // Apply the floor spill once, after shading. Keep it in the reflection input.
+ 
  gardenExposure*=1.-.135*smoothstep(.34,.95,daylight324);
  // Deep shade below the canopy, with pools only where actual lamps
  // contribute energy. Above it the starry sky gives a dim cool fill.
@@ -72736,7 +72757,11 @@ vec3 gardenBounce(vec3 pos){
  float night407=grove365*groveState366.x;
  float cool407=max(0.,spill.b-max(spill.r,spill.g));
  spill.b-=cool407*night407*(.69+.15*under365);
- floorLight458=spill+daylight324*key325;
+ floorLight458=spill+daylight324*key325+pool463;
+ // Only foliage and cascades consume this value. Local light lifts the shadow response.
+ float local481=max(floorLight458.r,max(floorLight458.g,floorLight458.b));
+ shade481=max(spill327,plantRoom283*(1.-smoothstep(.12,.48,daylight324))*
+   (1.-smoothstep(.18,.59,shade280))*.64)*(1.-smoothstep(.47,1.72,local481));
  return spill+mix(vec3(.004,.015,.055),vec3(.004,.007,.011),night407)*low*room280;
 }
 `;
@@ -72942,7 +72967,7 @@ T.Material.prototype.onBeforeCompile=function(shader,gl){
     outgoingLight+=spill327*vec3(.14,.19,.31)*sqrt(max(diffuseColor.rgb,vec3(0.)))*(.08+.34*up325+.74*facet325);
     outgoingLight=mix(outgoingLight,chalk325+.18*outgoingLight,min(1.,daylight324*1.12));
     outgoingLight*=gardenExposure*sqrt(gardenExposure)*mix(vec3(1.),tone313.rgb,blend313);
-    #include <opaque_fragment>`:'vec3 normal324=normal*mat3(viewMatrix); float skylight324=max(0.,dot(normal324,vec3(-.54,.76,.36))); float sheltered461=plantRoom283*(1.-skylight324)*(.09+.48*daylight324)*(1.-floor451); outgoingLight*=vec3(1.)-sheltered461*vec3(1.,.91,.69); outgoingLight+=daylight324*(.09+1.18*skylight324)*(1.-.91*max(0.,normal324.y))*key325*sqrt(max(diffuseColor.rgb,vec3(0.))); outgoingLight *= gardenExposure * sqrt(gardenExposure) * mix(vec3(1.),tone313.rgb,blend313); outgoingLight+=pool463*(.085+.30*sqrt(max(diffuseColor.rgb,vec3(0.))))*smoothstep(.38,.93,normal324.y);\n#include <opaque_fragment>')
+    #include <opaque_fragment>`:'vec3 normal324=normal*mat3(viewMatrix); float skylight324=max(0.,dot(normal324,vec3(-.54,.76,.36))); float sheltered461=plantRoom283*(1.-skylight324)*(.09+.48*daylight324)*(1.-floor451); outgoingLight*=vec3(1.)-sheltered461*vec3(1.,.91,.69); outgoingLight+=daylight324*(.09+1.18*skylight324)*(1.-.91*max(0.,normal324.y))*key325*sqrt(max(diffuseColor.rgb,vec3(0.))); outgoingLight *= gardenExposure * sqrt(gardenExposure) * mix(vec3(1.),tone313.rgb,blend313); outgoingLight+=pool463*(.020+.24*sqrt(max(diffuseColor.rgb,vec3(0.))))*smoothstep(.38,.93,normal324.y);\n#include <opaque_fragment>')
  .replace('#include <lights_fragment_begin>',sharedLightChunk437)
 };
 // Keep pearl variants distinct during asynchronous compilation and context recovery.
@@ -73309,7 +73334,7 @@ function botanicalMaterial(source,zone){
     float facing283=max(0.,side283+.42*up283);
     float edge283=leafDir283.w*min(1.,leafSheen);
     vec3 warm283=vec3(.128,.098,.021)*energy283.x;
-    vec3 cool283=vec3(.026,.108,.141)*energy283.y;
+    vec3 cool283=vec3(.026,.108,.141)*energy283.y*(1.-.73*shade481);
     vec3 sky283=vec3(.038,.123,.073)*plantLight282*(.2+up283*up283);
     float patch283=(.16+.84*detail*detail)*(.18+.76*facing283+.48*edge283);
     rgb+=glint340*reach283*max(0.,side283)*gardenGain.y*(warm283+cool283)*.73;
@@ -73320,6 +73345,7 @@ function botanicalMaterial(source,zone){
     rgb+=plantRoom283*min(1.6,botGain)*tint*detail*shade*(.24+.76*plantLight282)*
        (${wood?'vec3(.048,.026,.013)':'vec3(.056,.097,.028)'})*(.6+.62*daylight324);
     ${garden&&!wood?'rgb*=vec3(1.04,1.,.82)*(.80+.23*detail)*(.46+.79*smoothstep(.04,.89,facing339))*mix(vec3(1.),vec3(1.54,1.32,1.04),smoothstep(4.,7.,plantCoord283.z));':''}
+    rgb*=1.-shade481*${wood?'.16':'.32'};
     vec3 leaf335=mist455(rgb,mist,mistDensity,-viewPoint.z);
     // World-space night coloration, consistent from both routes.
     float z335=cameraPosition.z+(vec4(viewPoint,0.)*viewMatrix).z;
@@ -73672,7 +73698,7 @@ function gateSurface(source,owner,roomColor){
     float rim274=pow(1.-clamp(dot(n,eye),0.,1.),3.);
     vec3 tileColor=hardGain*vec3(.045,.063,.09)*rim274*(1.-joint)+glaze*variation*(light+.29*fill)+hardGain*vec3(.19*glint*(1.-.52*finishTile.x)+.105*lip)*(1.-.96*finishTile.y);
     vec3 energy=(tileColor+glaze*daylight324*mix(vec3(.72,.60,.49),vec3(.50,.63,.78),clamp(-zoneCool451,0.,1.))*(.55+.28*up292+.17*max(0.,dot(n,key))))*gardenExposure;
-    energy+=pool463*(.085+.30*sqrt(max(glaze,vec3(0.))))*smoothstep(.38,.93,up292);
+    energy+=pool463*(.020+.24*sqrt(max(glaze,vec3(0.))))*smoothstep(.38,.93,up292);
     vec3 rgb=energy/(1.+energy/.86);
     rgb=mix(rgb,rgb*.25+vec3(.038,.027,.035),joint*.87);
     gl_FragColor=vec4(mist455(rgb,mist,gateFog407,-viewPoint.z),1.);
@@ -74529,8 +74555,9 @@ function lanternLight268(s){
 // One bounded spray batch per wet chamber. Samples use the already built
 // fall mesh so no source geometry or second reflection pass is needed.
 const spray276=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
- uniforms:{clock276:driftClock},vertexShader:`
+ uniforms:{clock276:driftClock,court331:fieldUniforms.court331},vertexShader:`
  uniform float clock276;
+ uniform vec4 court331[3];
  attribute float phase;
  varying float opacity276;
  void main(){
@@ -74541,7 +74568,11 @@ const spray276=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:
   float size=mix(.048,.55+t*.68,mist);
   q.x+=sin(phase*45.+t*2.)*.52*t+size*uv.x;
   q.y+=t*(1.9-mist*.88)+uv.y*size*.78;
-  opacity276=fog*sin(t*3.14159)*mix(.53,.115,mist)*smoothstep(.65,3.,-q.z);
+  float z481=(modelMatrix*vec4(position,1.)).z;
+  vec4 zone481=court331[0];
+  if(z481<zone481.x)zone481=court331[1];else if(z481>zone481.y)zone481=court331[2];
+  float night481=max(0.,-zone481.z)*smoothstep(-.45,3.5,min(z481-zone481.x,zone481.y-z481));
+  opacity276=(1.-night481*mix(.29,.68,mist))*fog*sin(t*3.14159)*mix(.53,.115,mist)*smoothstep(.65,3.,-q.z);
   gl_Position=projectionMatrix*q;
  }`,fragmentShader:`
  varying float opacity276;
@@ -74574,10 +74605,29 @@ function spill283(s){
   }
  }
 }
+function contact481(s,start,end){
+ const points=s.group?.userData.contacts481;
+ if(!points?.length||s.motif322!==2)return;
+ for(const {x,y,z} of points){
+  const slice=clamp((y+14)/12,0,11);
+  const j0=max(start,Math.floor((-z-4)/fieldStep)),j1=min(end,Math.ceil((-z+4)/fieldStep));
+  for(let j=j0;j<j1;j++)for(let i=max(0,Math.floor((x+59)/2));i<min(64,1+Math.ceil((x+67)/2));i++){
+   const d2=(2*i-63-x)**2+((j+.5)*fieldStep+z)**2;
+   if(d2>=16)continue;
+   for(let a=Math.floor(slice);a<=Math.ceil(slice);a++){
+    const k=(768*j+64*a+i)*4;
+    const local=max(fieldBytes[k],fieldBytes[k+1],fieldBytes[k+2]);
+    const f=(1-abs(slice-a))*(1-d2/16)**2*(1-smooth(local,44,96));
+    fieldBytes[k+1]=min(255,fieldBytes[k+1]+Math.round(3*f));
+    fieldBytes[k+2]=min(255,fieldBytes[k+2]+Math.round(6*f))
+   }
+  }
+ }
+}
 function sprayAtFalls276(s){
  if(!s.kind||s.group.userData.spray276)return;
  const g=s.group,inv=g.matrixWorld.clone().invert(),verts=[],tex=[],phase=[],indices=[],q=new V();
- const shine283=spill283(s);
+ const shine283=spill283(s),contacts481=g.userData.contacts481=[];
  g.traverse(o=>{
   if(o.parent?.userData.wing253)return;
   if(o.material===orangeLantern&&o.isMesh&&o.geometry===dropGeo){
@@ -74586,6 +74636,10 @@ function sprayAtFalls276(s){
   if(o.material!==fallsMat)return;
   const points283=o.geometry.attributes.position;
   for(const u of [4,16,28])shine283(q.fromBufferAttribute(points283,u).applyMatrix4(o.matrixWorld).applyMatrix4(inv),true,1);
+  if(contacts481.length<96){
+   q.fromBufferAttribute(points283,16).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+   contacts481.push({x:q.x+(s.cx||0),y:q.y-H,z:q.z})
+  }
   if(phase.length>=1024)return;
   const a=o.geometry.attributes.position;
   for(let i=0;i<24&&phase.length<1024;i++){
@@ -74597,6 +74651,10 @@ function sprayAtFalls276(s){
    indices.push(n,n+1,n+2,n,n+2,n+3)
   }
  });
+ if(contacts481.length&&s.motif322===2&&!s.pending251){
+  const lo=max(0,Math.ceil(-s.front/fieldStep-.5)),hi=min(fieldRows,Math.ceil(-s.back/fieldStep-.5));
+  contact481(s,lo,hi);rows455(fieldMap,lo,hi)
+ }
  if(!phase.length)return;
  const geo=new T.BufferGeometry();
  for(const [key,data,size] of [['position',verts,3],['uv',tex,2],['phase',phase,1]])geo.setAttribute(key,new T.Float32BufferAttribute(data,size));
@@ -79619,7 +79677,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 479 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
+ list.push('Stage cache 481 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -79884,7 +79942,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-479-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-481-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -80331,7 +80389,7 @@ function report440(){
   lines.push(phase+' · freezes ≥1 s '+gaps.length+' · ≥3 s '+gaps.filter(r=>r.ms>=3000).length+' · total ≥1 s '+(gaps.reduce((n,r)=>n+r.ms,0)/1000).toFixed(2)+' s')
  }
  const q453=study453;lines.push(shaderLoad474());
- lines.push('479 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
+ lines.push('481 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
  stats('Flight with GPU wait polls',timeline440.filter(r=>r.name.startsWith('Flight')&&r.wait478));
  stats('Flight near an idle preview (>50 ms only)',timeline440.filter(r=>r.name.startsWith('Flight')&&r.preview478));
  for(const r of timeline440.filter(r=>r.ms>100&&/^(Garden|Flight)/.test(r.name)).sort((a,b)=>b.ms-a.ms).slice(0,16))
@@ -80496,7 +80554,7 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['479 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['481 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
  [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
