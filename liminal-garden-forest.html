@@ -23,24 +23,29 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 474a</title>
+<title>ForeverWalls · Beta 476a</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
 // changes only the hash, leaving the old scene and animation loop alive.
-const saver457=location.hash.toLowerCase()==='#screensaver',flight457=location.hash.toLowerCase()==='#flight';
+
 const shortcut457=h=>/^#(?:flight|screensaver)$/i.test(h);
-const hallEntry448=location.hash.toLowerCase()==='#performance';
+
 const testRoute448=h=>/^#perf(?:ormance$|-)/i.test(h);
 if(!location.hash||shortcut457(location.hash)||testRoute448(location.hash)){
  try{sessionStorage.removeItem('fw371-journey-intent');sessionStorage.removeItem('everhalls-next')}catch{}
 }
+let route476=null,pending476=false;
+const special476=h=>shortcut457(h)||testRoute448(h)||/^#(debug$|builder(?:-|$)|music(?:-|$)|seed[=-]|game-)/i.test(h);
+function navigate476(){
+ if(route476)route476(location.hash,history.state);
+ else pending476=true
+}
 window.addEventListener('hashchange',e=>{
- const from=new URL(e.oldURL).hash,to=location.hash;
- if(shortcut457(from)||shortcut457(to)||testRoute448(from)||testRoute448(to))location.reload()
+ if(special476(new URL(e.oldURL).hash)||special476(location.hash))navigate476()
 });
 window.addEventListener('pageshow',e=>{
- if(e.persisted&&(hallEntry448||!location.hash))location.reload()
+ if(e.persisted&&(!location.hash||location.hash.toLowerCase()==='#performance'))navigate476()
 });
 document.addEventListener('DOMContentLoaded',()=>window.load442.dom=performance.now(),{once:true});
 window.addEventListener('load',()=>window.load442.load=performance.now(),{once:true});
@@ -695,7 +700,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 }
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 474a</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 476a</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
@@ -707,7 +712,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 474a</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. One reload · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 476a</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. One reload · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -723,7 +728,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <small role="status" id="note302"></small><textarea id="text302" aria-label="Test report" readonly hidden></textarea>
 </dialog>
 <div id="bar302" hidden><div><b id="pass302"></b><span id="track302"></span><progress id="progress302" max="1" value="0"></progress></div><button id="stop302">End test</button></div>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 474a</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 476a</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -736,7 +741,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 474a</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 476a</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -21110,17 +21115,17 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates, stages433 
  function stage433(type,src){
   if(!reuse433)return WebGLShader(gl,type,src);
   const key=type+'|'+stageKey456(src);
-  const stats=renderer.audit438;
+  const stats=renderer.audit438,stageLimit475=renderer.compact434?256:192;
   if(stats)stats.lookups456=(stats.lookups456||0)+1;
   let shader=stages433.get(key);
   if(shader){stages433.delete(key);hits433++}
   else {shader=WebGLShader(gl,type,src);if(stats)stats.misses456=(stats.misses456||0)+1}
   stages433.set(key,shader);
   if(stats){
-   stats.high456=Math.max(stats.high456||0,Math.min(192,stages433.size));
+   stats.high456=Math.max(stats.high456||0,Math.min(stageLimit475,stages433.size));
    
   }
-  if(stages433.size>192){
+  if(stages433.size>stageLimit475){
    if(stats)stats.evict456=(stats.evict456||0)+1;
    const first=stages433.keys().next().value;
    gl.deleteShader(stages433.get(first));stages433.delete(first)
@@ -31278,7 +31283,7 @@ class WebGLRenderer {
 
 			if(_this.prime441&&program!==_this.prime441)return null;
    if((_this.study453||_this.entrySlice453)&&(program.live441||program.warm441))return null;
-   if(_this.preview449&&!program.isReady()){_this.wait449=true;return null}
+   if(_this.preview449&&!program.isReady()){_this.wait449=program;return null}
    const p_uniforms = program.getUniforms(),
 				m_uniforms = materialProperties.uniforms;
 
@@ -54114,7 +54119,18 @@ function reloadCinema371(){
   return saved?.path===location.pathname&&saved.cinema===true
  }catch{return false}
 }
-async function enterWorld(run=null){gardenCue=0;templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=run?.musicSeed331??nextSongSeed(0);
+async function enterWorld(run=null){
+ route476=null;
+ if(/^#music(?:-|$)/i.test(location.hash)){studio476();return}
+ const hash476=location.hash.toLowerCase(),saver457=hash476==='#screensaver',flight457=hash476==='#flight',hallEntry448=hash476==='#performance';
+ const builder476=location.hash.match(/^#builder(?:-(.+))?$/i),labName=builder476?'builder':undefined;
+ let linkedSeed=0;
+ if(builder476?.[1])try{linkedSeed=parsePhrase(decodeURIComponent(builder476[1]).replace(/-/g,' '))}catch{}
+ function register476(){
+  route476=jump302;
+  if(pending476){pending476=false;window.setTimeout(navigate476,0)}
+ }
+ gardenCue=0;templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=run?.musicSeed331??nextSongSeed(0);
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
@@ -58079,6 +58095,19 @@ fallsMat.onBeforeCompile=function(shader,gl){
 };
 // A closed footprint swept vertically. The two translucent faces give the
 // curtain depth from either side without occluding the plants behind it.
+function outlet476(p,low,high,thickness,path){
+ const depth=thickness*.5+.055;
+ const rim=grid(16,4,(u,v,i,j)=>{
+  const [x,z]=path(u,j===1||j===2?depth:-depth);
+  return [x,H+high+(j===0||j===1||j===4?.028:-.085),z]
+ });
+ // Both path windings occur on mirrored balconies.
+ const a=rim.index.array;const ids=Array.from(a);
+ for(let i=0;i<a.length;i+=3)ids.push(a[i],a[i+2],a[i+1]);
+ rim.setIndex(ids);
+ mesh(p,rim,offLamp,0,0,0,false);
+ return waterfall(p,low,high-.061,thickness,path)
+}
 function waterfall(p,low,high,thickness,path){
  const n=32,half=thickness/2;
  const g=grid(2*n+2,1,(_,v,i)=>{
@@ -58308,7 +58337,7 @@ function oasis(p,r,mat,edge){
    const z=r.front-r.len*(.14+.178*k+.025*s),x=s*(r.w-8.6),h=dy*(1+((k+(s>0?1:0))%2));
    drum(p,bank,x,H+h-.55,z,3.1,1.1,4.6,false);volume(r,x,z,3.1,4.6,h-1.1,h,true,'disc');
    waterSoundPositions.push({room:r,x:x+(r.cx||0)-s*3.4,y:h*.44,z,fall:true});
-   waterfall(p,.18,h,.56,(u,d)=>{
+   outlet476(p,.18,h,.56,(u,d)=>{
     const dz=(u-.5)*5.6;
     return [x-s*(3.1*sqrt(1-(dz/4.6)**2)+.26+d),z+dz]
    });
@@ -58855,7 +58884,8 @@ function buildCourt(p,r,mat,edge){
   drum(p,ceramic,0,H+top,z,width+.22,.82,1.72);
   drum(p,light,0,H+top-.42,z,width+.1,.09,1.65);
   for(const s of [-1,1])drum(p,mat,s*(width-.18),H+top/2,z-.56,.33,top,.33);
-  waterfall(p,bottom,top-.4,.52,(u,d)=>[(2*u-1)*width*.94,z+.49+d]);
+  box(p,offLamp,0,H+top-.49,z+.49,width*1.92,.084,.62,false);
+  waterfall(p,bottom,top-.512,.52,(u,d)=>[(2*u-1)*width*.94,z+.49+d]);
   volume(r,0,z,width+.42,2.38,0,top+.46);
   waterSoundPositions.push({room:r,x:r.cx,y:1,z,fall:true});fixedPoint(p,r.fill,117,19,0,H+3,z+3)
  }
@@ -59446,7 +59476,7 @@ function violetGarden(p,r,mat,edge){
     if(j%3===0)ivy(p,x+(rad+.53)*cos(a),H+Y,z+(d+.53)*sin(a),3.7,.36)
    }
    for(let side of [-1,1]){
-    waterfall(p,i?Y-height/3:.17,Y+.05,.13,(u,v)=>[x+(rad+.56+v)*sin((u-.5)*.87),z+side*(d+.56+v)*cos((u-.5)*.87)]);
+    outlet476(p,i?Y-height/3:.17,Y+.05,.13,(u,v)=>[x+(rad+.56+v)*sin((u-.5)*.87),z+side*(d+.56+v)*cos((u-.5)*.87)]);
     fixedPoint(p,0x79bfff,124,19,x,H+Y-1,z+side*(d+2))
    }
   }
@@ -59710,7 +59740,7 @@ function hybridVault(r,mat,edge){
    drum(p,ivoryTile,x,H+y-.62,Z0,3.5,1.24,3.5);
    drum(p,ice,x,H+y-.9,Z0,3.55,.1,3.55);
    if(forest)clippedTree(p,x,H+y,Z0,6,3.4);
-   waterfall(p,base+.18,y,.17,(u,v)=>[x+(3.5+v)*sin((u-.5)*3.7),Z0+(3.5+v)*cos((u-.5)*3.7)]);
+   outlet476(p,base+.18,y,.17,(u,v)=>[x+(3.5+v)*sin((u-.5)*3.7),Z0+(3.5+v)*cos((u-.5)*3.7)]);
    volume(r,x,Z0,3.7,3.7,base,y+(forest?8:0),false,'disc')
   }
  }
@@ -60291,7 +60321,7 @@ function richCourt254(r,root,tile,edge){
     drum(p,i===1?shadow:pale,x,H+Y/2,z,R,Y,R);
     drum(p,light,x,H+Y,z,R+.17,.26,R+.17);
     drum(p,seam,x,H+Y-.23,z,R+.025,.12,R+.025);
-    if(!sky)waterfall(p,i*top/3+.05,Y+.15,.095,(u,v)=>{const a=PI*(.5+u)*side;return [x+(R+.19+v)*cos(a)*side,z+(R+.19+v)*sin(a)]})
+    if(!sky)outlet476(p,i*top/3+.05,Y+.15,.095,(u,v)=>{const a=PI*(.5+u)*side;return [x+(R+.19+v)*cos(a)*side,z+(R+.19+v)*sin(a)]})
    }
    if(sky)palm(p,x,H+top+.1,z,6.5,2.4);
    else globe247(p,orangeLantern,x,H+top+.86,z,.82,.82,.82);
@@ -60457,7 +60487,8 @@ function sweepRoom(r,p,tile,edge){
  if(split337(r))centerpiece337(r,p,tile,edge);
  if(wet&&!garden&&!split337(r)){
   const t=shape===3?.29:.395,z=Z(t),[x]=bank((t-.055)/.89,.5),top=h*.71;
-  waterfall(p,.14,top,.22,(u,v)=>[x+side*v,z+(u-.5)*5.8]);
+  box(p,offLamp,x,H+top-.5,z,.35,.112,5.94,false);
+  waterfall(p,.095,top-.54,.22,(u,v)=>[x+side*v,z+(u-.5)*5.8]);
   box(p,edge,x,H+top,z,2.5,.95,6.4,false);
   box(p,blueGlow,x-side*1.28,H+top-.25,z,.1,.19,6.4,false);
   volume(r,x,z,1.32,3.23,0,top+.5);
@@ -60573,7 +60604,7 @@ function soaring266(r,tile){
     const hi=Y-1.1;
     drum(p,stone,x,H+hi,z,2.74,.91,3.1);
     volume(r,x,z,2.74,3.1,hi-.46,hi+.46,true,'disc');
-    waterfall(p,low,hi+.42,.17,(u,d)=>[x+(2.65+d)*sin((u-.5)*1.8),z+(2.92+d)*cos((u-.5)*1.8)]);
+    outlet476(p,low,hi+.42,.17,(u,d)=>[x+(2.65+d)*sin((u-.5)*1.8),z+(2.92+d)*cos((u-.5)*1.8)]);
     const mist=new T.Sprite(new T.SpriteMaterial({map:spellGlowTexture,blending:T.AdditiveBlending,color:0x78caff,transparent:true,opacity:.46,depthWrite:false}));
     mist.scale.set(8.3,2.1,1);mist.position.set(x,H+low+.36,z+3.2);p.add(mist);
     fixedPoint(p,0x62cbff,285,22,x,H+low+3,z+3.7)
@@ -60963,7 +60994,10 @@ function lakeStoneOverlook(r,q,half,mat,edge,key){
     volume(r,fallX,zz+1.05,1.66,1.48,base,base+.63,false,'disc');wet=true
    }
    if(wet){
-    waterfall(p,receiving+.035,top-.31,.14,(u,d)=>[fallX+(u-.5)*rx*1.25,zz+d]);
+    const curtain476=wet&&receiving===water?rx*1.25:min(1.22,rx*1.25);
+    box(p,mat,fallX,H+top-.21,zz-.075,curtain476+.26,.22,.39,false);
+    box(p,offLamp,fallX,H+top-.345,zz,curtain476+.065,.079,.236,false);
+    waterfall(p,receiving-.018,top-.375,.14,(u,d)=>[fallX+(u-.5)*curtain476,zz+d]);
     waterSoundPositions.push({room:r,x:fallX+(r.cx||0),z:zz,y:top+(r.drop||0)-.6,fall:true})
    }
   }
@@ -63597,6 +63631,10 @@ function columnHit302(l,x,z){
 
 function draw294(p,l){
  const m=l.mode,side=l.hand,len=l.len,mid=(l.front+l.back)/2;
+ const lamps476=p.userData.lamps476=[];
+ function glow476(x,y,z,power,reach,tint=0xffa252){
+  lamps476.push({x,y,z,power,reach,tint})
+ }
  const sky=m==='bridge',hel=m==='helix',rose=m==='crescent',fall=m==='falls',low=m==='squeeze',drop=m==='descent',tree=m==='canopy',split=m==='split';
  const Z=t=>mix(l.front,l.back,t),X=z=>base294(l,z),W=z=>width294(l,z),F=z=>floor294(l,z),Y=z=>height294(l,z);
  const mat=wallTile(l.tint,1,1),trim=wallTile(split?'#fdd080':low?'#efaba2':hel?'#ccaddc':sky?'#e2d6c8':'#dec8bd',1,1);
@@ -63629,7 +63667,8 @@ function draw294(p,l){
  }
  function lamp(x,y,z,r,top){
   if(top>y+r)drum(p,bronze,x,H+(top+y)*.5,z,.031,top-y,.031);
-  ball(p,orangeLantern,x,H+y,z,r,r,r)
+  ball(p,orangeLantern,x,H+y,z,r,r,r);
+  glow476(x,y,z,hel?67:r<.6?21:43,hel?13.5:r<.6?8:11)
  }
  function arches(s,dist,lo,hi,n,b,h,a){
   const start=lo,end=hi;
@@ -63659,7 +63698,9 @@ function draw294(p,l){
    band(far,(u,z)=>[s*(W(z)+depth-9+u*9),h]);
    for(let i=0;i<8;i++){
     const z=Z(.015+.97*(i+.5)/8);
-    ball(p,warmGlow,X(z)+s*(W(z)+depth-6),H+h+2,z,.27,.42,.27)
+    const xx=X(z)+s*(W(z)+depth-6);
+    ball(p,warmGlow,xx,H+h+2,z,.27,.42,.27);
+    glow476(xx,h+2,z,12,6.4,0xff8234)
    }
   }
   band(ink,(u,z)=>[s*(W(z)+depth*u),base]);
@@ -63689,19 +63730,68 @@ function draw294(p,l){
     }
    }
   },256,256);
-  const crown=std(0x819b85,.96,{map:leaves,side:T.DoubleSide,emissive:0x070e0c});
+  // A deep, shadowed backing sits above the crowns. Turn it down at the
+  // sides, so no bright horizontal ceiling meets the edge of the wall.
+  const crown=std(0x354238,.99,{map:leaves,side:T.DoubleSide});
   const veil=grid(24,112,(u,t)=>{
-   const z=Z(t),x=(2*u-1)*W(z),edge=abs(2*u-1);
-   const y=min(Y(z)-.1,11.2-1.22*edge*edge+.52*cos(x*1.23+t*31)+.48*sin(z*.92-x*.36));
-   return [X(z)+x,H+y,z,null,x/6+.09*sin(t*23),z/6+.13*cos(x)]
+   const z=Z(t),x=(2*u-1)*(W(z)+.055),edge=abs(2*u-1);
+   const y=min(Y(z)-.18,12.36-2.38*edge**3+.45*cos(x*1.23+t*31)+.39*sin(z*.92-x*.36));
+   return [X(z)+x,H+y,z,null,x/5+.09*sin(t*23),z/5+.13*cos(x)]
   },true);
   mesh(p,veil,crown,0,0,0,false).name='Botanical tunnel canopy';
   const n=Math.ceil(len/3.4);
   for(let j=0;j<n;j++)for(let s=-1;s<=1;s++){
    const z=Z((j+.5+.18*s)/n),x=X(z)+s*W(z)*.61+.56*cos(2.1*j+s);
-   const y=H+9.92+.35*sin(j*2.7+3*s);
-   inst(p,'crownbush',x,y,z,3.26,1.37,2.77,0,j*2.4,0);
-   inst(p,'crowntwig',x,y-1.19,z,2.41,1.64,1,.74,j*2.4,s*.32)
+   const y=H+10.16+.39*sin(j*2.7+3*s);
+   inst(p,'crownbush',x,y,z,3.54,1.54,2.88,0,j*2.4,0);
+   inst(p,'crowntwig',x,y-1.19,z,2.41,1.64,1,.74,j*2.4,s*.32);
+  }
+  // Interleave the first two trees with side foliage at both ends.
+  for(const sign of [-1,1])for(let j=0;j<5;j++)for(const side of [-1,1]){
+   const d=2.15+j*3.18+.33*side,z=sign>0?l.front-d:l.back+d;
+   const phase=j*2.399+side*1.3+sign;
+   const x=X(z)+side*(W(z)-1.1-.35*sin(phase)),y=H+9.55+.49*cos(phase);
+   inst(p,'crownbush',x,y,z,2.19,1.53,2.27,.15*sin(phase),.3*cos(phase),side*.28);
+   inst(p,'crowntwig',x-side*.97,y-.95,z+.33*cos(phase),2.86,2.18,1,.64,phase,.26);
+  }
+
+  // One bit per approach, independent of build order and travel direction.
+  // Cluster the stone and root flare in the same footprint beside the lane.
+  for(const end of [1,-1]){
+   if(!((l.detail>>>(end>0?12:22))&1))continue;
+   const z=end>0?l.front-3.26:l.back+3.26;
+   const axis=X(z),hand=((l.detail>>>(end>0?10:18))&1)?1:-1;
+   for(const side of [-1,1]){
+    const treeSide=side===hand,x=axis+side*6.05;
+    const top=treeSide?3.05:1.6;
+    mallStonePart(p,x,z,-.11,1.55,top,1.83,side>0?PI:0,0x978a76);
+    mallStonePart(p,x+side*.68,z+end*.42,.10,1.03,top*1.36,1.16,side<0?PI:0,0xc7b899);
+    mallStonePart(p,x-side*.76,z+end*.89,-.06,1.03,top*.54,1.12,PI,0xe3d6b7);
+    mallStonePart(p,x-side*.97,z-end*.79,-.11,.84,top*.42,1.04,0,0xb1ab91);
+    for(let k=0;k<5;k++){
+     const xx=x-side*(1.04+.19*cos(k*2)),zz=z+(k-2)*.68;
+     const yy=H+top*(.36+.22*sin(k*1.7));
+     inst(p,'crownbush',xx,yy,zz,.62,.46,.67,.12,k,.19,0xc4d09a);
+     inst(p,'crowntwig',xx-side*.32,yy+.34,zz,1.18,1.15,1,.26,k,.23,0xdde3bd)
+    }
+    l.approachRocks.push({x,z,rx:1.84,rz:2.04,top:top*1.36+.13});
+    if(!treeSide)continue;
+    const bole=(u,v,w,h,r)=>{
+     const dx=side*(w-u),dy=h-v;
+     inst(p,'trunk',x+side*(u+w)*.5,H+(h+v)*.5,z,r,hypot(dx,dy)+.14,r,0,0,-Math.atan2(dx,dy))
+    };
+    bole(-.12,1.32,.25,5.08,.72);
+    bole(.25,4.94,-.58,7.5,.56);
+    bole(-.58,7.43,-3.14,9.34,.36);
+    bole(.09,5.65,.72,9.41,.33);
+    bole(.02,3.48,-1.28,1.24,.37);
+    l.approachRocks.push({x,z,rx:.99,rz:.76,top:8.42});
+    for(let k=0;k<5;k++){
+     const xx=x-side*(k*.78),yy=H+9.21+.46*sin(k*1.91)+.14*k;
+     inst(p,'crownbush',xx,yy,z,1.77,1.24,1.94,.13,k,.12,0xc1d6be);
+     inst(p,'crowntwig',xx,yy-.79,z+end*1.24,1.97,1.46,1,.57,k,.31,0xd5e7c3)
+    }
+   }
   }
  }else if(!sky&&!hel)band(drop?ink:mat,(u,z)=>[(2*u-1)*W(z),Y(z)]);
  if(sky||hel){
@@ -63759,7 +63849,11 @@ function draw294(p,l){
     drum(p,far,x,H-8,z,5.3,10,5.3);
     if(j%2===0)clippedTree(p,x,H-3,z,5.1,2.6);
     else{
-     drum(p,blueGlow,x,H-2.96,z,4.1,.16,4.1);
+     drum(p,trim,x,H-2.89,z,4.18,.26,4.18);
+     const pond476=mesh(p,new T.CircleGeometry(3.85,40),indoorWaterMat,x,H-2.74,z,false);
+     pond476.rotation.x=-PI/2;indoorWater.push(pond476);
+     drum(p,trim,x,H+1.7,z,1.76,.34,1.76);
+     drum(p,offLamp,x,H+1.52,z,1.55,.085,1.55);
      waterfall(p,-3,1.5,.22,(u,d)=>[x+(1.4+d)*cos(TAU*u),z+(1.4+d)*sin(TAU*u)])
     }
    }
@@ -63786,7 +63880,11 @@ function draw294(p,l){
    }
    band(mat,(u,z)=>[-W(z)-6*u,Y(z)]);
    band(ink,(u,z)=>[-W(z)-6*u,-5]);
-   waterfall(p,-4.8,16.1,.45,(u,d)=>{const z=Z(.101+.798*u);return [X(z)-W(z)-2.4+d+.46*sin(6*PI*u),z]});
+   const lip476=(z,u)=>-W(z)-2.4+.46*sin(6*PI*u);
+   band(trim,(u,z,t)=>[mix(-W(z)-5.98,lip476(z,t)+.42,u),16.22],.101,.899,32);
+   band(offLamp,(u,z,t)=>[lip476(z,t)+.34,16.06+.15*u],.101,.899,32,true);
+   band(offLamp,(u,z,t)=>[lip476(z,t)+.34-.68*u,16.06],.101,.899,32);
+   waterfall(p,-.41,16.08,.45,(u,d)=>{const z=Z(.101+.798*u);return [X(z)+lip476(z,u)+d,z]});
    continue
   }
   wall(hel?far:mat,z=>s*W(z),hel?()=>-40:F,hel?()=>54:Y);
@@ -63831,7 +63929,7 @@ function draw294(p,l){
   }
   for(let j=0;j<10;j++)tuft(p,x+2.35*cos(j*TAU/10),H+1,mid+2.35*sin(j*TAU/10),.76,6);
   l.plants.push({x,z:mid,r:7.55});
-  soffit(p,x,Y(mid),mid,6.8);
+  soffit(p,x,Y(mid),mid,6.8);glow476(x,Y(mid)-.14,mid,85,20,0xff8234);
   for(const s of [-1,1])band(trim,(u,z)=>[s*((4+u*1.4)+abs(lane294(l,z))*.60),.024],.11,.89)
  }
  if(tree){
@@ -63866,7 +63964,15 @@ function draw294(p,l){
   }
   else if(rose||fall)soffit(p,x+(fall?2:0),h,z,1.56);
   else if(!hel&&!(split&&abs(z-mid)<11))lamp(x+(tree?(i%2?1.25:-1.25):0),min(h-1.12,b+(drop?9:tree?6.95:10.4)),z,drop?.86:.64,h);
-  if(i%2===0)fixedPoint(p,low?0xff979e:fall?0x94deff:sky?0xffdbab:0xffab73,low?34:110,21,x+lane294(l,z),H+b+5.3+(hel?helixRise294(l,z):0),z)
+  if(sky)for(const s of [-1,1])glow476(x+s*(W(z)-.17),2.23,z,22,8);
+  if(low)for(const s of [-1,1]){
+   glow476(x+1.75*s,h-.14,z,14,7,0xff8234);
+   if(i%2)glow476(x+s*(W(z)-.025),2.86,z,12,6,0xff8234)
+  }
+  if(rose||fall)glow476(x+(fall?2:0),h-.14,z,48,16,0xff8234);
+  // Keep the existing approach fill outside the shaft. No alternating
+  // pools along an imaginary path through the middle of the spiral.
+  if(hel&&abs(z-mid)>27&&i%2===0)fixedPoint(p,0xffab73,67,17,x+lane294(l,z),H+b+5.3+(l.delta338?(z<mid?l.delta338:0):helixRise294(l,z)),z)
  }
 }
 function helixDraw294(p,l,mat,trim,ink,far,lamp,band){
@@ -63907,7 +64013,9 @@ function helixDraw294(p,l,mat,trim,ink,far,lamp,band){
   for(const h of [-18,-4,10,24]){
    const xx=x+20.4*cos(a),zz=mid+20.4*sin(a);
    drum(p,trim,xx,H+h,zz,1.29,.51,1.29);
-   ball(p,warmGlow,x+19.42*cos(a),H+h+1.65,mid+19.42*sin(a),.27,.58,.27)
+   const sx=x+19.42*cos(a),sz=mid+19.42*sin(a);
+   ball(p,warmGlow,sx,H+h+1.65,sz,.27,.58,.27);
+   p.userData.lamps476.push({x:sx,y:h+1.65,z:sz,power:26,reach:8.8,tint:0xff8234})
   }
   drum(p,lilac,x+20.4*cos(a),H+4,mid+20.4*sin(a),.95,86,.95)
  }
@@ -64057,8 +64165,16 @@ function groveGates338(r,p,tile){
    for(let j=0;j<5;j++)inst(p,'crownbush',s*(8.7+j*1.55),H+13.24,z+dir*2,1.84,1.29,1.85,0,j,0);
   }
   for(let j=-5;j<=5;j++){
-   inst(p,'crownbush',j*1.7,H+12.38+.26*cos(j*2),z+dir*4.1,2.26,1.32,2,0,j,0);
+   inst(p,'crownbush',j*1.7,H+12.32+.34*cos(j*2),z+dir*(4.1+.35*sin(j*1.65)),2.26,1.32,2,0,j,0);
    inst(p,'crowntwig',j*1.7,H+11.97,z+dir*4.86,2,1.18,1.93,.5,j,0)
+  }
+  // Short, staggered branches bridge the gap from the arch to the outer crown.
+  // Keep the lower edge above the existing canopy and below the upper landing.
+  for(let i=-5;i<=5;i++){
+   const x=i*1.49,phase=i*2.37+dir,edge=abs(i)/5;
+   const yy=H+12.19+.17*sin(phase)-.39*edge**4;
+   inst(p,'crownbush',x,yy,z+dir*(1.67+.25*cos(phase)),2.06,1.04,2.02,0,.12*sin(phase),.08*cos(phase));
+   inst(p,'crowntwig',x+.28,yy-.65,z+dir*(.84+.27*sin(phase)),2.33,1.36,1.32,.61,phase,.18)
   }
   for(const top of [false,true]){
    const o=box(p,tile,0,H+(top?14:0)+5.88,z-dir*.21,15.1,11.84,.12,false);
@@ -65075,7 +65191,7 @@ function portalLandscaping(r,trim){
         if(falling){
          const fx=xx+side*rx*.24,fz=zz-end*rz*.76,hi=floor+height*.58;
          box(p,trim,fx,H+hi-.10,fz+end*.20,rx*.42,.20,.48,false);
-         waterfall(p,floor+.46,hi-.04,.15,(u,d)=>[fx+(u-.5)*rx*.32,fz-end*d]);
+         outlet476(p,floor+.46,hi-.04,.15,(u,d)=>[fx+(u-.5)*rx*.32,fz-end*d]);
          waterSoundPositions.push({room:r,x:fx+(r.cx||0),z:fz,y:hi+(r.drop||0)-.2,fall:true})
         }
        }
@@ -68017,6 +68133,12 @@ async function restartEngine(next){
  for(const entry of baseGardens.values())collect(entry.old.group);
  for(const s of ctrls){s.c.remove(s.line);s.c.removeFromParent()}
  for(const a of assets)a.dispose?.();
+ if(next.route476){
+  // Retire the backing stores of procedural textures before allocating
+  // the next world. Many cloned maps share a single painted canvas.
+  for(const a of assets)if(a.isCanvasTexture&&a.image instanceof HTMLCanvasElement&&a.image.width&&!a.image.isConnected)a.image.width=0;
+  assets.clear()
+ }
  release331();copy331.dispose();reflection.dispose();filmBuffer?.dispose();glowFilter.dispose();for(const target of glowSizes)target.dispose();renderer.renderLists?.dispose();
  for(const node of Array.from(document.body.children||[]))if(isGameUI(node))node.remove();
  for(const node of originalUI)document.body.insertBefore(node.cloneNode(true),canvas);
@@ -68029,6 +68151,23 @@ async function restartEngine(next){
   renderer.dispose();
   try{renderer.forceContextLoss()}catch{}
   canvas.remove();sharedRenderer=null;
+  if(next.route476){
+   try{autoAccept372=localStorage.getItem('fw-cinema-auto-accept')==='1'}catch{autoAccept372=false}
+   if(!location.hash||shortcut457(location.hash)||testRoute448(location.hash)){
+    try{sessionStorage.removeItem(cinemaKey371);sessionStorage.removeItem('everhalls-next')}catch{}
+   }
+   if(!next.test475){
+    window.boot440=null;delete panel284.dataset.test;
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    begin284();return enterWorld()
+   }
+  }
+  if(next.test475){
+   const boot=window.boot440;
+   boot.reset475=performance.now();
+   await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+   begin284();bootStatus.textContent='Creating a fresh graphics context…';tick284();return enterWorld()
+  }
   return enterWorld(next)
  }
  try{history.replaceState(null,'',location.href.split('#')[0]+(next.explicit?'#seed='+seedWords(next.seed):''))}catch{}
@@ -68298,6 +68437,7 @@ function openMusicStudio(e){
  holder.append(root);
  const shadow=root.attachShadow({mode:'open'});
  holder.showModal();
+ cleanups.push(()=>{if(holder.isConnected)holder.dispose476?.()});
  mountMusic(shadow,holder,(chosen,keep,params,phase)=>{
   const changedGroove=keep&&['tempo','flightPulse','sync','swing','density','grooveStyle','grooveMix','mood'].some(k=>tuning[k]!==params[k]);
   testingMusic=false;holder.remove();if(keep){rememberMix(songSeed,tuning);Object.assign(tuning,params)}
@@ -71848,15 +71988,13 @@ function bakeField(s){
   section:s,p:{x:a.x+(s.cx||0),y:H+a.y,z:a.z},
   source:{color:new C(a.tint),distance:a.radius,intensity:110*a.power,decay:1.65,print369:a.power*film369}
  })):[],virtual369=local268.concat(authored369);
- // Bake the helix sconces at the same coordinates as the luminous glass.
- // They light the outer lane locally and never consume live light slots.
- if(s.mode==='helix'){
-  const x=(s.x1+s.x2)/2,z=(s.front+s.back)/2;
-  const source={color:warmGlow.color,distance:8.8,intensity:45,decay:2};
-  for(let j=0;j<16;j++){
-   const a=pier457(s,j);
-   for(const h of [-18,-4,10,24])virtual369.push({section:s,source,p:{x:x+19.42*cos(a),y:H+h+1.65,z:z+19.42*sin(a)}})
-  }
+ // Splat scenic fixtures onto adjacent height slices. Reconstruct equal
+ // brightness at the actual emitter even between 12 m sample planes.
+ for(const f of s.group?.userData.lamps476||[]){
+  const h=clamp((f.y+14)/12,0,11),t=h-Math.floor(h);
+  const source={color:new C(f.tint),distance:f.reach,intensity:f.power,decay:2,
+   level476:h,norm476:1/((1-t)**2+t*t)};
+  virtual369.push({section:s,source,p:{x:f.x,y:H+f.y,z:f.z}})
  }
  // Record fixture proximity once per bake, separately for each landing.
  const near465=s.near465=[0,0,0,0];
@@ -71884,7 +72022,9 @@ function bakeField(s){
   const x0=Math.max(0,Math.floor((p.x+64-radius)/2)),x1=Math.min(64,Math.ceil((p.x+64+radius)/2));
   const z0=Math.max(start,Math.floor((-p.z-radius)/fieldStep)),z1=Math.min(end,Math.ceil((-p.z+radius)/fieldStep));
   for(let level=0;level<12;level++){
-   const dy2=(H-14+level*12-p.y)**2;
+   const w476=l.norm476?max(0,1-abs(level-l.level476))*l.norm476:1;
+   if(!w476)continue;
+   const dy2=l.norm476?0:(H-14+level*12-p.y)**2;
    const cone457=down457?mix(1.20,.19,smooth(level*12-14-(p.y-H),-5,2)):1;
    if(dy2>=rr)continue;
    for(let j=z0;j<z1;j++){
@@ -71898,7 +72038,7 @@ function bakeField(s){
      // the source, including ordinary cool lamps and broad bounced light.
      const canopy407=s.kind==='lanternwood'&&s.h>=22&&s.len>=95&&p.y<H+8.5;
      const shield366=canopy407?1-.985*smooth(level*12-14,4,12):1;
-     const gain=cone457*shield366*weight322*amount*(l.decay<1?28:17)*(1+.34*(1-d/rr)**3),k=(768*j+64*level+i)*4;
+     const gain=w476*cone457*shield366*weight322*amount*(l.decay<1?28:17)*(1+.34*(1-d/rr)**3),k=(768*j+64*level+i)*4;
      fieldBytes[k]=Math.min(255,fieldBytes[k]+Math.round(gain*rgb328.r));
      fieldBytes[k+1]=Math.min(255,fieldBytes[k+1]+Math.round(gain*rgb328.g));
      fieldBytes[k+2]=Math.min(255,fieldBytes[k+2]+Math.round(gain*rgb328.b))
@@ -72393,6 +72533,12 @@ for(const [m,amount] of [[saffron,.29],[sleeve,.28],[orangeHood,.23],[maskMat,.1
  const cache=m.customProgramCacheKey();
  m.customProgramCacheKey=()=>cache+'-robes333'
 }
+const exteriorOnly475=new WeakSet();
+if(desktop&&!labName&&!minimalBoot){
+ for(const m of [skin,crownSkin,drapeFinish381,materials.crag381,pathMat,bigStep,littleStep,stairJoint,...stairBlocks]){
+  if(m)exteriorOnly475.add(m)
+ }
+}
 const sharedLightChunk437=T.ShaderChunk.lights_fragment_begin.replace('getAmbientLightIrradiance( ambientLightColor )','getAmbientLightIrradiance( ambientLightColor ) + gardenBounce(geometryPosition)');
 const baseCompile=T.Material.prototype.onBeforeCompile;
 T.Material.prototype.onBeforeCompile=function(shader,gl){
@@ -72523,6 +72669,12 @@ T.Material.prototype.onBeforeCompile=function(shader,gl){
   shader.vertexShader='uniform float softTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+motion+'\n')
  }
  if(desktop&&(this===littleSkin||finishes358.has(this)))return;
+ if(exteriorOnly475.has(this)){
+  // These fixed garden surfaces end before the first indoor light volume.
+  // Still apply the studio, shadow, material, tone and film passes.
+  if(this===skin||this===crownSkin)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_begin>',T.ShaderChunk.lights_fragment_begin);
+  return
+ }
  if(!fieldEnabled||!shader.fragmentShader.includes('#include <lights_fragment_begin>'))return;
  Object.assign(shader.uniforms,fieldUniforms);
  shader.fragmentShader=shader.fragmentShader.replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n'+fieldShader)
@@ -73296,6 +73448,13 @@ function bindSurfaces(root){
   const m=plantSurfaces.get(o.material);
   if(m)o.material=m
  })
+}
+if(desktop){
+ for(const m of [skin,crownSkin,drapeFinish381,materials.crag381,pathMat,bigStep,littleStep,stairJoint,...stairBlocks]){
+  if(!m||!exteriorOnly475.has(m))continue;
+  const key=m.customProgramCacheKey();
+  m.customProgramCacheKey=()=>key+'-outside475'
+ }
 }
 markHard(cascadeMat);markHard(mallTravertine);markHard(ceramicTreeMat);inside.traverse(o=>markHard(o.material));
 bindSurfaces(scene);
@@ -74441,7 +74600,7 @@ function recordGarden432(){
   if(status===gl.TIMEOUT_EXPIRED&&stamp()-startup432.visible<120000){requestAnimationFrame(check);return}
   gl.deleteSync(sync);
   if(status===gl.ALREADY_SIGNALED||status===gl.CONDITION_SATISFIED){startup432.gpu=stamp();if(gardenFirst432)renderer.reuse433=true;
-   if(!mode302&&!run)try{sessionStorage.setItem('fw474a-start',JSON.stringify({at:Date.now(),nav:Math.round(start284),...startup432,aa:samples302,w:canvas.width,h:canvas.height}))}catch{}}
+   if(!mode302&&!run)try{sessionStorage.setItem('fw476-start',JSON.stringify({at:Date.now(),nav:Math.round(start284),...startup432,aa:samples302,w:canvas.width,h:canvas.height}))}catch{}}
  }
  requestAnimationFrame(check)
 }
@@ -74780,6 +74939,9 @@ function pumpAhead(deadline){
   if(p.program&&!p.live441&&p.isReady()){
    if(p.use433==null){p.idle440=true;p.getUniforms();ready440.add(p);return}
    if(deadline.timeRemaining()>6&&prep441.errors<2&&(!extend442||frameCost<.020))primeDraw441(p);
+   else if(desktop&&prep441.errors<2&&!p.warm441&&(p.retry475||0)<2){
+    p.retry475=(p.retry475||0)+1;ready440.add(p)
+   }
    return
   }
  }
@@ -74830,7 +74992,7 @@ function pumpAhead(deadline){
       continue
      }
      const generation=context279,started=performance.now(),where=desk431?place433():'';
-     if((garden433||extend442)&&parallel306&&inflight438>=(garden433?1:desktop?4:2)){list.cursor--;if(!preloadPlan.includes(list))preloadPlan.unshift(list);return}
+     if((garden433||extend442)&&parallel306&&inflight438>=(desktop?4:garden433?1:2)){list.cursor--;if(!preloadPlan.includes(list))preloadPlan.unshift(list);return}
      const overlap438=!!((garden433||extend442)&&parallel306);
      if(overlap438)queue442.pending.add(key);
      if(object.linkOnly444)stats444.paired++;if(layout444&&!mirror305)stats444.layout++;if(list.tier!=null)stats444.priority++;if(reduced446)gardenJobs446.issued++;
@@ -74896,7 +75058,7 @@ function stageAhead(){
  // Modest, frequent idle slices while frames are healthy. Do not add background
  // GPU jobs when the hardware is backed up or the scene is already late.
  const quiet=quietIntroWarm()||(desktop&&!xrActive&&ghMounted&&routeNumber===0);
- if(parallel442()&&inflight438>=(!routeNumber&&!run302?1:4)&&!ready440.size){queue442.limited++;return}
+ if(parallel442()&&inflight438>=4&&!ready440.size){queue442.limited++;return}
  const interval=gardenFirst432&&!routeNumber&&!parallel306?(serial442()?65:110):quiet?(xrActive?55:20):xrActive?52:frameCost>.029?85:30;
  if(contextPaused||restarting||(desktop&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
  if(!gardenFirst432||routeNumber||run302){planAhead();if(!preloadPlan.length&&!ready440.size)return}
@@ -74923,13 +75085,13 @@ function stageAhead(){
   if(mobile439&&(deadline?.didTimeout||!(deadline?.timeRemaining()>3.5)||frameCost>idleLimit440())){
    warmPending=false;skipped439++;return
   }
-  if(desktop&&gardenFirst432&&!routeNumber&&!run302&&(gpuBusy||frameCost>idleLimit440()||deadline?.didTimeout||!(deadline?.timeRemaining()>6))){
+  if(desktop&&gardenFirst432&&!routeNumber&&!run302&&(gpuBusy||frameCost>idleLimit440()||deadline?.didTimeout||!(deadline?.timeRemaining()>4))){
    warmPending=false;queue442.defers++;return
   }
   const sent444=queue442.sent,drawn474=prep441.main+prep441.mirror,begin=performance.now();pumpAhead(deadline);prep441.last=performance.now();const ms=performance.now()-begin;warmMax=max(warmMax,ms);
   if((gardenTest433||live438)&&!run302){g433.idle=max(g433.idle,ms);idleSince439+=ms}
   if(ms>4)prep441.slow++;
-  if((serial442()&&queue442.sent!==sent444||desktop&&gardenFirst432&&!routeNumber&&!run302&&pcGL.fenceSync&&(queue442.sent!==sent444||drawn474!==prep441.main+prep441.mirror))&&!queue442.fence){
+  if((serial442()&&queue442.sent!==sent444||desktop&&gardenFirst432&&!routeNumber&&!run302&&pcGL.fenceSync&&drawn474!==prep441.main+prep441.mirror)&&!queue442.fence){
    queue442.fence=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);
    pcGL.flush()
   }
@@ -76972,7 +77134,7 @@ function history308(d,now,end){
 }
 function shaderLoad474(){
  const q=study453;
- return 'Material preparation · '+q.reason+' · '+Math.round(q.ms)+' ms · '+q.done+'/'+q.count+' checked · '+q.draws+' previews · peak CPU '+q.peak.toFixed(1)+' ms · slices over 50 ms '+(q.long474||0)+' · longest interval '+Math.round(q.maxGap474||0)+' ms · errors '+q.errors
+ return 'Material preparation · '+q.reason+' · '+Math.round(q.ms)+' ms · '+q.done+'/'+q.count+' checked · '+q.draws+' previews · peak CPU '+q.peak.toFixed(1)+' ms · slices over 50 ms '+(q.long474||0)+' · longest interval '+Math.round(q.maxGap474||0)+' ms · errors '+q.errors+(desktop?' · parallel peak '+(q.peak475||0)+' · polls '+(q.polls475||0)+' · links during GPU waits '+(q.prelinks475||0)+' · pending at exit '+(q.unfinished475||0):'')
 }
 function flightLines308(){
  const g=flight308;
@@ -77626,7 +77788,7 @@ function debugChamber(){
  function magnify(f){zoom=clamp(zoom*f,.74,focus?2.4:1.7);dirty=true}
  function resetView(){show(index)}
  sel.onchange=()=>show(+sel.value);
- buttons[0].onclick=()=>show(index-1);buttons[1].onclick=()=>show(index+1);buttons[2].onclick=()=>{location.hash='';location.reload()};
+ buttons[0].onclick=()=>show(index-1);buttons[1].onclick=()=>show(index+1);buttons[2].onclick=()=>jump302('');
  buttons[3].onclick=resetView;buttons[4].onclick=()=>magnify(.83);buttons[5].onclick=()=>magnify(1.2);
  function fxLabel(){buttons[6].textContent='FX '+(fx?'on':'off')}
  fx=fx&&!minimalBoot&&pcMode!=='light';
@@ -78591,7 +78753,7 @@ function chamberStudio(standalone){
  $('returnBuilder').onclick=returnBuilder;
  dialog.onkeyup=e=>held.delete(e.code);
  const resetKeys=()=>releaseFlight();
- window.addEventListener('blur',resetKeys);
+ listen(window,'blur',resetKeys);
  function stepFlight(dt){
   const axis=(a,b)=>Number(held.has(a))-Number(held.has(b));
   freeYaw+=axis('ArrowLeft','ArrowRight')*dt*1.8;
@@ -78829,10 +78991,10 @@ function chamberStudio(standalone){
   }else if(previousSound!==soundOn)setBuilderSound(previousSound);
   window.removeEventListener('blur',resetKeys);cover.remove();dialog.close();dialog.remove();dispose(model);renderer.toneMappingExposure=oldExposure;indoorWaterMat.uniforms.useMirror.value=oldMirror;
   seed=oldSeed;hud.style.display=oldHud;engineFrame=oldFrame;clock.getDelta();viewDirty=true;clearKeys();resize();
-  if(standalone){location.hash='';location.reload()}else settings.close()
+  if(standalone)jump302('');else settings.close()
  }
  dialog.oncancel=e=>{e.preventDefault();if(manual)returnBuilder();else if(mode)setCam(0);else exit()};$('exit').onclick=exit;
- dialog.showModal();controls();names();layout();rebuild();window.addEventListener('resize',layout);
+ dialog.showModal();controls();names();layout();rebuild();listen(window,'resize',layout);
  engineFrame=redraw;if(standalone)renderer.setAnimationLoop(()=>engineFrame?.());redraw()
 }
 
@@ -78864,10 +79026,10 @@ async function openBuilderFromVR(){
  }finally{builderLaunching=false;menuDirty=true}
 }
 
-if(inBuilder){chamberStudio(true);return}
+if(inBuilder){chamberStudio(true);register476();return}
 const inLab=location.hash.toLowerCase()==='#debug';
-addEventListener('hashchange',()=>{if((location.hash.toLowerCase()==='#debug')!==inLab)location.reload()});
-if(inLab){debugChamber();return}
+
+if(inLab){debugChamber();register476();return}
 // Warm the actors and entrance before the player can see them. On Quest, limit
 // this to the small cast so the mobile driver doesn't have to prepare a large
 // chamber before showing the garden. Never force GPU work during an XR restart.
@@ -79023,24 +79185,46 @@ document.getElementById('start-music').onclick=openMusicStudio;
 document.getElementById('start-builder').onclick=launchBuilder;
 // Flat rendering controls. Only a fresh context can change default framebuffer MSAA.
 const return302=Number(match302?.[2])||worldSeed;
-function jump302(hash,state=null){
- const reload=()=>{
- if(state?.click440){
-  state.reload442=Date.now();
-  try{history.replaceState(state,'')}catch{}
- }
- if(hash.startsWith('#perf-probe-'))try{sessionStorage.setItem('fw474a-reload',String(Date.now()))}catch{}
- location.reload()
-};
- if(location.hash===hash&&state){try{history.replaceState(state,'')}catch{}}
- if(location.hash!==hash){
+function jump302(hash,state=null,origin475=performance.now()){
+ if(restarting)return;
+ route476=null;
+ const hard=()=>{
+  if(state?.click440)state.reload442=Date.now();
   try{history.replaceState(state,'',location.href.split('#')[0]+hash)}
-  catch{
-   window.addEventListener('hashchange',reload,{once:true});
-   location.hash=hash;return
-  }
+  catch{if(location.hash!==hash){location.hash=hash}}
+  location.reload()
+ };
+ if(xrActive||hash.startsWith('#perf-probe-')){
+  if(hash.startsWith('#perf-probe-'))try{sessionStorage.setItem('fw476-reload',String(Date.now()))}catch{}
+  hard();return
  }
- setTimeout(reload,0)
+ try{history.replaceState(state,'',location.href.split('#')[0]+hash)}catch{hard();return}
+ const test475=/^#perf-garden-/i.test(hash);
+ if(window.boot440)window.boot440.done=true;
+ window.boot440=null;
+ if(test475){
+   state??={};if(!state.click440||state.testHash458!==hash)state.message458=Date.now();
+   panel284.dataset.test='full';
+   const boot=window.boot440={origin475,message458:state.message458,at:origin475,rows:[],name:'Loading test reset',done:false,prior475:state.prep442};
+   boot.step=now=>{
+    boot.rows.push({name:boot.name,at:boot.at,ms:now-boot.at,first:0,prior:0,ids:''});
+    boot.at=now;boot.name='Loading '+bootStatus.textContent
+   };
+   requestAnimationFrame(function sample475(){
+    if(boot.done||window.boot440!==boot)return;
+    boot.step(performance.now());requestAnimationFrame(sample475)
+   });
+
+ }
+ restarting=true;engineFrame=null;
+ document.body.append(panel284);panel284.hidden=false;bootRetry.hidden=true;
+ bootStatus.textContent='Releasing previous graphics…';begin284();
+ for(const ui of document.querySelectorAll('dialog[open]'))ui.close();
+ window.setTimeout(()=>{
+  restartEngine({applyAA316:true,test475,route476:true}).catch(err=>{
+   console.warn('Fresh graphics restart failed',err);hard()
+  })
+ },0)
 }
 function graphics302(){
  return 'AA request '+(activeRequest331?'MSAA':'off')+' | Actual '+(aaActual302?'MSAA':'off')+' ('+samples302+' samples)'+(buffer331?' · live scene buffer':'')+' | Render '+(res302?res302+'% native':'preset limit')+' | Adaptive range '+lo302+'–'+hi302+'% of base | Base DPR '+qualityBase().toFixed(2)
@@ -79126,7 +79310,7 @@ function timeLabels303(){
 }
 pace303.onchange=timeLabels303;timeLabels303();
 function show302(complete){
- try{E302('recover435').hidden=complete||!localStorage.getItem('fw474a-last')}catch{}
+ try{E302('recover435').hidden=complete||!localStorage.getItem('fw476-last')}catch{}
  hintsForCopy301();
  E302('choices302').hidden=complete;reportBox302.hidden=!complete;
  for(const id of ['copy302','save304','view304','again302','other302'])E302(id).hidden=!complete;
@@ -79153,7 +79337,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 474a · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/192 · evicted '+(a.evict456||0));
+ list.push('Stage cache 476a · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -79162,7 +79346,7 @@ function shaderReport438(){
   g[0]++;
   for(let i=0;i<3;i++){g[1+i]+=x.cost456[i];g[4+i]=max(g[4+i],x.cost456[i])}
  }
- list.push('First access 474a · CPU ms including driver waits · link check / uniforms / attributes');
+ list.push('First access 475 · CPU ms including driver waits · link check / uniforms / attributes');
  for(const [k,g] of groups)list.push(k+' · '+g[0]+' programs · total '+g.slice(1,4).map(v=>v.toFixed(1)).join('/')+' · peak '+g.slice(4).map(v=>v.toFixed(1)).join('/'));
  return list
 }
@@ -79249,7 +79433,7 @@ async function compare437(prior){
  }
 }
 function launch302(kind){
- const clicked440=Date.now();
+ const clicked440=Date.now(),origin475=performance.now();
  if(launching314)return;
  if(kind==='probe'){
   if(minimalBoot||xrActive){note302.textContent='Use the regular desktop game outside VR and Safe mode.';return}
@@ -79277,7 +79461,7 @@ function launch302(kind){
   panel284.dataset.test='full';panel284.hidden=false;bootRetry.hidden=true;
   bootStatus.textContent='Starting performance test…';
   state.message458=Date.now();state.testHash458=destination;
-  begin284();detail284='Reloading all materials and graphics';tick284();
+  begin284();detail284=desktop?'Closing the previous scene':'Opening a fresh test session';tick284();
   panel284.setAttribute('role','status');
   // Stop outstanding preload callbacks as soon as a fresh run is requested.
   suspend300();release442();state.prep442=inflight438;
@@ -79285,7 +79469,10 @@ function launch302(kind){
  }
  if(kind==='garden'){
   let sent458=false;
-  const go458=()=>{if(sent458)return;sent458=true;jump302(destination,state)};
+  const go458=()=>{
+   if(sent458)return;sent458=true;
+   jump302(destination,state,origin475)
+  };
   requestAnimationFrame(()=>requestAnimationFrame(go458));
   setTimeout(go458,240)
  }else setTimeout(()=>jump302(destination,state),60)
@@ -79353,7 +79540,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-474a-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-476a-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -79479,7 +79666,7 @@ function finish302(reason){
  lines.push(snap.split('DEVICE\n').pop().split('\nGAMEPLAY')[0].split('\n').filter(t=>!t.startsWith('AA request')&&!t.startsWith('API ')&&!t.startsWith('Audio ')).join('\n'));
  if(desk431){
   try{
-   const a=JSON.parse(sessionStorage.getItem('fw474a-start'));
+   const a=JSON.parse(sessionStorage.getItem('fw476-start'));
    if(!gardenTest433&&a&&Date.now()-a.at<3600000)lines.push('Pre-test game launch · '+new Date(a.at).toISOString()+' · '+a.w+'×'+a.h+' samples '+a.aa+' · navigation to engine '+a.nav+' ms · build '+a.built+' · first draw start '+a.draw+' · next frame '+a.visible+' · GPU fence '+a.gpu+' · total from navigation '+(a.nav+a.gpu)+' ms')
   }catch{}
   lines.push('Desktop light loop '+(renderer.compact434?'enabled':'off')+' · native samples '+nativeSamples331+' · current samples '+samples302+' · AA buffer '+!!buffer331+' '+aaError331)
@@ -79613,14 +79800,17 @@ listen(document,'visibilitychange',()=>{
  if(gardenTest433&&running302){interrupt440.push([document.visibilityState,Math.round(performance.now())]);current440=null}
 });
 function report440(){
+ const reset475=window.boot440?.origin475??0;
+ const epoch475=reset475?'Button':'Navigation';
  const lines=['Standard test · 100% native · 4× MSAA requested · Balanced reflections · adaptive off · '+pcMode+' · '+flatFrameLimit()+' FPS target · '+activeGrade+' · parallel compilation '+parallel306,
- 'Navigation → first draw start '+Math.round(start284+startup432.draw)+' ms · navigation → opening GPU fence '+(startup432.gpu?Math.round(start284+startup432.gpu)+' ms':'unavailable')+' · navigation → end '+Math.round(performance.now())+' ms',
- 'Loading tracks browser callbacks from navigation. Opening starts with first draw. First use means a program’s first observed draw, including previously linked programs. CPU medians are update / reflections / main / FX in ms.'];
+ epoch475+' → first draw start '+Math.round(start284+startup432.draw-reset475)+' ms · '+epoch475+' → opening GPU fence '+(startup432.gpu?Math.round(start284+startup432.gpu-reset475)+' ms':'unavailable')+' · '+epoch475+' → end '+Math.round(performance.now()-reset475)+' ms',
+ 'Loading tracks browser callbacks from '+epoch475.toLowerCase()+'. Opening starts with first draw. First use means a program’s first observed draw, including previously linked programs. CPU medians are update / reflections / main / FX in ms.'];
  const nav=performance.getEntriesByType('navigation')[0],h=history.state;
  const validClick=window.boot440?.click>=0&&window.boot440.click<60000;
  const early={...window.load442,engine:start284,callback:window.boot440?.rows[0]?.ms};
- lines.push('Startup checkpoints · ms since navigation · '+Object.entries(early).map(([k,v])=>k+' '+Math.round(v||0)).join(' · '));
- if(nav)lines.push('Navigation ms · '+nav.type+' · '+['unloadEventStart','unloadEventEnd','responseStart','responseEnd','domInteractive','domContentLoadedEventEnd','loadEventEnd'].map(k=>k+' '+Math.round(nav[k])).join(' · '));
+ if(reset475)lines.push('Fresh WebGL context · same document · button to teardown complete '+Math.round(window.boot440.reset475-reset475)+' ms · engine start '+Math.round(start284-reset475)+' ms · pending links at click '+window.boot440.prior475+' · raw trace clock offset '+Math.round(reset475)+' ms');
+ else lines.push('Startup checkpoints · ms since navigation · '+Object.entries(early).map(([k,v])=>k+' '+Math.round(v||0)).join(' · '));
+ if(nav&&!reset475)lines.push('Navigation ms · '+nav.type+' · '+['unloadEventStart','unloadEventEnd','responseStart','responseEnd','domInteractive','domContentLoadedEventEnd','loadEventEnd'].map(k=>k+' '+Math.round(nav[k])).join(' · '));
  if(validClick&&h?.reload442)lines.push('Before reload · click to request '+(h.reload442-h.click440)+' ms · pending links '+h.prep442+' · original launch '+JSON.stringify(h.previous442));
  lines.push('Shader queue · jobs '+queue442.sent+' · finished '+queue442.ready+' · peak in flight '+queue442.peak+' · capacity deferrals '+queue442.limited+' · longest async elapsed '+Math.round(queue442.wait)+' ms · first access over 50 ms '+queue442.late+' · serial deferrals '+queue442.defers+' · cancelled '+queue442.aborts+' · failed '+queue442.failed);
  if(window.boot440?.click>=0&&window.boot440.click<60000)lines.push('Button to navigation '+Math.round(window.boot440.click)+' ms');
@@ -79633,10 +79823,14 @@ function report440(){
   lines.push(label+' · '+n+' intervals · median '+times[n>>1].toFixed(1)+' p95 '+times[Math.ceil(.95*n)-1].toFixed(1)+' max '+times[n-1].toFixed(1)+' ms · >50/100/250 ms '+[50,100,250].map(t=>times.filter(x=>x>t).length).join('/')+' · excess above 50 ms '+Math.round(times.reduce((v,t)=>v+max(0,t-50),0))+' ms · CPU '+med)
  };
  stats('All',timeline440);
+ for(const [phase,rows] of [['Entire test',timeline440],['After loading',timeline440.filter(r=>!r.name.startsWith('Loading')&&r.name!=='Opening')]]){
+  const gaps=rows.filter(r=>r.ms>=1000);
+  lines.push(phase+' · freezes ≥1 s '+gaps.length+' · ≥3 s '+gaps.filter(r=>r.ms>=3000).length+' · total ≥1 s '+(gaps.reduce((n,r)=>n+r.ms,0)/1000).toFixed(2)+' s')
+ }
  const q453=study453;lines.push(shaderLoad474());
  lines.push('Garden preparation · '+q453.reason+' · '+Math.round(q453.ms)+' ms · '+q453.done+'/'+q453.count+' checked · '+q453.draws+' offscreen draws · peak CPU '+q453.peak.toFixed(1)+' ms · '+q453.errors+' errors · '+q453.waits+' GPU waits');
  stats('Loading garden preparation',timeline440.filter(r=>r.name==='Loading garden preparation'));
- lines.push('Navigation → garden '+Math.round(timeline440.find(r=>r.name.startsWith('Garden'))?.at||0)+' ms · passage interior '+(passage449.interior453||0)+' ms CPU · '+(passage449.draws453||0)+' draws across '+(passage449.batches453||0)+' covered frames');
+ lines.push(epoch475+' → garden '+Math.round((timeline440.find(r=>r.name.startsWith('Garden'))?.at??reset475)-reset475)+' ms · passage interior '+(passage449.interior453||0)+' ms CPU · '+(passage449.draws453||0)+' draws across '+(passage449.batches453||0)+' covered frames');
  const p449=passage449;
  lines.push('Atrium preview · '+p449.state+' · '+p449.submitted+'/'+(p449.jobs?.length||0)+' layouts · peak CPU '+p449.peak.toFixed(1)+' ms · black '+Math.round((p449.end||0)-(p449.start||0))+' ms');
  if(p449.samples?.length)lines.push('Preview CPU · 1 box, 2 tile edge, 3 tile face, 4 solid · '+p449.samples.join(' / '));
@@ -79748,7 +79942,7 @@ g433.idle=0;
 // A separate page load keeps the material experiment out of the normal renderer.
 const lab435={header:[],rows:[],log:[],phase:'Initializing',start:0,hidden:0};
 E302('recover435').onclick=()=>{
- try{const data=localStorage.getItem('fw474a-last');if(data)download435(data,'previous-comparisons')}
+ try{const data=localStorage.getItem('fw476-last');if(data)download435(data,'previous-comparisons')}
  catch{note302.textContent='No local checkpoint available.'}
 };
 function report435(status){
@@ -79760,7 +79954,7 @@ function report435(status){
 }
 function save435(status){
  const text=report435(status);
- try{localStorage.setItem('fw474a-last',text)}catch{lab435.noSave=true}
+ try{localStorage.setItem('fw476-last',text)}catch{lab435.noSave=true}
  return text
 }
  listen(document,'visibilitychange',()=>{if((probe435||inline437)&&document.hidden&&running302){lab435.hidden++;save435('Partial · tab hidden')}});
@@ -79783,9 +79977,9 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['474a baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['476a baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
- [renderer.shared436?'Shared reflection · 474a':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
+ [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
  ];
  b.total=cases.length;b.start=now();running302=true;engineFrame=()=>{};
@@ -79793,7 +79987,7 @@ async function start435(renderer,reflection,buffer331){
  E302('bar302').hidden=false;syncScreenLock();renderer.reuse433=false;
  const nav=performance.getEntriesByType('navigation')[0]||{},origin=performance.timeOrigin;
  let prior=null,reload=0;
- try{prior=JSON.parse(sessionStorage.getItem('fw474a-click'));reload=Number(sessionStorage.getItem('fw474a-reload'));sessionStorage.removeItem('fw474a-click');sessionStorage.removeItem('fw474a-reload')}catch{}
+ try{prior=JSON.parse(sessionStorage.getItem('fw476-click'));reload=Number(sessionStorage.getItem('fw476-reload'));sessionStorage.removeItem('fw476-click');sessionStorage.removeItem('fw476-reload')}catch{}
  if(inline437)prior=inline437;const valid=!!inline437||prior&&reload>=prior.click&&Math.abs(origin-reload)<600000;
  b.header=[
  'Game launch to next frame '+(valid&&prior.from==='game'&&prior.nextFrame?prior.nextFrame+' ms':'unavailable')+' · GPU fence '+(valid&&prior.from==='game'&&prior.gameStart?prior.gameStart+' ms':'unavailable at click')+' | test button to suite '+(valid?Math.round(origin+b.start-prior.click)+' ms':'unavailable'),
@@ -80131,7 +80325,10 @@ function opening474(jobs,reflect){
   for(const j of preloadLists.get(section)?.jobs||[]){
    const o=j.object,m=o?.material,g=o?.geometry;
    if(!j.key||!m?.visible||(!o.isMesh&&!o.isPoints)||o.isBatchedMesh||o.isSkinnedMesh||
-      g.isInstancedBufferGeometry||g.morphAttributes.position||m.transmission||m.wireframe||
+      g.isInstancedBufferGeometry||g.morphAttributes.position&&!(desktop&&renderer.capabilities.isWebGL2&&
+       o.morphTargetInfluences?.length===g.morphAttributes.position.length&&
+       g.morphAttributes.position.length<=3&&g.attributes.position?.count<=25000)||
+      m.transmission||m.wireframe||
       !g.attributes.position||g.attributes.position.count>65000||filter&&!filter(o))continue;
    if(!seen.has(j.key)){seen.add(j.key);main.push({o,title,key:j.key,mirror:false})}
    const id=family+'/'+j.key;
@@ -80206,9 +80403,34 @@ function opening474(jobs,reflect){
  }
  first474(wizardAssets,o=>['TubeGeometry','SphereGeometry'].includes(o.geometry.type)&&o.material.type==='MeshStandardMaterial',2);
  first474(exterior474,o=>o.material.isMeshPhysicalMaterial,3);
+ if(desktop){
+  for(const part of [entranceAssets,links[0],next]){
+   first474(part,o=>o.material===ceramicTreeMat,2);
+   first474(part,o=>o.material.isShaderMaterial&&o.geometry.type==='CylinderGeometry',2);
+   first474(part,o=>o.material.userData.floorGrid,1)
+  }
+ }
  const ordered=jobs.splice(0);
  // Give already resident layouts the first few frames. Don't let the
  // first environment conversion starve the rider and garden variants.
+ if(desktop){
+  // On a cold start prioritise the actual first moving frames and the
+  // gate. Keep upcoming tile and rider variants in this same queue.
+  const near=new Set(),animated475=new Set();
+  for(const part of [orangeAssets,gate439,gateFace434]){
+   for(const j of preloadLists.get(part)?.jobs||[]){
+    if(!j.key||!j.object?.material)continue;
+    const o=j.object,job=objects[0].get(o);
+    if(!job)continue;
+    if(o.geometry.morphAttributes.position) animated475.add(job);
+    else if(o.material.isMeshPhongMaterial||o.material.isMeshPhysicalMaterial||o.material===skin||o.material===crownSkin)near.add(job)
+   }
+  }
+  const priority=[...early474];early474.clear();
+  for(const j of [...animated475].slice(0,5))early474.add(j);
+  for(const j of [...near].slice(0,4))early474.add(j);
+  for(const j of priority)early474.add(j)
+ }
  const resident474=[...early474].filter(j=>!cold444(j.o.material)).slice(0,8);
  jobs.push(...resident474,...ordered.filter(j=>j.env),...[...early474].filter(j=>!resident474.includes(j)),...ordered.filter(j=>!j.env&&!early474.has(j)));
 
@@ -80219,11 +80441,48 @@ function prepare453(resume){
  const serial474=(desktop||android439)&&!parallel306;
  const until=serial474?10400:android439?6200:desktop?10400:2600;
  let gpuStart474=null;
+ const pipeline475=desktop&&parallel306;
+ const pending475=[];
+ q.prelinks475=0;q.prelinkMax475=0;
+ function prelink475(){
+  if(!pipeline475||pending475.length>=4||!jobs.length||q.prelinkMax475>12||document.hidden)return;
+  const idx=jobs.findIndex((j,i)=>{
+   if(i>=12||j.env||j.mirror||j.tried475)return false;
+   const m=j.o.material;
+   return !(m.transparent&&m.side===T.DoubleSide)&&!cold444(m)
+  });
+  if(idx<0)return;
+  const j=jobs[idx],start=performance.now(),old=renderer.collect440;
+  const programs=new Set();
+  j.tried475=true;
+  try{
+   renderer.collect440=programs;
+   renderer.compile({traverseVisible(){},traverse(fn){fn(j.o)}},camera,scene);
+   const program=programs.values().next().value;
+   if(program&&program.program&&!program.live441&&!program.warm441){
+    jobs.splice(idx,1);
+    pending475.push({job:j,program});
+    q.prelinks475++;q.peak475=max(q.peak475,pending475.length);
+    gl.flush()
+   }
+  }catch(e){q.errors++;console.warn('Prelink deferred',e)}
+  finally{
+   renderer.collect440=old;
+   const work=performance.now()-start;
+   q.prelinkMax475=max(q.prelinkMax475,work);q.peak=max(q.peak,work);
+   if(work>50)q.long474++
+  }
+ }
+ q.peak475=0;q.polls475=0;q.unfinished475=0;
  q.serial474=serial474;q.long474=0;q.maxGap474=0;q.last474=0;
  let sync=null,started=0;
  const release=()=>{if(sync){gl.deleteSync(sync);sync=null}};
  cleanups.push(release);
  const finish=reason=>{
+  q.unfinished475=pending475.length;
+  // Once loading ends the normal priority queue can pick up unfinished
+  // layouts. Never mark a link prepared just because it was submitted.
+  pending475.length=0;
   release();q.reason=reason;q.ms=performance.now()-started;q.active=false;q.lights=null;
   jobs.length=0;seen.clear();progress453(100);clock.getDelta();
   bootPanel.hidden=true;resume()
@@ -80323,12 +80582,20 @@ function prepare453(resume){
   if(spent474>=until+1000){finish('fence limit');return}
   if(sync){
    const status=gl.clientWaitSync(sync,0,0);
-   if(status===gl.TIMEOUT_EXPIRED){q.waits++;return}
+   if(status===gl.TIMEOUT_EXPIRED){q.waits++;if(spent474<until)prelink475();return}
    release();
    if(status===gl.WAIT_FAILED){finish('deferred');return}
   }
-  if(!jobs.length){finish('ready');return}
+  if(!jobs.length&&!pending475.length){finish('ready');return}
   if(spent474>=until){finish('budget');return}
+  if(pending475.length){
+   const i=pending475.findIndex(x=>!x.program.program||x.program.isReady());
+   q.polls475++;
+   if(i>=0)jobs.unshift(pending475.splice(i,1)[0].job);
+   else if(!jobs.length||pending475.length>=4||jobs[0].env){
+    detail284='Waiting for shaders · '+q.done+' of '+q.count+' checked';tick284();return
+   }
+  }
   const before474=q.draws,env474=!!jobs[0]?.env;
   let n=0;
   do{
@@ -80342,6 +80609,13 @@ function prepare453(resume){
     else {
      // A pending parallel link must not create a backlog of fresh links
      // or a GPU fence behind that backlog on every animation frame.
+     if(pipeline475&&renderer.wait449?.isReady){
+      pending475.push({job:j,program:renderer.wait449});
+      q.peak475=max(q.peak475,pending475.length);
+      gl.flush();
+      detail284='Preparing '+pending475.length+' shaders · '+q.done+' of '+q.count+' checked';
+      break
+     }
      jobs.unshift(j);
      q.waits++;tick284();return
     }
@@ -80426,6 +80700,10 @@ function startSaver457(){
  #quiet457 option{background:#12262a}#quiet457 select{flex:none}#quiet457 button:hover{background:#ffffff30}
  `;
  document.head.append(style);
+ function on476(el,type,fn,opt){
+  el.addEventListener(type,fn,opt);cleanups.push(()=>el.removeEventListener(type,fn,opt))
+ }
+ cleanups.push(()=>{style.remove();document.body.style.cursor='';document.title='ForeverWalls · '+buildVersion});
  const panel=document.createElement('section');panel.id='quiet457';
  panel.innerHTML='<h2>ForeverWalls</h2><button class="dismiss459" aria-label="Close screensaver menu">×</button>'+[['pan','Slow pans'],['fly','Flight shots'],['first','Include first person'],['cast','Wizard &amp; Ghoulith']].map(([k,v])=>'<label>'+v+'<input type="checkbox" name="'+k+'"></label>').join('')+
  '<div class="duration459"><label for="seconds459">Room duration</label><input id="seconds459" type="number" inputmode="numeric" min="15" max="300" step="1"><span>sec</span><input id="range459" aria-label="Seconds per room" type="range" min="15" max="300" step="1"></div><div class="duration459"><label for="haze459">Haze darkness</label><output style="grid-column:2/-1;text-align:right" id="hazeValue459"></output><input type="range" id="haze459" min="0" max="100" step="1"></div><label>Scale haze to room size<input type="checkbox" name="scaleHaze"></label><label>Graphics<select name="quality"><option>Economy</option><option>Balanced</option><option>High</option><option>Ultra</option></select></label><label>Frame limit<select name="rate"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label><div><button>Pause</button><button>Next room</button><button>Fullscreen</button></div>';
@@ -80445,7 +80723,7 @@ function startSaver457(){
  function wake(e){
   if(closed&&e?.type==='pointermove')return;
   closed=false;panel.inert=false;panel.classList.add('show');document.body.style.cursor='auto';
-  clearTimeout(hide);if(!editing)hide=window.setTimeout(()=>conceal(),4800)
+  clearTimeout(hide);if(!editing)hide=setTimeout(()=>conceal(),4800)
  }
  panel.inert=true;
  dismiss.onclick=()=>conceal(true);
@@ -80463,14 +80741,14 @@ function startSaver457(){
   goal459[2]=clamp(goal459[2]+logChange,-.24,.53);active459=true;dirty=true
  }
  const background459=e=>!panel.contains(e.target)&&bootPanel.hidden;
- window.addEventListener('pointerdown',e=>{
+ on476(window,'pointerdown',e=>{
   if(!background459(e)){if(panel.contains(e.target))wake(e);return}
   if(e.button!==0||fingers.size>=2)return;
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   try{document.documentElement.setPointerCapture(e.pointerId)}catch{}
   if(fingers.size===2){pinch=distance459();steer459()}
  },true);
- window.addEventListener('pointermove',e=>{
+ on476(window,'pointermove',e=>{
   const point=fingers.get(e.pointerId);
   if(!point){if(!fingers.size&&e.pointerType==='mouse')wake(e);return}
   const dx=e.clientX-point.x,dy=e.clientY-point.y;
@@ -80490,8 +80768,8 @@ function startSaver457(){
   if(!dragging&&e.type==='pointerup')wake(e);
   if(dragging)dragUntil=performance.now()+75;dragging=false
  }
- for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,release459,true);
- window.addEventListener('wheel',e=>{
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])on476(window,type,release459,true);
+ on476(window,'wheel',e=>{
   if(!background459(e))return;
   e.preventDefault();if(!e.deltaY)return;
   const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
@@ -80500,8 +80778,8 @@ function startSaver457(){
   zoom459(-e.deltaY*unit*(e.ctrlKey?.006:.00135))
  },{capture:true,passive:false});
  function cancel459(){fingers.clear();dragUntil=0;dragging=false;wheelUntil=0;previous459=0}
- window.addEventListener('blur',cancel459);
- document.addEventListener('visibilitychange',cancel459);
+ on476(window,'blur',cancel459);
+ on476(document,'visibilitychange',cancel459);
  function restore459(){
   offset459.fill(0);goal459.fill(0);velocity459.fill(0);active459=false;
   camera.zoom=1;camera.updateProjectionMatrix();cache306.valid=false
@@ -80526,8 +80804,8 @@ function startSaver457(){
   if(abs(camera.zoom-zoom)>.0001){camera.zoom=zoom;camera.updateProjectionMatrix();cache306.valid=false}
  }
 
- for(const ev of ['focusin','keydown'])window.addEventListener(ev,wake,true);
- window.addEventListener('keydown',e=>{
+ for(const ev of ['focusin','keydown'])on476(window,ev,wake,true);
+ on476(window,'keydown',e=>{
   if(e.key==='Escape'){conceal(true);return}
   if(panel.contains(e.target)||e.repeat)return;
   if(e.code==='Space'){e.preventDefault();pause.click()}
@@ -80557,7 +80835,7 @@ function startSaver457(){
  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();field.blur()}};
  pause.onclick=()=>{still=!still;pause.textContent=still?'Play':'Pause';last=0};
  full.onclick=async()=>{try{if(inFull())await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='Unavailable'}};
- document.addEventListener('fullscreenchange',()=>full.textContent=inFull()?'Window':'Fullscreen');
+ on476(document,'fullscreenchange',()=>full.textContent=inFull()?'Window':'Fullscreen');
  // Generate only a late contiguous stretch. Never play the normal deck or its landmarks.
  exitAt=Infinity;
  const late=repeatStart+12*deckSize,shots=[],count457=min(12,deckSize-2);
@@ -80575,7 +80853,7 @@ function startSaver457(){
  function advance(){
   if(cut||!shots.length)return;
   cut=true;canvas.style.opacity=0;
-  window.setTimeout(()=>{
+  setTimeout(()=>{
    cancel459();restore459();index=(index+1)%shots.length;age=0;angle=0;cut=false;openShot()
   },1250)
  }
@@ -80617,7 +80895,7 @@ function startSaver457(){
   if(!minimalBoot)setAA331(pref.quality!=='Economy');
   camera.aspect=innerWidth/max(1,innerHeight);if(scene457)openShot();camera.fov=lens457();camera.updateProjectionMatrix();dirty=true
  }
- window.addEventListener('resize',fit);listen(canvas,'webglcontextrestored',()=>{fit();last=0;dirty=true});fit();syncScreenLock();
+ on476(window,'resize',fit);listen(canvas,'webglcontextrestored',()=>{fit();last=0;dirty=true});fit();syncScreenLock();
  function openShot(){
   const n=routeNumber=abs(shots[index]);
   for(let k=max(2,n-1);k<=min(exitAt-1,n+1);k++)realizeRoom(k);
@@ -80699,7 +80977,7 @@ function startSaver457(){
   if(dirty&&!cut){bootPanel.hidden=true;canvas.style.opacity=1;dirty=false}
 
  }
- document.addEventListener('visibilitychange',()=>{last=0});
+ on476(document,'visibilitychange',()=>{last=0});
  let cursor=start-1;
  engineFrame=()=>{
   if(cursor<=start+count457){
@@ -80716,7 +80994,7 @@ function startSaver457(){
  }
 }
 
-engineFrame=saver457?startSaver457:firstFrame;
+register476();engineFrame=saver457?startSaver457:firstFrame;
 if(!run||run.applyAA316)renderer.setAnimationLoop((...args)=>{
  if(renderer.getContext().isContextLost())return;
  try{engineFrame?.(...args)}catch(error){
@@ -81225,14 +81503,17 @@ function markGardenCue(id){
 }
 let templeMusic=false,score,runPhase=null,templeBeatHeard=false;
 const mixDurations={landed:9,still:30,crescendo:45,extreme:48};
-const labHash=location.hash;
-const route=labHash.match(/^#(music|builder)(?:-(.+))?$/i);
-const labName=route?.[1].toLowerCase();
-let linkedSeed=0;
-if(route?.[2])try{linkedSeed=parsePhrase(decodeURIComponent(route[2]).replace(/-/g,' '))}catch{}
-const musicLab=labName==='music';
 let scoreFlight=()=>false,scorePaused=()=>false,scoreHover=()=>0,scoreMounted=()=>false,scoreBoarding=()=>false,scoreVelocity=()=>0,scoreFinalChamber=()=>false,scoreChambersPassed=()=>0,labMoving=true,labRiding=true,drumMeter=0,scoreStep=0;
 const tuning=mountMusic(document.body,null,null);
+function studio476(){
+ stop284();panel284.hidden=true;
+ const surface=document.createElement('div');
+ surface.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#091417';
+ document.body.append(surface);
+ const root=surface.attachShadow({mode:'open'});
+ mountMusic(root,null,null,'fly',true);
+ if(pending476){pending476=false;window.setTimeout(navigate476,0)}
+}
 // Standalone render: the same score scheduler and instruments as the game,
 // isolated from gameplay state and the live studio transport.
 function checkExportAbort(signal){if(signal.aborted)throw new DOMException('Export cancelled','AbortError')}
@@ -81353,7 +81634,10 @@ async function encodeJourney(buffer,format,update,signal){
  return {blob:await journeyWav(buffer,gain,update,signal),format:'wav'}
 }
 
-function mountMusic(host,holder,leave,initialPhase='fly'){
+function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
+ let linkedSeed=0;
+ const entry=location.hash.match(/^#music-(.+)$/i);
+ if(musicLab&&entry)try{linkedSeed=parsePhrase(decodeURIComponent(entry[1]).replace(/-/g,' '))}catch{}
  const groups=[
  ['Rhythm',['tempo','Tempo',84,55,240,' BPM'],['flightPulse','Flight pulse',76],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,5,''],['grooveMix','Beat variation',68]],
  ['Tone & space',['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['leadPreset','Lead voice',0,0,4,''],['vibrato','Vibrato depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
@@ -81376,8 +81660,8 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  let previewSeed=holder?songSeed:(musicLab&&linkedSeed)||nextSongSeed(0),score,exportAbort=null,exportURL=null;
  const studioCache=new Map();
  if(musicLab&&!holder)Object.assign(p,readSongMix(previewSeed));
- if(!holder)addEventListener('storage',e=>{if(e.key===key){load();inputs.forEach(fn=>fn());if(musicLab)updateSongInfo()}});
- if(!holder)addEventListener('hashchange',()=>{if(location.hash!==labHash&&(labName||/^#(music|builder)(-|$)/i.test(location.hash)))location.reload()});
+ const storage476=e=>{if(e.key===key){load();inputs.forEach(fn=>fn());if(musicLab)updateSongInfo()}};
+ if(!holder)addEventListener('storage',storage476);
  if(!musicLab&&!holder)return p;
  if(!holder)document.title='ForeverWalls · Music · '+buildVersion;
  host.innerHTML=`<style>
@@ -81502,7 +81786,7 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
  <details class="song-info" id="studio-song-info"><summary>Song Info</summary><dl id="studio-song-facts"></dl></details>
  <div id="rack"></div><footer><span id="saved">Changes save on this device</span><button id="defaults">Reset song-wide defaults</button></footer>
  ${document.querySelector('#start-screen .fw-credits').outerHTML}</main></div>`;
- const $=id=>holder?host.getElementById(id):document.getElementById(id);
+ const $=id=>host.getElementById(id);
  function updateSongInfo(){renderSongInfo($('studio-song-facts'),previewSeed,p)}
  function save(){updateSongInfo();$('seedInfo').textContent='Seed '+previewSeed+' · '+p.tempo+' BPM';if(!holder)rememberMix(previewSeed,p);if(holder){$('saved').textContent='Preview · '+seedWords(previewSeed);return}try{const {phaseTuning,...globalMix}=p;localStorage.setItem(key,JSON.stringify(globalMix));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Storage unavailable · preview only'}}
  for(const [name,...rows] of groups){
@@ -82029,7 +82313,18 @@ function mountMusic(host,holder,leave,initialPhase='fly'){
   if($('status').textContent!==descriptor)$('status').textContent=descriptor;
 
  },60);
+ if(musicLab){
+  route476=()=>{
+   route476=null;
+   clearInterval(meterTimer);closePreviewPlayback();if(score)score();if(c)c.close().catch(()=>{});
+   window.removeEventListener('storage',storage476);
+   host.host.remove();document.title='ForeverWalls · '+buildVersion;
+   panel284.hidden=false;bootStatus.textContent='Starting ForeverWalls…';begin284();
+   enterWorld().catch(reportBootError)
+  };
+ }
  if(holder){
+  holder.dispose476=()=>{clearInterval(meterTimer);closePreviewPlayback();if(score)score();if(c)c.close().catch(()=>{})};
   const back=$('returnGame');
   back.textContent=document.getElementById('start-screen').open?'Back to menu':'Back to run';
   const ask=document.createElement('dialog');
@@ -85361,5 +85656,5 @@ function liveScore(c,out,preview=null,gameOptions=null){
 }
 
 window.load442.gameInit=performance.now();
-if(!musicLab)enterWorld().catch(reportBootError);
+enterWorld().catch(reportBootError);
 </script></body></html>
