@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 484</title>
+<title>ForeverWalls · Beta 486</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
@@ -728,7 +728,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-height:500px){#start-screen[open]{align-items:safe center}#start-screen .start-panel{margin:auto 0}#choices478 label{font-size:12px;min-height:32px}#start-screen .start-row button{min-height:40px}}
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 484</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 486</small>
 <div id="choices478" role="group" aria-label="Journey options">
 <label><input type="checkbox" id="start-cinema" autocomplete="off">Cinematic</label>
 <label><input type="checkbox" id="start-skip" autocomplete="off">Skip intro</label>
@@ -737,7 +737,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <button id="start-first" autofocus>Start</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 
-</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 484</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
+</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 486</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
 <p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
 <style>
 #brief477a{width:min(654px,95vw);max-width:95vw;max-height:92vh;max-height:92dvh;padding:0;margin:auto;overflow:hidden;background:#0b2124;color:#e4f2ec;border:1px solid #56736e;border-radius:20px;box-shadow:0 18px 70px #0009;font:15px/1.52 system-ui;text-align:left}
@@ -766,7 +766,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <p><b>First run · Let it finish.</b> Choose Start test below. No gameplay checkboxes are needed. Keep the tab visible and the window size unchanged. Save the full TXT report at the end. The test runs the garden at 2× and flies through 20 chambers at 65 m/s with audio off.</p>
 <p><b>Second run · Inspect the route.</b> Pause when something breaks the illusion. Back up, drag to look around, then choose <b>Mark view</b> and take a screenshot. Save this report separately. Revisiting a room can warm the graphics cache.</p>
 <!-- Update these priorities with each release using repeatable reports and unresolved visual issues. -->
-<h3>Current priorities · Beta 484</h3>
+<h3>Current priorities · Beta 486</h3>
 <p>Send one uninterrupted report first. Check the reported device, OS, browser, GPU and CPU. Correct missing or inaccurate models and add optional notes before saving. Note browser, hardware and any longer wait before motion starts. Check whether a pause has shifted to a neighboring room.</p>
 <ul>
 <li><b>Hallway continuity.</b> In halls 2, 4, 9, 15 and 19, look back from the far arch. Mark any sconces that start halfway down a wall, panels that turn into discs, or fixtures that pop in as you approach. Check both sides of the planted bays.</li>
@@ -804,7 +804,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 484</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 486</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -857,7 +857,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-width:540px){#bar302{gap:6px;padding:7px 9px;font-size:12px}#bar302 button{padding:8px 9px;font-size:13px}#bar302 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-height:490px){#tray477{padding:5px 9px;bottom:4px}#tray477 strong{padding:1px 0}#tray477 small{display:none}}
 </style>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 484</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 486</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -870,7 +870,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 484</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 486</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -61830,14 +61830,22 @@ const tiles=map417(512,(g,n)=>{
  g.fillStyle=a;g.fillRect(115,115,282,308);g.restore();
  g.fillStyle='#ffb06c';g.fillRect(96,423,320,5);g.fillStyle='#261e32';g.fillRect(0,480,n,24);
 });
-function tier(rad,y,r2,y2,num,skip=false){
- const gap=skip?2:0,geo=grid(num-gap,12,(u,v)=>{const a=TAU*(u*(num-gap)+gap*.5)/num,r=mix(rad,r2,v);return [r*sin(a),mix(y,y2,v),r*cos(a),null,u*(num-gap)+.5,v]});
+// Keep every rib over a solid strip of tile. Two arches per bay
+// below the crown, then one wider arch as the circumference shrinks.
+const piers485=16,facets485=2*piers485;
+function tier(rad,y,r2,y2,skip=false){
+ const gap=skip?2:0,steps=facets485-gap,paired=r2>=24;
+ const geo=grid(steps,12,(u,v)=>{
+  const station=u*steps+gap*.5,a=TAU*station/facets485,r=mix(rad,r2,v);
+  // Pillar axes lie on odd stations. The entrance skips one bay.
+  return [r*sin(a),mix(y,y2,v),r*cos(a),null,paired?station:(station+1)*.5,v]
+ });
  mesh(out,geo,new T.MeshBasicMaterial({map:tiles,side:T.DoubleSide}),0,0,0,false);
  if(y!==56){ring(rad,y,.39,stone);ring(rad-.21,y+.28,.066,golden)}
 }
-for(let i=0;i<8;i++)tier(54,i*8,54,(i+1)*8,32,i>=6);
-for(let j=0;j<7;j++){const a=j*1.30/7,b=(j+1)*1.30/7;tier(54*cos(a),64+48*sin(a),54*cos(b),64+48*sin(b),32-2*j)}
-for(let i=0;i<16;i++){const a=TAU*(i+.5)/16,x=sin(a)*53,z=cos(a)*53;
+for(let i=0;i<8;i++)tier(54,i*8,54,(i+1)*8,i>=6);
+for(let j=0;j<7;j++){const a=j*1.30/7,b=(j+1)*1.30/7;tier(54*cos(a),64+48*sin(a),54*cos(b),64+48*sin(b))}
+for(let i=0;i<piers485;i++){const a=TAU*(i+.5)/piers485,x=sin(a)*53,z=cos(a)*53;
  const pier=box(out,stone,x,32,z,2,64,2,false);pier.rotation.y=a;
  const line=box(out,golden,x*.98,32,z*.98,.13,64,.13,false);line.rotation.y=a;
  const arc=[];for(let j=0;j<=24;j++){const b=1.3*j/24;arc.push([x*cos(b),64+48*sin(b),z*cos(b)])}pipe(out,stone,arc,.57,8)
@@ -64150,6 +64158,10 @@ function draw294(p,l){
   }
   if(rose&&s===side){
    rim(s,1);vista(s);
+   // Continue the outer arcade down to the sunken court and above
+   // the passage roof so a side view cannot see through the shell.
+   wall(ink,z=>s*(W(z)-.12),()=>-13.05,()=>-.98);
+   wall(ink,z=>s*(W(z)-.12),z=>Y(z)-.06,()=>54);
    arches(s,0,.115,.885,8,0,9,mat);
    for(const t of [0,.885])wall(mat,z=>s*W(z),()=>1,Y,t,t+.115,16);
    for(let j=0;j<6;j++){
@@ -76323,13 +76335,13 @@ const shot420={last:new V(),room:null,side:1,travel:0,total:0,portrait:-200,prob
 let lastCut421=0,quiet421=0,faceWait421=18;
 // Hold the lens in world space. Plan only the in and out points, leaving
 // the middle of the crossing free for foreground columns to mask the rider.
-function frame457(l,aspect,fov){
+function frame457(l,aspect,fov,early=0){
  const sky=l.mode==='bridge';
  if(!sky&&l.mode!=='crescent')return null;
- const mid=(l.front+l.back)*.5,side=l.hand,len=l.front-l.back;
- const depth=sky?32:27,center=base294(l,mid),level=H+(l.group?.position.y||0);
- const eye=new V(center+side*depth,level+(sky?1.8:3.65),mid);
- const aim=new V(center,level+(sky?6.15:4.5),mid);
+ const len=l.front-l.back,mid=early?l.front-min(early,len*.27):(l.front+l.back)*.5,side=l.hand;
+ const depth=early?(sky?29:21):sky?32:27,center=base294(l,mid),level=H+(l.group?.position.y||0);
+ const eye=new V(center+side*depth,level+(early?(sky?5.8:7.7):sky?1.8:3.65),mid);
+ const aim=new V(center,level+(early?3.65:sky?6.15:4.5),mid);
  const piers=[];
  for(let j=0;j<(sky?5:9);j++){
   const z=l.front-len*(sky?.13+.185*j:.115+.77*j/8);
@@ -76346,12 +76358,12 @@ function frame457(l,aspect,fov){
   return true
  }
  function edge(sign){
-  for(let u=min(.27*len,sky?28:24);u>=9;u-=.5){
+  for(let u=min(.27*len,sky?28:24,early&&sign>0?l.front-mid-3:Infinity);u>=(early?6:9);u-=.5){
    if(clear(mid+sign*u)&&clear(mid+sign*(u-1.5))&&clear(mid+sign*(u-3)))return mid+sign*u
   }
  }
  const start=edge(1),end=edge(-1);
- return start-end>=20?{l,eye,aim,start,end,aspect}:null
+ return start-end>=(early?17:20)&&(!early||l.front-start<=17)?{l,eye,aim,start,end,aspect}:null
 }
 // A stationary three-quarter view across the pool. Check the approach,
  // the bank, framing and the return to clear water before committing.
@@ -76379,7 +76391,56 @@ function waterFrame457(r,z){
  }
  return null
 }
+// Keep the composition in destination coordinates, even on a shuffled route.
+function exterior486(l){
+ for(const station of [23,19,26,16]){
+  const a=frame457(l,camera.aspect,camera.fov,station);
+  if(a)return a
+ }
+ return null
+}
+function automated486(){
+ return !saver457&&!running302&&!xrActive&&!templeRide&&!inExit&&!spaceEntered&&
+  (movie?shot==='galleries':autoGlide&&guided&&guideActive()&&guideManualTimer<=0)
+}
+function ahead486(r,start,arrival,reverse=false){
+ if(!r||r.pending251||r.hatch||r.guideUnresolved||r===wood319||r.len<78||!r.group?.visible)return null;
+ const ratio=camera.aspect,half=Math.tan(camera.fov*PI/360),cx=r.cx||0;
+ const reach=arrival?24:39,finish=start-reach;
+ const ez=finish-(arrival?14:12),mid=start-(arrival?10:26);
+ if(ez<r.back+5)return null;
+ const sample=z=>new V(cx+guideRoomBaseX(r,z)+guideCorrection(r,z)[0],H+revealRailHeight(r,z)+guideCorrection(r,z)[1]+.85,z);
+ const aim=sample(mid),at=sample(ez);
+ aim.y+=1.6;
+ for(const sign of [shot420.side*-1,shot420.side]){
+  const eye=new V(at.x+sign*(reverse?2.6:min(r.w*.34,ratio<1?7:12)),clamp(at.y+(reverse?1:2),H+4,H+r.h-4),ez);
+  if(abs(aim.y-eye.y)>8)continue;
+  const dir=aim.clone().sub(eye).normalize(),right=new V(dir.z,0,-dir.x).normalize(),up=new V().crossVectors(dir,right);
+  let ok=true;
+  for(let i=0;i<=4&&ok;i++){
+   const q=sample(mix(start-(arrival?1.5:14),finish,i/4)),v=q.clone().sub(eye),depth=dir.dot(v);
+   if(depth<10||abs(right.dot(v))+2>depth*half*ratio*.91||abs(up.dot(v))+2>depth*half*.90){ok=false;break}
+   const count=Math.ceil(v.length()/1.35);
+   for(let k=0;k<count;k++){
+    const t=k/count;
+    if(!guideRoomClear(r,eye.x+v.x*t-cx,ez+v.z*t,eye.y+v.y*t-H,.78)){ok=false;break}
+   }
+  }
+  if(ok)return {r,eye,aim,end:finish,aspect:ratio,kind486:arrival?'arrival':'interior'}
+ }
+ return null
+}
+function valid486(a){
+ if(!automated486()||rail290?.active||approach418()||camera.aspect!==a.aspect||drag||filmDrag||pinchSpan)return false;
+ const z=player.z;
+ if(a.kind486==='arrival'&&routeNumber===a.visit-1)
+  return linkByZ(z)===a.l&&destinationFor(a.visit)===a.r&&z<=a.from+1;
+ if(routeNumber!==a.visit||z<=a.end+1)return false;
+ if(a.kind486==='hall')return (roomByZ(z)===a.depart||linkByZ(z)===a.l)&&z<=a.from+1;
+ return roomByZ(z)===a.r&&z<=(a.kind486==='arrival'?a.r.front:a.from+1)
+}
 function resetDirector420(){
+ shot420.lastAhead486=-4;shot420.tried486='';shot420.halls486=0;
  shot420.eyeRoom472=null;shot420.eyeAge472=-1;shot420.eyeVisit472=-1;
  shot420.lock457=shot420.plan457=shot420.hall457=shot420.water457=null;shot420.lastPool457=-5;
  lastCut421=quiet421=0;faceWait421=18;
@@ -76407,8 +76468,68 @@ function directFlight420(dt){
  const corridor421=!r&&(movie||autoGlide&&guided)&&!inExit&&!approach418()?linkByZ(z):null;
  if(d.lock457){
   const a=d.lock457;
+  if(a.kind486){
+   if(valid486(a)||(a.next486&&z<=a.end+1&&r===a.r&&valid486(a.next486))){
+    // Cut directly from a reverse view inside the room to the outside
+    // arcade. No forward-facing frame between these two compositions.
+    if(a.next486&&z<=a.end+2.4){
+     d.lock457=a.next486;d.hall457=a.next486.l;d.plan457=null;
+     lastCut421=quiet421=angleTime=d.travel=0
+    }
+    return
+   }
+   d.lock457=null;d.room=r;d.decision=d.travel=d.probe=0;cut(0);return
+  }
   if(movie&&shot==='galleries'&&(a.r?r===a.r&&!rail290?.active:corridor421===a.l)&&camera.aspect===a.aspect&&z-1>a.end&&z-1<a.start+1&&step<10)return;
   d.lock457=null;cut(0);return
+ }
+ // Cut before the threshold. A prepared view never requests a build or changes travel.
+ if(automated486()&&moving421&&!rail290?.active&&!approach418()&&routeNumber>0&&
+    !drag&&!filmDrag&&!pinchSpan&&step/max(dt,.001)>=5&&step/max(dt,.001)<=29){
+  const speed=step/max(dt,.001),n=routeNumber;
+  let plan=null;
+  if(r&&r!==finalRoom&&r===destinationFor(n)){
+   const l=links[chambers.indexOf(r)],left=z-r.back;
+   const openHall=l&&(l.mode==='bridge'||l.mode==='crescent');
+   if(openHall&&left<=60&&left>56&&r.front-z>28&&lastCut421>2.1&&l.group?.visible&&d.tried486!=='p'+n&&d.halls486%2===0){
+    d.tried486='p'+n;
+    const exterior=exterior486(l);
+    if(exterior){
+     plan=ahead486(r,z,false,true);
+     if(plan){
+      d.halls486++;
+      plan.next486={...exterior,kind486:'hall',depart:r,visit:n,from:z};
+     }
+    }
+   }else if(openHall&&left<=speed*.92&&left>2&&
+      d.tried486!=='h'+n&&lastCut421>1.6&&l.group?.visible){
+    d.tried486='h'+n;
+    if((d.halls486++%2)===0){
+     const a=exterior486(l);
+     if(a){
+      plan={...a,kind486:'hall',depart:r};
+      d.hall457=l;d.plan457=null
+     }
+    }
+   }else if(n>=3&&n-d.lastAhead486>=1&&n%3===0&&z-r.back>68&&
+     r.front-z>r.len*.28&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
+    d.tried486='i'+n;plan=ahead486(r,z,false)
+   }
+  }else if(corridor421&&n+1<exitAt&&n-d.lastAhead486>=2&&lastCut421>2.4&&
+    z-corridor421.back<=speed*1.65&&z-corridor421.back>speed*.75&&d.tried486!=='a'+n){
+   d.tried486='a'+n;
+   const dest=destinationFor(n+1);
+   if(dest===approachRoom&&dest!==finalRoom){
+    plan=ahead486(dest,dest.front,true);
+    if(plan){plan.l=corridor421;plan.offset=new V(corridor421.x2-(dest.cx||0),delta338(n),corridor421.back-dest.front)}
+   }
+  }
+  if(plan){
+   plan.visit=n+(plan.kind486==='arrival'?1:0);plan.from=z;
+   d.lock457=plan;d.lastAhead486=plan.visit;d.lastPool457=plan.visit;
+   if(angleMode===2){lastCut421=quiet421=angleTime=0;d.travel=0}else cut(2);
+   return
+  }
  }
  // Let an intentional on-board look settle before an optional exterior cut.
  if(movie&&shot==='galleries'&&!angleMode&&r&&d.eyeRoom472===r&&d.eyeAge472>=0&&d.eyeAge472<5.1&&!inExit&&!approach418()){
@@ -76559,7 +76680,14 @@ function flightView(dt){
   boomMode=0;return
  }
  const fixed457=shot420.lock457;
- if(fixed457&&movie&&director420&&autoCamera&&angleMode===2&&shot==='galleries'&&
+ if(fixed457?.kind486&&director420&&autoCamera&&angleMode===2&&valid486(fixed457)){
+  const a=fixed457,offset=a.offset&&routeNumber<a.visit?a.offset:null;
+  camera.position.copy(a.eye).sub(player);
+  if(offset)camera.position.add(offset);
+  camera.lookAt(offset?aheadFocus.copy(a.aim).add(offset):a.aim);
+  return
+ }
+ if(fixed457&&!fixed457.kind486&&movie&&director420&&autoCamera&&angleMode===2&&shot==='galleries'&&
     (fixed457.r?fixed457.r===roomByZ(player.z):fixed457.l===linkByZ(player.z))&&!xrActive&&!templeRide){
   camera.position.copy(fixed457.eye).sub(player);
   camera.lookAt(fixed457.aim);
@@ -79816,7 +79944,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 484 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
+ list.push('Stage cache 486 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -80081,7 +80209,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-484-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-486-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -80528,7 +80656,7 @@ function report440(){
   lines.push(phase+' · freezes ≥1 s '+gaps.length+' · ≥3 s '+gaps.filter(r=>r.ms>=3000).length+' · total ≥1 s '+(gaps.reduce((n,r)=>n+r.ms,0)/1000).toFixed(2)+' s')
  }
  const q453=study453;lines.push(shaderLoad474());
- lines.push('484 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
+ lines.push('486 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
  stats('Flight with GPU wait polls',timeline440.filter(r=>r.name.startsWith('Flight')&&r.wait478));
  stats('Flight near an idle preview (>50 ms only)',timeline440.filter(r=>r.name.startsWith('Flight')&&r.preview478));
  for(const r of timeline440.filter(r=>r.ms>100&&/^(Garden|Flight)/.test(r.name)).sort((a,b)=>b.ms-a.ms).slice(0,16))
@@ -80693,7 +80821,7 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['484 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['486 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
  [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
