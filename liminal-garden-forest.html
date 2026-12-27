@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 476a</title>
+<title>ForeverWalls · Beta 477</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
@@ -700,7 +700,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 }
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 476a</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 477</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>First Person</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
@@ -712,7 +712,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 476a</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. One reload · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 477</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. One reload · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -727,8 +727,31 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <div id="actions302"><button id="copy302">Copy summary</button><button id="save304">Save full TXT</button><button id="view304">View full report</button><button id="again302">Run again</button><button id="opts302">Graphics</button><button id="other302">Other tests</button><button id="back302">Back</button></div>
 <small role="status" id="note302"></small><textarea id="text302" aria-label="Test report" readonly hidden></textarea>
 </dialog>
-<div id="bar302" hidden><div><b id="pass302"></b><span id="track302"></span><progress id="progress302" max="1" value="0"></progress></div><button id="stop302">End test</button></div>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 476a</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="bar302" hidden><div><b id="pass302"></b><span id="track302"></span><progress id="progress302" max="1" value="0"></progress></div><button id="pause477" hidden aria-pressed="false">Pause</button><button id="stop302">End test</button></div>
+<div id="pad477" hidden aria-label="Drag to look around"></div>
+<section id="tray477" hidden aria-label="Inspect route">
+ <div><select id="leg477" aria-label="Visited chamber"></select><button id="reset477">Center</button><button id="mark477">Mark view</button></div>
+ <strong id="read477"></strong>
+ <div><button id="minus477">−5 m</button><input type="range" min="0" id="scrub477" aria-label="Inspection position"><button id="plus477">+5 m</button></div>
+ <small id="help477"></small>
+</section>
+<style>
+#pause477[hidden],#tray477 [hidden],#tray477[hidden],#pad477[hidden]{display:none!important}
+#pad477{position:fixed;inset:0;z-index:2997;touch-action:none;cursor:grab}
+#pad477:active{cursor:grabbing}
+#tray477{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(510px,95vw);padding:10px 12px;background:#081c25ed;color:#f6ecda;font:14px/1.4 system-ui;z-index:2999;border:1px solid #85b6ba6b;border-radius:17px;max-height:54dvh;overflow:auto}
+#tray477 div{display:flex;align-items:center;gap:8px}
+#tray477 strong{display:block;padding:7px 0 1px;font-size:14px}
+#tray477 small{display:block;color:#bfd6d4;text-align:center;font-size:12px}
+#tray477 input,#tray477 select{min-width:0;flex:1;width:0;accent-color:#ffb07b;touch-action:none;height:40px}
+#tray477 select,#tray477 button{background:#19373f;border:1px solid #84c8bb55;border-radius:10px;color:#def5f0;padding:8px;min-height:40px;font:600 13px system-ui}
+#tray477 button:disabled{opacity:.46}
+#bar302 #pause477{color:#ffe6b8;background:#473625}
+#bar302 #pause477[aria-pressed=true]{color:#152923;background:#ffe1ab}
+@media(max-width:540px){#bar302{gap:6px;padding:7px 9px;font-size:12px}#bar302 button{padding:8px 9px;font-size:13px}#bar302 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-height:490px){#tray477{padding:5px 9px;bottom:4px}#tray477 strong{padding:1px 0}#tray477 small{display:none}}
+</style>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 477</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -741,7 +764,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 476a</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 477</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -79337,7 +79360,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 476a · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
+ list.push('Stage cache 477 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -79540,7 +79563,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-476a-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-477-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -79557,6 +79580,148 @@ async function copyTest302(automatic){
  catch{note302.textContent='Clipboard blocked. Copy the selected report below.'}
 }
 E302('copy302').onclick=()=>copyTest302(false);
+// Inspection owns a separate cursor. It never advances the timed pass.
+const review477={active:false,dirty:false,log:[],history:[],marks:[],leg:-1,at:0};
+const pause477=E302('pause477'),tray477=E302('tray477'),pad477=E302('pad477'),scrub477=E302('scrub477'),leg477=E302('leg477'),read477=E302('read477');
+function gardenPose477(){
+ const a=review477.history;
+ if(a.length&&a[a.length-1].zone!==routeNumber)a.length=0;
+ if(a.length&&time-a[a.length-1].t<.045)return;
+ const p=new V(),q=new T.Quaternion();
+ camera.getWorldPosition(p);camera.getWorldQuaternion(q);
+ a.push({p,q,t:time,fov:camera.fov,label:templeMusic?'First atrium':templeRide||stage==='ride'?'Mouth and handoff':shot||stage,zone:routeNumber});
+ if(a.length>1600)a.shift()
+}
+function ready477(){
+ if(pause477.hidden&&running302&&!compare302&&!probe435&&!live438&&!inline437)pause477.hidden=false
+}
+function cursor477(){
+ const a=review477;
+ if(!a.flight){
+  const h=a.history[a.pos];
+  return 'Garden · '+h.label+' · '+(h.t-a.history[a.max].t).toFixed(1)+' s'
+ }
+ const r=chambers[course302[a.i]],track=tracks303[a.i];
+ const hall=track.at(a.pos,a.tmp).z<r.back;
+ return (a.i+1)+'/'+course302.length+' · '+r.name+(hall?' · hall':'')+' · '+(100*a.pos/track.length).toFixed(1)+'%'
+}
+function move477(i,pos){
+ const a=review477;
+ if(!a.active)return;
+ if(a.flight){
+  while(pos<0&&i>0)pos+=tracks303[--i].length;
+  while(i<a.leg&&pos>tracks303[i].length)pos-=tracks303[i++].length;
+  a.i=i;leg477.value=String(i);
+  a.limit=i===a.leg?a.max:tracks303[i].length
+ }else a.limit=a.max;
+ a.pos=clamp(pos,0,a.limit);
+ scrub477.max=String(a.limit);scrub477.value=String(a.pos);
+ E302('minus477').disabled=!a.i&&!a.pos;
+ E302('plus477').disabled=a.i===a.leg&&a.pos>=a.max;
+ read477.textContent=cursor477();a.dirty=true
+}
+function turn477(x,y){
+ const a=review477;a.yaw+=x;a.pitch=clamp(a.pitch+y,-1.49,1.49);a.dirty=true
+}
+function inspectFrame477(){
+ const a=review477;
+ if(!a.active||!a.dirty||document.hidden||contextPaused)return;
+ a.dirty=false;
+ if(a.flight){
+  const t=tracks303[a.i],r=chambers[course302[a.i]],l=links[course302[a.i]];
+  routeNumber=a.i+1;
+  t.at(a.pos,player);routeZ=player.z;
+  lastLightZ=Infinity;updateInterior(true);
+  camera.position.copy(player);
+  const look=l.mode==='helix'?3.6:6;
+  t.at(a.pos+look,a.tmp);a.tmp.z-=max(0,a.pos+look-t.length);
+  camera.lookAt(a.tmp);
+  for(const m of plantSurfaces.values())if(m.uniforms?.mistDensity)m.uniforms.mistDensity.value=scene.fog.density
+ }else{
+  const h=a.history[a.pos];
+  camera.position.copy(h.p);camera.quaternion.copy(h.q);camera.fov=h.fov;
+  if(camera.parent){
+   camera.parent.worldToLocal(camera.position);
+   camera.quaternion.premultiply(camera.parent.getWorldQuaternion(a.q).invert())
+  }
+ }
+ camera.rotateOnWorldAxis(a.up,a.yaw);camera.rotateX(a.pitch);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+ cache306.valid=false;updatePoolReflections();
+ const target=beginFlat331();renderMainScene(camera);finishFlat331(target,time,!!(!a.flight&&nightOrb.visible))
+}
+function inspect477(){
+ const a=review477;
+ if(!running302||a.active||pause477.hidden||contextPaused||document.hidden||!engineFrame)return;
+ const b=run302;
+ if(b&&!b.measuring||!b&&(!gardenTest433||!a.history.length||passage449.active))return;
+ a.flight=!!b;a.leg=b?b.leg303:0;
+ if(!b){
+  const p=camera.getWorldPosition(new V()),q=camera.getWorldQuaternion(new T.Quaternion());
+  a.history.push({p,q,t:time,fov:camera.fov,label:templeMusic?'First atrium':templeRide||stage==='ride'?'Mouth and handoff':shot||stage,zone:routeNumber})
+ }
+ a.max=b?clamp((b.elapsed-b.base303)*speed303/1000,0,tracks303[a.leg].length):a.history.length-1;
+ Object.assign(a,{active:true,start:performance.now(),loop:engineFrame,eye:camera.position.clone(),rot:camera.quaternion.clone(),fov:camera.fov,
+  player:player.clone(),route:routeNumber,z:routeZ,yaw:0,pitch:0,tmp:new V(),q:new T.Quaternion(),up:new V(0,1,0),pointer:null,scope:renderer.audit438.scope});
+ engineFrame=inspectFrame477;current440=null;renderer.audit438.scope='Inspection';clearQueue();
+ leg477.replaceChildren();leg477.hidden=!b;
+ if(b)for(let j=0;j<=a.leg;j++)leg477.add(new Option((j+1)+' · '+chambers[course302[j]].name,j));
+ scrub477.step=b?'any':'1';
+ pause477.textContent='Resume';pause477.setAttribute('aria-pressed','true');
+ E302('minus477').textContent=b?'−5 m':'−1 s';E302('plus477').textContent=b?'+5 m':'+1 s';
+ E302('help477').textContent=b?'Drag to look · Resume returns to the pause point':'Drag to look · Camera history only, action frozen';
+ pad477.hidden=tray477.hidden=false;
+ move477(a.leg,a.max);a.origin=cursor477();a.dirty=false;
+ if(gardenTest433)profile441.issues.add('visual inspection')
+}
+function return477(ending=false){
+ const a=review477;if(!a.active)return;
+ const end=cursor477();
+ a.active=false;pad477.hidden=tray477.hidden=true;a.pointer=null;
+ pause477.textContent='Pause';pause477.setAttribute('aria-pressed','false');
+ player.copy(a.player);routeNumber=a.route;routeZ=a.z;
+ camera.position.copy(a.eye);camera.quaternion.copy(a.rot);camera.fov=a.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+ if(a.flight){lastLightZ=Infinity;updateInterior(true)}
+ cache306.valid=false;renderer.audit438.scope=a.scope;
+ const ms=performance.now()-a.start;
+ a.log.push((ms/1000).toFixed(2)+' s · paused at '+a.origin+' · inspected '+end);
+ if(run302){run302.last=0;previous302=null;run302.ui=0}
+ else{g433.wall+=ms;if(g433.entered)g433.entered+=ms;if(g433.last)g433.last+=ms;g433.skip477=true}
+ current440=null;clock.getDelta();clearQueue();lastTick=0;
+ engineFrame=a.loop
+}
+function nudge477(dir){
+ const a=review477;if(!a.active)return;
+ let pos=a.pos;
+ if(a.flight)pos+=dir*5;
+ else{
+  const t=a.history[pos].t;
+  while(pos+dir>=0&&pos+dir<=a.max&&abs(a.history[pos].t-t)<1)pos+=dir
+ }
+ move477(a.i,pos)
+}
+pause477.onclick=()=>{pause477.blur();if(review477.active)return477();else inspect477()};
+leg477.onchange=()=>move477(+leg477.value,0);
+scrub477.oninput=()=>move477(review477.i,+scrub477.value);
+E302('minus477').onclick=()=>nudge477(-1);E302('plus477').onclick=()=>nudge477(1);
+E302('reset477').onclick=()=>{review477.pitch=review477.yaw=0;review477.dirty=true};
+E302('mark477').onclick=()=>{
+ const a=review477;if(!a.active)return;inspectFrame477();
+ const eye=camera.getWorldPosition(new V()),dir=camera.getWorldDirection(new V());
+ a.marks.push(cursor477()+' · XYZ '+eye.toArray().map(v=>v.toFixed(2)).join(', ')+' · direction '+dir.toArray().map(v=>v.toFixed(3)).join(', '));
+ E302('mark477').textContent='Marked '+a.marks.length
+};
+pad477.onpointerdown=e=>{
+ const a=review477;if(a.pointer!=null)return;
+ a.pointer=e.pointerId;a.x=e.clientX;a.y=e.clientY;pad477.setPointerCapture(e.pointerId);e.preventDefault()
+};
+pad477.onpointermove=e=>{
+ const a=review477;if(e.pointerId!==a.pointer)return;
+ const k=2.8/min(innerWidth,innerHeight);turn477((e.clientX-a.x)*k,(e.clientY-a.y)*k);a.x=e.clientX;a.y=e.clientY
+};
+pad477.onlostpointercapture=()=>review477.pointer=null;
+pad477.onwheel=e=>{e.preventDefault();nudge477(Math.sign(e.deltaY))};
+listen(window,'resize',()=>{if(review477.active)review477.dirty=true});
+
 E302('stop302').onclick=()=>finish302('Stopped early');
 // Nonblocking sampled GPU duration. Discard pending samples on disjoint.
 const gl428=deep428?renderer.getContext():null;
@@ -79649,6 +79814,7 @@ function learn314(reason){
  return 'Auto AA · '+(choice==='on'?'MSAA':'Off')+' based on native resolution with mirrors off. '+(aa302==='auto'?'Applies on the next game launch.':'Your manual setting takes priority.')
 }
 function finish302(reason){
+ if(review477.active)return477(true);
  if(!running302)return;
  if(live438){running302=false;return}if(probe435||inline437){finish435(reason);return}
  running302=false;syncScreenLock();engineFrame=()=>{};E302('bar302').hidden=true;seal302();clearQueue();
@@ -79700,6 +79866,12 @@ function finish302(reason){
   brief304=[lines[0],lines[1],...snap.split('\n').filter(x=>/^(GPU |Model |Viewport |CPU )/.test(x)),...info].join('\n');
   lines.splice(2,0,...info)
  }
+ let reviewSummary='';
+ if(review477.log.length){
+  reviewSummary='Inspected run · '+review477.log.length+' pauses excluded from frame timing · '+review477.marks.length+' marked views · cache may be warmer';
+  lines.splice(2,0,reviewSummary,...review477.log.map(s=>'Inspection · '+s),...review477.marks.map((s,i)=>'View '+(i+1)+' · '+s));
+  brief304+='\n'+reviewSummary+'\n'+review477.marks.join('\n')
+ }
  result302=lines.join('\n');
  show302(true);
  hint302.textContent=title+' · '+speed303+' m/s'+(deep428?' · flat browser':compare302?' · both surfaces on for live tiers':'')+' · '+reason+' · '+passes302.length+' pass'+(passes302.length===1?'':'es')+' · '+seedWords(worldSeed);
@@ -79716,6 +79888,10 @@ function finish302(reason){
   const p=document.createElement('p');p.textContent=gardenLines433().slice(0,2).join(' · ');reportBox302.append(p)
   if(timeline440.length){const worst=timeline440.reduce((a,b)=>a.ms>b.ms?a:b);p.textContent=status441()+'. First draw began '+Math.round(start284+startup432.draw)+' ms after navigation. Longest interval · '+worst.name+' '+worst.ms.toFixed(1)+' ms · '+timeline440.filter(x=>x.ms>100).length+' over 100 ms. '+(interrupt440.length?'Tab visibility changed. ':'')+'Use Save full TXT for details.'}
  }
+ if(reviewSummary){
+  const intro=document.createElement('p');intro.textContent=reviewSummary;reportBox302.prepend(intro);
+  for(const mark of review477.marks){const p=document.createElement('p');p.textContent=mark;reportBox302.append(p)}
+ }
  reportBox302.append(table);
  if(autoNote314){const note=document.createElement('p');note.textContent=autoNote314;reportBox302.append(note)}
  if(passes302.length){
@@ -79728,6 +79904,7 @@ function finish302(reason){
  if(!deep428&&compare302&&reason==='Complete')copyTest302(true)
 }
 function startPass302(){
+ pause477.hidden=true;
  if(!gardenTest433)resetAdapt308();
  const tier=deep428?(['Off','Off','Off','Off','Balanced','Balanced','Economy','Balanced','Full','Off'][part302]):reflect306?['Off','Economy','Balanced','Full'][part302]:compare302?['Off','Off','Off','Economy','Balanced','Full'][part302]:quality306;
  cache306.valid=false;
@@ -79901,9 +80078,10 @@ function sampleGarden433(now){
   const elapsed=Date.now()-boot.message458;
   if(elapsed>=0)boot.visible458=elapsed
  }
+ if(gardenTest433){gardenPose477();if(!passage449.active)ready477();else pause477.hidden=true}
  const g=g433;
  if(!g.last&&!g.frames)g.wall=now;
- if(g.last){
+ if(g.last&&!g.skip477){
   const d=now-g.last,row=g.rows.get(g.prev);
   row.push(d);g.peak=max(g.peak,d);g.frames++;
   if(d>50)g.events.push(g.prev+' '+d.toFixed(1)+' ms · previous update/draw '+g.detail+' · idle CPU '+idleSince439.toFixed(1)+' · new links '+(renderer.audit438.rows.length-(g.links439??renderer.audit438.rows.length)))
@@ -79913,7 +80091,7 @@ function sampleGarden433(now){
  if(!g.rows.has(label))g.rows.set(label,[]);
  if(g.prev!==label)E302('track302').textContent=label+(live438?'':' · then 20 chambers');
  if(!g.frames&&!g.last)g.first=Math.round(now-start284);
- g.prev=label;g.last=now;g.detail=(drawStart-now).toFixed(1)+'/'+(performance.now()-drawStart).toFixed(1);
+ g.skip477=false;g.prev=label;g.last=now;g.detail=(drawStart-now).toFixed(1)+'/'+(performance.now()-drawStart).toFixed(1);
  if(templeMusic&&routeNumber>=1&&!templeRide){
   if(!g.entered)g.entered=now;
   if(now-g.entered>=3000&&g.rows.get(label).length>=10)g.done=true
@@ -79923,7 +80101,7 @@ function gardenFrame433(){
  if(!running302)return;
  if(document.hidden){g433.last=0;clock.getDelta();return}
  if(!g433.done){animate();if((time>300||!movie||paused)&&!g433.done)finish302('Incomplete garden · '+(shot||stage));return}
- mark440(performance.now(),'Handoff');
+ pause477.hidden=true;mark440(performance.now(),'Handoff');
  endMovie();ghoulith.visible=false;ghMounted=false;walkingBody.visible=mage.visible=desktopHand.visible=false;riderPose(false);syncActorLights();
  E302('progress302').value=0;boot302()
 }
@@ -79977,7 +80155,7 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['476a baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['477 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
  [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
@@ -80277,13 +80455,30 @@ function benchFrame302(){
   E302('track302').textContent=speed303+' m/s · '+(idx+1)+'/'+course302.length+' · '+chambers[course302[idx]].name;
   E302('progress302').value=(idx+p)/course302.length
  }
- draw302(idx,p,now,delta)
+ draw302(idx,p,now,delta);ready477()
 }
 listen(document,'visibilitychange',()=>{if(running302&&run302){if(deep428&&document.hidden)run302.hidden428=(run302.hidden428||0)+1;run302.last=0;previous302=null;clearQueue()}});
 listen(window,'resize',()=>{if(!pinned315&&running302&&run302){run302.last=0;previous302=null;run302.resized=true}});
 
 listen(canvas,'webglcontextrestored',()=>{if(running302){bootPanel.hidden=true;finish302('Interrupted · graphics context restored')}});
-listen(window,'keydown',e=>{if(!running302)return;if(e.key==='Escape')finish302('Stopped early');if(!['Tab','Enter',' '].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
+listen(window,'keydown',e=>{if(!running302)return;
+ if(!pause477.hidden){
+  const k=e.key.toLowerCase(),a=review477;
+  if((k==='p'||k===' '&&!e.target.closest?.('input,button,select'))&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+   e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pause477.click();return
+  }
+  if(a.active){
+   e.stopImmediatePropagation();
+   if(k==='escape'){e.preventDefault();return477();return}
+   if(e.target.closest?.('select,input')||k==='tab'||k==='enter'||k===' ')return;
+   e.preventDefault();
+   if(k==='arrowleft'||k==='arrowright')nudge477(k==='arrowleft'?-1:1);
+   if(k==='a'||k==='d')turn477(k==='a'?.08:-.08,0);
+   if(k==='w'||k==='s')turn477(0,k==='w'?.06:-.06);
+   return
+  }
+ }
+ if(e.key==='Escape')finish302('Stopped early');if(!['Tab','Enter',' '].includes(e.key))e.preventDefault();e.stopImmediatePropagation()},true);
 
 addEventListener('blur',releaseInput426);
 listen(document,'visibilitychange',()=>{if(document.hidden)releaseInput426()});
