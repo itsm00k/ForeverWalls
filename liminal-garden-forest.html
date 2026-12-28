@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 530c</title>
+<title>ForeverWalls · Beta 531</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -57950,6 +57950,10 @@ reflection.mirror436=true;
 // The linear mirror and display share a program, including on flat Android WebGL2.
 const android439=!questStartup&&/Android/i.test(navigator.userAgent)&&renderer.capabilities.isWebGL2;
 renderer.shared436=(desktop||android439)&&!minimalBoot;
+// Flat Android: keep the same point count, order, precision and light uniforms.
+// Reuse the bounded desktop shader loop instead of expanding each light inline.
+const compact531=desktop||(android439&&!minimalBoot&&!quest501);
+renderer.compact434=compact531;
 renderer.reuse433=renderer.shared436;
 renderer.audit438={aliases:0,rows:[],batch:0};
 renderer.batch438=null;
@@ -58161,7 +58165,31 @@ function sprigs(solid){
 for(let i=0;i<34*5;i++)rand();
 const sprigMap=sprigs(false);
 const blade=(curl,segments)=>grid(2,segments,(u,v)=>[(u-.5)*(1-v*.12),v-curl*v*v,v*v*.57+.065*abs(2*u-1)*sin(PI*v)]);
+// Index only exact full vertex matches, including UV seams and flat normals.
+// These small templates are shared by thousands of foliage and rock instances.
+function index531(g){
+ if(g.index)return g;
+ const attrs=Object.entries(g.attributes),byValue=new Map(),unique=[],index=[];
+ const words=attrs.map(([,a])=>new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length));
+ for(let i=0;i<g.attributes.position.count;i++){
+  let key='';
+  for(let j=0;j<attrs.length;j++){
+   const size=attrs[j][1].itemSize;
+   for(let k=0;k<size;k++)key+=words[j][i*size+k]+','
+  }
+  if(!byValue.has(key)){byValue.set(key,unique.length);unique.push(i)}
+  index.push(byValue.get(key))
+ }
+ if(unique.length*4>index.length*3)return g;
+ for(const [name,a] of attrs){
+  const size=a.itemSize,data=new Float32Array(unique.length*size);
+  unique.forEach((src,i)=>data.set(a.array.subarray(src*size,(src+1)*size),i*size));
+  g.setAttribute(name,new T.BufferAttribute(data,size,a.normalized))
+ }
+ g.setIndex(index);return g
+}
 const geo={frond:blade(.72,9),broad:blade(.38,5),twig:new T.PlaneGeometry(1,1),boulder:new T.IcosahedronGeometry(1,1),bush:new T.IcosahedronGeometry(1,0),petal: new T.SphereGeometry(1,5,4),trunk:new T.CylinderGeometry(.65,1,1,9)};
+index531(geo.boulder);
 const plantMat=map=>new T.MeshPhongMaterial({map,color:0xead0ae,alphaTest:.42,side:T.DoubleSide,specular:0xc0b6a7,shininess:48,emissiveMap:map,emissive:0x493e28,emissiveIntensity:.19});
 const materials={frond:plantMat(leafMap(true)),broad:plantMat(leafMap(false)),twig:plantMat(sprigMap),boulder:rockMat,bush:lam(0x35462c,{map:soilTex,flatShading:true}),petal:lam(0xffffff),trunk:bark};
 const evergreenMap381=treeMap('Evergreen waxy leaf',(data,n,rnd)=>{
@@ -58456,7 +58484,7 @@ function ivy(p,x,y,z,length,width){for(let j=0;j<12;j++){let a=j/11,xx=x+sin(a*7
 {
  const previousSeed=seed;seed=702312;
  const dressing=group(out),nearIvyDiscard=new T.Group(),mossMat=lam(0x3f6543,{map:soilTex,flatShading:true});
- geo.moss=new T.IcosahedronGeometry(1,1);materials.moss=mossMat;
+ geo.moss=index531(new T.IcosahedronGeometry(1,1));materials.moss=mossMat;
  function moss(p,x,y,z,r){inst(p,'moss',x,y,z,r,.14*r,r*.72,0,rand()*TAU,0,choose([0x70935a,0x4b774a,0x649052,0x517c46]));for(let n=0;n<4;n++)inst(p,'twig',x+rr(-.6,.6)*r,y+rr(.045,.22)*r,z+rr(-.5,.5)*r,r*.65,r*.47,1,rr(-1.2,1.2),rand()*TAU,rr(-1.6,1.6),choose(palette))}
  for(let side of [-1,1]){
   // A green hem follows the exterior path but leaves both walking lanes around the basins open.
@@ -65378,7 +65406,7 @@ leaf.map=map417(256,(g,n)=>{
  for(let j=0;j<1700;j++){g.fillStyle=rand()<.25?'#929387':rand()<.4?'#ffffff':'#cad7a0';g.beginPath();g.ellipse(rr(0,n),rr(0,n),rr(1,4),rr(3,11),rr(-1,1),0,TAU);g.fill()}
 });
 leaf.color.setHex(0x295033);
-leaf.emissiveMap=leaf.map;leaf.emissive.setHex(0x436943);const foliage=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),leaf,plants.length);
+leaf.emissiveMap=leaf.map;leaf.emissive.setHex(0x436943);const foliage=new T.InstancedMesh(index531(new T.IcosahedronGeometry(1,1)),leaf,plants.length);
 plants.forEach(([x,y,z,w,h,d,t],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(rr(-.2,.2),i,rr(-.2,.2));dummy.updateMatrix();foliage.setMatrixAt(i,dummy.matrix);foliage.setColorAt(i,new C(t,t,t))});out.add(foliage);
 
  // Fit a flat jamb into the cut sector of the cylindrical shell.
@@ -68910,6 +68938,7 @@ for(const g of [pineStem,pineMirror,pineBough,cloudGeo]){
  }
  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
 }
+index531(cloudGeo);
 pineLeaf.vertexColors=pineWood.vertexColors=true;
 const poolTile=wallTile('#77b9b3',4,1,true),potTile=wallTile('#e29d84',3,.5,true);
 function pineCourt(r){
@@ -79246,7 +79275,7 @@ function* batchSteps286(s){
  let slice455=performance.now();
  for(const parts of pipes271.values()){
   if(performance.now()-slice455>1.2){yield;slice455=performance.now()}
-  if(parts.length<3)continue;
+  if(parts.length<2)continue;
   let n=0,k=0;
   for(const o of parts){n+=o.geometry.attributes.position.count;k+=o.geometry.index.count}
   if(n>65530)continue;
@@ -80258,6 +80287,17 @@ function reflected311(m){
  }
  return t
 }
+// A reflected finish is stable for the duration of a single mirror render.
+let pass531=0;
+const mirrorFinishes531=new WeakMap();
+function mirrorFinish531(m){
+ if(!m)return m;
+ let row=mirrorFinishes531.get(m);
+ if(row?.pass===pass531)return row.material;
+ if(!row){row={};mirrorFinishes531.set(m,row)}
+ row.pass=pass531;row.material=reflected311(m);
+ return row.material
+}
 function mirrorClass311(){return active308()==='Full'?'original':'diffuse'}
 function families311(){
  return !compare302&&adaptive308.checked&&quality306==='Full'?['original','diffuse']:[mirrorClass311()]
@@ -80497,7 +80537,7 @@ function updatePoolReflections(scan311=null){
   mirror.filter306=xrActive||!interior?null:filter306;
   activePolicy306=policy;
 
-  mirror.finish311=policy.skip?reflected311:null;
+  pass531++;mirror.finish311=policy.skip?mirrorFinish531:null;
   try{
    if(scan311){collect311(scan311);return}
    renderer.render(scene,mirror)
@@ -85308,7 +85348,7 @@ async function compare437(prior){
   r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   r.setSize(Math.round(width315()*dpr315()),Math.round(height315()*dpr315()),false);
   r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
-  r.shared436=desktop||(!questStartup&&r.capabilities.isWebGL2);r.compact434=desktop;r.debug.onShaderError=renderer.debug.onShaderError;r.report433=reportProgram437;
+  r.shared436=desktop||(!questStartup&&r.capabilities.isWebGL2);r.compact434=compact531;r.debug.onShaderError=renderer.debug.onShaderError;r.report433=reportProgram437;
   rt=new T.WebGLRenderTarget(320,192,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});rt.mirror436=true;
   const full=startScreen.open&&!mode302&&!settings.open;
   await start435(r,rt,null);
@@ -85774,7 +85814,7 @@ function finish302(reason){
    const a=JSON.parse(sessionStorage.getItem('fw476-start'));
    if(!gardenTest433&&a?.buildVersion===buildVersion&&Date.now()-a.at<3600000)lines.push('Pre-test game launch · '+new Date(a.at).toISOString()+' · '+a.w+'×'+a.h+' samples '+a.aa+' · navigation to engine '+a.nav+' ms · build '+a.built+' · first draw start '+a.draw+' · next frame '+a.visible+' · GPU fence '+a.gpu+' · total from navigation '+(a.nav+a.gpu)+' ms')
   }catch{}
-  lines.push('Desktop light loop '+(renderer.compact434?'enabled':'off')+' · native samples '+nativeSamples331+' · current samples '+samples302+' · AA buffer '+!!buffer331+' '+aaError331)
+  lines.push('Compact light loop '+(renderer.compact434?'enabled':'off')+' · native samples '+nativeSamples331+' · current samples '+samples302+' · AA buffer '+!!buffer331+' '+aaError331)
  }
  if(gardenTest433){check441();lines.push(loadLine458(),status441(),...report440(),...gardenLines433(),...shaderReport438())}
  if(desk431){
@@ -86285,7 +86325,7 @@ async function start435(renderer,reflection,buffer331){
   for(let j=0;j<cases.length;j++)await run(j+1,...cases[j]);
   b.header.push('Material comparisons elapsed '+Math.round(now()-b.start)+' ms');b.phase='All passes complete';if(!inline437)finish302('Complete')
  }finally{
-  renderer.trace306=null;renderer.compact434=desktop;reflection.mirror436=true;renderer.setRenderTarget(null);
+  renderer.trace306=null;renderer.compact434=compact531;reflection.mirror436=true;renderer.setRenderTarget(null);
   for(const mat of cache.values())mat.dispose();geom.dispose();tiles.dispose();testUnit.dispose();testMap.dispose();testEnv.dispose();renderer.film437?.dispose()
  }
 }
@@ -88144,7 +88184,7 @@ function firstFrame(){
   syncFlightMenu();resize();positionView();if(flight487)updateGhoulith(0);inside.visible=flight487;spaceGroup.visible=false;
   updateInterior();renderer.shadowMap.needsUpdate=true;
   renderer.garden446=gardenFirst432&&!flight487;
-  if(gardenFirst432&&desktop&&parallel306)renderer.batch438=scene;
+  if(gardenFirst432&&((desktop&&parallel306)||(android439&&!minimalBoot)))renderer.batch438=scene;
   renderer.queue441=gardenFirst432?scene:null;
   study453.active=!!(gardenFirst432&&!xrActive&&!probe435&&!contextPaused&&(!routeNumber||flight487));
   startup432.draw=Math.round(performance.now()-start284);
