@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 497</title>
+<title>ForeverWalls · Beta 498</title>
 <script>window.first435=performance.now();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
@@ -737,7 +737,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-height:500px){#start-screen[open]{align-items:safe center}#start-screen .start-panel{margin:auto 0}#choices478 label{font-size:12px;min-height:32px}#start-screen .start-row button{min-height:40px}}
 </style>
 <dialog id="start-screen" aria-labelledby="start-title"><div class="start-panel">
-<h1 id="start-title">ForeverWalls</h1><small>Beta 497</small>
+<h1 id="start-title">ForeverWalls</h1><small>Beta 498</small>
 <div class="start-row" role="group" aria-label="Start">
 <button id="start-first" autofocus>Start</button>
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
@@ -746,7 +746,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <label><input type="checkbox" id="start-cinema" autocomplete="off">Cinematic</label>
 <label><input type="checkbox" id="start-skip" autocomplete="off">Skip intro</label>
 <label><input type="checkbox" id="start-endless" autocomplete="off">Endless mode</label>
-</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 497</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
+</div><div class="start-links"><button id="start-settings">Options</button><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · 498</button><a href="#performance" id="start302">Performance hall</a><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Test</a></div>
 <p role="status" id="start-message"></p><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></div><a id="start-debug" href="#debug">Debug</a></dialog>
 <style>
 #brief477a{width:min(654px,95vw);max-width:95vw;max-height:92vh;max-height:92dvh;padding:0;margin:auto;overflow:hidden;background:#0b2124;color:#e4f2ec;border:1px solid #56736e;border-radius:20px;box-shadow:0 18px 70px #0009;font:15px/1.52 system-ui;text-align:left}
@@ -775,7 +775,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <p><b>First run · Let it finish.</b> Choose Start test below. No gameplay checkboxes are needed. Keep the tab visible and the window size unchanged. Save the full TXT report at the end. The test runs the garden at 2× and flies through 20 chambers at 65 m/s with audio off.</p>
 <p><b>Second run · Inspect the route.</b> Pause when something breaks the illusion. Back up, drag to look around, then choose <b>Mark view</b> and take a screenshot. Save this report separately. Revisiting a room can warm the graphics cache.</p>
 <!-- Update these priorities with each release using repeatable reports and unresolved visual issues. -->
-<h3>Current priorities · Beta 497</h3>
+<h3>Current priorities · Beta 498</h3>
 <p>Send one uninterrupted report first. Check the reported device, OS, browser, GPU and CPU. Correct missing or inaccurate models and add optional notes before saving. Note browser, hardware and any longer wait before motion starts. Check whether a pause has shifted to a neighboring room.</p>
 <ul>
 <li><b>Hallway continuity.</b> In halls 2, 4, 9, 15 and 19, look back from the far arch. Mark any sconces that start halfway down a wall, panels that turn into discs, or fixtures that pop in as you approach. Check both sides of the planted bays.</li>
@@ -813,7 +813,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 <h2 id="name302">Performance hall</h2>
 <p id="hint302"></p>
 <div id="choices302">
-<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 497</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
+<button id="garden433" style="background:#164333;border-color:#bbdfcb"><b>Run full test · Beta 498</b><span>Normal startup → cinematic garden at 2× → 20 chambers at 65 m/s. Fresh graphics session · 100% native · 4× MSAA requested · Balanced reflections · 60 FPS target · adaptive scaling and audio off. Your saved settings stay unchanged. Keep visible until the report appears.</span></button>
 <button id="probe435" style="background:#184434;border:1px solid #dcc8f4"><b>Run rendering comparisons · 474</b><span>11 offscreen comparisons + visible 2× garden through first flight from the start screen. In-game runs comparisons only. Audio off during garden test. Keep visible. End early to save a partial report.</span></button>
 <button id="recover435" hidden>Save previous comparison TXT</button>
 <button id="desktop431" style="background:#164333;border-color:#bbdfcb"><b>Run desktop full test · 65 m/s</b><span>20 chambers twice · ~164 s + loading · 60 FPS target<br>100% native · MSAA requested · Balanced floor and water reflections · both adaptive controls off · Revised Atrium Print<br>Test only. Your saved graphics settings stay unchanged.</span></button>
@@ -866,7 +866,7 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-width:540px){#bar302{gap:6px;padding:7px 9px;font-size:12px}#bar302 button{padding:8px 9px;font-size:13px}#bar302 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-height:490px){#tray477{padding:5px 9px;bottom:4px}#tray477 strong{padding:1px 0}#tray477 small{display:none}}
 </style>
-<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 497</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
+<div id="launch"><strong>ForeverWalls</strong><small id="launch-version">Beta 498</small><span id="launch-status" role="status">Loading engine…</span><div id="activity284" hidden><div id="load453" role="progressbar" aria-label="Loading ForeverWalls" aria-valuemin="0" aria-valuemax="100"><b></b></div><div id="task284"></div><div id="pulse284" aria-hidden="true"><i></i><i></i><i></i></div><div id="elapsed284" aria-live="off"></div></div><button id="retry-launch" hidden onclick="location.reload()">Retry</button></div>
 <script>
 if(window.boot440){
  document.getElementById('launch').dataset.test='full';
@@ -879,7 +879,7 @@ if(window.boot440){
 <button id="enter-headset" aria-label="Enter VR" hidden><svg viewBox="0 0 26 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h20l2 10q0 3-3 3h-4l-3-4h-4l-3 4H4q-3 0-3-3Z"/><circle cx="7" cy="10" r="2"/><circle cx="19" cy="10" r="2"/></svg>Enter VR</button>
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
-<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 497</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
+<dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small>Beta 498</small></div><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Frame rate targets depend on the display.</small></div>
@@ -54880,7 +54880,13 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  const stretched380=rockJoin*(.47+.12*(1-smooth(y,.32,.74)))+.085*drape380;
  const crownLean380=little?-.20*smooth(y,.72,.95):-.56*smooth(y,.60,.90);
  const corner401=little?t*(1-smooth(y,.49,.62))*smooth(y,.13,.32)*(1-smooth(a,.37,.76))*(.17+.12*gauss((y-.39)/.065,0)):0;
- return [px*contour*size377-stretched380+crownLean380+w*x*corner401,d*r*s*f+.19*rockJoin+.09*drape380*sin(y*16+2.4*x)]
+ let cheek498=px*contour*size377;
+ if(!little&&a>.42){
+  const oval498=12.28*sqrt(max(0,1-((y-.425)/.575)**2));
+  const blend498=smooth(a,.42,.96)*smooth(y,.01,.16)*(1-.56*smooth(y,.66,.98));
+  cheek498=mix(cheek498,x*oval498,blend498)
+ }
+ return [cheek498-stretched380+crownLean380+w*x*corner401,d*r*s*f+.19*rockJoin+.09*drape380*sin(y*16+2.4*x)]
  }
  function surface(x,y,sign,t){const a=abs(x),r=a/mw,edge=aperture(x,sign,t),v=abs(y-edge),fall=smooth(r,1.12,.75),thick=(sign===1?(little?.054:mix(.080,.054,t)):.044)*(little?1.45:1)*(1-(little?.49:.49+.27*(1-t))*min(1,r*r));
  const p=profile(x,y,t);let z=p[1]+fall*d*(.10*gauss((v-thick*.36)/thick,0)-.031*gauss(v/.009,0));let col=hue.clone().lerp(lip,fall*smooth(v,thick*1.26,thick*.57)).lerp(seam,fall*smooth(v,.0095,.002));let shade=1-.18*gauss((a-eyeX)/.18,(y-eye)/.085)-.68*gauss((a-.069)/.028,(y-eye+.181)/.016)-.18*gauss(a/.13,(y-eye+.197)/.031);if(!little){
@@ -54973,8 +54979,8 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
    for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),a=abs(x+.45);
     if(y<9||z<=.09)continue;
-    const shoulder=smooth(y,9.0,12.4)*smooth(z,.09,1.24)*smooth(a,.6,6.4)*(1-smooth(a,7,11.9));
-    raised.setY(i,y+shoulder*(x>0?.86:.43));
+    const shoulder=smooth(y,9.0,13.8)*smooth(z,.09,1.45)*(1-smooth(a,2,12));
+    raised.setY(i,y+.46*shoulder);
    }
    highGeo.computeVertexNormals();
    shellGeo.morphAttributes.position.push(raised);
@@ -57731,8 +57737,9 @@ function galleryStair(r,p,mat,edge,opts){
   const ex=body[i+6]-body[i],ey=body[i+7]-body[i+1],ez=body[i+8]-body[i+2];
   const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez,nz=dx*ey-dy*ex,hLen=hypot(nx,nz);
   for(let j=i;j<i+18;j+=3){
-   if(abs(ny)>hLen)uv.push(body[j]*.48,body[j+2]*.48);
-   else uv.push((body[j]*nz-body[j+2]*nx)/max(hLen,1e-9)*.48,body[j+1]*.48);
+   const factor=mat.map?.name==='fwGrid'?1:.48;
+   if(abs(ny)>hLen)uv.push(body[j]*factor,body[j+2]*factor);
+   else uv.push((body[j]*nz-body[j+2]*nx)/max(hLen,1e-9)*factor,(body[j+1]-(factor===1?H:0))*factor);
   }
  }
  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();mesh(p,g,stairFinish(mat),0,0,0,false).name='Mid-atrium '+style+' staircase';
@@ -59708,12 +59715,15 @@ function arcadeKit(r,p){
    for(const t of [a,b,c,a,c,d])uv.push(run+(t===b||t===c?w:0),upright?t[1]:t===c||t===d?h:0)
   }
  }
- function band(m,n,point){
-  let run=0;
+ function band(m,n,point,run=0){
   for(let i=0;i<n;i++){
    const a=point(i/n,0),b=point((i+1)/n,0);
-   face(m,a,b,point((i+1)/n,1),point(i/n,1),run);run+=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])
+   const c=point((i+1)/n,1),d=point(i/n,1);
+   face(m,a,b,c,d,run);
+   const upright=hypot(a[0]-d[0],a[2]-d[2])<1e-5;
+   run+=hypot(b[0]-a[0],upright?0:b[1]-a[1],b[2]-a[2])
   }
+  return run
  }
  function slab(m,at,n,y,h,solid=true,deck=true,arch317=null){
   const q=(u,v,b=0)=>{const [x,z]=at(u,v);return [x,y-b*h,z]};
@@ -59886,14 +59896,17 @@ const spellGlowTexture=texture((c,w,h)=>{let g=c.createRadialGradient(w/2,h/2,0,
  }
  if(big){
   // Freestanding arcades above the gallery, open on both sides.
-  for(const side of [-s,s]){const cap=y+step;
+  for(const side of [-s,s]){const cap=y+step,run498=[];
   if(tiers(side)>1)for(let i=0;i<6;i++){
    const t=.14+i*.12,a=side*wallReach(r,Z(t))*.89,b=side*wallReach(r,Z(t+.12))*.89;
    const spring=cap-1.05-min(4,(cap-y)*.5);
    for(let j=0;j<tiers(side)-1;j++){
     const low=y+(cap-y)*j;
     const curve=(u,v,f)=>[mix(a,b,u)+f*.62,low+mix(spring-y+min(4,(cap-y)*.5)*sqrt(max(0,4*u*(1-u)))-.5,cap-y-1.05,v),Z(t+.12*u)];
-    for(const f of [-1,1])band(lilac,18,(u,v)=>curve(u,v,f));
+    for(const f of [-1,1]){
+     const index=2*j+(f>0?1:0);
+     run498[index]=band(lilac,18,(u,v)=>curve(u,v,f),run498[index]||0)
+    }
     band(jade,18,(u,v)=>curve(u,0,2*v-1));
     band(lilac,1,(u,v)=>curve(u,1,2*v-1));
     if(i===0)band(lilac,1,(u,v)=>curve(0,v,2*u-1));
@@ -59973,7 +59986,7 @@ function hybridVault(r,mat,edge){
    const y=low+j*min(13,(h-low-5)/max(1,n-1))+(side===hand?(sky?4:2):0);
    const at=(t,v)=>[mix(reach(t,j),side*(wallReach(r,Z(t))+.06),v),Z(t)];
    const deck=(u,v)=>at(.048+.904*u,v);
-   slab(j?blue:ivoryTile,deck,48,y,1.12);
+   slab(j?blue:ivoryTile,deck,48,y,1.12);const run498=[0,0];
    band(j?ice:amber,48,(u,v)=>{const [x,z]=deck(u,0);return [x-side*.055,y-.87+.16*v,z]});
    for(let i=0;i<bays;i++){
     const T0=.048+i*.904/bays,dt=.904/bays,t=T0+dt*.5;
@@ -59983,7 +59996,7 @@ function hybridVault(r,mat,edge){
      const seat=j?side*max(abs(x),abs(reach(t,j-1))+.24+a*.46):x;
      const arch=1-sqrt(max(0,4*u*(1-u)));
      return [seat,y-1.12-(1-v)*(.46+(ht-.46)*arch),z]};
-    for(const a of [0,1])band(ivoryTile,14,(u,v)=>point(u,v,a));
+    for(const a of [0,1])run498[a]=band(ivoryTile,14,(u,v)=>point(u,v,a),run498[a]);
     band(blue,14,(u,v)=>point(u,0,v));
     if(!i)band(ivoryTile,1,(u,v)=>point(0,v,u));
     if(i===bays-1)band(ivoryTile,1,(u,v)=>point(1,v,u));
@@ -60489,19 +60502,22 @@ function richCourt254(r,root,tile,edge){
  seam=basic(tone.edge.clone().lerp(new C(0xffad54),.53).multiplyScalar(.69)),
  pale=tile.clone();pale.color.copy(tone.tile).lerp(new C(0xffeedc),.42);
  const line=seam.clone();line.map=archLine254;
+ if(pale.map&&!courseRoot474a.has(pale.map))courseRoot474a.set(pale.map,root);
  const bins=new Map(),Z=t=>r.front-L*t,at=t=>cross253(r,t);
  const lush=mallForest(r)||k==='hanging'||k==='grove'||k==='lagoon',sky=k==='stack',wet=mallWet(r)||k==='lilies';
- function strip(mat,n,pt){
+ function strip(mat,n,pt,course498=null){
   if(!bins.has(mat))bins.set(mat,{v:[],uv:[],idx:[]});
   const {v,uv,idx}=bins.get(mat);
-  let prev,d=0;
+  let prev,d=0,plan498;
   const start=pt(0,0),end=pt(1,0),axis=abs(end[0]-start[0])>abs(end[2]-start[2])?0:2;
   for(let i=0;i<=n;i++){
    const a=pt(i/n,0),b=pt(i/n,1),j=v.length/3;
    if(i){d+=hypot(a[0]-prev[0],a[1]-prev[1],a[2]-prev[2]);idx.push(j-2,j,j-1,j-1,j,j+1)}
    v.push(a[0],H+a[1],a[2],b[0],H+b[1],b[2]);
    if(mat.map?.name==='fwGrid'&&abs(a[0]-b[0])+abs(a[2]-b[2])<1e-5){
-    uv.push(a[axis],a[1],b[axis],b[1])
+    const u498=course498?course498(a,i):i&&plan498!=null?plan498+hypot(a[0]-prev[0],a[2]-prev[2]):a[axis];
+    plan498=u498;
+    uv.push(u498,a[1],u498,b[1])
    }else uv.push(mat===line?0:d,0,mat===line?0:d,mat===line?1:hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));
    prev=a
   }
@@ -60518,7 +60534,22 @@ function richCourt254(r,root,tile,edge){
  // The same half ellipse defines the visible intrados and its collision cap.
  function arch(point,rad,top,rise,depth,n,front,base=0){
   const atArc=(u,v,ds=0)=>point(-cos(PI*u)*(rad+ds),top-rise+(rise+ds)*sin(PI*u),v*depth);
-  for(const b of [0,1])strip(front,n,(u,v)=>{let a=atArc(u,b);if(v)a[1]=top+.64;return a});
+  const left498=point(-rad,0,0),right498=point(rad,0,0);
+  const back498=point(-rad,0,depth);
+  const axis498=abs(back498[0]-left498[0])>abs(back498[2]-left498[2])?2:0;
+  const run498=[left498[axis498]-.49];
+  let prior498=point(-rad-.49,0,0);
+  for(let i=0;i<=n+1;i++){
+   const p=i>n?point(rad+.49,0,0):atArc(i/n,0);
+   run498.push(run498[i]+hypot(p[0]-prior498[0],p[2]-prior498[2]));prior498=p
+  }
+  const course498=(p,i)=>{
+   const x=p[axis498],d=x-left498[axis498];
+   if(d<=.000001)return run498[0]+max(0,d+.49)*(run498[1]-run498[0])/.49;
+   if(x>=right498[axis498]-.000001)return run498[n+1]+max(0,x-right498[axis498])*(run498[n+2]-run498[n+1])/.49;
+   return run498[1+i]
+  };
+  for(const b of [0,1])strip(front,n,(u,v)=>{let a=atArc(u,b);if(v)a[1]=top+.64;return a},course498);
   strip(shadow,n,(u,v)=>atArc(u,v));
   strip(light,n,(u,v)=>atArc(u,-.022,.29*v));
   strip(line,n,(u,v)=>atArc(u,-.032,.30+.155*v));
@@ -60526,12 +60557,12 @@ function richCourt254(r,root,tile,edge){
   // their shared tangent instead of ending each arch above a round post.
   for(const sign of [-1,1]){
    const jamb=(u,v,off=0)=>point(sign*(rad+u),mix(base,top-rise,v),off);
-   strip(front,1,(u,v)=>jamb(u*.49,v));
-   strip(front,1,(u,v)=>jamb(u*.49,v,depth));
+   strip(front,1,(u,v)=>jamb(u*.49,v),course498);
+   strip(front,1,(u,v)=>jamb(u*.49,v,depth),course498);
    strip(shadow,1,(u,v)=>jamb(0,v,u*depth));
    // Outside return and shoulder above each jamb.
    strip(front,1,(u,v)=>point(sign*(rad+.49),mix(base,top+.64,v),u*depth));
-   for(const off of [0,depth])strip(front,1,(u,v)=>point(sign*(rad+.49*u),mix(top-rise,top+.64,v),off));
+   for(const off of [0,depth])strip(front,1,(u,v)=>point(sign*(rad+.49*u),mix(top-rise,top+.64,v),off),course498);
    strip(light,1,(u,v)=>jamb(u*.29,v,-.022*depth));
    strip(line,1,(u,v)=>jamb(.30+v*.155,u,-.032*depth))
   }
@@ -64118,6 +64149,7 @@ function draw294(p,l){
   a.roughness=.39;a.envMapIntensity=.23;a.userData.courtPitch302=a===mat?.72:.48
  }
  l.pondTile=mat;
+ for(const tile498 of [mat,trim])courseRoot474a.set(tile498.map,p);
  const ink=std(0x1f2546,.94,{emissive:0x151931,side:T.DoubleSide});
  const far=std(0x8391b1,.62,{map:porcelain302,emissive:0x1e243a,side:T.DoubleSide});far.userData.courtPitch302=1.18;
  function band(a,fn,start=0,end=1,n=104,vertical=false){
@@ -66544,14 +66576,10 @@ function architecturalReveal(r,phase='structure'){
   if(mat)mat.side=T.DoubleSide;
   const trim=chosen||!structural&&targets.length?glaze(r.accent,.28):null;
   const reserve=(a,shape='box')=>{const v=volume(r,...a.slice(0,6),false,shape);v.approach=true;v.reveal=true;return v};
-  // Tile scale is measured in metres even on an unusually tall support.
-  // Reuse an actual cylinder UV layout; the unit disk's original UVs
-  // would stretch its eight rows of tiles all the way up a tall post.
+  // The shared shader measures around the scaled ellipse. Supply one turn.
+  if(mat)courseRoot474a.set(mat.map,p);
   const tiledCylinder=(x,y,z,rx,h,rz,material)=>{
-   const g=new T.CylinderGeometry(1,1,1,28),uv=g.attributes.uv,norm=g.attributes.normal;
-   const perimeter=PI*(3*(rx+rz)-sqrt((3*rx+rz)*(rx+3*rz)));
-   for(let i=0;i<uv.count;i++)if(abs(norm.getY(i))<.5)uv.setXY(i,uv.getX(i)*perimeter/4,uv.getY(i)*h/4);
-   else uv.setXY(i,uv.getX(i)*rx/2,uv.getY(i)*rz/2);
+   const g=new T.CylinderGeometry(1,1,1,28);
    const o=mesh(p,g,material,x,H+y,z,false);o.scale.set(rx,h,rz);return o
   };
   if(chosen){
@@ -73827,15 +73855,13 @@ const hardGain={value:1},hardMaterials=new WeakSet();
 // Split UVs there, retaining the original profile and its smooth normals.
 function coursed309(g,scale,pitch){
  const {points:q,segments:n}=g.parameters,N=g.attributes.normal;
- const sculpt497=g===scenicForms.shell||g===scenicForms.spindle||g===scenicForms.petal;
- const rise497=sculpt497?new Float32Array(n+1):null;
+ const rise498=new Float32Array(n+1);
  const sx=abs(scale.x),sy=abs(scale.y),sz=abs(scale.z),stride=q.length;
  const pos=[],norm=[],uv=[],idx=[],arc=[0],X=[],Z=[];
  for(let i=0;i<=n;i++){
   X.push(sin(TAU*i/n));Z.push(cos(TAU*i/n));
   if(i)arc.push(arc[i-1]+hypot((X[i]-X[i-1])*sx,(Z[i]-Z[i-1])*sz))
  }
- let v=0;
  for(let j=1;j<stride;j++){
   const a=q[j-1],b=q[j],dr=b.x-a.x,dy=b.y-a.y;
   const radial=abs(dr)*sqrt((sx*sx+sz*sz)*.5),len=hypot(dy*sy,radial);
@@ -73844,8 +73870,7 @@ function coursed309(g,scale,pitch){
   const cuts=flat?1:min(rows,12,max(1,Math.ceil(abs(dr)/max(.01,min(a.x,b.x)*.23))));
   for(let k=0;k<cuts;k++){
    const lo=Math.round(k*rows/cuts),hi=Math.round((k+1)*rows/cuts);
-   const step497=sculpt497?1:4;
-   const cols=step497*max(1,Math.round(arc[n]*(a.x+dr*(lo+hi)/(2*rows))/(step497*pitch)));
+   const cols=max(1,Math.round(arc[n]*(a.x+dr*(lo+hi)/(2*rows))/pitch));
    const base=pos.length/3;
    for(let i=0;i<=n;i++){
     const m=i*stride+j-1;
@@ -73854,26 +73879,31 @@ function coursed309(g,scale,pitch){
      pos.push(x,a.y+t*dy,z);
      norm.push(mix(N.getX(m),N.getX(m+1),t),mix(N.getY(m),N.getY(m+1),t),mix(N.getZ(m),N.getZ(m+1),t));
      if(flat)uv.push(x*sx,z*sz);
-     else if(sculpt497)uv.push(arc[i]/arc[n]*cols*pitch,rise497[i]+t*hypot(dy*sy,dr*X[i]*sx,dr*Z[i]*sz));
-     else uv.push(arc[i]/arc[n]*cols*pitch,(v+row)*pitch)
+     else uv.push(arc[i]/arc[n]*cols*pitch,rise498[i]+t*hypot(dy*sy,dr*X[i]*sx,dr*Z[i]*sz));
     }
     const h=base+2*i;if(i<n)idx.push(h,h+2,h+1,h+3,h+1,h+2)
    }
   }
-  if(sculpt497&&!flat)for(let i=0;i<=n;i++)rise497[i]+=hypot(dy*sy,dr*X[i]*sx,dr*Z[i]*sz);
-  v+=rows
+  if(!flat)for(let i=0;i<=n;i++)rise498[i]+=hypot(dy*sy,dr*X[i]*sx,dr*Z[i]*sz);
  }
  const out=new T.BufferGeometry();
  out.setIndex(idx);out.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  out.setAttribute('normal',new T.Float32BufferAttribute(norm,3));out.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
  out.userData.coursed309=true;return out
 }
+function return498(g){
+ if(g===archGeo)return [[4.94,7.45,2],[3.71,6.25,1.69]];
+ if(g===originalFrame)return [[5,7.95,1.9],[oldW,oldH,oldR]];
+ if(g===narrowArch)return [[8.05,12.35,2.7],[entryW,entryH,entryR]];
+}
 function tileMetrics(g,gate){
  if(g.attributes.fwMeters)return;
- const {position:p,normal:n,uv}=g.attributes,cols=g.userData.gridCols;
+ const {position:p,normal:n,uv}=g.attributes,cols=g.userData.gridCols,opening498=gate&&return498(g);
  const m=new T.BufferAttribute(new Float32Array(p.count*3),3);
  const distance=(i,j)=>Math.hypot(p.getX(i)-p.getX(j),p.getY(i)-p.getY(j),p.getZ(i)-p.getZ(j));
- const flat=cols&&Array.from({length:Math.min(p.count,12)},(_,i)=>Math.abs(n.getY(i))>.99999).every(Boolean)&&Math.abs(n.getY(p.count-1))>.99999;
+ // A fan can have zero normals at its centre. Test coplanarity directly.
+ let flat=!!cols;
+ for(let i=1;flat&&i<p.count;i++)flat=abs(p.getY(i)-p.getY(0))<.00001;
  let a=0,b=0;
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
@@ -73887,7 +73917,16 @@ function tileMetrics(g,gate){
     }
     if(band===2||band===6)m.setXYZ(i,a,b,1);
    }else if(Math.abs(n.getZ(i))<.5){
-    m.setXYZ(i,Math.abs(n.getX(i))>.707?0:x,Math.abs(n.getX(i))>.707?y:0,1)
+    if(opening498&&y>.1){
+     const [w,h,r]=opening498[(abs(n.getX(i))>.707?x*n.getX(i):n.getY(i))<0?1:0];
+     const cx=w-r,cy=h-r;
+     if(y<=cy+.00001)m.setXYZ(i,0,y,1);
+     else {
+      const dx=abs(x)-cx,dy=y-cy,t=Math.atan2(dy,max(0,dx));
+      const radius=hypot(max(0,dx),dy),turn=.25*sin(2*t);
+      m.setXYZ(i,radius*(.5*t-turn)+max(0,-dx),cy+radius*(.5*t+turn),1)
+     }
+    }else m.setXYZ(i,Math.abs(n.getX(i))>.707?0:x,Math.abs(n.getX(i))>.707?y:0,1)
    }
   }else if(g===unit||g.isBoxGeometry||g.type==='BoxGeometry')m.setXYZ(i,0,0,1);
   else if(flat)m.setXYZ(i,x,z,0);
@@ -74068,14 +74107,15 @@ function markHard(m){
  }
 }
 const gateMaterials=new WeakMap();
-function gateSurface(source,owner,roomColor){
+function gateSurface(source,owner,roomColor,frame498){
  const key=roomColor==null?source:owner;
  if(gateMaterials.has(key))return gateMaterials.get(key);
  const tint=new C(roomColor??source.userData.ceramicTint??0xe993ac);
  const m=new T.ShaderMaterial({
   name:'Glazed portal',side:T.DoubleSide,toneMapped:false,
   uniforms:{...fieldUniforms,hardGain,gateFog407:{get value(){return scene.fog.density}},tileGeometry,trim453:{value:new T.Vector4(...new C(source.userData.trim453??0).toArray(),source.userData.trim453!=null?1:0)},ceramic:{value:tint},mist:{value:scene.fog.color},
-    tileCount:{value:source.userData.hallPitch497?1/source.userData.hallPitch497:3.125}},
+    tileCount:{value:1/(source.userData.hallPitch497||source.userData.courtPitch302||
+     (frame498.type==='ExtrudeGeometry'?.4:.32))}},
   vertexShader:`
    uniform vec3 ceramic;
    uniform vec4 trim453;
@@ -74149,7 +74189,7 @@ function bindSurfaces(root){
   delete o.userData.floor340;
   if(o.geometry&&(gateShapes.has(o.geometry)||o.geometry.userData.portal)&&o.material.name!=='Glazed portal'){
    tileMetrics(o.geometry,true);
-   o.material=gateSurface(o.material,o.parent,o.userData.gateTint);
+   o.material=gateSurface(o.material,o.parent,o.userData.gateTint,o.geometry);
   }
   if(o.geometry&&['fwGrid','fwGridOffset'].includes(o.material?.map?.name)){
    if(o.geometry.type==='LatheGeometry'&&!o.isInstancedMesh){
@@ -74730,6 +74770,7 @@ const unitScale298=new V(1,1,1),column298=new T.CylinderGeometry(1,1,1,40);
 const pin279=new T.CylinderGeometry(1,1,1,24),bud279=new T.SphereGeometry(1,12,9);
 const far251=new Map([[geo.frond,blade(.72,4)],[geo.broad,blade(.38,3)],
  [disc,new T.CylinderGeometry(1,1,1,32)],[orb,new T.SphereGeometry(1,12,9)]]);
+tileMetrics(far251.get(disc),false);
 const box271=new T.Box3();
 const masked251=[],offset251=new V(),eye251=new V();
 function classify251(o,box,origin,blocks,leaves){
@@ -80556,7 +80597,7 @@ function shaderReport438(){
  for(const x of a.rows)list.push([x.family,x.scope,x.id??'pending',x.hits,x.submit??'-',x.ready??'-',x.access??'-',x.first??'-',x.at,x.draw??'-',x.key].join(' | '));
  const hits=(a.lookups456||0)-(a.misses456||0);
  list.push('Shader sharing 457 · normalized side variants '+(a.sides457||0)+' · links avoided by stage matches '+(a.aliases||0));
- list.push('Stage cache 497 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
+ list.push('Stage cache 498 · requests '+(a.lookups456||0)+' · reused '+hits+' · compiled '+(a.misses456||0)+' · high water '+(a.high456||0)+'/'+(renderer.compact434?256:192)+' · evicted '+(a.evict456||0));
  const groups=new Map();
  for(const x of a.rows){
   if(!x.cost456)continue;
@@ -80821,7 +80862,7 @@ E302('save304').onclick=()=>{
 function download435(data,label){
  const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
  const link=document.createElement('a');
- link.href=url;link.download='ForeverWalls-497-'+label+'-'+Date.now()+'.txt';
+ link.href=url;link.download='ForeverWalls-498-'+label+'-'+Date.now()+'.txt';
  panel302.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  note302.textContent='Full report requested. Check Downloads.'
 };
@@ -81268,7 +81309,7 @@ function report440(){
   lines.push(phase+' · freezes ≥1 s '+gaps.length+' · ≥3 s '+gaps.filter(r=>r.ms>=3000).length+' · total ≥1 s '+(gaps.reduce((n,r)=>n+r.ms,0)/1000).toFixed(2)+' s')
  }
  const q453=study453;lines.push(shaderLoad474());
- lines.push('497 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
+ lines.push('498 · serial batches / links '+(q453.batches478||0)+'/'+(q453.submitted478||0)+' · main preview samples '+(display478?.samples||1)+' · fallback '+previewFailed478+' · flight peak links '+pace478.peak+' · deferred preview callbacks '+pace478.limited+' · idle draws '+pace478.draws);
  stats('Flight with GPU wait polls',timeline440.filter(r=>r.name.startsWith('Flight')&&r.wait478));
  stats('Flight near an idle preview (>50 ms only)',timeline440.filter(r=>r.name.startsWith('Flight')&&r.preview478));
  for(const r of timeline440.filter(r=>r.ms>100&&/^(Garden|Flight)/.test(r.name)).sort((a,b)=>b.ms-a.ms).slice(0,16))
@@ -81434,7 +81475,7 @@ async function start435(renderer,reflection,buffer331){
  const canvas=renderer.domElement,parallel306=renderer.extensions.has('KHR_parallel_shader_compile'),samples302=buffer331?.samples||renderer.getContext().getParameter(renderer.getContext().SAMPLES);
  const b=lab435,gl=renderer.getContext(),now=()=>performance.now(),round=n=>Number(n.toFixed(2));
  const cases=[
- ['436 reference pearl',{reference437:true}],['497 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
+ ['436 reference pearl',{reference437:true}],['498 baseline',{}],['Original lighting',{original:true}],['Standard material',{standard:true}],
  ['No environment map',{noEnv:true}],['Stock shaders',{stock:true}],
  [renderer.shared436?'Shared reflection · 475':'Reflection · sharing unavailable',{mirror:true}],['Separate reflection · 435',{mirror:true,separate:true}],['No preparation',{direct:true}],
  ['Prepared repeat',{fresh:true}],['Warm baseline',{}]
