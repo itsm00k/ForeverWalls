@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 529</title>
+<title>ForeverWalls · Beta 530c</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -59247,24 +59247,65 @@ function* court529(r,p,wall,edge){
  box(p,darkCeil,0,H+h+.15,(r.front+r.back)/2,w*2,.3,r.len,false);
  for(const end of [r.front,r.back]){portalWall(p,end,w,h,shaded,false,r.len);portalFrame(p,end,stone)}
  // A real double wall contains the entire travel of both leaves.
- for(const face of [-.52,.52])portalWall(p,z+face,w,h,shaded,false,r.len);
+ const span=15.65,crown=15.2;
+ for(const face of [-.52,.52])portalWall(p,z+face,span,crown,shaded,false,r.len);
+ for(const s of [-1,1]){
+  box(p,enamel,s*(span-.13),H+crown/2,z,.26,crown,.75,false);
+  box(p,cream,s*14.98,H+crown/2,z+.89,.65,crown,.46,false);
+  box(p,mark,s*14.98,H+crown/2,z+1.15,.16,crown,.075,false);
+ }
+ box(p,cream,0,H+crown+.22,z,span*2+.53,.44,2.6,false);
+ box(p,mark,0,H+crown+.5,z,span*2+.64,.13,2.72,false);
+ // Two open colonnades with separate sightlines through the upper bays.
+ const arches530=new Map();
+ const bay=(x,base,Z,width,height,mat)=>{
+  let geometry=arches530.get(width);
+  if(!geometry){
+  const half=width/2,inside=half-.47;
+  const outline=archPath(inside,height-.62,min(inside,height*.46));
+  const shape=new T.Shape([[-half,0],...outline,[half,0],[half,height],[-half,height]].map(([u,v])=>new T.Vector2(u,v)));
+   geometry=new T.ExtrudeGeometry(shape,{depth:.84,bevelEnabled:false});
+   arches530.set(width,geometry)
+  }
+  mesh(p,geometry,mat,x,H+base,Z-.42,false);
+ };
+ for(const [dz,m] of [[-9.3,stone],[-3.55,cream]]){
+  const Z=z+dz;
+  for(const s of [-1,1]){
+   bay(s*15.66,0,Z,13.55,10.75,m);
+   bay(s*15.66,11.2,Z,13.55,10.75,m);
+   volume(r,s*15.66,Z,6.8,.5,0,22);
+  }
+  bay(0,0,Z,17.75,14.3,m);
+  volume(r,0,Z,8.88,.44,entryH,h);
+  for(const s of [-1,1]){
+   volume(r,s*8.3,Z,.62,.44,0,entryH);
+   box(p,cream,s*15.66,H+10.975,Z,13.55,.45,2.64,false);
+   box(p,mark,s*15.66,H+11.08,Z+1.36,13.55,.08,.09,false);
+  }
+  for(const s of [-1,1])bay(s*4.43,14.3,Z,8.86,7.65,m);
+  box(p,cream,0,H+22.2,Z,45,.5,2.8,false);
+  for(let j=-2;j<=2;j++)bay(j*8.96,22.45,Z,8.96,10.2,m);
+  box(p,cream,0,H+32.82,Z,45,.34,1.55,false);
+  yield
+ }
  const state=p.userData.stage529={z,wings:[],open:0};
  const surround=(offset,width,depth,material)=>{
   const outline=a=>archPath(entryW+a,entryH+a,entryR+a);
   const path=outline(offset+width).concat(outline(offset).reverse()).map(([x,y])=>new T.Vector2(x,y));
   const g=new T.ExtrudeGeometry(new T.Shape(path),{depth,bevelEnabled:false});
-  mesh(p,g,material,0,H,z+.655,false)
+  mesh(p,g,material,0,H,z+.669,false)
  };
- surround(0,.38,.35,cream);surround(.38,.13,.36,warmGlow);
- surround(.51,.73,.24,enamel);surround(1.24,.14,.25,mark);
- surround(1.38,.36,.12,cream);
+ surround(0,.38,.61,cream);surround(.38,.13,.64,warmGlow);
+ surround(.51,.73,1.04,enamel);surround(1.24,.14,1.07,mark);
+ surround(1.38,.64,1.56,cream);surround(2.02,.17,1.6,mark);surround(2.19,.69,1.94,enamel);
  for(const s of [-1,1]){
   const wing=group(p,0,0,z);state.wings.push({wing,s});
   box(wing,tile,s*3.73,y+5.34,0,7.46,10.72,.32,false);
   const half=new T.CircleGeometry(3.62,36,s>0?-PI/2:PI/2,PI);
   mesh(wing,half,mark,0,y+5.1,.168,false);
   box(wing,bronze,s*.032,y+5.34,.184,.064,10.68,.032,false);
-  volume(r,s*(w+entryW)*.5,z,(w-entryW)*.5,.76,0,h);
+  volume(r,s*(span+entryW)*.5,z+.96,(span-entryW)*.5,1.68,0,crown+.57);
   collect482(p,s*6.7,7,z+1.9,1.28,r.light)
  }
  volume(r,0,z,entryW,.72,entryH,h);
@@ -59310,7 +59351,7 @@ function* court529(r,p,wall,edge){
  }
  yield;
  for(const s of [-1,1]){
-  const x=15.2*s,depth=(r.len-24)*.46,mid=z+6+depth;
+  const x=11.85*s,depth=(r.len-24)*.46,mid=z+5.15+depth;
   // A single garden lip. High crowns, low flowers and rock groups share soil.
   drum(p,stone,x,H+.38,mid,4.95,.76,depth);
   drum(p,mark,x,H+.728,mid,5,.122,depth+.05);
@@ -59318,12 +59359,18 @@ function* court529(r,p,wall,edge){
   volume(r,x,mid,5,depth,0,11,false,'disc');
   const beds=max(3,Math.floor(depth/6.8));
   for(let j=0;j<beds;j++){
-   const q=TAU*j/beds,zz=mid+depth*(-.76+1.52*(j+.5)/beds),xx=x+s*1.3*sin(q*2.2);
-   if(j===0)topiary(p,x,H+.8,zz,6.35,3.35);
-   else if(j%3===1)palm(p,xx,H+.8,zz,8.4+1.7*sin(q),3.65);
+   const q=TAU*j/beds,zz=z+5.15+(j===0?5.5:j===1?min(15,depth*.62):depth*(.96+.79*(j-2)/max(1,beds-3))),xx=x+s*1.3*sin(q*2.2);
+   if(j===0)jadeTree520(p,x,H+.8,zz,4.85,2.16,1.4*s,false,-s*1.24,1.12,2.1);
+   else if(j===1)topiary(p,x+1.6*s,H+.8,zz,6.35,3.35);
+   else if(j%3===2)palm(p,xx,H+.8,zz,8.4+1.7*sin(q),3.65);
    else jadeTree520(p,xx,H+.8,zz,6.4+sin(q),2.37,q+s,false,-s*2.65,1.27,3.6);
    for(let k=0;k<10;k++){
-    const t=TAU*k/10,xx=x+2.65*cos(t),Z=zz+3.32*sin(t);
+    const t=TAU*k/10,xx=x+(j===0?1.82:2.65)*cos(t),Z=zz+3.32*sin(t);
+    if(j<2){
+     const u=(j*10+k)/19,Z0=z+6.56+u*min(17,depth*.85);
+     const radius=4.72*sqrt(max(0,1-((Z0-mid)/depth)**2));
+     inst(p,'crownbush',x-s*(radius-.69-.33*sin(t*3)),H+1.08,Z0,1.02,.62+.28*cos(t*2),1.32,0,t,0)
+    }
     if(k%4===1)rock(p,xx,H+.82,Z,.85);
     else tuft(p,xx,H+.81,Z,1+.29*sin(q+t),7);
     if(k%3===0)for(let f=0;f<4;f++)flower(p,xx+.35*cos(f*2),H+1.47+.13*sin(f),Z+.4*sin(f*2),.215,r.style529===1?0xff88b5:0xffbc72)
@@ -59335,7 +59382,7 @@ function* court529(r,p,wall,edge){
   arcadeDepth523(p,[[at,count,.2,11,false],[at,count,11.6,10,false]],r);
   for(let j=0;j<count;j++){
    const zz=mix(a,b,(j+.5)/count);
-   pendant(p,9.8*s,H+7.7,zz,true,h-7.7)
+   pendant(p,7.65*s,H+7.7,zz,true,h-7.7)
   }
   yield
  }
@@ -61161,15 +61208,23 @@ function upperVoid(r){
 function highWallShade(mat,r){
  if(!upperVoid(r))return mat;
  const finish=mat.clone(),phase=motif322(r);
- const start=H+max(min(10.5,r.h*.57),r.h*(phase===0?.50:phase===1?.41:.34)),end=H+r.h*(phase===0?.95:phase===1?.91:.87);
- finish.customProgramCacheKey=()=> 'fw219-upper-void';
+ // Use the same seeded light level and finish for all wall sections before entry.
+ const paint=new C(r.color??0x808080).lerp(new C(r.accent??r.color??0x808080),.24);
+ const value=.2126*paint.r+.7152*paint.g+.0722*paint.b;
+ const exposure=max(level324(r,phase),printRoom369(r));
+ const soft=smooth(value,.13,.65)*smooth(exposure,.28,.92);
+ const onset=max(min(10.5,r.h*.57),r.h*(phase===0?.50:phase===1?.41:.34));
+ const start=H+mix(onset,max(7.5,onset-.122*r.h),soft);
+ const top=r.h*(phase===0?.95:phase===1?.91:.87);
+ const end=H+mix(top,.978*r.h+.57*(vaultHeight526(r)-r.h),soft);
+ finish.customProgramCacheKey=()=> 'fw530-upper-void';
  finish.onBeforeCompile=function(shader,gl){
   T.Material.prototype.onBeforeCompile.call(this,shader,gl);
   // Follow the wall section through both forward and reverse projection.
-  const span457=new T.Vector2(start,end);
+  const span457=new T.Vector3(start,end,soft);
   shader.uniforms.fwShadeHeight={get value(){
    const y=r.group?.position.y||0;
-   return span457.set(start+y,end+y)
+   return span457.set(start+y,end+y,soft)
   }};
   shader.vertexShader='varying float fwWallHeight;\n'+shader.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
@@ -61179,8 +61234,9 @@ function highWallShade(mat,r){
    #endif
    fwWallHeight=(modelMatrix*fwWallPos).y;
   `);
-  shader.fragmentShader='varying float fwWallHeight;uniform vec2 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+  shader.fragmentShader='varying float fwWallHeight;uniform vec3 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    float fwD=smoothstep(fwShadeHeight.x,fwShadeHeight.y,fwWallHeight);
+   fwD+=fwShadeHeight.z*fwD*(1.-fwD);
    outgoingLight=mix(outgoingLight,vec3(.00152,.00182,.00478),fwD);
    #include <opaque_fragment>
   `);
@@ -74097,16 +74153,16 @@ function pointToSpeaker(head){
  speakerCue.position.set(0,-.49,-2.25).applyQuaternion(head.quaternion).add(head.position);
  speakerCue.quaternion.copy(head.quaternion);speakerCue.visible=true
 }
-function speechBubble(){
+function speechBubble(test530=false){
  speakerCue.userData.active=speakerCue.visible;speakerCue.visible=false;
  talkVR.visible=askVR.visible=lineVR.visible=vrBubble.visible=false;
- if(!xrActive||menuVR)return;
+ if((!xrActive&&!test530)||menuVR)return;
  const visitor=stage==='ask'||(stage==='summon'&&stageTime>=offeringCue.start&&stageTime<6.58);
  if(!visitor&&!talking())return;
- if(!visitor&&talkStep===6&&waitingForTurn){pointToSpeaker(xrWorldView());return}
+ if(!visitor&&talkStep===6&&waitingForTurn){if(test530)return;pointToSpeaker(xrWorldView());return}
  if(talkStep===2&&gateCeremonyTime>=gateAfterPoint415&&dialogueAge()>=lineTimes[2])return;
  const full=visitor?(stage==='ask'?homeLine:orbLine):saying[talkStep];
- const text=visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)):letters(full,dialogueAge(),lineTimes[talkStep]);
+ const text=test530?full:visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)):letters(full,dialogueAge(),lineTimes[talkStep]);
  const response=visitor?(stage==='ask'?'Meadow Run.':''):talkStep===1?blessing:talkStep===4?'Unfold.':talkStep===6?'No, you cannot.':'';
  const alpha=response?replyOpacity(visitor?stageTime-homeTime:dialogueAge()-lineTimes[talkStep]):0;
  if(bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha||vrBubble.userData.confirmed420!==!!confirmed420){
@@ -74132,17 +74188,20 @@ function speechBubble(){
    c.globalAlpha=alpha;
    c.beginPath();c.roundRect(53,241,1094,90,28);c.fillStyle=confirmed420?'#c6a1e1':'#b6ead4';c.fill();
    c.strokeStyle='#c6a1e1';c.lineWidth=5;c.stroke();
-   c.fillStyle='#171628';c.font='bold 36px sans-serif';c.fillText('Trigger · '+response,600,299,1040);c.globalAlpha=1
+   c.fillStyle='#171628';c.font='bold 36px sans-serif';c.fillText((test530?'':'Trigger · ')+response,600,299,1040);c.globalAlpha=1
   }
   if(robeTalk)c.translate(0,-65);
   map.needsUpdate=true
  }
+ if(test530){vrBubble.visible=true;return}
  const head=xrWorldView(),p=vrBubble.position;
  if(!visitor&&talkStep===6)pointToSpeaker(head);
  const speakerBody=currentSpeakerBody();
  const offscreen=!visitor&&speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().dot(new V(0,0,-1).applyQuaternion(head.quaternion))<.8;
  // The gate instruction has no reply, so it can stay with the speaker.
- if(offscreen&&talkStep===2)return;
+ if(offscreen&&talkStep===2){
+  p.set(0,-.88,-2.25).applyQuaternion(head.quaternion).add(head.position);vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.48);vrBubble.visible=true;return
+ }
  const greetingOffscreen=offscreen&&talkStep===1;
  // After selection the answer remains reachable even when the player
  // looks at either of the other companions, without another gaze gate.
@@ -88484,6 +88543,36 @@ function startSaver457(){
 const q501=quest501?{origin:new T.Group(),eye:new T.PerspectiveCamera(72,1,.06,275),
  dir:new V(),session:null,ready:false,ending:false,done:false,reason:'',views:'',rates:new Set(),
  samples:[],events:[],last:null,phase:'Opening',first:null,legs:new Set(),blind:0,programs:0}:null;
+// Benchmark has its own camera and never enters the interactive XR session.
+function testCard530(q,stereo){
+ const card=q.card530??=xrCard(1.52,.24,1024,162,660);
+ const n=run302&&previous302?previous302.i+1:0;
+ const line=n?(roomByZ(player.z)?.name||'Passage'):'';
+ if(!n)speechBubble(true);else vrBubble.visible=false;
+ const label=buildVersion+'   ·   Quest test   ·   '+(n?'Chamber '+n+' / 20':current440?.name||'Garden');
+ const key=label+'|'+line;
+ if(q.cardText530!==key){
+  const map=card.material.map,c=map.image.getContext('2d');
+  c.clearRect(0,0,1024,162);c.fillStyle='#0c202be6';c.beginPath();c.roundRect(2,2,1020,158,30);c.fill();
+  c.textAlign='center';c.fillStyle='#ffdca4';c.font='bold 36px sans-serif';c.fillText(label,512,line?55:94,976);
+  if(line){c.fillStyle='#fff8ed';c.font='42px serif';c.fillText(line,512,121,982)}
+  map.generateMipmaps=false;map.minFilter=T.LinearFilter;map.needsUpdate=true;q.cardText530=key
+ }
+ // Use the tracked eye midpoint, independent of scene rig and IPD.
+ const eyes=stereo.cameras;
+ if(eyes.length<2){vrBubble.visible=card.visible=false;return}
+ card.visible=true;
+ card.quaternion.setFromRotationMatrix(eyes[0].matrixWorld);
+ card.position.setFromMatrixPosition(eyes[0].matrixWorld).lerp(q.dir.setFromMatrixPosition(eyes[1].matrixWorld),.5);
+ if(vrBubble.visible){
+  card.visible=false;
+  vrBubble.position.copy(card.position);vrBubble.quaternion.copy(card.quaternion);
+  vrBubble.translateY(-.72);vrBubble.translateZ(-2.08);vrBubble.scale.setScalar(1.53);
+  vrBubble.updateMatrixWorld(true)
+ }else{
+  card.translateY(-.72);card.translateZ(-2.08);card.updateMatrixWorld(true)
+ }
+}
 function pose501(view){
  const q=q501;
  view.getWorldPosition(q.origin.position);view.getWorldDirection(q.dir);
@@ -88492,6 +88581,7 @@ function pose501(view){
  if(Math.hypot(q.dir.x,q.dir.z)>.01)q.origin.rotation.y=Math.atan2(-q.dir.x,-q.dir.z);
  q.origin.updateMatrixWorld(true);
  renderer.xr.updateCamera(q.eye);
+ testCard530(q,renderer.xr.getCamera());
  q.drew=true;
 }
 function launch501(){
@@ -88601,6 +88691,7 @@ function stats501(rows){
   p95:pct(.95),p99:pct(.99),max:n?f(ordered[0]):'-',late:known?late:'?',gaps:known?gaps:'?',over}
 }
 function show501(){
+ if(q501?.card530)vrBubble.visible=q501.card530.visible=false;
  const q=q501;if(q.done||!q.session)return;
  q.done=true;renderer.xr.setReferenceSpaceType('local-floor');running302=false;engineFrame=null;syncScreenLock();stop284();
  bootPanel.hidden=true;notice.hidden=true;E302('bar302').hidden=true;
