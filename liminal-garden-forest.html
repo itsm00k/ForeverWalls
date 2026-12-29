@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 551</title>
+<title>ForeverWalls · Beta 552</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -59207,7 +59207,7 @@ const readSeed=()=>{try{
  const hash=location.hash.match(/^#(?:seed[=-]|game-)([^&]+)/i);
  return parsePhrase(hash?decodeURIComponent(hash[1]):new URLSearchParams(location.search).get('seed')||'')||freshSeed()
  }catch{return freshSeed()}};
-const worldSeed=saver457?1413170548:mode302?testSeed338:(labName==='builder'&&linkedSeed)||(run?.seed??readSeed());seed=worldSeed;
+const worldSeed=saver457?(parsePhrase(new URLSearchParams(location.search).get('saverSeed')||'')||freshSeed()):mode302?testSeed338:(labName==='builder'&&linkedSeed)||(run?.seed??readSeed());seed=worldSeed;
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 const palettes=[
  ['Rose Quartz','#efb4ca',0xcf759b,0xffc695,0xb2d0fe],['Apricot','#e8bda6',0xe48b51,0xffc28b,0xc9dfd5],
@@ -80931,9 +80931,10 @@ const tmp342={eye:new V(),pos:new V(),scale:new V(),dir:new V(),q:new T.Quaterni
 function hide342(o){if(o.visible){tmp342.hidden.push(o);o.visible=false}}
 // Track a physical plane, not the insertion order of the room's meshes.
 const plane458={owner:null,height:NaN,frame:-5,weight:0,clock:0};
+let saverWater552;
 function updatePoolReflections(scan311=null){
  rendered306=false;skipped306=0;
- const tier=xrActive?'Full':active308(),policy=tiers306[tier];
+ let tier=xrActive?'Full':active308(),policy=tiers306[tier];
  water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=floorMirrorStrength.value=0;
  const allowFloor=xrActive?vrLighting.floorMirrors:liveFloorMirrors,allowWater=!xrActive&&liveMirrors&&brightness.water>0;
  if(!policy||(pcMode==="light"&&!xrActive)||(!xrActive&&!lightFolders.global.control.checked)||(!allowFloor&&!allowWater)||spaceEntered||closeScene())return;
@@ -81002,6 +81003,10 @@ function updatePoolReflections(scan311=null){
     if(slab)edge466=min(abs(m[10])*.5-abs(eye.z-m[14]),abs(m[0])*.5-abs(eye.x-m[12])+2)
    }
   }
+ }
+ // Shared basins reuse the floor capture. Never issue another mirror draw.
+ if(saver457&&!isFloor&&tiers306[saverWater552]){
+  tier=saverWater552;policy=tiers306[tier]
  }
  const share466=interior&&allowWater&&isFloor&&visible.userData.basin466;
  // Envelope both kinds of surface. Traversing the same plane through
@@ -83026,7 +83031,7 @@ function queue251(){
 function realizeRoom(n,slice=false){
  if(n<=1||n>=exitAt)return;
  const i=deckIndex(n),r=chambers[i];
- if(saver457&&n>=repeatStart&&waiting251.has(i)){
+ if(saver457&&n>=repeatStart&&waiting251.has(i)&&waiting251.get(i).visit!==n){
   waiting251.delete(i);delete links[i].pending251
  }
  if(waiting251.has(i)){
@@ -83058,7 +83063,15 @@ function realizeRoom(n,slice=false){
     [themes[j],themes[k]]=[themes[k],themes[j]]
    }
   }
-  const kind=themes[mode302||saver457||labName?(n+worldSeed+cycle*3)%themes.length:(n-repeatStart)%themes.length],palette=choose(palettes),overlook=kind==='grove'||kind==='terrace';
+  // Preserve the original 551 route. Other screensaver seeds permute
+  // the theme cycle independently of the room generator's random stream.
+  if(saver457&&worldSeed!==1413170548){
+   for(let j=themes.length-1;j>0;j--){
+    const k=mix487(worldSeed^Math.imul(j,104729))%(j+1);
+    [themes[j],themes[k]]=[themes[k],themes[j]]
+   }
+  }
+  const kind=themes[saver457&&worldSeed!==1413170548?(n-repeatStart)%themes.length:mode302||saver457||labName?(n+worldSeed+cycle*3)%themes.length:(n-repeatStart)%themes.length],palette=choose(palettes),overlook=kind==='grove'||kind==='terrace';
   Object.assign(r,{visit:n,lowCourt:false,layeredMaze:false,china:kind==='terrace'&&old.len>138?['round','zig',null,null][cycle%4]:null,tiledMaze:kind==='terrace'&&cycle%2===0,kind,detailSeed,front:old.front,back:old.back,cx:old.cx,len:old.len,
    w:overlook?rr(29,33):kind==='portal'?rr(20,24):rr(26,33),h:kind==='grove'?rr(46,51):kind==='terrace'?rr(35,40):rr(32,40),
    name:palette[0]+' '+titles[kind]+' · '+n,color:palette[1],accent:palette[2],light:palette[3],fill:palette[4],
@@ -89207,6 +89220,11 @@ function startSaver457(){
  body{background:#000!important;cursor:none}
  #quiet457{position:fixed;z-index:99999;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));box-sizing:border-box;width:min(324px,92vw);max-height:90dvh;overflow:auto;background:rgba(12,30,33,.92);border:1px solid #e6dab34a;border-radius:22px;box-shadow:0 12px 48px #0005;padding:19px;color:#fff3d7;font:15px/1.4 system-ui;opacity:0;transition:opacity .4s;pointer-events:none;touch-action:pan-y}
  #quiet457.show{opacity:1;pointer-events:auto;cursor:auto}
+ #quiet457{touch-action:pan-y;overscroll-behavior:contain}
+ #quiet457 #route552{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0 0}
+ #quiet457 #route552 button{padding:6px 3px;min-height:38px}
+ #quiet457 #seed552{grid-column:1/-1;width:100%;box-sizing:border-box;height:39px;padding:4px 8px;user-select:text;cursor:text;font:16px monospace;background:#091d20;border:1px solid #fff5;color:#fff6dc;border-radius:9px}
+ #quiet457 #status552{grid-column:1/-1;color:#c9e2dc;font:13px system-ui}
  #quiet457 h2{margin:0 0 5px;font:italic 24px Georgia;color:#f8e8c3}
  #quiet457 label{display:flex;justify-content:space-between;align-items:center;min-height:38px;color:#fff8e7;border-bottom:1px solid #fff1;font:inherit}
  #quiet457 input{appearance:auto;width:19px;height:19px;accent-color:#edcb8b;cursor:pointer}
@@ -89229,13 +89247,34 @@ function startSaver457(){
  panel.innerHTML='<h2>ForeverWalls</h2><button class="dismiss459" aria-label="Close screensaver menu">×</button>'+[['pan','Slow pans'],['fly','Flight shots'],['first','Include first person'],['cast','Wizard &amp; Ghoulith']].map(([k,v])=>'<label>'+v+'<input type="checkbox" name="'+k+'"></label>').join('')+
  '<div class="duration459"><label for="seconds459">Room duration</label><input id="seconds459" type="number" inputmode="numeric" min="15" max="300" step="1"><span>sec</span><input id="range459" aria-label="Seconds per room" type="range" min="15" max="300" step="1"></div><div class="duration459"><label for="haze459">Haze darkness</label><output style="grid-column:2/-1;text-align:right" id="hazeValue459"></output><input type="range" id="haze459" min="0" max="100" step="1"></div><label>Scale haze to room size<input type="checkbox" name="scaleHaze"></label><label>Graphics<select name="quality"><option>Economy</option><option>Balanced</option><option>High</option><option>Ultra</option></select></label><label>Frame limit<select name="rate"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label><div><button>Pause</button><button>Next room</button><button>Fullscreen</button></div>';
  document.body.append(panel);
- const pref={pan:true,fly:false,first:false,cast:false,roomSeconds:69,haze:86,scaleHaze:true,quality:desktop&&!minimalBoot?"High":"Balanced",rate:"30"},key='fw-saver-1';
+ const options552='<option>Auto</option><option>Off</option><option>Economy</option><option>Balanced</option><option>Full</option>';
+ panel.insertAdjacentHTML('beforeend','<label>Water reflections<select name="water552">'+options552+'</select></label><label>Floor reflections<select name="floor552">'+options552+'</select></label><div id="route552"><input id="seed552" aria-label="Route seed" autocomplete="off" spellcheck="false" autocapitalize="none"><button>New route</button><button>Use seed</button><button>Copy seed</button><small id="status552" role="status"></small></div>');
+ const pref={water552:'Auto',floor552:'Auto',pan:true,fly:false,first:false,cast:false,roomSeconds:69,haze:86,scaleHaze:true,quality:desktop&&!minimalBoot?"High":"Balanced",rate:"30"},key='fw-saver-1';
  try{const v=JSON.parse(localStorage.getItem(key));for(const k in pref)if(typeof v?.[k]===typeof pref[k])pref[k]=v[k];if(v?.scaleHaze===undefined&&v?.haze===72)pref.haze=86}catch{}
  const [dismiss,pause,next,full]=panel.querySelectorAll('button');
  let hide,still=false,index=0,age=0,last=0,scene457,dirty=true;
  let angle=0,closed=false,editing=false;
  const field=panel.querySelector('#seconds459'),slider=panel.querySelector('#range459');
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(pref))}catch{}};
+ const seed552=panel.querySelector('#seed552'),status552=panel.querySelector('#status552');
+ const [new552,use552,copy552]=panel.querySelectorAll('#route552 button');
+ seed552.value=seedWords(worldSeed);
+ status552.textContent='Route seed · '+worldSeed;
+ function load552(n){
+  if(!n){status552.textContent='Enter four words or a number from 1 to 4294967295.';return}
+  const url=new URL(location.href);url.searchParams.set('saverSeed',seedWords(n));url.hash='screensaver';
+  if(url.href===location.href)location.reload();else location.assign(url.href)
+ }
+ new552.onclick=()=>load552(freshSeed());
+ use552.onclick=()=>load552(parsePhrase(seed552.value));
+ seed552.onfocus=()=>{editing=true;clearTimeout(hide);seed552.select()};
+ seed552.onblur=()=>{editing=false;wake()};
+ seed552.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();use552.click()}};
+ copy552.onclick=async()=>{
+  const words=seedWords(worldSeed);
+  try{await navigator.clipboard.writeText(words);status552.textContent='Copied current route · '+worldSeed}
+  catch{seed552.value=words;seed552.focus();seed552.select();status552.textContent='Current seed selected · copy to save'}
+ };
  function conceal(manual=false){
   clearTimeout(hide);
   if(panel.contains(document.activeElement))document.activeElement.blur();
@@ -89369,14 +89408,21 @@ function startSaver457(){
    if(mode==='crescent'||mode==='bridge')score+=2;
    if(k===n&&(k-repeatStart)%2===0&&(k+worldSeed+Math.floor((k-repeatStart)/17)*3)%17===0)score+=6
   }
+  if(worldSeed!==1413170548)score+=mix487(worldSeed^Math.imul(n,65537))/4294967296*9;
   if(score>best){start=n;best=score}
+ }
+ let ahead552=0,shown552=false,due552=0,opening552=0;
+ function stage552(){
+  const n=shots[index]+2;
+  ahead552=n<=start+count457&&needs286(n)?n:0;
+  shown552=false;due552=opening552=0
  }
  function advance(){
   if(!shots.length)return;
   // Keep the canvas visible as the next room replaces the prior view.
   if(still||edit488.span)clear488();
   else transition488('dissolve',min(2.5,pref.roomSeconds*.12));
-  cancel459();restore459();index=(index+1)%shots.length;age=0;angle=0;openShot()
+  cancel459();restore459();index=(index+1)%shots.length;age=0;angle=0;openShot();stage552();last=0
  }
  next.onclick=advance;
  for(const el of panel.querySelectorAll('[name]')){
@@ -89389,7 +89435,7 @@ function startSaver457(){
    if(k==='first'&&el.checked){pref.fly=true;panel.querySelector('[name=fly]').checked=true}
    save();
    if(k==='scaleHaze')shade459(pref.haze);
-   if(k==='quality')fit();if(['fly','cast','first'].includes(k)&&scene457)openShot();dirty=true
+   if(k==='quality')fit();if(k.endsWith('552'))mirrors552();if(['fly','cast','first'].includes(k)&&scene457)openShot();dirty=true
   }
  }
  inside.visible=true;out.visible=sculpt.visible=spaceGroup.visible=false;
@@ -89407,10 +89453,18 @@ function startSaver457(){
   const normal=camera.aspect<1?77:63;
   return normal+(scene457&&!scene457.fly&&!scene457.wide?scene457.view[4]:0)
  }
+ function mirrors552(){
+  const auto=pref.quality==='Economy'?'Economy':pref.quality==='Balanced'?(desktop?'Balanced':'Economy'):'Full';
+  const tier=k=>pref[k]==='Auto'?auto:pref[k];
+  const floor=tier('floor552'),water=tier('water552');
+  saverWater552=water;
+  selectReflection306(floor==='Off'?water:floor,floor!=='Off',water!=='Off',false);
+  plane458.owner=null;plane458.weight=0
+ }
  function fit(){
-  const q=({Economy:[.75,970000,'Economy'],Balanced:[1,2100000,'Balanced'],High:[1,8300000,'Full'],Ultra:[1.35,12000000,'Full']})[pref.quality];
+  const q=({Economy:[.75,970000,'Economy'],Balanced:[1,desktop?2100000:1360000,'Balanced'],High:[1,8300000,'Full'],Ultra:[1.35,12000000,'Full']})[pref.quality];
   pcMode='balanced';adaptive308.checked=false;
-  selectReflection306(q[2],true,true,false);
+  mirrors552();
   renderer.setPixelRatio(min(devicePixelRatio*q[0],sqrt(q[1]/max(1,innerWidth*innerHeight)),renderer.capabilities.maxTextureSize/max(innerWidth,innerHeight)));
   renderer.setSize(innerWidth,innerHeight,false);
   if(!minimalBoot)setAA331(pref.quality!=='Economy');
@@ -89518,9 +89572,27 @@ function startSaver457(){
  }
  function draw(){
   if(document.hidden||still&&!dirty&&!active459){last=0;return}
-  const now=performance.now();if(last&&now-last<1000/Number(pref.rate)-1.5&&!dirty)return;
-  const delta=last&&!still?max(0,(now-last)/1000):0;
-  last=now;age+=delta;
+  // Present the wide before preparing the next doorway. Keep the last
+  // frame on screen while building, never advancing the pan behind it.
+  if(ahead552&&edit488.span&&edit488.age>=edit488.span)clear488();
+  if(ahead552&&shown552&&!edit488.span&&!active459&&!dirty&&!still){
+   const end=performance.now()+7;
+   do{realizeRoom(ahead552,true);if(!needs286(ahead552)){ahead552=0;break}}
+   while(performance.now()<end);
+   const done=performance.now();
+   if(last)opening552+=max(0,done-last)/1000;
+   if(!ahead552){
+    // Count normal preparation against the room duration. A very slow
+    // device can extend the hold without cutting the moving shot short.
+    age=min(opening552,pref.roomSeconds*.11);opening552=age;last=due552=0
+   }else last=done;
+   return
+  }
+  const now=performance.now(),period=1000/Number(pref.rate);
+  if(last&&now<due552-1&&!dirty)return;
+  due552=!last||dirty||abs(now-due552)>period?now+period:due552+period;
+  const delta=last&&!still?max(0,(now-last)/1000):0;last=now;
+  if(!ahead552)age+=delta;else opening552+=delta;
   if(age>=pref.roomSeconds&&!still){advance();return}
   // Allow more time for height to read, or for the narrower detail in a
   // smaller garden. The three intervals still sum to the user's duration.
@@ -89563,7 +89635,7 @@ function startSaver457(){
    // Delay the opening reveal, then leave the last third of the closing
    // wide still. Short room durations leave enough time for the move.
    const hold=angle===2?.36:angle===0?.24:.16;
-   const lead=angle===0?.105:.06;
+   const lead=angle===0?max(.105,opening552/(pref.roomSeconds*first495)):.06;
    const phase=clamp((u-lead)/(1-lead-hold*min(1,pref.roomSeconds/36)));
    const ease=phase*phase*phase*(10+phase*(6*phase-15));
    camera.position.copy(eye);
@@ -89585,23 +89657,20 @@ function startSaver457(){
   syncActorLights();animateDecorations(time);water.uniforms.time.value=indoorWaterMat.uniforms.time.value=time;
   for(const m of plantSurfaces.values())if(m.uniforms?.mistDensity)m.uniforms.mistDensity.value=scene.fog.density;
   updatePoolReflections();const target=beginFlat331();renderMainScene(camera);finishFlat331(target,time);
+  shown552=true;
   if(dirty){bootPanel.hidden=true;dirty=false}
 
  }
  on476(document,'visibilitychange',()=>{last=0});
+ for(let n=start;n<start+count457;n++)shots.push(n);
  let cursor=start-1;
  engineFrame=()=>{
-  if(cursor<=start+count457){
-   bootText.textContent='Preparing endless views · '+(cursor-start+2)+' of '+(count457+2);
-   realizeRoom(cursor++);
-   return
-  }
-  for(let n=start;n<start+count457;n++){
-   shots.push(n);
-
+  if(cursor<=start+1){
+   bootText.textContent='Preparing first view · '+(cursor-start+2)+' of 3';
+   realizeRoom(cursor++);return
   }
   bootText.textContent='Lighting the first view';
-  openShot();engineFrame=draw
+  openShot();stage552();engineFrame=draw
  }
 }
 
