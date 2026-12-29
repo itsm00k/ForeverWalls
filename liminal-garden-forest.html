@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 533b</title>
+<title>ForeverWalls · Beta 535</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -59262,15 +59262,15 @@ const courts529=[
 ];
 function configure529(r,key){
  const id=(key>>>0)%6,[name,color,accent,mark]=courts529[id];
- Object.assign(r,{kind:'showcase',w:25,h:36,name,color,accent,mark529:mark,style529:id,detailSeed:key>>>0,light:0xffd6a4,fill:0xcfd2e5,pattern:'bands',fixture:'lanterns',plantCount:4,lowCourt:false,layeredMaze:false,china:null,tiledMaze:false,overlook:false,extended:false})
+ Object.assign(r,{kind:'showcase',w:25,h:r.nave534?49:36,name,color,accent,mark529:mark,style529:id,detailSeed:key>>>0,light:0xffd6a4,fill:0xcfd2e5,pattern:'bands',fixture:'lanterns',plantCount:4,lowCourt:false,layeredMaze:false,china:null,tiledMaze:false,overlook:false,extended:false})
 }
 if(!mode302){
- const r={landmark:'showcase',cx:0,len:102};
+ const r={landmark:'showcase',cx:0,len:205,nave534:true};
  configure529(r,Math.imul(worldSeed^(worldSeed>>>15),0x9e3779b1));
  chambers.splice(chambers.length-1,0,r)
 }
 function* court529(r,p,wall,edge){
- const z=r.back+13,w=r.w,h=r.h,y=H+1.08,round=r.style529===1||r.style529===4;
+ const z=r.nave534?r.front-89:r.back+13,w=r.w,h=r.h,y=H+1.08,round=r.style529===1||r.style529===4;
  const enamel=std(r.accent,.33),mark=std(r.mark529,.34),cream=std(0xf2dfbf,.41);
  const tile=wallTile(r.accent,1,1,true),stone=wallTile('#edddc7',1,1);
  tile.userData.courtPitch302=.49;
@@ -59292,13 +59292,13 @@ function* court529(r,p,wall,edge){
  // Two open colonnades with separate sightlines through the upper bays.
  const arches530=new Map();
  const bay=(x,base,Z,width,height,mat)=>{
-  let geometry=arches530.get(width);
+  let geometry=arches530.get(width+'_'+height);
   if(!geometry){
   const half=width/2,inside=half-.47;
   const outline=archPath(inside,height-.62,min(inside,height*.46));
   const shape=new T.Shape([[-half,0],...outline,[half,0],[half,height],[-half,height]].map(([u,v])=>new T.Vector2(u,v)));
    geometry=new T.ExtrudeGeometry(shape,{depth:.84,bevelEnabled:false});
-   arches530.set(width,geometry)
+   arches530.set(width+'_'+height,geometry)
   }
   mesh(p,geometry,mat,x,H+base,Z-.42,false);
  };
@@ -59322,6 +59322,71 @@ function* court529(r,p,wall,edge){
   box(p,cream,0,H+32.82,Z,45,.34,1.55,false);
   yield
  }
+ if(r.nave534){
+  // A continuous shell keeps the threshold and all sightlines in the same light rig.
+  const glaze=std(0x397467,.37),alabaster=std(0xfce5c4,.4);
+  for(const side of [-1,1]){
+   const at=(u,y,d)=>[side*(24.68-3.9*d),y,mix(z-10,r.back+.35,u)];
+   arcadeDepth523(p,[[at,5,.25,25],[at,5,26.1,18]],r);
+   yield;
+  }
+  // Raised sunburst, reusing the existing finishes. No new light or reflection pass.
+  const disc534=new T.CircleGeometry(1,64);
+  for(const [radius,d,m] of [[9.7,.28,glaze],[9.25,.36,cream],[8.85,.44,enamel],[4.6,.58,cream],[4.24,.66,mark]]){
+   const sun=mesh(p,disc534,m,0,H+24,r.back+d,false);
+   sun.scale.set(radius,radius,1)
+  }
+  for(let i=0;i<24;i++){
+   const a=i*TAU/24;
+   const ray=mesh(p,disc534,i%2?cream:warmGlow,6.73*sin(a),H+24+6.73*cos(a),r.back+.51,false);
+   ray.scale.set(.45,i%2?1.59:1.94,1);ray.rotation.z=-a
+  }
+  basin(p,r,0,z-60,10,38,stone,false);
+  yield;
+  for(let i=0;i<3;i++){
+   const Z=z-22-36*i;
+   bay(0,0,Z,32,33,alabaster);
+   for(const side of [-1,1]){
+    const x=side*15.57;
+    volume(r,x,Z,.87,.94,0,33);
+    drum(p,glaze,x,H+10,Z,.91,20,.91);
+    for(const y of [.65,19.7,20.3])drum(p,cream,x,H+y,Z,1.24,.46,1.24);
+    box(p,glaze,side*20.5,H+32.52,Z,9,.96,.84,false);
+    for(let j=0;j<2;j++)bay(side*(4+8*j),33,Z,8,16,cream);
+    const X=side*13.5,B=Z-3;
+    drum(p,stone,X,H+.44,B,5,.88,16.6);
+    drum(p,glaze,X,H+.87,B,5.04,.18,16.68);
+    drum(p,jadeSoil520,X,H+.95,B,4.78,.08,16.36);
+    volume(r,X,B,5.08,16.7,0,19,false,'disc');
+    palm(p,X,H+.99,B-3,13+2*sin(i+side),5.4);
+    jadeTree520(p,X,H+.99,B+7,7.8,3.6,i+side,false,-side*3.05,1.36,3.1);
+    topiary(p,X+side,H+.99,B-11,5.3,3.45);
+    for(let k=0;k<15;k++){
+     const t=TAU*k/15,a=X+3.4*cos(t),b=B+13*sin(t);
+     inst(p,'crownbush',a,H+1.5,b,1.42,1+.34*sin(3*t),2.38,0,t,0);
+     if(k%2===0)flower(p,a,H+2.35,b,.32,0xffaa77)
+    }
+    pendant(p,side*7,H+10.2,Z-5,true,h-10.2);
+    pendant(p,side*11,H+17,Z+4,true,h-17);
+    yield;
+   }
+   volume(r,0,Z,16,.46,32.36,h);
+   for(let k=0;k<8;k++){
+    const a=TAU*k/8;
+    volume(r,9.25*cos(a),Z-8+9.25*sin(a),.6,.6,19,22.18);
+    if(k%2===0)cord247(p,bronze,9.25*cos(a),H+(h+22)*.5,Z-8+9.25*sin(a),.052,h-22,.052)
+   }
+   for(const radius of [9.25]){
+    const ring=mesh(p,new T.TorusGeometry(radius,.12,6,64),warmGlow,0,H+22,Z-8,false);
+    ring.rotation.x=PI/2
+   }
+   for(let j=0;j<8;j++){
+    const a=j*TAU/8;
+    pendant(p,9.25*cos(a),H+19.8,Z-8+9.25*sin(a),true,2.2)
+   }
+   yield
+  }
+ }
  const state=p.userData.stage529={z,wings:[],open:0};
  const surround=(offset,width,depth,material)=>{
   const outline=a=>archPath(entryW+a,entryH+a,entryR+a);
@@ -59341,6 +59406,7 @@ function* court529(r,p,wall,edge){
   shape.closePath();
   const half=new T.ExtrudeGeometry(shape,{depth:.16,curveSegments:18,bevelEnabled:false});
   mesh(wing,half,mark,0,y+5.1,.12,false);
+  if(r.nave534)mesh(wing,half,mark,0,y+5.1,-.28,false);
   box(wing,bronze,s*.032,y+5.34,.242,.064,10.68,.224,false);
   volume(r,s*(span+entryW)*.5,z+.96,(span-entryW)*.5,1.68,0,crown+.57);
   collect482(p,s*6.7,7,z+1.9,1.28,r.light)
@@ -59388,7 +59454,7 @@ function* court529(r,p,wall,edge){
  }
  yield;
  for(const s of [-1,1]){
-  const x=11.85*s,depth=(r.len-24)*.46,mid=z+5.15+depth;
+  const x=11.85*s,depth=(r.front-z-11)*.46,mid=z+5.15+depth;
   // A single garden lip. High crowns, low flowers and rock groups share soil.
   drum(p,stone,x,H+.38,mid,4.95,.76,depth);
   drum(p,mark,x,H+.728,mid,5,.122,depth+.05);
@@ -59416,12 +59482,16 @@ function* court529(r,p,wall,edge){
   yield;
   const a=z+2,b=r.front-2,count=max(3,Math.round((b-a)/12));
   const at=(u,yy,d)=>[s*(w-.38-1.76*d),yy,mix(a,b,u)];
-  arcadeDepth523(p,[[at,count,.2,11,false],[at,count,11.6,10,false]],r);
+
   for(let j=0;j<count;j++){
    const zz=mix(a,b,(j+.5)/count);
    pendant(p,7.65*s,H+7.7,zz,true,h-7.7)
   }
   yield
+ }
+ if(r.nave534){
+  r.routeProfile=[[0,3.2],[71/205,3.2],[86/205,4.45],[94/205,4.45],[117/205,2.8],[153/205,2.45],[185/205,3.65],[1,3.2]];
+  return
  }
  r.routeProfile=[[0,3.2],[1-31/r.len,3.2],[1-16/r.len,4.45],[1-10/r.len,4.45],[1,3.2]]
 }
@@ -59585,15 +59655,15 @@ function entranceDetails(r,end,edge){
   box(p,curved?amberLine:edge,x,H+(curved?.32:.19),face,length,curved?.17:.35,.12,false);
   box(p,bronze,x,H+3.7,face,length,curved?.17:.065,.09,false)
  }
- if(curved)for(const y of [r.h*.58,r.h-.38]){
+ if(curved)for(const y of upperVoid(r)?[r.h*.58]:[r.h*.58,r.h-.38]){
   if(y>12.65)box(p,edge,0,H+y,face,2*r.curve.neck,.36,.27,false)
  }
  for(const [i,y] of rows.entries()){
   const size=curved?(r.hatch?1.12:.88):.72;
   if(y+size*1.54>r.h-.45||curved&&Math.abs(y+.6-r.h*.58)<1.1)continue;
   const high=y>13.38;
-  for(let k=-Math.floor(reach(-1)/5.9);k<=Math.floor(reach(1)/5.9);k++){
-   const x=k*5.9;
+  for(let k=-Math.floor(reach(-1)/11);k<=Math.floor(reach(1)/11);k++){
+   const x=k*11;
    if(Math.abs(x)+2.15>reach(x<0?-1:1)||(!high&&Math.abs(x)<9.55))continue;
    niche(p,x,H+(y<3.8?3.94:y),face-end*.03,angle,size,lit524(r))
   }
@@ -60106,12 +60176,9 @@ const nicheGeo=new T.ShapeGeometry(nicheShape);const nuv=nicheGeo.attributes.uv;
 const nicheRim=new T.TubeGeometry(new T.CatmullRomCurve3(archPath(.69,1.43,.64).map(([x,y])=>new V(x,y,.015))),archPath(.69,1.43,.64).length*2,.046,5);
 const nicheReveal523=(()=>{const q=archPath(.685,1.43,.64);q.push(q[0]);return grid(q.length-1,1,(u,v)=>{const [x,y]=q[Math.round(u*(q.length-1))];return [x,y,.185*v,null,u,v]},true)})();
 function rows525(r,size){
- const height=size*1.54,low=4.12,top=r.h-1.6-height;
- if(top<low)return [];
- const n=min(9,max(1,Math.floor((top-low+3.5)/(r.h>52?10:6))));
- const pitch=(top-low+3.5)/n;
- return Array.from({length:n},(_,j)=>low+(pitch-3.5)/2+j*pitch)
- .filter(y=>!r.curve||y>r.h*.58+.72||y+height<r.h*.58-.72)
+ // Only a single clerestory in occasional unpatterned, tall rooms.
+ if(r.h<34||r.landmark||r.detailSeed%3===0||r.group?.userData?.gallery535||r.detailSeed%5!==0)return [];
+ return [min(26,r.h*.66)]
 }
 function lit524(r){return ((r.detailSeed??0)>>>4)%3===1}
 function niche(p,x,y,z,rot,s=1,lit=true){let g=group(p,x,y,z);g.rotation.y=rot;g.scale.setScalar(s);mesh(g,nicheGeo,lit?nicheMat:nicheDark,0,0,0,false);mesh(g,nicheRim,ivory,0,0,.17,false);mesh(g,nicheReveal523,bronze,0,0,0,false)}
@@ -60430,8 +60497,8 @@ function buildOculus(p,r,portalMat,edge){
    const x=side*(r.w*.43),bay=r.len/(count+1),wellZ=zz+bay*.5;
    const radius=min(2.3,bay*.5-.61),lit=k%3===0||r.landmark==='oculus'&&k%2===1;
    if(lit)collect482(p,x,r.h-.34,wellZ,radius*.84,pinkWell.emissive);
-   drum(p,edge,x,H+r.h-.16,wellZ,radius,.32,radius);
-   drum(p,lit?pinkWell:offLamp,x,H+r.h-.34,wellZ,radius*.84,.06,radius*.84,false);
+   if(!upperVoid(r))drum(p,edge,x,H+r.h-.16,wellZ,radius,.32,radius);
+   if(!upperVoid(r))drum(p,lit?pinkWell:offLamp,x,H+r.h-.34,wellZ,radius*.84,.06,radius*.84,false);
    let px=side*(wallReach(r,zz)-(r.curve?4.6:3.25));if(k%2){placePalm(p,px,zz,2.15,7.2,portalMat);r.obstacles.push({x:px,z:zz,rx:2.35,rz:2.35,top:8.5})}
    else basin(p,r,px,zz,1.9,2.65,portalMat,true);
   }
@@ -61245,9 +61312,9 @@ function originalReach526(r,z){
 // The dark upper envelope is a material effect, not extra light sources or
 // artificial fog. Keep the first half of the walls at normal illumination.
 // Shell height only. Keep r.h as the datum for staging, flight and shadow onset.
-function vaultHeight526(r){
- if(r.h>=28||r.sweep253||!upperVoid(r))return r.h;
- return (r.detailSeed>>>6)&1?40:32
+const cableMats534=new WeakMap();function vaultHeight526(r){
+ if(!upperVoid(r))return r.h;
+ return max(40,r.h+max(21,r.h*.35))
 }
 function upperVoid(r){
  if(!(r.h>=14)||r.hatch||r.dome||r.landmark||['original','lanternwood','astral'].includes(r.kind))return false;
@@ -61262,12 +61329,11 @@ function highWallShade(mat,r){
  const value=.2126*paint.r+.7152*paint.g+.0722*paint.b;
  const exposure=max(level324(r,phase),printRoom369(r));
  const soft=smooth(value,.13,.65)*smooth(exposure,.28,.92);
- const onset=max(min(10.5,r.h*.57),r.h*(phase===0?.50:phase===1?.41:.34));
- const vault=vaultHeight526(r),extra=vault-r.h;
- const start=H+onset+.045*r.h+.14*extra;
- const top=r.h*(phase===0?.95:phase===1?.91:.87);
- const end=H+min(.993*vault,mix(top+.077*r.h,.993*r.h,soft)+extra*(.77+.17*soft));
- finish.customProgramCacheKey=()=> 'fw530-upper-void';
+ // Reserve headroom above the architectural datum, then an empty black band.
+ const vault=vaultHeight526(r);
+ const start=H+r.h*(.62+.10*soft);
+ const end=H+vault-max(6,(vault-r.h)*.31);
+ finish.customProgramCacheKey=()=> 'fw534b-upper-void';
  finish.onBeforeCompile=function(shader,gl){
   T.Material.prototype.onBeforeCompile.call(this,shader,gl);
   // Follow the wall section through both forward and reverse projection.
@@ -61284,11 +61350,11 @@ function highWallShade(mat,r){
    #endif
    fwWallHeight=(modelMatrix*fwWallPos).y;
   `);
-  shader.fragmentShader='varying float fwWallHeight;uniform vec3 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+  shader.fragmentShader='varying float fwWallHeight;uniform vec3 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`
+   #include <fog_fragment>
    float fwD=smoothstep(fwShadeHeight.x,fwShadeHeight.y,fwWallHeight);
    fwD+=.23*fwShadeHeight.z*fwD*(1.-fwD);
-   outgoingLight=mix(outgoingLight,vec3(.00152,.00182,.00478),fwD);
-   #include <opaque_fragment>
+   gl_FragColor.rgb*=1.-fwD;
   `);
  };
  return finish
@@ -61325,19 +61391,16 @@ function curvedWalls(p,r,mat,edge){
   if(!r.hatch&&!r.landmark&&!r.design&&!r.previewSize?.depth&&r.w>=21&&r.w<46&&r.len>=112&&r.len<300&&r.h>=28&&r.h<=108&&
    (r.kind==='violet'||r.curve.bays||r.curve.scalloped&&(r.detailSeed>>>9)%2===0)&&side===(r.preview?-1:(r.detailSeed&2)?1:-1)){
    window253(panel,55,89);
+   if(upperVoid(r))mesh(p,grid(34,1,(u,v)=>[...arc((55+34*u)/count,r.h+mix(r.drop||0,vaultHeight526(r)-r.h+(r.drop||0),v)),null,dist[55+Math.round(34*u)]*.18,(r.h+v*(vaultHeight526(r)-r.h))*.18]),glaze,0,0,0,false);
    wingView(r,p,side,arc(55/count,0)[2],arc(89/count,0)[2],zz=>side*wallReach(r,zz))
   }
   mesh(p,panel,glaze,0,0,0,false);
-  for(const y of [.32,3.7,r.h*.58,vaultHeight526(r)-.38]){
+  for(const y of upperVoid(r)?[.32,3.7,r.h*.58]:[.32,3.7,r.h*.58,r.h-.38]){
    const line=Array.from({length:73},(_,i)=>arc(i/72,y,.12));
    pipe(p,y===.32?amberLine:y===3.7?bronze:upperEdge,line,y>4?.19:.095)
   }
   if(r.curve.bays||r.curve.scalloped||r.kind==="violet")continue;const bays=Math.floor(dist[count]/9.7);
-  const high525=r.h>=36&&!r.hatch&&!r.landmark&&bays>=5&&!r.drop;
-  if(high525){
-   const point=(u,y,d)=>{const [x,,z]=arc(.13+.74*u,y,.32+.68*d);return [x,y,z]};
-   arcadeDepth523(p,[[point,min(9,bays-2),r.h*.63,min(18,r.h*.28),false]],r)
-  }
+  const high525=false;
   for(let j=0;j<bays;j++){
    const d=(j+.5)*dist[count]/bays,k=max(1,dist.findIndex(v=>v>=d)),u=(k-1+(d-dist[k-1])/max(.0001,dist[k]-dist[k-1]))/count;
    const [x,,z]=arc(u,0,.24),a=(2*u-1)*limit;
@@ -61354,7 +61417,7 @@ function roundEnds(p,r,mat){
  r.corners.push({side,end,radius,x,z});
  const arc=(t,y,inset=0)=>[x+side*(radius-inset)*cos(t*PI/2),H+y,z+end*(radius-inset)*sin(t*PI/2)];
  mesh(p,grid(26,1,(u,v)=>[...arc(u,v*(vaultHeight526(r)+(r.drop||0))),null,u*radius*.34,v*vaultHeight526(r)*.21]),tile,0,0,0,false);
- for(let y of [.28,3.7,r.h*.67,vaultHeight526(r)-.6])pipe(p,y===.28?amberLine:y===r.h*.67?upperTrim:upperBronze,Array.from({length:19},(_,k)=>arc(k/18,y,.11)),y===.28?.055:.105);
+ for(let y of upperVoid(r)?[.28,3.7,r.h*.67]:[.28,3.7,r.h*.67,r.h-.6])pipe(p,y===.28?amberLine:y===r.h*.67?upperTrim:upperBronze,Array.from({length:19},(_,k)=>arc(k/18,y,.11)),y===.28?.055:.105);
  for(let k=1,n=Math.floor(radius/4.3);k<=n;k++){let u=k/(n+1),[xx,yy,zz]=arc(u,0,.14);if(radius>6)niche(p,xx,H+r.h*.48,zz,Math.atan2(x-xx,z-zz),1.05,lit524(r))}
  }
 }
@@ -61897,17 +61960,19 @@ function soffit(p,x,y,z,r,glass487=warmGlow){
  const day523=p.userData.day523&&glass487===warmGlow;
  if(day523)glass487=porcelainDay523;
  collect482(p,x,y,z,r,day523?0xfff3df:0xffaf70);
+ if(p.userData.vaultLift526&&y>p.userData.layoutTop526+1)return;
  drum(p,bronze,x,H+y-.065,z,r*1.09,.12,r*1.09);
  drum(p,glass487,x,H+y-.134,z,r,.032,r);
  const glow=mesh(p,washQuad,day523?opalWash523:opalWash,x,H+y-.17,z,false);
  glow.scale.setScalar(r*4.2);glow.rotation.x=PI/2
 }
 function pier(p,r,mat,x,z,scale,top=vaultHeight526(r)){
- const meshPier=mesh(p,flutedPier,mat,x,H,z,false);
+ const fade=upperVoid(r)&&top>r.h;
+ const meshPier=mesh(p,flutedPier,fade?highWallShade(mat,r):mat,x,H,z,false);
  meshPier.scale.set(scale,top,scale);
  for(const [base,cap,rad] of [[0,.09,2.3],[.09,.88,1.15],[.88,.95,1.95],[.95,1,3.55]])
   volume(r,x,z,scale*rad,scale*rad,top*base,top*cap,false,'disc');
- for(const [y,w,m] of [[.02,2.27,bronze],[.045,1.43,ivory],[.907,1.48,amberLine],[.982,3.48,bronze]])drum(p,m,x,H+top*y,z,w*scale,.14,w*scale);
+ for(const [y,w,m] of [[.02,2.27,bronze],[.045,1.43,ivory],[.907,1.48,amberLine],[.982,3.48,bronze]])if(!fade||y<.8)drum(p,m,x,H+top*y,z,w*scale,.14,w*scale);
  shadowOval(p,x,z,scale*4.6,scale*4.6)
 }
 // Soft-edged shafts under a few ceiling wells. No full-screen passes in XR.
@@ -61936,6 +62001,7 @@ const moteMat=new T.ShaderMaterial({uniforms:{drift:driftClock},transparent:true
  fragmentShader:`varying float alpha;
  void main(){gl_FragColor=vec4(1.,.88,.66,alpha*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5))));}`});
 function wellLight(p,r,x,z,rad,j){
+ if(upperVoid(r))return;
  const height=vaultHeight526(r)-r.h*.06,beam=mesh(p,shaftGeo,shaftMat,x,H+vaultHeight526(r)-height*.5-.21,z,false);
  beam.scale.set(rad,height,rad);beam.receiveShadow=false;
  const a=[];
@@ -62468,6 +62534,7 @@ function* buildCourt506(p,r,mat,edge){
  for(let j=0;j<count;j++){
   const u=(j+.5)/count,t=.05+.90*(d.rhythm==='paired'?u+(j%2?-.152:.152)/count:u),z=at(t);
   const half=wallReach(r,z)-2.4,rad=min(roofRadius526,half*.55,d.rhythm==='rising'?1.45+1.7*t:2.12);
+  if(upperVoid(r)){if(j%3===1)fixedPoint(p,r.light,156,26,0,H+r.h-4,z);if(d.water==='dry')drum(p,edge,0,H+.017,z,rad,.026,rad);continue}
   if(d.roof==='vault'){
    const g=grid(36,1,(u,v)=>[(2*u-1)*half,H+vaultHeight526(r)-.32-3.1*pow(2*u-1,2),z+2*v-1,null,u*9,v]);
    mesh(p,g,rim,0,0,0,false).material.side=T.DoubleSide
@@ -62521,6 +62588,7 @@ function portalCanopy(r,p,mat){
 }
 // Swept glazed cornices soften the rectangular shells above their mezzanines.
 function coveCeiling(p,r,mat){
+ if(upperVoid(r))return;
  if(r.curve||r.h<32||r.kind==='gallery'||r.kind==='canyon'||r.kind==='hanging')return;
  const cove=mat.clone();cove.side=T.DoubleSide;
  const radius=min(6,r.w*.22);
@@ -62849,33 +62917,34 @@ function scenicVistas(r,mat,edge){
 function arcadeDepth523(p,lines,room526=null){
  const opal526=room526&&(new C(room526.color).getHex()===0xd1d6e4||/^Opal\b/i.test(room526.name||''));
  const {band,finish}=arcadeKit(null,p,room526);
- const deep=std(0x272438,.85,{emissive:0x090812}),glaze523=std(opal526?0xf4f6fc:0x82617b,.46),
- stone=std(opal526?0xfffdf9:0x9b9094,.57),gold=std(0xbb8964,.38,{emissive:0x29150c});
- for(const [at,count,b,h] of lines){
-  const strip=(mat,u,v,y,t,d)=>band(mat,max(1,Math.ceil((v-u)*count*10)),(q,k)=>at(mix(u,v,q),mix(y,t,k),d));
-  for(const [n,d,m] of [[count,.32,glaze523],[count,1,stone]]){
-
-   const foot=b+(d<1?.55:0),top=b+h*(d<1?.84:1),rise=min(3.45,h*.42),spring=top-rise,back=d*.48;
-   for(let j=0;j<n;j++){
-    const a=j/n,e=(j+1)/n,w=(d<1?.076:.041)/n;
-    const arc=q=>mix(a+w,e-w,.5-.5*cos(PI*q)),Y=q=>spring+rise*sin(PI*q);
-    band(m,12,(q,k)=>at(arc(q),mix(Y(q),top+.48,k),d));
-    band(deep,12,(q,k)=>at(arc(q),Y(q),mix(back,d,k)));
-    for(const u of [a+w,e-w])band(deep,1,(q,k)=>at(u,mix(foot,spring,q),mix(back,d,k)));
-    strip(m,max(0,a-w),a+w,foot,top+.48,d);
-    if(j===n-1)strip(m,e-w,e,foot,top+.48,d);
-    if(d<1){
-     strip(gold,a,e,foot+.91,foot+1.02,d-.05);
-     for(const f of [.25,.5,.75])strip(m,a+(f-.009)/n,a+(f+.009)/n,foot,foot+.93,d-.05)
-    }
+ const deep=std(0x272438,.89),stone=std(opal526?0xfffdf9:room526?.color??0x978493,.58),gold=std(0xbb8964,.42);
+ for(const [at,n,b,h] of lines){
+  const spring=b+h-min(h*.46,7.3),top=b+h,lip=.82;
+  const strip=(mat,u,v,y,t,d)=>band(mat,1,(q,k)=>at(mix(u,v,q),mix(y,t,k),d));
+  // Continuous recessed promenade and closed returns. No luminous backdrop.
+  band(deep,n*4,(u,k)=>at(u,mix(b,top,k),0));
+  for(const u of [0,1])band(deep,1,(q,k)=>at(u,mix(b,top,q),k));
+  for(const y of [b,top])band(y===b?stone:deep,n*4,(u,k)=>at(u,y,k));
+  strip(stone,0,1,b-.24,b,1);
+  band(deep,n*4,(u,k)=>at(u,b-.24,k));
+  for(let j=0;j<n;j++){
+   const a=j/n,e=(j+1)/n,w=.069/n,l=a+w,r=e-w;
+   for(const [u,v] of [[a,l],[r,e]])strip(stone,u,v,b,top,1);
+   for(const u of [l,r])band(deep,1,(q,k)=>at(u,mix(b,spring,q),mix(lip,1,k)));
+   const X=q=>mix(l,r,.5-.5*cos(PI*q)),Y=q=>spring+(top-.52-spring)*sin(PI*q);
+   band(stone,16,(q,k)=>at(X(q),mix(Y(q),top,k),1));
+   band(deep,16,(q,k)=>at(X(q),Y(q),mix(lip,1,k)));
+   for(const [u,v] of [[a,l],[r,e]])strip(stone,u,v,b,top,lip);
+   band(stone,16,(q,k)=>at(X(q),mix(Y(q),top,k),lip));
+   // Stagger the rear supports against the front piers.
+   if(j%2===0){
+    const u=a+.32/n,t=.025/n;
+    strip(stone,u-t,u+t,b,top,.23);
+    for(const x of [u-t,u+t])band(deep,1,(q,k)=>at(x,mix(b,top,q),k*.23))
    }
-   band(m,count*10,(q,k)=>at(q,top+.48,mix(back,d,k)));
-   for(const u of [0,1])band(m,1,(q,k)=>at(u,mix(foot,top+.48,q),mix(back,d,k)));
-   band(m,count*10,(q,k)=>at(q,foot,mix(0,d,k)));
-   strip(m,0,1,foot-.26,foot,d);
-   band(deep,count*10,(q,k)=>at(q,foot-.26,mix(0,d,k)))
+   for(const f of [.12,.5,.88])strip(gold,a+(f-.006)/n,a+(f+.006)/n,b,b+1.05,.62)
   }
-  strip(deep,0,1,b,b+h+.3,.08);
+  band(gold,n*4,(u,k)=>at(u,b+1.04+.09*k,.62))
  }
  finish()
 }
@@ -63904,9 +63973,9 @@ function sweepRoom(r,p,tile,edge){
  const crown=min(h*.48,L*.104,22),low=1.68;
  r.routeProfile=split337(r)?[[0,3.2],[.16,3.6],[.35,5.5],[.447,5.5],[.553,11.5],[.62,11.5],[.82,3.65],[1,3.2]]:[[0,3.2],[.13,3.35],[.29,low],[.49,crown],[.60,crown*.91],[.8,3.8],[1,3.2]];
  floorFor(r,p);
- box(p,upperVoid(r)?upperRoof526:voidCeiling,0,H+h+.16,Z(.5),2*W,.32,L,false);
- for(const z of [r.front,r.back]){portalWall(p,z,10.65,h,tile,false,L,true);portalFrame(p,z,tile)}
- const finish=highWallShade(tile,r);finish.side=T.DoubleSide;
+ const finish=highWallShade(tile,r),vault=vaultHeight526(r);
+ box(p,upperVoid(r)?upperRoof526:voidCeiling,0,H+vault+.16,Z(.5),2*W,.32,L,false);
+ for(const z of [r.front,r.back]){portalWall(p,z,10.65,vault,finish,false,L,true);portalFrame(p,z,tile)}finish.side=T.DoubleSide;
  for(const b of [-1,1]){
   const x=t=>at(t)[b===1?'right':'left'];
   const shell=grid(160,1,(t,v)=>[x(t),H+v*h,Z(t),null,t*L*.18,v*h*.18]);
@@ -63915,6 +63984,7 @@ function sweepRoom(r,p,tile,edge){
    window253(shell,i,j);wingView(r,p,b,Z(i/160),Z(j/160),z=>x((r.front-z)/L))
   }
   mesh(p,shell,finish,0,0,0,false);
+  if(vault>h)mesh(p,grid(160,1,(t,v)=>[x(t),H+mix(h,vault,v),Z(t),null,t*L*.18,mix(h,vault,v)*.18]),finish,0,0,0,false);
   for(const y of [.35,3.4,h*.67,h-.8]){
    const skin=grid(112,1,(t,v)=>[x(t)-b*.11,H+y+v*(y>5?.48:.12),Z(t)]);
    if(b===side&&y>1.)window253(skin,shape===3?26:35,shape===3?54:72);
@@ -64307,7 +64377,7 @@ function* roomSteps286(r,index,describeOnly=false){
    [[0,3.2],[.18,1.42],[.39,1.52],[.57,7.6],[.7,12],[.88,4],[1,3.2]];
   r.secondPass=true
  }
- if(!r.hatch&&!r.curve&&!betaStyles.includes(r.kind)&&r.fixture==='circles'){
+ if(!upperVoid(r)&&!r.hatch&&!r.curve&&!betaStyles.includes(r.kind)&&r.fixture==='circles'){
   const count=r.extended?10:5;
   for(let j=1;j<count;j+=3){
    const light=mesh(r.group,washQuad,opalWash,0,H+vaultHeight526(r)-.27,r.front-(j+.5)*r.len/count,false);
@@ -64637,7 +64707,7 @@ bronze.metalness=.55;bronze.envMapIntensity=.92;bronze.clearcoatRoughness=.24;
 const voidCeiling=lam(0x969491,{side:T.DoubleSide});
 const daylightCeil448=darkCeil.clone(),daylightVault448=voidCeiling.clone();
 daylightCeil448.color.set(0xacc3d2);daylightVault448.color.set(0xd4cfc8);
-const upperRoof526=new T.MeshBasicMaterial({color:0x05060f,side:T.DoubleSide});
+const upperRoof526=new T.MeshBasicMaterial({color:0x000000,fog:false,toneMapped:false,side:T.DoubleSide});
 function ceiling448(r,base){
  if(upperVoid(r))return upperRoof526;
  if(r.hatch||r.kind==='lanternwood'||motif322(r)!==0)return base;
@@ -64716,7 +64786,21 @@ function templeCeiling(p,r,wall,edge){
  const roof=std(0x4b5360,.72,{side:T.DoubleSide,envMap:env,envMapIntensity:.05});
  const warm=new T.MeshBasicMaterial({color:new C(r.accent).lerp(new C(0xffc38e),.30),side:T.DoubleSide});
  const top=(x,z,d=0)=>[x,y+d,z];
- if(['circles','lanterns'].includes(r.fixture)){
+ if(upperVoid(r)){
+  box(p,upperRoof526,0,y+.13,mid,2*w,.26,L,false);
+  // Retain the existing baked footprints independently of visible roof geometry.
+  for(let j=0;j<rows;j++)for(const side of [-1,1]){
+   const z=r.back+(j+.5)*step,x=side*min(w*.43,wallReach(r,z)-rad-.85);
+   if(r.fixture==='lanterns'){if(j%2===0)collect482(p,x,r.h-1.63,z,.66)}
+   else if(r.fixture==='circles'){if(j%3!==0)collect482(p,x,r.h-.05,z,rad*.63,down523(r)===porcelainDay523?0xfff3df:0xffaf70)}
+   else if(mode==='lightboxes')collect482(p,side*w*.28,r.h-.4,z,min(7.2,w*.34,5.4,step*.55,portal470?5.4*min(15,max(3,Math.round(L/13)))/rows:5.4)*.36,boxPanel.color);
+   else if(mode!=='oculi'||j%3!==0){
+    const pool=r.circuit508,inset=pool&&side===pool.side&&abs(z-pool.z)<pool.rz+rad+.75;
+    const limit=inset?min(w*.43,abs(pool.x)-rad-1.25):w*.43;
+    if(limit>=rad+.95)collect482(p,side*limit,r.h,z,rad,warm.color)
+   }
+  }
+ }else if(['circles','lanterns'].includes(r.fixture)){
   box(p,ceiling448(r,upperVoid(r)?voidCeiling:darkCeil),0,y+.13,mid,2*w,.26,L,false);
   for(let j=0;j<rows;j++)for(const side of [-1,1]){
    const z=r.back+(j+.5)*step,x=side*min(w*.43,wallReach(r,z)-rad-.85);
@@ -64807,7 +64891,7 @@ function buildCircuit508(p,r,wall,edge){
  // A curved fascia and matching soffit follow the long outside bank.
  const bank=u=>{const a=(side>0?-.5:.5)*PI+PI*u,b=sin(a);
  return [x+rx*cos(a)*(.93-.12*b)+side*1.55,z+rz*b]};
- const top=H+vaultHeight526(r)-.06,base=top-min(2.35,vaultHeight526(r)*.15);
+ const top=H+r.h-.06,base=top-min(2.35,r.h*.15);
  for(const face of [0,1])mesh(p,grid(72,1,(u,v)=>{
   const [X,Z]=bank(u);
   return [face?mix(X,side*(r.w-.1),v):X,face?base:mix(base,top+.1,v),Z,null,u*18,v]
@@ -66056,42 +66140,35 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
  const mid267=z+r.len*.095,reach267=min(39,r.len*.211);
  if(vista267){
   const mid=mid267,reach=reach267;
+  if(upperVoid(r))wallBox474(p,shadedWall,s*r.w,H+(r.h+vaultHeight526(r))*.5,mid,.52,vaultHeight526(r)-r.h,2*reach,false);
   for(const [a,b] of [[r.back,mid-reach],[mid+reach,r.front]])
    wallBox474(p,shadedWall,s*r.w,H+r.h/2,(a+b)/2,.52,r.h,b-a,false);
   wingView(r,p,s,mid+reach,mid-reach,()=>s*r.w);
   for(const sign of [-1,1])wallBox474(p,shell474.get(r)||portalMat,s*(r.w-.65),H+r.h*.5,mid+sign*reach,1.5,r.h,1.36,false);
   box(p,portalMat,s*r.w,H+.51,mid,.73,1.02,2*reach,false)
+ }else if(!r.landmark&&!r.hatch&&!r.dome&&!r.sweep253&&!r.circuit508&&r.kind!=='helix'&&r.h>=({grove:54,hanging:44,stack:44}[r.kind]||26)&&r.w>=19&&r.len>=80&&s===(r.detailSeed&4?-1:1)){
+  // Carve one bounded opening behind the existing collision plane.
+  const span=min(74,r.len*.52),b=min(r.h*.81-10,({grove:34,hanging:25,stack:24.8,gallery:r.h>=38?18.8:9.4})[r.kind]||min(18,r.h*.37)),h=r.kind==="gallery"?8.2:min(21,r.h*.87-b),v=vaultHeight526(r);
+  const lo=z-span/2,hi=z+span/2;
+  for(const [a,c] of [[r.back,lo],[hi,r.front]])wallBox474(p,shadedWall,s*r.w,H+v/2,(a+c)/2,.52,v,c-a,false);
+  for(const [a,c] of [[0,b],[b+h,v]])wallBox474(p,shadedWall,s*r.w,H+(a+c)/2,z,.52,c-a,span,false);
+  const at=(u,y,d)=>[s*(r.w+7.5-7.84*d),y,mix(lo,hi,u)];
+  arcadeDepth523(p,[[at,clamp(Math.round(span/19),3,4),b,h]],r);
+  p.userData.gallery535={side:s,mid:z,span,b,h}
  }else wallBox474(p,shadedWall,s*r.w,H+vaultHeight526(r)/2,z,.52,vaultHeight526(r),r.len,false);
  box(p,edge,s*(r.w-.3),H+.19,z,.11,.35,r.len,false);if(vista267){
   for(const [a,b] of [[r.back,mid267-reach267],[mid267+reach267,r.front]])
    box(p,bronze,s*(r.w-.31),H+3.7,(a+b)/2,.075,.065,b-a,false)
  }else box(p,bronze,s*(r.w-.31),H+3.7,z,.075,.065,r.len,false);
- const lines525=[];let lo525=Infinity,hi525=-Infinity;
- if(!vista267&&!r.landmark&&!r.preview&&r.h>=26&&r.w>=19&&r.len>=80){
-  // Stay within the straight wall, away from both corner returns.
-  const lo=r.back+min(r.w*.59,r.w-8.6)+.85,hi=r.front-(lo-r.back),n=Math.floor((hi-lo)/10);
-  if(n>=3){
-   const point=(u,y,d)=>[s*(r.w-.36-.51*d),y,mix(lo,hi,u)];
-   const h=min(17,r.h*.55),lines=[[point,n,.32,h,false]];
-   if(r.h>32)lines.push([point,n,h+2,min(10,r.h-h-4),false]);
-   if(r.h>39){
-    const bottom=h+14,free=r.h-bottom-2,count=min(3,Math.ceil(free/24));
-    for(let j=0;j<count;j++)lines.push([point,min(n,9),bottom+j*free/count,free/count-1.65,false])
-   }
-   lo525=lo;hi525=hi;lines525.push(...lines);
-   arcadeDepth523(p,lines,r)
-  }
- }
  yield;
  const inset505=!vista267&&!r.landmark&&!r.preview&&!r.hybrid&&!r.design&&r.h>=14&&r.h<26&&r.w>=18&&['gallery','portal','arcade','balcony','sculpture'].includes(r.kind);
  if(inset505&&s===1)bays505(p,r,courtBays470(r));
  const size525=r.kind==='rotunda'?1.16:.72;
  const margin525=max(3.1,...(r.corners||[]).filter(c=>c.side===s).map(c=>c.radius+.5));
- const usable525=r.len-2*margin525,bays525=min(26,Math.floor(usable525/10));
+ const usable525=r.len-2*margin525,bays525=min(7,Math.floor(usable525/15));
  for(const yy of rows525(r,size525))for(let t=0;t<bays525;t++){
   const zz=r.front-margin525-(t+.5)*usable525/bays525;
   if(inset505&&s===1&&yy<13||vista267&&abs(zz-mid267)<reach267+2)continue;
-  if(lines525.some(([_,n,b,h])=>yy+size525*1.54>b-.95&&yy<b+h+1.25&&zz>lo525-1.5&&zz<hi525+1.5))continue;
   niche(p,s*(r.w-.37),H+yy,zz,-s*PI/2,size525,lit524(r))
  }
  }
@@ -66112,7 +66189,7 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
  if(r.dome){domeRoof(p,r,ceiling448(r,darkCeil),z)}else if(!r.design&&!betaStyles.includes(r.kind)&&['lightboxes','coves','oculi'].includes(r.fixture)&&!r.curve){templeCeiling(p,r,portalMat,edge)}else{
  box(p,ceiling448(r,upperVoid(r)?voidCeiling:darkCeil),0,H+vaultHeight526(r)+.16,z,2*r.w,.32,r.len,false);
  if(study266(r)||r.curve?.bays||r.curve?.scalloped||r.kind==='violet'||r.design||betaStyles.includes(r.kind)||r.kind==='oval'){}else if(r.curve){
-  for(let f of [.44,.79]){
+  if(!upperVoid(r))for(let f of [.44,.79]){
    const path=Array.from({length:97},(_,i)=>[f*r.w*cos(i*TAU/96),H+vaultHeight526(r)-.22,z+f*r.curve.depth*sin(i*TAU/96)]);
    pipe(p,edge,path,.32);pipe(p,amberLine,path.map(([x,y,z])=>[x,y-.3,z]),.085)
   }
@@ -66126,10 +66203,18 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
    const lit482=end470(k,bays*per)%3===1;
    for(let s of [-1,1]){
     if(lit482)collect482(p,s*3.25,r.h-.14,zz,min(1.9,size*.58),blueGlow.color);
-    box(p,lit482?blueGlow:offLamp,s*3.25,H+vaultHeight526(r)-.08,zz,5.9,.12,size*.97,false)
+    if(!upperVoid(r))box(p,lit482?blueGlow:offLamp,s*3.25,H+vaultHeight526(r)-.08,zz,5.9,.12,size*.97,false)
    }
-   box(p,bronze,0,H+vaultHeight526(r)-.15,zz,.16,.25,size,false)
+   if(!upperVoid(r))box(p,bronze,0,H+vaultHeight526(r)-.15,zz,.16,.25,size,false)
   }}
+ else if(upperVoid(r)){
+  const n=r.extended?10:5,rad=min(3.1,r.len/n*.5-.61);
+  for(let k=1;k<n;k+=3){
+   const zz=r.front-(k+.5)*r.len/n;
+   if(r.fixture==='lanterns')collect482(p,r.w*.35,r.h-3.03,zz,.66);
+   else if(rad>.42)collect482(p,0,r.h-.16,zz,rad)
+  }
+ }
  else if(r.fixture==='lanterns'){for(let k=0;k<(r.extended?10:5);k++)for(let s of [-1,1])pendant(p,s*r.w*.35,H+vaultHeight526(r)-2.8,r.front-(k+.5)*r.len/(r.extended?10:5),k%3===0&&s===1,2.8)}else{for(let k=0;k<(r.extended?10:5);k++){const pitch=r.len/(r.extended?10:5),rad=min(3.1,pitch*.5-.61);if(rad>.42)ceilingLight(p,0,H+vaultHeight526(r)-.16,r.front-(k+.5)*pitch,rad,rad,k%3===1)}}
  }
  yield;
@@ -67901,9 +67986,9 @@ function* scenicHallSteps506(p,l){
    // Side arcades rise out of the descent and open around the central garden.
    const floor=drop?-8:0,top=drop?41:22;
    wall(far,z=>s*(W(z)+7),()=>floor,()=>top);
-   const far523=(u,y,d)=>{const z=Z(mix(.125,.875,u));return [X(z)+s*(W(z)+6.62-1.68*d),y,z]};
-   const tiers523=[[far523,7,floor+.42,drop?25:10,false]];
-   if(drop)tiers523.push([far523,7,20,16,false]);
+   const far523=(u,y,d)=>{const z=Z(mix(.125,.875,u));return [X(z)+s*(W(z)+6.62-2.95*d),y,z]};
+   const tiers523=[[far523,4,floor+.42,drop?36:19,false]];
+
    arcadeDepth523(p,tiers523);yield
    band(ink,(u,z)=>[s*(W(z)+7*u),top]);
    band(far,(u,z)=>[s*(W(z)+7*u),floor]);
@@ -67915,16 +68000,16 @@ function* scenicHallSteps506(p,l){
     wall(mat,z=>s*W(z),()=>floor,z=>F(z)+1.35);
     band(trim,(u,z)=>[s*(W(z)+.48*u),F(z)+1.35]);
     wall(trim,z=>s*(W(z)-.03),z=>F(z)+.83,z=>F(z)+.96);
-    arches(s,0,.11,.89,8,-8,33,mat);
-    arches(s,0,.11,.89,8,27,12,far);
+    arches(s,0,.11,.89,4,-8,33,mat);
+    arches(s,0,.11,.89,4,27,12,far);
     for(let j=0;j<8;j++){
    yield;
      const z=Z(.11+.78*(j+.5)/8);
-     lamp(X(z)+s*(W(z)+4.2),17,z,.52,32)
+     lamp(X(z)+s*(W(z)+2.25),17,z,.52,32)
     }
    }else{
-    arches(s,0,.11,.89,8,0,12,mat);
-    trim.userData.courtPitch302=mat.userData.courtPitch302;arches(s,0,.11,.89,8,14,5,trim);
+    arches(s,0,.11,.89,4,0,20,mat);
+    
     for(let j=0;j<8;j++){
    yield;
      const z=Z(.11+.78*(j+.5)/8),x=X(z)+s*(W(z)+2.3);
@@ -68923,7 +69008,7 @@ function echoGarden(r,index){
    }
    if(!k)for(let m=0;m<3;m++){
     let a=TAU*m/3,dx=cos(a)*d*.93,dz=sin(a)*d*.93;
-    box(p,bronze,xx+dx,(yy+H+vaultHeight526(r))/2,zz+dz,.036,H+vaultHeight526(r)-yy,.036,false)
+    box(p,upperVoid(r)?voidCable534(p,r):bronze,xx+dx,(yy+H+vaultHeight526(r))/2,zz+dz,.036,H+vaultHeight526(r)-yy,.036,false)
    }
   }
  }
@@ -70041,10 +70126,15 @@ function mallFinishBeds(r){
   else if(v<(forest?.84:wet?.70:.58)){o.material=mallGravel;stats.gravelBeds++}
  })
 }
+
+function voidCable534(p,r){
+ if(!cableMats534.has(p))cableMats534.set(p,highWallShade(bronze,r));
+ return cableMats534.get(p)
+}
 function supportCable(p,r,x,z,lo,hi,rad,anchor=null){
- if(hi===r.h)hi=vaultHeight526(r);
+ const fade=hi===r.h&&upperVoid(r);if(fade)hi=vaultHeight526(r);
  if(hi<=lo)return;
- const obj=drum(p,bronze,x,H+(lo+hi)/2,z,rad,hi-lo,rad);
+ const obj=drum(p,fade?voidCable534(p,r):bronze,x,H+(lo+hi)/2,z,rad,hi-lo,rad);
  const v=volume(r,x,z,rad*1.2,rad*1.2,lo,hi,false,'disc');
  (r.supportCables??=[]).push({obj,v,anchor})
 }
@@ -71549,7 +71639,7 @@ function blocked(x,z,y=0,air=false){
    }
    return false}
   const lx=localX(r,x),ax=abs(lx);if(r.drop&&air&&y<H-.04&&Math.min(r.front-z,z-r.back)<.45)return true;if(outsideCurve(r,lx,z,air?y:floorHeight(x,z))||ax>r.w-.65)return true;if(volumeBlocked(r,lx,z,air?y:floorHeight(x,z)))return true;
-  if(r.kind==='showcase'&&abs(z-r.back-13)<1.28&&(ax>entryW-.6||air&&y>doorwayCap(lx)-.4))return true;
+  if(r.kind==='showcase'&&abs(z-(r.nave534?r.front-89:r.back+13))<1.28&&(ax>entryW-.6||air&&y>doorwayCap(lx)-.4))return true;
   if(abs(z-r.front)<.85&&ax>(r.kind==='original'?3.71:entryW)-.48)return true;if(abs(z-r.back)<.85&&ax>(r.kind==='original'?oldW:entryW)-.48)return true;
   for(const a of r.lowArches||[])if(abs(z-a.z)<.82&&ax>entryW*a.scale-.48&&ax<8.05*a.scale+.38)return true;
   if(r.kind==='oval')for(let k=1;k<=(r.archCount||5);k++){if(abs(z-ovalZ(r,k))<.78&&ax<ovalOuterW+.45){if(ax>ovalInnerW-.4)return true;if(ax>4.6&&(!air||y<H+ovalBottom(lx)+.14))return true}}
@@ -81018,12 +81108,22 @@ function ahead486(r,start,arrival,reverse=false){
  const sample=z=>new V(cx+guideRoomBaseX(r,z)+guideCorrection(r,z)[0],H+revealRailHeight(r,z)+guideCorrection(r,z)[1]+.85,z);
  const aim=sample(mid),at=sample(ez);
  aim.y+=1.6;
- const subject=subject520(r,mid);
- if(feature526&&subject)aim.x+=Math.sign(subject)*min(1.65,r.w*.045);
+ const gallery535=stillFlight501()&&!arrival&&!reverse&&r.group.userData.gallery535;
+ const frame535=gallery535&&abs(mid-gallery535.mid)<gallery535.span*.5+10;
+ const subject=frame535?gallery535.side*4:subject520(r,mid);
+ if(frame535){
+  // Balance near and far screen angles on the longer garden approaches.
+  if(feature526){
+   const anchor=sample(mix(finish,start,.23));
+   aim.x=anchor.x;aim.z=anchor.z;aim.y=anchor.y+1.6
+  }
+  aim.y+=min(1.2,max(0,(H+gallery535.b-aim.y)*.19))
+ }
+ if(feature526&&subject&&(!frame535||ratio>=1))aim.x+=Math.sign(subject)*min(1.65,r.w*.045);
  const preferred=subject?-Math.sign(subject):-(shot420.lastLens520||shot420.side);
  const lintel525=stillFlight501()&&(falls525||arrival&&reverse);
  for(const sign of (lintel525?[0,preferred,-preferred]:[preferred,-preferred])){
-  const eye=new V(at.x+sign*(reverse?2.6:min(r.w*.34,ratio<1?7:12)),clamp(sign===0?min(aim.y+6.8,max(at.y+4,H+entryH+.5)):at.y+(reverse?1:feature526?4.25:2),H+4,H+r.h-4),ez);
+  const eye=new V(at.x+sign*(reverse?2.6:frame535&&sign===preferred?min(r.w*.51,ratio<1?max(2.4,ratio*6):min(16,ratio*10)):min(r.w*.34,ratio<1?7:12)),clamp(sign===0?min(aim.y+6.8,max(at.y+4,H+entryH+.5)):at.y+(reverse?1:feature526?4.25:2),H+4,H+r.h-4),ez);
   if(sign===0&&ez-r.back<26){eye.z=r.back+1.65;eye.x=cx;eye.y=H+min(entryH+.74,r.h-2)}
   if(abs(aim.y-eye.y)>8||!lens520(r,eye,aim))continue;
   const dir=aim.clone().sub(eye).normalize(),right=new V(dir.z,0,-dir.x).normalize(),up=new V().crossVectors(dir,right);
@@ -81255,7 +81355,7 @@ function direct488(dt){
  if(age<1.45||speed>32||speed<2||before===5||angleMode===5||e.span)return;
 
  if(stillFlight501()){
-  if(plan?.kind486==='showcase'||old?.kind486==='showcase')return transition488('cut',0);
+  if(plan?.kind486==='nave534'||plan?.kind486==='showcase'||old?.kind486==='showcase')return transition488('cut',0);
   if(old?.masked523>=.075)return transition488('cut',0);
   if(kind==='water'&&age>2.8&&speed<16&&e.external524)return transition488('dissolve',.69);
  }
@@ -81421,6 +81521,21 @@ function directFlight420(dt){
     eye:new V(x,H+1.42,stage529.z+distance),aim:new V(x,H+5.97,stage529.z)};
   d.plan457=d.hall457=null;lastCut421=0;cut(2);return
  }
+ if(r?.nave534&&stage529&&stillFlight501()&&!rail290?.active&&!drag&&!filmDrag&&!pinchSpan){
+  const a=d.lock457;
+  if(a?.kind486==='nave534'){
+   if(valid486(a)&&moving421)return;
+   d.lock457=null;d.room=r;d.decision=d.travel=d.probe=0;cut(0);return
+  }
+  if(z<stage529.z-21&&z>stage529.z-38&&stage529.naveVisit!==routeNumber&&moving421&&lastCut421>1.45&&step/dt>=5&&step/dt<18.5){
+   stage529.naveVisit=routeNumber;
+   const side=r.detailSeed&1?1:-1;
+   const eye=new V((r.cx||0)+side*min(3.65,camera.aspect*2.35),H+1.45,stage529.z-69);
+   const aim=new V(r.cx||0,H+5.7,stage529.z-41);
+   d.lock457={kind486:'nave534',visit:routeNumber,r,aspect:camera.aspect,from:z,end:stage529.z-61,eye,aim};
+   d.plan457=d.hall457=null;lastCut421=0;cut(2);return
+  }
+ }
  const corridor421=!r&&(movie||autoGlide&&guided)&&!inExit&&!approach418()?linkByZ(z):null;
  if(d.lock457){
   const a=d.lock457;
@@ -81546,7 +81661,7 @@ function directFlight420(dt){
      }
     }
    }else if((stillFlight501()?n>=2:n>=3&&n%3===0)&&n-d.lastAhead486>=1&&z-r.back>68&&
-     r.front-z>r.len*(stillFlight501()&&(r.mallPools?.length||r.jadeCourts?.length)?.19:.28)&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
+     r.front-z>r.len*(stillFlight501()&&(r.mallPools?.length||r.jadeCourts?.length||r.group?.userData.gallery535)?.19:.28)&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
     d.tried486='i'+n;plan=ahead486(r,z,false)
    }
   }else if(corridor421&&!mode302&&edit488.space===corridor421&&edit488.feature==='arch'&&
@@ -82658,10 +82773,10 @@ function beginReturn465(){
  cache306.valid=false;plane458.owner=null;plane458.frame=-5;
  floorMirrorStrength.value=water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=0;
  lastLightZ=Infinity;updateInterior(true);
- const maps=new Set([fieldMap,glade283]);
+ const maps=new Set();
  fieldMap.rows455=glade283.rows455=null;
  function record(t){
-  if(t?.isTexture&&!t.isRenderTargetTexture&&!t.isVideoTexture&&(t.isCanvasTexture||t.isDataTexture)&&t.image?.width)maps.add(t)
+  if(t!==fieldMap&&t!==glade283&&t?.isTexture&&!t.isRenderTargetTexture&&!t.isVideoTexture&&(t.isCanvasTexture||t.isDataTexture)&&t.image?.width)maps.add(t)
  }
  const materials=new Set();
  inside.traverseVisible(o=>{
@@ -82675,6 +82790,7 @@ function beginReturn465(){
  syncLightingProfile();if(innerHeight&&innerWidth)resize();
  renderer.shadowMap.needsUpdate=true;viewDirty=true;clock.getDelta()
 }
+listen(document,'freeze',park465);
 listen(window,'blur',park465);
 listen(window,'pagehide',park465);
 listen(document,'visibilitychange',()=>{if(document.hidden)park465();else beginReturn465()});
@@ -83098,10 +83214,15 @@ function animate(){
    }
    bootStatus.textContent='Restoring surfaces · '+(total465-refresh465.length)+' of '+total465;
    if(refresh465.length)return;
+   for(const t of [fieldMap,glade283]){
+    t.dispose();t.rows455=null;t.needsUpdate=true;renderer.initTexture(t)
+   }
+   renderer.resetState();fixtureIndexDirty=true;
    refresh465=null;bootStatus.textContent='Restoring chamber lighting…'
   }
   // Rebuild the actual current view while time and the route remain parked.
   lastLightZ=Infinity;updateInterior(true);syncActorLights();
+  if(fieldEnabled&&!portals507)syncField();
   study453.active=true;
   try{checkedDraw()}finally{study453.active=false}
   clock.getDelta();perf296.last=diag301.last=0;
