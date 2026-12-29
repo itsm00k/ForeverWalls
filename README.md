@@ -1,21 +1,39 @@
-The Ghoulith cannot awaken without your light
+# ForeverWalls
 
-First Person, Mobile (Portrait or Landscape), Quest VR 3, Gamepad (not tested). 
+*The Ghoulith cannot awaken without your light.*
 
-Working tilt view controls. Expansive lighting and FX optons within the menus.
+**[Play in your browser](https://itsm00k.github.io/ForeverWalls/)**
 
-Download html file and open with Chrome or use a previewer below
+Awaken Ghoulith and take flight through a dreamlike world of impossible architecture, moonlit gardens, endless arcades and forgotten technology.
 
-Playable in browser
+## Choose your journey
 
-[https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html)
+- [Play from the beginning](https://itsm00k.github.io/ForeverWalls/)
+- [Skip to flight](https://itsm00k.github.io/ForeverWalls/#flight)
+- [Cinematic journey](https://itsm00k.github.io/ForeverWalls/#cinematic)
+- [Endless cinema](https://itsm00k.github.io/ForeverWalls/#flight+cinematic+endless)
+- [Screensaver](https://itsm00k.github.io/ForeverWalls/#screensaver)
 
-Music generation debug screen 
+## Features
 
-[https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#music](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#music)
+- Procedurally generated chambers and connecting passages
+- Enter a four-word starseed to choose and share your journey
+- Manual flight, automatic navigation and cinematic cameras
+- Generative music that follows your adventure
+- Day, twilight and nighttime atmospheres
+- Adjustable lighting, reflections and visual effects
+- Shot bookmarks and local PNG exports
+- Desktop, mobile and WebXR support
 
-Room generation debug screen 
+## Behind the scenes
 
-[https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#builder](https://htmlpreview.github.io/?https://github.com/itsm00k/ForeverWalls/blob/main/liminal-garden-forest.html#builder)
+[Room Builder](https://itsm00k.github.io/ForeverWalls/#builder) ·
+[Passage Lab](https://itsm00k.github.io/ForeverWalls/#passage507) ·
+[Music Studio](https://itsm00k.github.io/ForeverWalls/#music) ·
+[Performance Hall](https://itsm00k.github.io/ForeverWalls/#performance) ·
+[Tester Guide](https://itsm00k.github.io/ForeverWalls/#tester)
 
-Creative credit goes to GLUMLOT for his series The Fold, especially part 36, The Everhalls [https://www.youtube.com/shorts/vTfAm8KtAxA](https://www.youtube.com/shorts/vTfAm8KtAxA)
+Created by [@itsm00k](https://github.com/itsm00k).
+
+Inspired by GLUMLOT's *The Fold*, especially
+[Part 36 — The Everhalls](https://www.youtube.com/shorts/vTfAm8KtAxA).
