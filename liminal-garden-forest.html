@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 575a</title>
+<title>ForeverWalls · Beta 575d</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -371,6 +371,11 @@ body.light-preview #toggle-ui{visibility:hidden}
 #pad-help tbody th{font-weight:500;color:#fff4df}
 #pad-help tr:nth-child(even),#pad-help tr:focus{background:#ffffff0b}
 #pad-help tr:focus{outline:1px solid #ffda9e}
+#options #restart[hidden],#options #restart-choice[hidden]{display:none!important}
+#options #restart-choice{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border:1px solid #d4926780;border-radius:14px;background:#111c23}
+#options #restart-choice p{grid-column:1/-1;margin:0 0 3px;color:#fff1d7;font-size:15px;line-height:1.4;text-align:center}
+#options #restart-choice button{padding:8px 4px;min-height:44px;white-space:normal}
+#options #restart-choice button:last-child{grid-column:1/-1}
 #options #restart{grid-column:1/-1;color:#ffcfaa;border-color:#d49267a8}
 #options:not(.controls-mode) #pad-help,#options.controls-mode[open]>:not(#pad-help):not(.opt-head){display:none!important}
 #options #vr{justify-content:center;min-height:42px;gap:8px}
@@ -22469,7 +22474,10 @@ function WebGLPrograms( renderer, cubemaps, cubeuvmaps, extensions, capabilities
      const pool=renderer.reuse546;
      if(pool?.saving){pool.held++;pool.tracked.add(program)}
      if(retired436.size<=(pool?.limit||24))return;
-     program=retired436.values().next().value;retired436.delete(program);pool?.tracked.delete(program);
+     program=retired436.values().next().value;
+     const keep=renderer.take575?.ids;
+     if(keep?.has(program.id))for(const p of retired436)if(!keep.has(p.id)){program=p;break}
+     retired436.delete(program);pool?.tracked.delete(program);
     }
     // Remove from unordered set
 			const i = programs.indexOf( program );
@@ -57255,6 +57263,7 @@ async function enterWorld(run=null){
   if(pending476){pending476=false;window.setTimeout(navigate476,0)}
  }
  gardenCue=0;templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=game569?237375390:run?.musicSeed331??command556?.music571??nextSongSeed(0);
+ const openingSong575c=songSeed;
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
@@ -73310,14 +73319,17 @@ document.getElementById('resume-world').onclick=()=>dlg.close();
 dlg.addEventListener('cancel',()=>clearKeys());
 dlg.addEventListener('close',()=>{clearKeys();document.getElementById('new-world').blur()});
 let restarting=false;
-function loadSeed(n,cinema=movie&&!xrActive,explicit=true){
+function loadSeed(n,cinema=movie&&!xrActive,explicit=true,musicSeed331=undefined){
  if(!Number.isInteger(n)||n<1||n>4294967295){seedError.textContent='Enter four words, a valid seed number, or a m00k.me builder link.';return}
  if(restarting)return;
  restarting=true;
- const next={new546:true,skip:finale.locked&&choices[2].checked,seed:n,explicit,cinema:!!cinema&&!xrActive,endless:endless.checked,sources:ctrls.map(s=>s.source),sound:soundOn};
+ const next={new546:true,skip:finale.locked&&choices[2].checked,seed:n,musicSeed331,retake575:n===worldSeed&&musicSeed331===openingSong575c,explicit,cinema:!!cinema&&!xrActive,endless:endless.checked,sources:ctrls.map(s=>s.source),sound:soundOn};
  // Finish any active frame or XR select callback before retiring the run.
  bootPanel.hidden=false;bootRetry.hidden=true;bootStatus.textContent='Restarting ForeverWalls…';begin284();
  window.setTimeout(()=>restartEngine(next).catch(reportBootError),0)
+}
+function replayRun575c(cinema){
+ loadSeed(worldSeed,cinema,true,openingSong575c)
 }
 function freshRun(cinema=movie&&!xrActive){
  let n=freshSeed();if(n===worldSeed)n=n%4294967295+1;
@@ -73347,7 +73359,8 @@ async function restartEngine(next){
  for(const entry of baseGardens.values())collect(entry.old.group);
  for(const s of ctrls){s.c.remove(s.line);s.c.removeFromParent()}
  // Only hold linked programs on a same-context seed change. Dispose all world assets.
- renderer.reuse546=next.new546&&!renderer.getContext().isContextLost()?{saving:true,held:0,hits:0,limit:desktop?192:96,tracked:new Set()}:null;
+ if(!next.retake575||next.skip||next.applyAA316||xrActive)renderer.take575=null;
+ renderer.reuse546=next.new546&&!renderer.getContext().isContextLost()?{saving:true,held:0,hits:0,limit:renderer.take575?256:desktop?192:96,tracked:new Set()}:null;
  for(const a of assets)a.dispose?.();
  if(renderer.reuse546)renderer.reuse546.saving=false;
  if(next.route476){
@@ -75204,10 +75217,15 @@ function drawVRMenu(){
  }
  if(vrPage===0){
   const headerActions=[...(!ghMounted?[action('Skip to flight','',()=>{toggleVRMenu(false);skipFlight.onclick()},{kind:'header'})]:[]),
-   action(restartVR?'Confirm restart':'Restart','',()=>{if(restartVR)freshRun(false);else{restartVR=true;menuDirty=true}},{kind:'header',confirm:true}),
+   action('Restart','',()=>{restartVR=true;menuDirty=true},{kind:'header',confirm:true}),
    action('Main menu','',()=>jump302(''),{kind:'header'}),
    action('Exit VR','',()=>{toggleVRMenu(false);renderer.xr.getSession()?.end()},{kind:'header'})];
-  columns(headerActions,128,58);
+  columns(restartVR?[
+   action('Same seed','',()=>replayRun575c(false),{kind:'header'}),
+   action('Cancel','',()=>{restartVR=false},{kind:'header'}),
+   action('New seed','',()=>freshRun(false),{kind:'header'})
+  ]:headerActions,128,58);
+  if(restartVR)subtitles[0]='Restart with the same world and opening song, or a new pair?';
   columns([action('Lighting, Room,\nand FX','›',()=>{copiedLighting=false;vrPage=1},{kind:'shortcut'}),
    action('Audio','›',()=>vrPage=3,{kind:'shortcut'})],198,72);
   columns([action(builderLaunching?'Opening Builder…':'Builder · Exit VR','',openBuilderFromVR,{kind:'shortcut',disabled:builderLaunching}),
@@ -76699,6 +76717,8 @@ function synchronizeFilmCamera(){
  const insideFlight=movie&&!templeRide?.skip420&&!approach418()&&!xrActive&&flightCameraReady()&&player.z< -27&&!spaceEntered;
  if(insideFlight&&!filmCameraBackup){
   filmCameraBackup={autoCamera,director420,still501,angleMode,angleTime};
+  // Use Stillness for cinematic flight. Keep test routes and explicit Director choices.
+  if(!director420&&!game569&&!mode302&&!labName&&!saver457)still501=true;
   director420=true;resetDirector420();
   autoCamera=true;angleTime=0;angleMode=0;showAngle()
  }else if(!insideFlight&&filmCameraBackup){
@@ -80320,7 +80340,7 @@ let context279=0,uploaded=renderer.uploaded456=new WeakSet(),prepared=new Set(),
 function quietIntroWarm(){return routeNumber===0&&!spaceEntered&&!ghMounted&&((stage==='ask'||stage==='summon'||stage==='farewell'||stage==='tear')||talkStep===1)||routeNumber===0&&talkStep===4}
 
 listen(canvas,'webglcontextrestored',()=>{
- context279++;warmCompiling=false;warmPending=false;uploaded=renderer.uploaded456=new WeakSet();prepared.clear();prep308.clear();preloadPlan=[];preloadRoute=-1;
+ renderer.take575=null;context279++;warmCompiling=false;warmPending=false;uploaded=renderer.uploaded456=new WeakSet();prepared.clear();prep308.clear();preloadPlan=[];preloadRoute=-1;
  for(const list of preloadLists.values())list.cursor=0
 });
 // Eager loading and adjacent rooms share many prepared resources.
@@ -83255,13 +83275,21 @@ for(const id of ['film-start','new-world','skip-flight'])menuItem('journey',id);
 const restartButton=document.createElement('button');
 restartButton.id='restart';restartButton.textContent='Restart';
 document.getElementById('journey').append(restartButton);
-let restartArmed=false;
-function cancelRestart(){restartArmed=false;restartButton.textContent='Restart'}
+const restartChoice=document.createElement('div');
+restartChoice.id='restart-choice';restartChoice.hidden=true;
+restartChoice.setAttribute('role','group');restartChoice.setAttribute('aria-labelledby','restart-question');
+restartChoice.innerHTML='<p id="restart-question">Restart with the same world and opening song, or a new pair?</p><button type="button">Same seed</button><button type="button">New seed</button><button type="button">Cancel</button>';
+restartButton.type='button';restartButton.after(restartChoice);
+const [same575c,new575c,cancel575c]=restartChoice.querySelectorAll('button');
+function cancelRestart(){restartChoice.hidden=true;restartButton.hidden=false}
 restartButton.onclick=()=>{
- if(restartArmed){freshRun(movie);return}
- restartArmed=true;restartButton.textContent='Confirm restart · New layout'
+ restartButton.hidden=true;restartChoice.hidden=false;
+ cancel575c.focus({preventScroll:true});restartChoice.scrollIntoView({block:'nearest'})
 };
-restartButton.addEventListener('blur',cancelRestart);
+same575c.onclick=()=>replayRun575c(movie);
+new575c.onclick=()=>freshRun(movie);
+cancel575c.onclick=()=>{cancelRestart();restartButton.focus()};
+restartChoice.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel575c.click()}};
 settings.addEventListener('close',cancelRestart);
 menuItem('motion','fly','Flight mode');menuItem('motion','speed-panel');
 menuItem('guide-actions','guide-toggle','Navigation');menuItem('guide-actions','cruise-toggle','Movement');
@@ -84174,7 +84202,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 575a · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 575d · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -84279,6 +84307,7 @@ function history308(d,now,end){
 }
 function shaderLoad474(){
  const q=study453;
+ if(q.take575)return 'Same seed · '+q.take575.programs+' resident programs · '+q.take575.checks+' checks skipped · '+q.take575.resources+' resources restored in '+Math.round(q.ms)+' ms';
  return 'Material preparation · '+(flight487?(q.extended497?'flight extended 5060 Ti':'flight'):'garden')+' · '+q.reason+' · '+Math.round(q.ms)+' ms · '+q.done+'/'+q.count+' checked · '+q.draws+' previews '+(q.plan575?'· garden views '+q.views575+'/'+q.plan575+' fenced in '+q.cost575+' ms · program delta '+q.delta575+' ':'')+(q.targets574?'('+q.mirrors574+' mirror draws, '+q.extra574+' extra checks, '+(q.buffers574||0)+' buffers) ':'')+'· peak CPU '+q.peak.toFixed(1)+' ms · slices over 50 ms '+(q.long474||0)+' · longest interval '+Math.round(q.maxGap474||0)+' ms · errors '+q.errors+(desktop?' · parallel peak '+(q.peak475||0)+' · polls '+(q.polls475||0)+' · links during GPU waits '+(q.prelinks475||0)+' · pending at exit '+(q.unfinished475||0):'')+(q.background?' · background checks '+q.background.done+' · reused '+q.background.reused+' · remaining '+q.background.jobs.length+' · deferred '+(q.background.cold+q.background.errors):'')
 }
 function flightLines308(){
@@ -84287,7 +84316,7 @@ function flightLines308(){
    ' · changes '+changes308+' · refresh/reuse '+g.draws+'/'+g.reuse,
    'Startup ms from engine start · built '+startup432.built+' · first draw began '+startup432.draw+' · next frame '+startup432.visible+' · GPU ready '+(startup432.gpu||'n/a')+'\nStartup batches main/mirror '+boot342.main+'/'+boot342.mirror+' ms · main keys '+boot342.keys+' · reduced preload slices '+boot342.late+'\nGameplay session '+(g.age/1000).toFixed(1)+' s · handoffs '+g.legs+' · over 50 ms '+g.count+' · new render programs '+g.created+' · parallel compile '+(parallel306?'yes':'no')+' · GL restores '+context279+' · recovery '+restoreMs457+' ms · shader errors '+errors457,
    'Engine start to release '+Math.round(study453.release487||0)+' ms · gameplay excess above 50 ms '+Math.round(g.excess487)+' ms · combined '+Math.round((study453.release487||0)+g.excess487)+' ms · worst gap '+Math.round(g.worst487)+' ms',
-   ...(run?.new546&&renderer.reuse546?['NEW · retained shader hits '+renderer.reuse546.hits+' of '+renderer.reuse546.held+' released · capacity '+renderer.reuse546.limit]:[]),
+   ...(run?.new546&&renderer.reuse546?[(study453.take575?'RETAKE':'NEW')+' · retained shader hits '+renderer.reuse546.hits+' of '+renderer.reuse546.held+' released · capacity '+renderer.reuse546.limit]:[]),
    report536(),shaderLoad474(),soundLine308(),...g.hitches.map(x=>x.text)]
 }
 function fit571c(lines){
@@ -84443,8 +84472,8 @@ async function copyGameplay308(short){
  try{
   text=snapshot301();
   if(run?.new546&&testState546){
-   testState546.prep=study453.done+'/'+study453.count;
-   const snapshot=test546.finish(testState546,{'Prep ms':study453.release487},['restart',canvas.width,canvas.height,samples302,study453.count],!!study453.release487,!!study453.background);
+   testState546.prep=study453.take575?'reused ('+study453.take575.checks+' skipped)':study453.done+'/'+study453.count;
+   const snapshot=test546.finish(testState546,{'Prep ms':study453.release487},[study453.take575?'retake':'restart',canvas.width,canvas.height,samples302,study453.count],!!study453.release487,!!study453.background);
    text=snapshot.attach(text)
   }
   if(!short){
@@ -88571,6 +88600,85 @@ function gardenViews575(){
   }
  }
 }
+// Retain only program identifiers, never references to a discarded world.
+function takeKey575(){
+ if(!desktop||flight487||xrActive||mode302||game569||labName||saver457||minimalBoot||questStartup||quest501||contextPaused||errors457||renderer.getContext().isContextLost())return null;
+ return JSON.stringify([worldSeed,openingSong575c,pcMode,samples302,quality306,liveMirrors,liveFloorMirrors,
+  adaptive308.checked,postDisabled,activeGrade,slots.length,fieldEnabled,renderer.shadowMap.enabled,
+  renderer.outputColorSpace,renderer.toneMapping,renderer.shared436,renderer.compact434,
+  Array.from(document.querySelectorAll('#lighting input[type=checkbox]'),e=>+e.checked)])
+}
+function rememberTake575(q){
+ renderer.take575=null;
+ if(q.reason!=='ready'||!q.count||q.errors||q.done!==q.count||q.unfinished475||q.views575!==q.plan575)return;
+ const key=takeKey575(),list=renderer.info.programs;
+ if(!key||!list?.length)return;
+ const ids=new Set(list.filter(p=>p.program&&p.usedTimes>0).map(p=>p.id));
+ if(ids.size&&ids.size<=256)renderer.take575={key,ids,checks:q.count,context:renderer.getContext()}
+}
+function matchesTake575(cache){
+ if(!cache||!run?.retake575||cache.context!==renderer.getContext()||cache.key!==takeKey575())return false;
+ const live=new Set(renderer.info.programs.filter(p=>p.program).map(p=>p.id));
+ for(const id of cache.ids)if(!live.has(id))return false;
+ return true
+}
+// A fresh scene still needs its own GPU buffers. Upload the garden and first
+// threshold under cover, and poll the final fence without blocking the UI.
+function restoreTake575(resume){
+ const cache=renderer.take575;
+ if(!matchesTake575(cache)){renderer.take575=null;return false}
+ const gl=renderer.getContext(),gen=context279,q=study453,start=performance.now();
+ if(!gl.fenceSync||!gl.clientWaitSync)return false;
+ const jobs=[],seen=new Set();
+ if(!preloadLists.has(gateFace434))indexAssets(gateFace434,large);
+ for(const section of [orangeAssets,gate439,pool442,castAssets,gateFace434,entry439,entranceAssets,chambers[0],links[0]]){
+  for(const job of preloadLists.get(section)?.jobs||[]){
+   const resource=job.buffer||job.texture;
+   if(!resource||seen.has(resource)||uploaded.has(resource))continue;
+   seen.add(resource);jobs.push(job)
+  }
+ }
+ if(garden568&&(liveMirrors||liveFloorMirrors)&&active308()!=='Off')markHard(inlay);
+ let cursor=0,fence=null,since=start,env=false;
+ const release=()=>{if(fence&&gen===context279&&!gl.isContextLost())gl.deleteSync(fence);fence=null};
+ const fallback=()=>{release();renderer.take575=null;prepare453(resume)};
+ bootStatus.textContent='Restoring scene';detail284='Reusing prepared shaders';tick284();
+ engineFrame=()=>{
+  if(restarting||launchFailed){release();return}
+  if(document.hidden||gl.isContextLost()||contextPaused){since=performance.now();return}
+  if(gen!==context279||performance.now()-since>30000){fallback();return}
+  try{
+   if(fence){
+    const state=gl.clientWaitSync(fence,0,0);
+    if(state===gl.TIMEOUT_EXPIRED)return;
+    release();
+    if(state===gl.WAIT_FAILED||!matchesTake575(cache)){fallback();return}
+   }else{
+    const before=performance.now();
+    if(!env){env=true;if(!renderer.envPrepared433(courtMap))renderer.prepareEnv435(courtMap)}
+    for(let n=0;cursor<jobs.length&&n<24&&performance.now()-before<3;n++){
+     const {texture,object,buffer}=jobs[cursor++];
+     if(texture){if(!renderer.properties.get(texture).__webglTexture)renderer.initTexture(texture);uploaded.add(texture)}
+     else if(buffer&&object){renderer.prepareStaticMesh(object);uploaded.add(buffer)}
+    }
+    q.peak=max(q.peak,performance.now()-before);
+    since=performance.now();
+    detail284='Shaders reused · '+cursor+' of '+jobs.length+' scene resources';
+    progress453(74+25*cursor/max(1,jobs.length));tick284();
+    if(cursor===jobs.length){
+     fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+     if(!fence){fallback();return}
+     gl.flush()
+    }
+    return
+   }
+  }catch(e){console.warn('Retrying normal preparation',e);fallback();return}
+  q.reason='reused';q.active=false;q.ms=performance.now()-start;q.release487=performance.now()-start284;
+  q.take575={programs:cache.ids.size,checks:cache.checks,resources:cursor};
+  progress453(100);clock.getDelta();bootPanel.hidden=true;resume()
+ };
+ return true
+}
 function prepare453(resume){
  const q=study453,gen=context279,gl=renderer.getContext(),jobs=[],seen=new Set();
  const eligible575=!flight487&&!xrActive&&!labName&&!minimalBoot&&!questStartup&&!saver457&&!quest501&&
@@ -88727,6 +88835,7 @@ function prepare453(resume){
   if(start575)q.cost575=Math.round(performance.now()-start575);view575=null;
   release();q.feed574=null;q.reason=reason;q.ms=performance.now()-started;q.active=false;q.lights=null;
   q.release487=performance.now()-start284;
+  rememberTake575(q);
   jobs.length=0;seen.clear();progress453(100);clock.getDelta();
   bootPanel.hidden=true;resume()
  };
@@ -90399,7 +90508,7 @@ function finishVisit556(){
   if(gardenFirst432&&host573&&parallel306)renderer.batch438=scene;
   renderer.queue441=gardenFirst432?scene:null;
   study453.active=!!(gardenFirst432&&!xrActive&&!probe435&&!contextPaused&&(!routeNumber||flight487));
-  if(study453.active&&(rtxPrep503||garden568)&&renderer.getContext().fenceSync){
+  if(study453.active&&(rtxPrep503||garden568)&&!matchesTake575(renderer.take575)&&renderer.getContext().fenceSync){
    renderer.batch438=null;renderer.queue441=null;
    dressWizard();syncHandView();syncActorLights();
    stage536(firstDisplay536);return
@@ -90434,7 +90543,9 @@ function firstDisplay536(){
    }
    sync497()
    };
-   if(study453.active)prepare453(resume453);else resume453()
+   if(study453.active){
+    if(!restoreTake575(resume453))prepare453(resume453)
+   }else resume453()
   }
  }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. Please retry.')}
 }
