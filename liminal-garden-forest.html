@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 550</title>
+<title>ForeverWalls · Beta 551</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -78986,7 +78986,9 @@ function renderPrint(printTime=time,preserveDepth=false,source331=null){
  develop488(source331||filmBuffer);
  emulsion.uniforms.texel.value.set(1/w,1/h);
  if(film&&(filmAmounts.halation.value>0||filmAmounts.mist.value!==1||filmAmounts.diffusion.value!==1))printGlow(w,h);
- emulsion.uniforms.tick.value=Math.floor(printTime*24)%4096;
+ // The screensaver keeps the same print texture across frames, including
+ // when a slow pan comes to rest. Water and foliage use separate clocks.
+ emulsion.uniforms.tick.value=saver457?0:Math.floor(printTime*24)%4096;
  const clear=renderer.autoClear;
  if(preserveDepth)renderer.autoClear=false;
  try{renderer.render(printScene,printCamera)}finally{renderer.autoClear=clear}
@@ -89508,6 +89510,9 @@ function startSaver457(){
   if(pass){eye.copy(pass.eye);aim.copy(pass.aim);view=[0,0,0,0,0]}
   const track=!wide&&!fly&&!pass&&reveal550(r,eye,aim,side,upright,reverse);
   scene457={wide,fly,first,eye,aim,r,view,subject495,track,pass};
+  // Keep the room's fixture selection tied to the composition during a
+  // crossing. Release it for travelling lenses and ordinary empty views.
+  holdLights523(!fly&&(pref.cast||wide)?scene457:null);
   camera.fov=lens457();camera.updateProjectionMatrix();
   last=0;dirty=true;cache306.valid=false;lastLightZ=Infinity;angleMode=first?0:2;boomMode=-1;
  }
