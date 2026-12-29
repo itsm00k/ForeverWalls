@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 570</title>
+<title>ForeverWalls · Beta 571</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -66,6 +66,8 @@ function launch556(hash){
   const [key,value='1',extra]=part.split('=');
   if(extra!==undefined)return null;
   if(key==='room'){plan.room556=part.includes('=')?value:'';continue}
+  if(key==='trace'&&(value==='1'||value==='0')){plan.trace571=value==='1';continue}
+  if(key==='music'&&/^[0-9]{1,10}$/.test(value)&&+value>0&&+value<=4294967295){plan.music571=+value;continue}
   if(key==='seed'){if(!value)return null;plan.seed556=value;continue}
   if(!/^(?:1|0|true|false|on|off)$/.test(value))return null;
   const on=/^(?:1|true|on)$/.test(value);
@@ -57201,7 +57203,7 @@ async function enterWorld(run=null){
   route476=jump302;
   if(pending476){pending476=false;window.setTimeout(navigate476,0)}
  }
- gardenCue=0;templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=run?.musicSeed331??nextSongSeed(0);
+ gardenCue=0;templeMusic=false;runPhase=null;templeBeatHeard=false;score=null;scoreFlight=()=>false;scorePaused=()=>false;scoreHover=()=>0;scoreMounted=()=>false;scoreBoarding=()=>false;scoreVelocity=()=>0;scoreFinalChamber=()=>false;scoreChambersPassed=()=>0;finale={active:false,locked:false};songSeed=run?.musicSeed331??command556?.music571??nextSongSeed(0);
  // New visits draw their beat family and cosmic color from the musical
  // seed, while leaving the existing pre-crescendo mix settings intact.
  const newGroove=readSongMix(songSeed);
@@ -81042,6 +81044,7 @@ function stageAhead(){
   const sent444=queue442.sent,drawn474=prep441.main+prep441.mirror,begin=performance.now();pumpAhead(deadline);prep441.last=performance.now();const ms=performance.now()-begin;warmMax=max(warmMax,ms);
   if(gardenTest433&&current440)current440.idle503=(current440.idle503||0)+ms;
   if((gardenTest433||live438)&&!run302){g433.idle=max(g433.idle,ms);idleSince439+=ms}
+  trace571?.idle(ms);
   if(ms>4)prep441.slow++;
   if((serial442()&&queue442.sent!==sent444||desktop&&gardenFirst432&&pcGL.fenceSync&&drawn474!==prep441.main+prep441.mirror)&&!queue442.fence){
    queue442.fence=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);
@@ -83349,6 +83352,7 @@ function advance251(i,forced=false){
  try{return step296(i)}
  finally{
   const cost=performance.now()-t;
+  trace571?.build(cost,phase506,i,forced);
   if(gardenTest433&&current440){
    const row=current440;
    row.build506=(row.build506||0)+cost;
@@ -83873,13 +83877,93 @@ function resumeReady538(now){
  q.settle=max(q.settle,now-q.last);q.last=now;q.frames--;
  return true
 }
+// Optional normal-play diagnostics. No new GPU calls. Reuse bounded slots and
+// defer formatting, sorting and browser-event correlation until report time.
+function make571(){
+ const slots=Array.from({length:64},()=>({})),peaks=Array.from({length:8},()=>({gap:0}));
+ const tasks=new Float64Array(256),dur=new Float64Array(256);
+ let count=0,observed=0,observer=null,frames=0,live=false,prior=0,last=0,after=0,origin=0;
+ let callbacks=0,span=0,delay=0,pace=0,blocked=0,settle=0,firstBusy=0,lastBusy=0,poll=0,idle=0,build=0,job='',forced=0,focusEvents=0;
+ let enabledFocus=document.hasFocus(),wasFocus=enabledFocus;
+ const q={};
+ const remember=entries=>{for(let i=0;i<entries.length;i++){
+  const e=entries[i],k=observed++%256;tasks[k]=e.startTime;dur[k]=e.duration
+ }};
+ if(window.PerformanceObserver?.supportedEntryTypes?.includes('longtask')){
+  try{observer=new PerformanceObserver(list=>remember(list.getEntries()));observer.observe({type:'longtask'})}catch{observer=null}
+ }
+ cleanups.push(()=>observer?.disconnect());
+ listen(window,'blur',()=>{enabledFocus=false;focusEvents++});
+ listen(window,'focus',()=>{enabledFocus=true;focusEvents++});
+ function reset(now){
+  last=now;callbacks=span=delay=pace=blocked=settle=firstBusy=lastBusy=poll=idle=build=forced=focusEvents=0;job='';wasFocus=enabledFocus
+ }
+ function store571(r,gap){
+  r.at=prior;r.gap=gap;r.place=q.place;r.shot=q.shot;r.route=q.route;r.z=q.z;r.w=q.w;r.h=q.h;r.tier=q.tier;
+  r.cb=callbacks;r.maxCB=span;r.delay=delay;r.pace=pace;r.busy=blocked;r.first=firstBusy;r.last=lastBusy;r.poll=poll;r.settle=settle;
+  r.cpu=q.end-prior;r.tail=after-q.end;r.update=q.update;r.mirror=q.mirror;r.main=q.main;r.fx=q.fx;r.programs=q.programs;
+  r.idle=idle;r.build=build;r.job=job;r.forced=forced;r.focus=wasFocus&&enabledFocus&&!focusEvents;r.cap=q.cap;r.audio=q.audio;r.missed=q.missed
+ }
+ return {
+  callback(now,stamp){
+   if(!diag301.last||xrActive){live=false;return}
+   if(!live)return;
+   callbacks++;span=max(span,now-last);last=now;
+   if(Number.isFinite(stamp))delay=max(delay,now-stamp)
+  },
+  limited(){pace++},settling(){settle++},
+  polled(now,ms,busy){poll+=ms;if(busy){if(!blocked)firstBusy=now-prior;lastBusy=now-prior;blocked++}},
+  idle(ms){idle+=ms},
+  build(ms,phase,i,force){if(force)forced++;if(ms>build){build=ms;job=['hall','room','detail','batch'][phase]+'#'+i}},
+  // Called after the draw. Close the PRIOR interval before replacing its CPU data.
+  record(d,now,end,g){
+   if(xrActive){live=false;return}
+   if(live&&d.last===prior&&now>prior){
+    frames++;const gap=now-prior;
+    if(gap>=25){
+     const slot=slots[count++%slots.length];store571(slot,gap);
+     let k=0;for(let i=1;i<peaks.length;i++)if(peaks[i].gap<peaks[k].gap)k=i;
+     if(gap>peaks[k].gap)store571(peaks[k],gap)
+    }
+   }
+   if(!origin)origin=now;
+   live=true;prior=now;after=end;reset(now);
+   q.place=routeNumber?activeTitle:stage;q.shot=movie?shot:'manual';q.route=routeNumber;q.z=player.z;
+   q.w=canvas.width;q.h=canvas.height;q.tier=g.tier;q.update=g.update;q.mirror=g.r;q.main=g.main;q.fx=g.fx;
+   q.end=end;q.programs=g.programs.length;q.cap=timing308.cap;q.audio=g.queue;q.missed=timing308.missed
+  },
+  tail(end){if(live)after=end},
+  report(){
+   if(observer)remember(observer.takeRecords());
+   const f=n=>Number(n).toFixed(1),events=new Map();
+   for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
+   const rows=['','HITCH TRACE 571 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
+    'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
+    'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
+   for(const r of [...events.values()].sort((a,b)=>a.at-b.at)){
+    let overlap=0;
+    for(let i=0;i<min(256,observed);i++)overlap+=max(0,min(r.at+r.gap,tasks[i]+dur[i])-max(r.at,tasks[i]));
+    const missing=!observer||observed>256&&r.at<tasks[observed%256];
+    rows.push('+'+f(r.at-origin)+' ms | '+f(r.gap)+' ms | '+r.place+' / '+r.shot+' #'+r.route+' z '+f(r.z)+' | '+r.w+'x'+r.h+' '+r.tier+' | '+(r.focus?'focused':'focus changed/away'),
+     '  CPU '+f(r.cpu)+' ('+[r.update,r.mirror,r.main,r.fx].map(f).join('/')+') tail '+f(r.tail)+' idle '+f(r.idle)+' peak build '+f(r.build)+' '+r.job+' forced '+r.forced+' programs '+r.programs,
+     '  CB '+r.cb+' maxCB '+f(r.maxCB)+' stamp lag '+f(r.delay)+' pacing skips '+r.pace+' resume skips '+r.settle+' busy '+r.busy+' first/last +'+f(r.first)+'/'+f(r.last)+' poll CPU '+f(r.poll)+' long task '+(missing?'n/a':f(overlap))+' audio ahead '+f(r.audio)+' missed total '+r.missed+' cap '+(r.cap||'none'))
+   }
+   return rows
+  }
+ }
+}
+var trace571=command556?.trace571?make571():null;
+
 function pcReady(now,cap=0){
  const period=1000/Math.min(!gardenTest433&&unlocked501()?Infinity:flatFrameLimit(),cap||Infinity);
- if(period&&now+.65<nextTick)return false;
- if(focus538.frames&&!resumeReady538(now))return false;
+ if(period&&now+.65<nextTick){trace571?.limited();return false}
+ if(focus538.frames&&!resumeReady538(now)){trace571?.settling();return false}
  if(queue.length>=2){
   const t=firefox542&&gardenTest433&&current440?performance.now():0;
+  const start571=trace571?performance.now():0;
   const status=pcGL.clientWaitSync(queue[0],0,0);
+  trace571?.polled(now,performance.now()-start571,status===pcGL.TIMEOUT_EXPIRED);
   if(t){record542('poll',t,t-(fences542.get(queue[0])??t));if(status===pcGL.TIMEOUT_EXPIRED)current440.ff542.busy++}
   if(status===pcGL.TIMEOUT_EXPIRED){
    if(current440&&gardenTest433)current440.wait478=(current440.wait478||0)+1;
@@ -83932,7 +84016,7 @@ function history308(d,now,end){
     const where=hall?'Hall '+hall.mode:room?.name||g.place||'Garden';
     const text=gap.toFixed(1)+' ms · '+where+' #'+g.leg+' z '+Math.round(g.z)+' · '+g.tier+
      ' · update/R/main/FX '+[g.update,g.r,g.main,g.fx].map(v=>v.toFixed(1)).join('/')+' ms'+
-     ' · '+g.music+' · queued before draw '+g.queue+' ms · scheduler work '+timing308.work.toFixed(1)+' ms · missed '+timing308.missed+' · cap '+(timing308.cap||'none')+
+     ' · '+g.music+' · audio buffered before draw '+g.queue+' ms · scheduler work '+timing308.work.toFixed(1)+' ms · missed '+timing308.missed+' · cap '+(timing308.cap||'none')+
      (g.ids?' · '+g.ids:'');
     g.hitches.push({gap,text});g.hitches.sort((a,b)=>b.gap-a.gap);g.hitches.length=min(6,g.hitches.length)
    }
@@ -83941,6 +84025,7 @@ function history308(d,now,end){
  g.seen++;g.music=timing308.phase;g.queue=timing308.priorQueue;g.z=player.z;g.leg=routeNumber;g.place=activeTitle||stage;
  g.tier=xrActive?'XR':active308();g.update=drawStart-now;
  g.r=max(0,g.endR-g.beginR);g.main=max(0,g.endMain-g.endR);g.fx=max(0,end-g.endMain);
+ trace571?.record(d,now,end,g);
  g.draws+=+rendered306;g.reuse+=+(!rendered306&&!!(floorMirrorStrength.value||indoorWaterMat.uniforms.useMirror.value));
  g.created+=g.programs.length;
  g.ids=g.programs.length?g.programs.slice(0,3).join(', '):'';
@@ -84054,6 +84139,7 @@ function snapshot301(){
  '', 'GAMEPLAY | overlay '+yn(statSwitch.checked)
  ];
  a.push(...flightLines308());
+ if(trace571)a.push(...trace571.report());
  if(d.lastXR&&!xrActive)a.push(d.lastXR);
  if(xrActive)a.push('XR lighting '+JSON.stringify(vrLighting));
  if(d.n){
@@ -84097,6 +84183,7 @@ function pcDone(now,pc){
  else perf296.last=0;
  if(pc&&pcGL.fenceSync&&!contextPaused){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}
  const end=performance.now();
+ trace571?.tail(end);
  updateMax=max(updateMax,drawStart-now);drawMax=max(drawMax,end-drawStart);
  if(!sampleTime)sampleTime=now;tickCount++;
  if(end-sampleTime<800)return;
@@ -84128,7 +84215,7 @@ function updateTempleMusicCue(){
   flightHover=0;score?.handoff?.()
  }
 }
-function animate(){
+function animate(stamp571){
  if(restore457&&!contextPaused&&!document.hidden&&!xrActive&&!launchFailed){
   if(refresh465){
    const until=performance.now()+5;
@@ -84171,6 +84258,7 @@ function animate(){
   nightOrb.children[i].material.color.setHex(orbStarColor(i)).multiplyScalar(min(1,brightness));
  }
  const pc=!quest501&&desktop&&!xrActive,now=performance.now(),stats=pc||!xrActive&&statSwitch.checked,cap=audioFrameCap(now),menuPaused=settings.open&&!liveLightingOpen();
+ trace571?.callback(now,stamp571);
  if(!quest501&&!pc&&!pace533&&!xrActive&&!menuPaused&&!firstDraw){
   if(now+.65<nextAudioFrame)return;
   const period=1000/Math.min(flatFrameLimit(),cap||Infinity);nextAudioFrame=now-nextAudioFrame>period?now+period:nextAudioFrame+period
