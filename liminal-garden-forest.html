@@ -56997,6 +56997,16 @@ window.addEventListener('popstate',e=>{
 });
 // The splash owns this dialog until Start. No renderer, preview, or audio session.
 const session499=new Map();
+const displayCase571=new URLSearchParams(location.search).get('m3');
+const comparison571=['laptop','external','dual-laptop','dual-external'].includes(displayCase571)&&launch556(location.hash)?.trace571;
+if(comparison571){
+ autoAccept372=immersive372=true;
+ const options={'fwPC87':'ultra','fw.desktop.limit':'60','fw302-aa':'on','fw302-res':'75','fw302-lo':'62','fw302-hi':'100','fw-adaptive-resolution':'0','fw-reflection-tier':'Full','fw-adaptive-mirrors':'1','fw-live-mirrors':'1','fw-live-floor-mirrors':'1','fw-flat-tile-geometry':'1','fw-flat-folder-global-enabled':'1','fw-flat-folder-image-enabled':'1','foreverwalls-grade-116':'Revised Atrium Print','fw-cinema-auto-accept':'1','fw-cinema-immersive-hud':'1','foreverwalls-sound':'on','foreverwalls.volume.music':'64','foreverwalls.volume.garden':'90'};
+ for(const [k,v] of Object.entries(options))session499.set(k,v);
+ for(const [k,v] of Object.entries({chamber:80,hallway:87,gamma:80}))session499.set('fw-center339-Atrium Print-'+k+'-light',String(v));
+ for(const el of document.querySelectorAll('#lighting input[type=range]'))session499.set('foreverwalls-grade-116-Atrium Print-'+el.id,'100');
+ session499.set('foreverwalls-grade-116-Atrium Print-enabled','1')
+}
 function read499(k){
  if(session499.has(k))return session499.get(k);
  try{return localStorage.getItem(k)}catch{return null}
@@ -84139,6 +84149,7 @@ function snapshot301(){
  '', 'GAMEPLAY | overlay '+yn(statSwitch.checked)
  ];
  a.push(...flightLines308());
+ if(comparison571)a.push('M3 display test · '+displayCase571+' · screen '+screen.width+'×'+screen.height+' CSS');
  if(trace571)a.push(...trace571.report());
  if(d.lastXR&&!xrActive)a.push(d.lastXR);
  if(xrActive)a.push('XR lighting '+JSON.stringify(vrLighting));
