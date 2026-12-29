@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 567</title>
+<title>ForeverWalls · Beta 570</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -57696,13 +57696,13 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
    +t*(.030*g(.397,.302,.196,.091)-.009*g(.308,.238,.052,.054));
   // A shallow continuous arc from the lit brow into the left side of the dome.
   // Fade out above the lid and leave the bridge and opposite socket alone.
-  const left548=smooth(-x,.045,.24)*(1-smooth(-x,.68,.99))*smooth(y,.54,.71);
-  if(left548){
-   const arc548=pow(max(.0001,1-pow((y-k)/(1-k),2)),.505);
-   s=mix(s,arc548,left548);
-   f=mix(f,1+.028*g(.31,.605,.38,.19),left548*.86)
-  }
-  // End the smile below the sockets. The bridge and nostril seats stay rigid.
+  // A single sphere in actual height, blended only outside the expression.
+  const radius569=10.78,dy569=faceY(y,x)-(faceY(1,0)-radius569);
+  const round569=sqrt(max(.000001,1-(dy569/radius569)**2));
+  const outer569=smooth(a,.34,.82),upper569=smooth(y,.565,.775);
+  const shell569=outer569+(1-outer569)*upper569;
+  s=mix(s,round569,shell569);
+  f=mix(f,1,upper569*.96);
   if(t>0){
    const moving=(1-smooth(y,.377,.423))*smooth(a,.118,.214)+(1-smooth(y,.278,.318))*(1-smooth(a,.118,.214));
    if(moving<1){
@@ -57710,6 +57710,14 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
     return [rest[0],mix(rest[1],d*r*s*f,moving)]
    }
   }
+ }
+ if(!little){
+  const radius=10.78,dy=faceY(y,x)-(faceY(1,0)-radius);
+  const arc=sqrt(max(.000001,1-(dy/radius)**2));
+  const outer=smooth(a,.34,.82),upper=smooth(y,.565,.775);
+  const weight=outer+(1-outer)*upper;
+  const mid=w*x*s*(1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25)))*(1-.107*smooth(y,.53,.95))*(1+.19*smooth(a,.12,.55)*smooth(y,.09,.32));
+  return [mix(mid,x*radius*arc,weight),d*r*s*f]
  }
  const twist=little?(1-smooth(y,.17,.52))*(.11*sin(7*y+.3)-.08)*mix(1,smooth(a,.40,.65),t):0;
  const px=w*twist+w*x*s*(little?1+smooth(y,.52,.77)*mix(.045*sin(2.6*x+1.1)+.022*sin(y*9),.065*sin(2.6*x+1.1)+.038*sin(y*12+2*x)-.034*smooth(y,.78,.96),smooth(y,.54,.64)):1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25)));
@@ -57726,15 +57734,6 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  const crownLean380=little?-.20*smooth(y,.72,.95):-.56*smooth(y,.60,.90);
  const corner401=little?t*(1-smooth(y,.49,.62))*smooth(y,.13,.32)*(1-smooth(a,.37,.76))*(.17+.12*gauss((y-.39)/.065,0)):0;
  let cheek498=px*contour*size377;
- if(!little&&(a>.42||x<-.22&&y>.54)){
-  // Broad lower half of the shell. Start the roundover just above the
-  // base, leaving the expression, eyes and mouth aperture untouched.
-  const h541=clamp(faceY(y,x)/faceY(1,x),0,1);
-  const arc541=max(0,(h541-.14)/.86);
-  const radius541=11.46*sqrt(max(.0001,1-pow(arc541,2.42+1.23*crown545)));
-  const blend548=smooth(-x,.22,.46)*smooth(y,.54,.695);
-  cheek498=mix(cheek498,x*radius541,mix(smooth(a,.42,.88),1,blend548))
- }
  return [cheek498-stretched380+crownLean380+w*x*corner401,d*r*s*f+.19*rockJoin+.09*drape380*sin(y*16+2.4*x)]
  }
  function surface(x,y,sign,t){const a=abs(x),r=a/mw,edge=aperture(x,sign,t),v=abs(y-edge),fall=smooth(r,1.12,.75),thick=(sign===1?(little?.054:mix(.080,.054,t)):.044)*(little?1.45:1)*(1-(little?.49:.49+.27*(1-t))*min(1,r*r));
@@ -57855,9 +57854,9 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  if(!little&&sign<0){
   // Seal the underside at the actual moving jaw edge, including its side returns.
   const under=std(0x884958,.63);under.side=T.DoubleSide;
-  morph(148,3,(u,v,t)=>{
+  morph(148,8,(u,v,t)=>{
    const x=sin((u-.5)*PI),p=surface(x,0,-1,t);
-   return [p[0]*(1-.12*v),p[1]-v*1.45,p[2]-.94*v,new C(0xffffff)]
+   return [p[0]*sqrt(1-.55*v-.18*v*v),p[1]-v*1.45,p[2]-.94*v,new C(0xffffff)]
   },under,true,false)
  }
  const inner=little?mouthVoid:new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.37});
@@ -57977,7 +57976,7 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  // Side returns connect the sculpted front to the window wall.
  for(let s of [-1,1]){
  if(!little){
-  // Use the actual edge on each side, including the crown's leftward lean.
+  // Use the actual edge on each side, following the round crown.
   // Start tangent to the cheek, then turn toward the garden wall behind it.
   const back=grid(18,128,(u,v)=>{
    const outer=profile(s,v),centre=profile(0,v)[0],a=1.26*u;
@@ -58287,7 +58286,10 @@ renderer.reuse433=renderer.shared436;
 renderer.audit438={aliases:0,rows:[],batch:0};
 renderer.batch438=null;
 const comparison536b=rtx502(renderer.getContext())&&/Win/i.test(navigator.platform||navigator.userAgent);
-const baked536=!comparison536b&&desktop&&!minimalBoot&&!labName&&!questStartup&&(!mode302||gardenTest433)&&rtx502(renderer.getContext())&&typeof DecompressionStream==='function';
+// Desktop Firefox only. Use the existing prefiltered versions of the same
+// static panoramas. A failed decode retains the normal live PMREM path.
+const garden568=firefox542&&!(run?.skip||start478?.skip||flight457&&!run)&&!saver457&&!labName&&!questStartup&&(!mode302||gardenTest433);
+const baked536=!comparison536b&&desktop&&!minimalBoot&&!labName&&!questStartup&&(!mode302||gardenTest433)&&(garden568||rtx502(renderer.getContext()))&&typeof DecompressionStream==='function';
 if(!baked536&&desktop&&!minimalBoot&&!labName&&!questStartup&&(!mode302||gardenTest433)&&
    !renderer.extensions.has('KHR_parallel_shader_compile')){
  // Use the linear pass output when linking the panorama converter.
@@ -60308,6 +60310,27 @@ function veins453(c,w,h,ink,seed,alpha){
  }
  c.restore()
 }
+// Mineral wisps in metres. Keep the same floor atlas and scene random stream.
+function floorVeins570(c,w,h,r,choice){
+ const W=2*r.w,L=r.len/(r.extended?2:1);
+ let state=choice>>>0;
+ const rnd=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+ c.save();c.scale(w/W,h/L);c.lineCap='round';c.lineJoin='round';
+ const count=Math.min(280,Math.ceil(W*L/9));
+ for(let i=0;i<count;i++){
+  const x=rnd()*W,z=rnd()*L,angle=.47+.48*rnd()+(choice%5)*.37;
+  const span=.7+3.7*rnd(),phase=6.28*rnd(),gain=.5+rnd()*.5;
+  c.save();c.translate(x,z);c.rotate(angle);c.beginPath();
+  for(let j=0;j<=18;j++){
+   const t=j/18,offset=span*(.019*sin(5*t+phase)+.007*sin(12*t-phase)+.004*(rnd()-.5));
+   c.lineTo((t-.5)*span,offset)
+  }
+  c.strokeStyle='#857484';c.lineWidth=.052;c.globalAlpha=.072*gain;c.stroke();
+  c.strokeStyle='#716377';c.lineWidth=.009;c.globalAlpha=.31*gain;c.stroke();
+  c.restore()
+ }
+ c.restore()
+}
 // All markings share the existing porcelain surface. Box top UV starts at the back left on canvas.
 function field508(c,w,h,r,design){
  const step=.55,W=2*r.w,L=r.len;
@@ -60474,7 +60497,7 @@ function floorFor(r,p){
   return
  }
  c.fillStyle=bg;c.fillRect(0,0,w,h);const aspect=r.len/(2*r.w*(r.extended?2:1));
- if(style==='polished')veins453(c,w,h,'#66596d',choice,.47);
+ if(style==='polished')floorVeins570(c,w,h,r,choice);
  // Inlays are painted independently of the metric grout grid in the floor shader.
  if(maze){c.strokeStyle='#9cb4d7';c.lineWidth=w/43;for(let i=1;i<8;i++){let z=i*h/8;c.beginPath();c.moveTo(w*.06,z);c.lineTo(w*.22,z);c.lineTo(w*.22,z-h*.045);c.lineTo(w*.42,z-h*.045);c.lineTo(w*.42,z);c.lineTo(w*.58,z);c.lineTo(w*.58,z+h*.045);c.lineTo(w*.78,z+h*.045);c.lineTo(w*.78,z);c.lineTo(w*.94,z);c.stroke()}for(let i of [.1,.5,.9]){c.beginPath();c.moveTo(w*i,0);c.lineTo(w*i,h);c.stroke()}}
  else{c.fillStyle=accent;c.globalAlpha=r.landmark==='oculus'?.40:.82;c.fillRect(w*.035,0,w*.022,h);c.fillRect(w*.943,0,w*.022,h);
@@ -79992,6 +80015,7 @@ function trunkFinish302(root,r){
  }
 }
 function* batchSteps286(s){
+ const slices569=ready338&&mac478&&/Chrome\//.test(navigator.userAgent)&&!routeNumber&&s.pending251&&!questStartup;
  for(const leaf of s.group.userData.stage529?.wings||[])dynamicParents.add(leaf.wing);
  for(const a of s.screens338||[])individual.add(a.o);
  if(s.kind&&opal325(s))s.group.traverse(o=>{if(o.material===orangeLantern)o.material=opalWalk321});
@@ -80050,9 +80074,15 @@ function* batchSteps286(s){
     buckets.get(key).push(o)
    }
   }
-  for(const c of o.children)collect(c)
  }
- collect(root);yield;
+ const stack569=[root];let count569=0;
+ while(stack569.length){
+  const o=stack569.pop();if(dynamicParents.has(o))continue;
+  collect(o);
+  for(let i=o.children.length-1;i>=0;i--)stack569.push(o.children[i]);
+  if(slices569&&++count569%160===0)yield
+ }
+ yield;
  // Bake individual bent rails and branches with identical materials into
  // local indexed meshes. Keep animated, moving and transparent objects separate.
  let slice455=performance.now();
@@ -80099,7 +80129,10 @@ function* batchSteps286(s){
   if(arr.length<2)continue;
   const a=arr[0],batch=new T.InstancedMesh(a.geometry,a.material,arr.length);
   batch.castShadow=a.castShadow;batch.receiveShadow=a.receiveShadow;batch.renderOrder=a.renderOrder;batch.layers.mask=a.layers.mask;
-  arr.forEach((o,i)=>{batch.setMatrixAt(i,m.multiplyMatrices(inv,o.matrixWorld));o.removeFromParent()});
+  for(let i=0;i<arr.length;i++){
+   const o=arr[i];batch.setMatrixAt(i,m.multiplyMatrices(inv,o.matrixWorld));o.removeFromParent();
+   if(slices569&&i%192===191)yield
+  }
   batch.computeBoundingSphere();root.add(batch)
  }
  for(const g of empty.reverse())if(!g.children.length)g.removeFromParent();
@@ -83927,7 +83960,7 @@ function flightLines308(){
    report536(),shaderLoad474(),soundLine308(),...g.hitches.map(x=>x.text)]
 }
 function shortGame308(report){
- const lines=report.split('\n').filter(l=>/^(NEW ·|Opening 546|Startup ms|Engine start to release|Material preparation|Music timing|ForeverWalls|World |Travel |Location |Cinema |Model |GPU |CPU |Viewport |Mobile |Desktop |FX |Last \d|ms median|Run maxima|Reflections |Gameplay session|AA request |Audio )/.test(l)).map(l=>l.slice(0,154));
+ const lines=report.split('\n').filter(l=>/^(NEW ·|Opening (?:546|568)|Startup ms|Engine start to release|Material preparation|Music timing|ForeverWalls|World |Travel |Location |Cinema |Model |GPU |CPU |Viewport |Mobile |Desktop |FX |Last \d|ms median|Run maxima|Reflections |Gameplay session|AA request |Audio )/.test(l)).map(l=>l.slice(0,154));
  let out=lines.join('\n');
  if(out.length>1460)out=lines.filter(l=>!/^CPU |^Audio groups |^Travel /.test(l)).join('\n');
  for(const h of flight308.hitches){
@@ -86006,7 +86039,7 @@ const inLab=location.hash.toLowerCase()==='#debug';
 
 if(inLab){debugChamber();register476();return}
 // Warm the actors and entrance before the player can see them. On Quest, limit
-// this to the small cast so the mobile driver doesn't have to prepare a large
+// this to the cast and up to twelve extra programs so the mobile driver doesn't have to prepare a large
 // chamber before showing the garden. Never force GPU work during an XR restart.
 // Draw the real opening garden first on desktop. The idle queue already
 // indexes actors, entrance, next rooms, textures and mirror variants.
@@ -86017,7 +86050,7 @@ if(!saver457&&!gardenFirst432&&!minimalBoot&&!renderer.xr.isPresenting){
  const eager280=desktop&&!questStartup&&!minimalBoot;
  let tick280=performance.now();
  const generation297=context279;
- const warmSets=flight487?[chambers[0],links[0],castAssets,wizardAssets]:questStartup?[orangeAssets]:[orangeAssets,castAssets,wizardAssets,entranceAssets,links[0]];
+ const warmSets=flight487?[chambers[0],links[0],castAssets,wizardAssets]:questStartup?[orangeAssets,castAssets,wizardAssets,entranceAssets]:[orangeAssets,castAssets,wizardAssets,entranceAssets,links[0]];
  if(eager280)warmSets.push(destinationFor(2));
  // Fold the missing layouts into the existing mobile queue. Do not wait on
  // readiness, touch uniforms, draw extra views or create a second context.
@@ -86055,12 +86088,18 @@ if(!saver457&&!gardenFirst432&&!minimalBoot&&!renderer.xr.isPresenting){
   }catch(e){console.warn('Reflection preparation deferred',e)}
  }
  if(prime306)boot342.mirror=Math.round(performance.now()-mirrorStart342);
+ let extra569=0;
  for(const [index284,section] of warmSets.entries()){
   if(renderer.getContext().isContextLost())break;
   const jobs280=preloadLists.get(section)?.jobs;
   if(!jobs280)continue;
   let job284=0;
   for(const {object,key,texture,buffer} of jobs280){
+   if(questStartup&&!flight487&&section!==orangeAssets){
+    if(extra569>=12||renderer.xr.isPresenting)break;
+    if(!key||prepared.has(key))continue;
+    extra569++
+   }
    ++job284;
    if(job284===1||key||job284%16===0||job284===jobs280.length)
     detail284=batchLabel284+(index284+1)+' of '+warmSets.length+' · '+job284+' of '+jobs280.length;
@@ -87052,8 +87091,9 @@ function report440(){
  if(window.boot440?.click>=0&&window.boot440.click<60000)lines.push('Button to navigation '+Math.round(window.boot440.click)+' ms');
  if(firefox542&&gardenTest433){
   const q=study453;
-  lines.push('Firefox 546 opening · essential checks '+q.essential544+' · protected layout checks '+q.layouts544+' · ready after '+(q.ready544?Math.round(q.ready544)+' ms':'unconfirmed')+' · release '+q.reason);
-  lines.push('Firefox 546 preparation · base '+q.base543+' · additional display '+q.main543+' · additional mirror '+q.mirror543+' · additional previews '+(q.extraDraws543||0)+' · route checks '+Math.round(q.extraMs543||0)+' ms');
+  if(q.gate568!=null)lines.push('Firefox 568 gate buffers '+q.gate568+' · peak upload slice '+q.peak568.toFixed(1)+' ms');
+  lines.push('Firefox 568 opening · essential checks '+q.essential544+' · protected layout checks '+q.layouts544+' · ready after '+(q.ready544?Math.round(q.ready544)+' ms':'unconfirmed')+' · release '+q.reason);
+  lines.push('Firefox 568 preparation · base '+q.base543+' · additional display '+q.main543+' · additional mirror '+q.mirror543+' · additional previews '+(q.extraDraws543||0)+' · route checks '+Math.round(q.extraMs543||0)+' ms');
   for(const flight of [false,true]){
    let mesh=0,tex=0,poll=0,busy=0,upload=0,wait=0,gaps=0,withUploads=0,withBusy=0;
    const worst=[];
@@ -87066,7 +87106,7 @@ function report440(){
      worst.push(r)
     }
    }
-   lines.push('Firefox 546 '+(flight?'flight':'garden')+' · background meshes/textures '+mesh+'/'+tex+' CPU '+upload.toFixed(1)+' ms · frame fence busy/polls '+busy+'/'+poll+' CPU '+wait.toFixed(1)+' ms · gaps >50 ms '+gaps+' with upload '+withUploads+' with busy poll '+withBusy);
+   lines.push('Firefox 568 '+(flight?'flight':'garden')+' · background meshes/textures '+mesh+'/'+tex+' CPU '+upload.toFixed(1)+' ms · frame fence busy/polls '+busy+'/'+poll+' CPU '+wait.toFixed(1)+' ms · gaps >50 ms '+gaps+' with upload '+withUploads+' with busy poll '+withBusy);
    for(const r of worst.sort((a,b)=>b.ms-a.ms).slice(0,6)){
     const d=r.ff542;
     lines.push('FF gap '+r.name+' route '+r.route542+' at '+Math.round(r.at-reset475)+' ms · '+Math.round(r.ms)+' ms · upload CPU '+(d?.upload||0).toFixed(1)+' ms · busy '+(d?.busy||0)+' · poll CPU '+(d?.wait||0).toFixed(1)+' ms · oldest fence when polled '+Math.round(d?.age||0)+' ms')
@@ -87087,7 +87127,7 @@ function report440(){
  const excess537=rows=>rows.reduce((t,r)=>t+Math.max(0,r.ms-50),0);
  const leg537=timeline440.filter(r=>/^(Garden|Handoff|Flight)/.test(r.name));
  const stalled537=costs502.filter(x=>x.ready===false&&x.link>50);
- lines.push('546 stability · engine to release '+Math.round(study453.release487||0)+' ms + garden through flight excess '+Math.round(excess537(leg537))+' ms = '+Math.round((study453.release487||0)+excess537(leg537))+' ms · '+leg537.filter(x=>x.ms>=1000).length+' gameplay gaps >=1s · slow pending status checks '+stalled537.length+' ('+Math.round(stalled537.reduce((t,x)=>t+x.link,0))+' ms, overlapping frame totals)');
+ lines.push((firefox542?'568':'546')+' stability · engine to release '+Math.round(study453.release487||0)+' ms + garden through flight excess '+Math.round(excess537(leg537))+' ms = '+Math.round((study453.release487||0)+excess537(leg537))+' ms · '+leg537.filter(x=>x.ms>=1000).length+' gameplay gaps >=1s · slow pending status checks '+stalled537.length+' ('+Math.round(stalled537.reduce((t,x)=>t+x.link,0))+' ms, overlapping frame totals)');
  lines.push(buildVersion+' · promoted garden jobs '+(study453.promoted533||0)+' · mobile fence pacing '+pace533+' · gap remainder includes idle tasks, GPU and browser scheduling.');
  for(const zone of ['Loading','Opening','Garden','Handoff','Flight']){
   const rows=timeline440.filter(r=>r.name.startsWith(zone)),timed=rows.filter(r=>r.callback503!=null);
@@ -87934,6 +87974,9 @@ function layouts544(reflect){
   jobs.push({o,mirror:false,title:'Flight detail'});
   if(reflect)jobs.push({o,mirror:true,title:'Reflection detail'})
  };
+ // The instanced planter uses both bump and emissive maps. Diffuse
+ // mirror substitution deliberately leaves this finish intact.
+ if(reflect){markHard(inlay);add(inlay,true,'inlay568')}
  add(plantSurfaces.get(pineWood),false,'cedar');
  for(const section of sections){
   for(const j of preloadLists.get(section)?.jobs||[]){
@@ -87952,7 +87995,26 @@ function layouts544(reflect){
  cleanups.push(dispose);
  return {jobs,dispose}
 }
+// Feed the existing geometry uploader during preparation, before the
+// gate pan first exposes the second temple. No render or frame-time scan.
+function gateUploads568(q){
+ const list=preloadLists.get(gateFace434)?.jobs||[];
+ let cursor=0;
+ q.gate568=0;q.peak568=0;
+ return ()=>{
+  const start=performance.now();
+  for(let count=0;cursor<list.length&&count<3&&performance.now()-start<1.5;){
+   const {object,buffer}=list[cursor++];
+   if(!buffer||uploaded.has(buffer)||!object?.isMesh||object.isSkinnedMesh||object.isBatchedMesh)continue;
+   renderer.prepareStaticMesh(object);
+   uploaded.add(buffer);count++;q.gate568++
+  }
+  q.peak568=max(q.peak568,performance.now()-start);
+  if(cursor===list.length)q.upload568=null
+ }
+}
 function route543(jobs,reflect,q){
+ if(garden568)q.upload568=gateUploads568(q);
  const seen=new Set(),family=mirrorClass311();
  const signature=(o,key,mirror)=>{
   const m=o.material;
@@ -88302,6 +88364,9 @@ function prepare453(resume){
    release();
    if(status===gl.WAIT_FAILED){finish('deferred');return}
   }
+  if(q.upload568&&q.done<q.essential544&&!leave){
+   try{q.upload568()}catch(e){q.upload568=null;console.warn('Gate warmup deferred',e)}
+  }
   if(q.essential544&&q.done>=q.essential544&&!q.errors&&!pending475.length&&!q.ready544){
    q.ready544=now-start284;
 
@@ -88440,7 +88505,7 @@ function runPortals507(){
   streamLights();
   const target=beginFlat331();
   renderer.render(environment,view);
-  finishFlat331(target,time);
+  finishFlat331(target,w.axis.style==='well'?0:time);
   view.position.sub(shift);if(actor)actor.position.sub(shift);
  }
  function ceramic518(color,pitch,course){
@@ -88740,7 +88805,7 @@ function spill517(root,x,y,z,power,reach,sconce483=1){
  (root.userData.spill517??=[]).push({x,y,z,power,reach,sconce483:sconce483*(power>60?3.8:1.6),tint:0xffb875})
 }
 function stairs(root,kind,shaft,accent,dark,glow){
- const rings508=[[],[],[]];const a=[],b=[],c=[],d=[],f=[],g=[],rim=6.6;
+ const rings508=[[],[],[]];const a=[],b=[],c=[],d=[],f=[],rim=6.6;
  let side=0;
  function put(list,x,y,z,w,h,l,tilt=0){
   const t=-side*PI/2;
@@ -88762,9 +88827,10 @@ function stairs(root,kind,shaft,accent,dark,glow){
   function panel(a,b,l,h,z,c){
    for(const [X,Y] of [[a,l],[b,l],[b,h],[a,l],[b,h],[a,h]])vertex(X,Y,z,c)
   }
-  panel(-.75,.75,0,2.5,-8,deep);
-  for(const sign of [-1,1])panel(sign*.3-.23,sign*.3+.23,.5,2.3,-7.92,new T.Color(0xb65d42));
-  put(d,x,y+2.31,-6.72,1.3,.08,.15);
+  panel(-.75,.75,0,.5,-8,deep);panel(-.75,.75,2.3,2.5,-8,deep);
+  for(const [a,b] of [[-.75,-.53],[-.07,.07],[.53,.75]])panel(a,b,.5,2.3,-8,deep);
+  for(const sign of [-1,1])panel(sign*.3-.23,sign*.3+.23,.5,2.3,-8,new T.Color(0xb65d42));
+  put(d,x,y+2.31,-6.74,1.3,.125,.18);
   const t=-side*PI/2;
   spill517(root,x*Math.cos(t)-6.28*Math.sin(t),y+2.18,-6.28*Math.cos(t)-x*Math.sin(t),43,5.6,.68)
  }
@@ -88781,15 +88847,15 @@ function stairs(root,kind,shaft,accent,dark,glow){
     put(c,-5.8,.5,-5.05,.087,1,.087)
    }
    put(b,x,y-.14,-5.8,2.32,.28,1.6);
-   put(c,x,y+.99,-5.1,2.32,.129,.135);
+   put(c,x,y+.99,-5.13,2.32,.16,.17);
    for(let j=0;j<24;j++){
     const u=-5+.32*(j+.5)+(j>=N?2.32:0),v=base-(j+1)*.175;
     put(n%2?b:f,u,v-.145,-5.8,.32,.29,1.6);
-    put(g,u-.17,v-.052,-5.8,.021,.082,1.53);
-    if(j%4===0||j===N||j===N-1||j===23)put(c,u,v+.465,-5.1,.105,1.025,.105);
+    // One exposed tread edge. Avoid a second thin box nearly flush with the riser.
+    if(j%4===0||j===N||j===N-1||j===23)put(c,u,v+.52,-5.13,.125,1.08,.125);
    }
    for(const [start,count,xx] of [[0,N,-5],[N,24-N,x+1.16]]){
-    put(c,xx+count*.16,base-(start+count/2)*.175+.99,-5.1,count*Math.hypot(.32,.175),.135,.14,-Math.atan2(.175,.32))
+    put(c,xx+count*.16,base-(start+count/2)*.175+.99,-5.13,count*Math.hypot(.32,.175),.16,.17,-Math.atan2(.175,.32))
    }
   }
   if(side===0){
@@ -88805,7 +88871,7 @@ function stairs(root,kind,shaft,accent,dark,glow){
    for(let i=0;i<=10;i++)put(c,-6.6+gap+i*(13.2-gap)/10,.5,-6.68,.087,1,.087)
   }
  }
- for(const [data,mat] of [[a,shaft],[b,accent],[c,dark],[d,glow],[f,standard(0x837597)],[g,standard(0xe5bf97)]])inst(root,sharedG.box,mat,data);
+ for(const [data,mat] of [[a,shaft],[b,accent],[c,standard(0x574756,.95)],[d,glow],[f,standard(0x837597)]])inst(root,sharedG.box,mat,data);
  const recess564=new T.BufferGeometry();
  recess564.setAttribute('position',new T.Float32BufferAttribute(doorPos,3));
  recess564.setAttribute('color',new T.Float32BufferAttribute(doorColor,3));
@@ -88814,7 +88880,7 @@ function stairs(root,kind,shaft,accent,dark,glow){
  inst(root,sharedG.box,border508,rings508.flatMap((group,i)=>group.map(v=>[...v,[0x355b51,0xdfaa88,0x843d51][i]])));
  const ground=standard(kind==='grove'||kind==='meadow'?0x66764a:palettes[kind].floor);
  mesh(root,grid(48,96,(u,v)=>{
-  let t=u*TAU,r=6.6+44*v,q=r/Math.max(Math.abs(Math.cos(t)),Math.abs(Math.sin(t))),x=q*Math.cos(t),z=q*Math.sin(t);
+  let t=u*TAU,r=8.4+42.2*v,q=r/Math.max(Math.abs(Math.cos(t)),Math.abs(Math.sin(t))),x=q*Math.cos(t),z=q*Math.sin(t);
   const u0=clamp((Math.max(-z-10,Math.abs(x)-12-Math.max(0,z)*.64))/12),w=.5+.5*Math.cos(x*.27+Math.sin(z*.17))*Math.sin(z*.31+x*.05);
   const y=(kind==='meadow'||kind==='grove')?u0*u0*(3-2*u0)*(2+9*w*w):0;
   return {p:[x,y,z],uv:[x,z]}
@@ -89363,6 +89429,7 @@ $('glowMode').onchange=()=>{
  build();distance=prev;playing=go;setView(v)
 };
 function build(){const well=$('maneuver').value==='well';
+ camera.near=well?.14:.035;camera.updateProjectionMatrix();
  ui.querySelector('[data-view=stairs]').hidden=!well;
  ui.querySelector('.views').style.gridTemplateColumns=well?'repeat(4,1fr)':'repeat(3,1fr)';
  const hidden=$('design').value==='hidden';
@@ -89619,7 +89686,7 @@ const open536={ms:0,draws:0,cpu:0,link:0,gpu:0,gap:0,full:0,state:'normal'};
 function report536(){
  const q=open536;
  if(comparison536b)return 'Opening 546 · RTX 5060 Ti · Windows · full submission '+Math.round(q.full)+' ms · parallel '+!!parallel306+' · early figure layouts '+stats537.actors+' · route jobs '+stats537.links+' (mirror '+stats537.mirrors+') · wash deferrals '+stats537.protected+' · garden idle submissions '+stats539.garden+' · route submissions before flight '+stats539.flight;
- return 'Opening 546 '+probeCount536+'/2 maps · '+q.state+' '+Math.round(q.ms)+' ms, '+q.draws+' previews · peak ms CPU/link/fence/gap/full '+[q.cpu,q.link,q.gpu,q.gap,q.full].map(Math.round).join('/')
+ return (garden568?'Opening 568 ':'Opening 546 ')+probeCount536+'/2 maps · '+q.state+' '+Math.round(q.ms)+' ms, '+q.draws+' previews · peak ms CPU/link/fence/gap/full '+[q.cpu,q.link,q.gpu,q.gap,q.full].map(Math.round).join('/')
 }
 function stage536(done){
  const q=open536,gl=renderer.getContext(),generation=context279,start=performance.now();
@@ -89756,7 +89823,7 @@ function finishVisit556(){
   if(gardenFirst432&&desktop&&parallel306)renderer.batch438=scene;
   renderer.queue441=gardenFirst432?scene:null;
   study453.active=!!(gardenFirst432&&!xrActive&&!probe435&&!contextPaused&&(!routeNumber||flight487));
-  if(study453.active&&rtxPrep503&&renderer.getContext().fenceSync){
+  if(study453.active&&(rtxPrep503||garden568)&&renderer.getContext().fenceSync){
    renderer.batch438=null;renderer.queue441=null;
    dressWizard();syncHandView();syncActorLights();
    stage536(firstDisplay536);return
@@ -89770,7 +89837,7 @@ function firstDisplay536(){
   startup432.draw=Math.round(t536-start284);
   mark440(performance.now(),'Opening');
   checkedDraw();
-  if(study453.active&&rtxPrep503)renderer.queue441=scene;
+  if(study453.active&&(rtxPrep503||garden568))renderer.queue441=scene;
   open536.full=performance.now()-t536;
   if(!launchFailed){
    if(!firstDraw)recordGarden432();
