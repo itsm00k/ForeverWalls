@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 575d</title>
+<title>ForeverWalls · Beta 575e</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -71437,6 +71437,7 @@ function smallFloor(z){return .94+smallRise*clamp(Math.ceil((smallFront-z)/small
 let gardenWingSwap=false,farewellSlots=null,farewellSpeaker=null;
 let seedLook420=0;
 const seedFace420=new V();
+let visibleHold575e=-1;
 let openingGaze378=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
 const lipStart=2.49,lipEnd=5.78,lipHalf346=.433;
 function carpetOffset384(z){return .31*smooth(z,2.89,5.57)*(1-smooth(z,lipEnd,6.48))}
@@ -71536,6 +71537,7 @@ function updateSmallJaw(t){
  for(const n of smallNostrils)n.obj.position.lerpVectors(n.rest,n.open,t)
 }
 function resetSmall(){
+ visibleHold575e=-1;
  returnToSpeaker415=null;
  farewellSpeaker=null;
  for(const r of robes){r.grieving=false;r.body.rotation.set(0,0,0);r.body.position.y=0;r.mouth.scale.y=.013}
@@ -72044,9 +72046,7 @@ function process(dt){
   const visible=toward.dot(direction)>=cos(PI*(xrActive?32:Math.min(24,Math.atan(Math.tan(camera.fov*PI/360)*camera.aspect)*180/PI+6))/180);
   openingGaze378=near&&visible&&!menuVR?openingGaze378+dt:0
  }
- // Hold the first cinematic shot before the shared mouth cue and parade clock.
- const hold575a=movie&&shot==='garden'&&!xrActive&&!game569&&!mode302 ? .5 : 0;
- if(near&&!processionStarted&&openingGaze378>=.13+hold575a){
+ if(near&&!processionStarted&&openingGaze378>=.13){
   processionStarted=true;
   // Share the cinematic hedge marks. Only the final turn uses the viewer's position.
   for(const slot of processionSlots){
@@ -73329,7 +73329,21 @@ function loadSeed(n,cinema=movie&&!xrActive,explicit=true,musicSeed331=undefined
  window.setTimeout(()=>restartEngine(next).catch(reportBootError),0)
 }
 function replayRun575c(cinema){
- loadSeed(worldSeed,cinema,true,openingSong575c)
+ if(xrActive||mode302||game569||finale.locked||contextPaused)return loadSeed(worldSeed,cinema,true,openingSong575c);
+ cancelRestart();if(settings.open)settings.close();if(dlg.open)dlg.close();
+ if(movie)endMovie();
+ cueEpoch575e++;for(const src of liveCues575e){try{src.stop()}catch{}}liveCues575e.clear();
+ for(const k in last338)delete last338[k];played344.fill(0);
+ for(const r of robes)r.lastFoot338=null;
+ if(songSeed!==openingSong575c){songSeed=openingSong575c;Object.assign(tuning,readSongMix(songSeed));refreshSeeds()}
+ reset();resetPassage449();resetDirector420();centerFilm();
+ paused=false;guideManualTimer=0;guideWasActive=false;
+ priorPosition.copy(player);ghPreviousPlayer.copy(player);
+ inside.visible=spaceGroup.visible=false;out.visible=sculpt.visible=true;
+ cache306.valid=false;lastLightZ=Infinity;skipFlight.hidden=false;
+ if(cinema)beginMovie();
+ positionView();updateInterior(true);syncActorLights();
+ renderer.shadowMap.needsUpdate=true;viewDirty=true;clock.getDelta();
 }
 function freshRun(cinema=movie&&!xrActive){
  let n=freshSeed();if(n===worldSeed)n=n%4294967295+1;
@@ -73565,6 +73579,7 @@ function cycle524(n,manual=false){
  chooseSong(next,songMix(next));announce524(next);syncNext525()
 }
 function newGameScore(){return liveScore(audioCtx,musicBus,null,{endless524:()=>endless.checked&&!mode302&&!labName&&!inExit&&!finale.active&&!testingMusic,opening525:()=>!!linkByZ(player.z)||((roomByZ(player.z)?.front??Infinity)-player.z<24),announce524,cycle524,muted:mixLevels.music===0,revealBuffer:()=>foley338[4]})}
+let cueEpoch575e=0;const liveCues575e=new Set();
 const foley338=[],last338={},requests344=[],played344=Array(10).fill(0);
 let cueContext571=null;
 function loadCues338(ctx){
@@ -73601,10 +73616,10 @@ function cue338(i,start,length,volume,rate=1,pan=0,retry=true){
  if(!soundOn||!gardenFX344||!mixLevels.garden||!audioCtx||restarting)return;
  if(!foley338[i]||audioCtx.state!=='running'){
   if(retry&&requests344[i]){
-   const ctx=audioCtx,stamp=performance.now(),wait=i>=7?110:460;
+   const epoch=cueEpoch575e,ctx=audioCtx,stamp=performance.now(),wait=i>=7?110:460;
    requests344[i].then(()=>{
     const play=()=>{
-     if(ctx===audioCtx&&performance.now()-stamp<wait&&!paused)
+     if(epoch===cueEpoch575e&&ctx===audioCtx&&performance.now()-stamp<wait&&!paused)
       cue338(i,start,length,volume,rate,pan,false)
     };
     if(ctx.state==='running')play();
@@ -73621,6 +73636,7 @@ function cue338(i,start,length,volume,rate=1,pan=0,retry=true){
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+.008);g.gain.setValueAtTime(volume,end-.04);g.gain.linearRampToValueAtTime(0,end);
  src.connect(g);
  if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(gardenFX344)}else g.connect(gardenFX344);
+ liveCues575e.add(src);src.onended=()=>liveCues575e.delete(src);
  src.start(t,start,length);src.stop(end+.01);
  played344[i===7?(start<2?1:2):i===8?7:i===9?8:i===6?6:i===5?5:i===0?(start<3?0:start<6?1:2):i+2]++
 }
@@ -84202,7 +84218,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 575d · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 575e · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -84644,7 +84660,13 @@ function animate(stamp571){
  if(gardenFirst432&&elapsed>.050&&prep441.last&&now-prep441.last<elapsed*1000+1){
   prep441.paused++;hold433=max(hold433,now+min(1800,elapsed*2600))
  }
- frameCost=mix(frameCost,Math.min(elapsed,.25),.09);pollPad(dt);if(lightingDirty){lightingDirty=false;streamLights();viewDirty=true;if(menuPaused)checkedDraw()}if(menuPaused&&!firstDraw){if(photo557?.pending){checkedDraw();photo557.capture();photo557.schedule()}return}if(movie&&paused&&!firstDraw){if(!viewDirty)return;viewDirty=false;positionView();flightView(0);if(closeScene())farewell(0);checkedDraw();if(photo557?.pending)photo557.capture();return;}time+=dt;frame++;priorPosition.copy(player);
+ frameCost=mix(frameCost,Math.min(elapsed,.25),.09);pollPad(dt);if(lightingDirty){lightingDirty=false;streamLights();viewDirty=true;if(menuPaused)checkedDraw()}if(menuPaused&&!firstDraw){if(photo557?.pending){checkedDraw();photo557.capture();photo557.schedule()}return}if(movie&&paused&&!firstDraw){if(!viewDirty)return;viewDirty=false;positionView();flightView(0);if(closeScene())farewell(0);checkedDraw();if(photo557?.pending)photo557.capture();return;}
+ const hold575e=movie&&!xrActive&&!mode302&&!game569&&!gardenTest433&&stage==='eyes'&&!processionStarted&&talkStep===0;
+ if(hold575e&&visibleHold575e<.5){
+  if(visibleHold575e>=0&&bootPanel.hidden&&!settings.open)visibleHold575e+=Math.min(.04,dt);
+  dt=0
+ }
+ time+=dt;frame++;priorPosition.copy(player);
  if(xrActive&&needsHeight)fitWizard();
  if(xrActive&&vrOptionsFrame()){diag301.last=0;time-=dt;return}updateDoors(dt);process(dt);
  updateBoost(dt);if(finale.locked){if(xrActive)updateVR(dt)}else if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
@@ -84680,6 +84702,7 @@ function animate(stamp571){
  const sm=trace571&&!xrActive?trace571.mark:null;
  if(sm){sm.begin();renderer.mainWorld574=scene;if(movie&&shot==='procession')renderer.sceneTouch574=sm}
  try{checkedDraw();if(photo557?.pending)photo557.capture()}finally{renderer.sceneTouch574=null;renderer.trace306=null;flight308.trace=false}
+ if(hold575e&&visibleHold575e<0&&bootPanel.hidden&&!firstDraw&&!settings.open&&!startScreen.open&&!document.hidden)visibleHold575e=0;
  if(current440)current440.cpu=[drawStart-now,flight308.endR-flight308.beginR,flight308.endMain-flight308.endR,performance.now()-flight308.endMain];
  if(gardenTest433||live438)sampleGarden433(now);record301(now,performance.now());if(stats)pcDone(now,pc);if(game569&&sample569(now))return;
  if(pace533&&!xrActive&&!firstDraw&&!contextPaused&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}if(frame>1&&!firstDraw&&!launchFailed&&(!questStartup||time>1.5))stageAhead();
