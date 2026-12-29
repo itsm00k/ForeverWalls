@@ -23,14 +23,41 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 552</title>
+<title>ForeverWalls · Beta 560</title>
+<meta name="theme-color" content="#05030b">
+<meta name="apple-mobile-web-app-title" content="ForeverWalls">
+<link rel="icon" sizes="32x32" type="image/png" href="favicon-32.png">
+<link rel="icon" sizes="any" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
 // A bookmark is a new engine entry. Same-document navigation normally
 // changes only the hash, leaving the old scene and animation loop alive.
 
-const shortcut457=h=>/^#(?:flight|screensaver)$/i.test(h);
+// #flight+cinematic+endless or #play?skip=1&cinematic=1&endless=1
+// Parse only the command fragment so Home and the specialist routes
+// never inherit a launch flag. A normal ?seed= before the hash still works.
+function launch556(hash){
+ if(!/^#(?:play|flight|skip|cinematic|endless)(?:[+?&=]|$)/i.test(hash))return null;
+ const plan={play:true,skip:false,cinema:false,endless:false};
+ for(const part of hash.slice(1).toLowerCase().split(/[+?&]/)){
+  if(!part)continue;
+  const [key,value='1',extra]=part.split('=');
+  if(extra!==undefined)return null;
+  if(key==='room'){plan.room556=part.includes('=')?value:'';continue}
+  if(key==='seed'){if(!value)return null;plan.seed556=value;continue}
+  if(!/^(?:1|0|true|false|on|off)$/.test(value))return null;
+  const on=/^(?:1|true|on)$/.test(value);
+  if(key==='flight'||key==='skip')plan.skip=on;
+  else if(key==='cinematic')plan.cinema=on;
+  else if(key==='endless'){plan.endless=on;plan.explicit556=true}
+  else if(key!=='play')return null
+ }
+ return plan
+}
+const shortcut457=h=>/^#screensaver$/i.test(h)||!!launch556(h);
 
 const testRoute448=h=>/^#(?:quest$|tester$|performance$|perf-)/i.test(h);
 if(!location.hash||shortcut457(location.hash)||testRoute448(location.hash)){
@@ -438,6 +465,26 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
  #hud :is(#eye-caption,#orb-line,#film-text){font-size:17px}
 }
 
+#hud #mark557{position:fixed;z-index:8;top:calc(var(--bar-y) + 50px);right:calc(var(--edge-r) + 150px);display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:14px;pointer-events:auto;background:#172f39dc;color:#ffdea7;border:1px solid #ffe1aa77}
+#hud:has(#quick-tilt[hidden]):has(#quick-camera[hidden]) #mark557{right:calc(var(--edge-r) + 50px)}
+@media(max-height:440px) and (orientation:landscape){#hud #mark557{top:calc(var(--bar-y) + 43px);height:37px}}
+.cinema-idle372 #mark557,body:has(#start-screen[open]) #mark557,body.live-lighting #mark557{display:none!important}
+#note557:not(:empty){position:fixed;top:calc(var(--bar-y) + 100px);right:var(--edge-r);color:#ffdfa8;background:#112831eb;border-radius:12px;padding:9px 14px;font:600 14px system-ui;pointer-events:none}
+#options #galleryOpen557,#gallery557 :is(a,button){background:#294650;color:#ffe2ae;border:1px solid #ffda9766;border-radius:12px;min-height:42px;padding:8px 14px;font:600 15px system-ui;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#options #galleryOpen557{grid-column:1/-1;width:100%}
+#gallery557{width:min(900px,94vw);max-height:88dvh;padding:0 16px 16px;box-sizing:border-box;overflow:auto;background:#11242c;color:#f7e9d6;border:1px solid #b69973;border-radius:20px;font:16px system-ui}
+#gallery557::backdrop{background:#050f17d9}
+#gallery557 :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#gallery557 header{background:#11242c;position:sticky;top:0;padding:12px 0;font-size:21px;z-index:1}
+#gallery557 p{margin:0 0 16px;color:#cad7d6;font-size:14px}
+#gallery557 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+#gallery557 section.single{grid-template-columns:1fr}
+#gallery557 article{display:grid;gap:9px;min-width:0;background:#1b343d;padding:12px;border-radius:14px}
+#gallery557 article>button{padding:0;border:none;background:#0c1b22;overflow:hidden}
+#gallery557 img{width:100%;height:180px;object-fit:contain}
+#gallery557 .single img{height:55dvh}
+#gallery557 small{color:#afc5c6}
+#gallery557 footer a{background:#f0cf94;color:#142932}
 </style>
 <style>
 #options #audio-mix label{display:grid;grid-template-columns:6em 1fr 3em;align-items:center;gap:10px;min-height:42px}
@@ -56999,7 +57046,21 @@ function front478(){
 
 async function enterWorld(run=null){
  route476=null;backPlay497=null;released497=false;
- const portals507=location.hash==='#passage507'||(!location.hash&&window.defaultPortal507);const start478=!portals507&&!run&&(!location.hash||location.hash==='#game507'||location.hash==='#game')?await front478():null;
+ const portals507=location.hash==='#passage507'||(!location.hash&&window.defaultPortal507);const command556=run?null:launch556(location.hash);
+ const requested556=command556||location.hash.toLowerCase()==='#screensaver'?
+  (command556?.room556??new URLSearchParams(location.search).get('room')):null;
+ const final559=!!command556&&requested556?.toLowerCase()==='final';
+ let visit556=final559||requested556===null?1:Number(requested556);
+ if(!final559&&requested556!==null&&(!/^\d+$/.test(requested556)||!Number.isSafeInteger(visit556)||visit556<1)){
+  panel284.hidden=false;bootStatus.textContent='Room numbers start at 1. Check the room number in the URL.';return
+ }
+ if(command556&&requested556!==null)command556.skip=true;
+ if(final559)command556.endless=false;
+ const start478=command556||(!portals507&&!run&&(!location.hash||location.hash==='#game507'||location.hash==='#game')?await front478():null);
+ if(command556){
+  for(const [id,value] of [['skip',command556.skip],['cinema',command556.cinema],['endless',command556.endless]])
+   document.getElementById('start-'+id).checked=value
+ }
  if(start478?.route)return enterWorld();
  if(/^#music(?:-|$)/i.test(location.hash)){studio476();return}
  const hash476=location.hash.toLowerCase(),saver457=hash476==='#screensaver',flight457=portals507||hash476==='#flight',hallEntry448=hash476==='#performance'||hash476==='#tester';
@@ -59205,7 +59266,7 @@ for(const side of [-1,1]){
 function freshSeed(){try{return crypto.getRandomValues(new Uint32Array(1))[0]||1}catch(e){return (Date.now()^Math.floor(Math.random()*4294967295))>>>0||1}}
 const readSeed=()=>{try{
  const hash=location.hash.match(/^#(?:seed[=-]|game-)([^&]+)/i);
- return parsePhrase(hash?decodeURIComponent(hash[1]):new URLSearchParams(location.search).get('seed')||'')||freshSeed()
+ return parsePhrase(command556?.seed556||(hash?decodeURIComponent(hash[1]):new URLSearchParams(location.search).get('seed')||''))||freshSeed()
  }catch{return freshSeed()}};
 const worldSeed=saver457?(parsePhrase(new URLSearchParams(location.search).get('saverSeed')||'')||freshSeed()):mode302?testSeed338:(labName==='builder'&&linkedSeed)||(run?.seed??readSeed());seed=worldSeed;
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
@@ -61079,7 +61140,8 @@ function buildStackedGallery(p,r,mat,edge){
  // A light below each shared deck bay. Keep upper offset wings local.
  const bay=k=>mix(r.front-8,r.back+8,(k+.5)/8);
  for(const side of [-1,1])for(let i=0;i<2;i++){
-  const y=19+i*5.8,x=side*(r.w-3.8),z=z0+side*(i?-.08:.08)*r.len,l=r.len*.68;
+  const y=19+i*5.8,x=side*(r.w-3.8),shift553=i&&broadCourt553(r)?.064*side*hand553(r):0;
+  const z=z0+(side*(i?-.08:.08)+shift553)*r.len,l=r.len*(.68-2*abs(shift553));
   box(p,mat,x,H+y-.58,z,6.9,1.16,l,false);
   volume(r,x,z,3.45,l*.5,y-1.16,y,true);
   galleryBalconyRail(p,r,x-side*3.45,z-l/2,z+l/2,y,edge);
@@ -61494,6 +61556,17 @@ function upperVoid(r){
  if(!(r.h>=14)||r.hatch||r.dome||r.landmark||['original','lanternwood','astral'].includes(r.kind))return false;
  // Keep a daylight ceiling in skylit courts and a stable subset of day rooms.
  return motif322(r)!==0||(!['skylight','oculi'].includes(r.fixture)&&((r.detailSeed>>>10)%3!==1))
+}
+// Side galleries keep their own architectural rhythm. No random draws
+// here: the room recipe, cast and music stay on their original streams.
+function broadCourt553(r){
+ return !!r&&r.w>=21&&r.h>=23&&r.len>=88&&!r.landmark&&!r.hatch&&!r.dome&&!r.lowCourt&&!r.previewSize?.depth&&
+ !['original','astral','lanternwood','showcase','helix'].includes(r.kind)
+}
+function hand553(r){return r.detailSeed&128?1:-1}
+function sideFocus553(r){
+ const a=r.group?.userData.gallery535||r.wing253;
+ return a?.side||hand553(r)
 }
 function highWallShade(mat,r){
  if(!upperVoid(r))return mat;
@@ -61931,7 +62004,8 @@ function oasis(p,r,mat,edge){
   box(p,floorTile,x,H+h-.51,z0,width,1.02,depth,false);
   volume(r,x,z0,width/2,depth/2,h-1.02,h,true);
   box(p,piping309(r,floorTile,ivory,j),lip,H+h-.19,z0,.22,.29,depth,false);
-  box(p,j%2?amberLine:coolLine,lip,H+h-.86,z0,.16,.075,depth,false);
+  const fade553=broadCourt553(r)?((j+s+2)%3+1)*.064*depth:0;
+  box(p,j%2?amberLine:coolLine,lip,H+h-.86,z0+s*(j%2?1:-1)*fade553*.5,.16,.075,depth-fade553,false);
   let start=z0-depth/2;
   if(j===crossLevel)for(const zz of crossings){
    levelRail(p,r,[lip,start],[lip,zz-halfBridge],h,bronze);
@@ -61949,7 +62023,7 @@ function oasis(p,r,mat,edge){
    }
    for(let a=0;a<6;a++){
     let v=zz+(a-2.5)*.85;
-    broad(p,lip,H+h+.05,v,1.55,6);
+    broad(p,lip,H+h+.05,v,broadCourt553(r)&&((k+j)%3===0)?2.04:1.55,6);
     let len=rr(1,4.1);
     for(let q=0;q<len;q+=.62)inst(p,'twig',lip-s*.53,H+h-q,v,.96,1.48,1,0,s*1.57,.14*sin(q),0xacdf7f)
    }
@@ -62283,20 +62357,30 @@ function betaCourt(p,r,mat,edge){
   }
   assignGalleryRailStyle(r);planGalleryStairs(p,r,band,edge,'gallery');
   for(const side of [-1,1])for(let tier=1;tier<=Math.floor((r.h-12)/9.4);tier++){
-   const y=tier*9.4,lip=19.6,w=r.w-lip-.4,z1=at(.13),z2=at(.87);
-   box(p,band,side*(lip+w/2),H+y-.6,mid,w,1.2,z1-z2,false);
-   volume(r,side*(lip+w/2),mid,w/2,(z1-z2)/2,y-1.2,y,true);
+   const y=tier*9.4,lip=19.6,w=r.w-lip-.4;
+   const stagger553=broadCourt553(r),near553=(tier+Number(side===hand553(r)))%2;
+   let z1=at(.13),z2=at(.87);
+   if(stagger553){
+    if(near553)z1-=min(14,r.len*.075);else z2+=min(14,r.len*.075);
+    for(const a of r.middleStairLandings||[])if(abs(a.x-side*lip)<.1&&abs(a.y-y)<.1){
+     z1=max(z1,a.z+a.half+1);z2=min(z2,a.z-a.half-1)
+    }
+   }
+   const deck553=(z1+z2)*.5;
+   box(p,band,side*(lip+w/2),H+y-.6,deck553,w,1.2,z1-z2,false);
+   volume(r,side*(lip+w/2),deck553,w/2,(z1-z2)/2,y-1.2,y,true);
    galleryBalconyRail(p,r,side*lip,z1,z2,y,edge);
    // The side courts are visible above, below and behind the rider.
    for(let b=0;b<3;b++){
-    const zz=at(.24+.25*b+.027*side),xx=side*(lip+3.1);
+    const zz=clamp(at(.24+.25*b+.027*side),z2+3.5,z1-3.5),xx=side*(lip+3.1);
     if((tier+b+(side>0?1:0))%3===0&&!galleryLandingNear(r,xx,zz,y,2.15,3.25)){
      terraceGarden(p,r,xx,y,zz,2.15,3.25,mat,1);
      shine(xx-side*2,y+3.2,zz,b)
     }else if(b===1)soffit(p,xx,y-1.2,zz,1.94)
    }
    const coral369=printRoom369(r)&&galleryRose369(r);
-   box(p,coral369?galleryCove369:amberLine,side*(lip-.04),H+y-.88,mid,.09,.14,z1-z2,false);
+   const cut553=stagger553?(z1-z2)*(.16+.065*(tier%3)):0;
+   box(p,coral369?galleryCove369:amberLine,side*(lip-.04),H+y-.88,deck553+(near553?1:-1)*cut553*.5,.09,.14,z1-z2-cut553,false);
    if(coral369)for(const u of [.17,.35,.53,.71,.87])accent369(p,side*(lip-.35),y-1.05,mix(z1,z2,u),0xff876a,12,1.05)
   }
  }else if(kind==='hanging'){
@@ -63930,6 +64014,23 @@ const archLine254=texture((ctx,w,h)=>{
  for(const [k,c] of [[0,"#575362"],[.25,"#fefaf7"],[.75,"#fefaf7"],[1,"#575362"]])g.addColorStop(k,c);
  ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
 },4,32);
+// Only the inner bank of broad, sweeping courts. The gallery lies
+// beyond the original playable boundary, like the opposite wing.
+function innerGallery554(r){
+ return r.sweep253&&broadCourt553(r)&&r.len>=115&&r.h>=27&&
+  ['river','lagoon','lilies','grove','violet','cascade','fountain'].includes(r.kind)
+}
+// Coordinates shared by the tiled shell and the arcade returns. Keep
+// every opening within its balcony, including the staggered upper ends.
+function floors555(r){
+ const count=min(5,Math.floor((r.h-6)/9.4),1+(r.structure??3));
+ const floors=[{j:0,left:30,right:130,b:0,h:7.37}];
+ for(let j=1;j<count;j++){
+  const b=8.3+9.4*(j-1);
+  floors.push({j,left:29+7*j,right:132-5*j,b,h:b+8.50})
+ }
+ return floors
+}
 function richCourt254(r,root,tile,edge){
  const p=group(root);p.userData.interior=true;p.userData.arcade254=true;
  const {side,shape}=r.sweep253,L=r.len,h=r.h,k=r.kind;
@@ -64048,6 +64149,110 @@ function richCourt254(r,root,tile,edge){
  // Glazed crescents tucked under each inside balcony. The outer bank
  // stays open to the distant court, even on the second turn.
  const bands=r.banks253||[];
+ if(innerGallery554(r)&&bands.length){
+  // Match the wall grid at each seam. These strips share static batches.
+  const lo=30/160,hi=130/160,span=L*(hi-lo),cap=7.37;
+  const bank=t=>side>0?at(t).left:at(t).right;
+  const pt=(u,y,d)=>{
+   const t=mix(lo,hi,u);
+   return [bank(t)-side*d,y,Z(t)]
+  };
+  const shade=basic(0x161524),soot=basic(0x302839),clay=basic(0x564451);
+  const depth=15.8;
+  strip(shade,100,(u,v)=>pt(u,mix(-.12,cap+.1,v),depth));
+  strip(soot,100,(u,v)=>pt(u,.035,mix(-.26,depth,v)));
+  strip(shade,100,(u,v)=>pt(u,cap,mix(-.32,depth,v)));
+  for(const u of [0,1])strip(soot,1,(v,w)=>pt(u,cap*v,w*depth));
+  // A lower, offset arcade and warm, intermittent coves on the far bank.
+  const count=clamp(Math.round(span/10.4),6,16);
+  for(let i=0;i<count;i++){
+   const a=i/count,b=(i+1)/count;
+   const start=a+.065/count,end=b-.065/count;
+   const x=t=>mix(start,end,.5-.5*cos(PI*t)),y=t=>3.26+2.48*sin(PI*t);
+   const d=5.7+1.05*cos((i+.5)*1.46);
+   strip(clay,14,(u,v)=>pt(x(u),mix(y(u),cap,v),d));
+   strip(soot,14,(u,v)=>pt(x(u),y(u),d+1.55*v));
+   for(const [edgeU,sign] of [[start,-1],[end,1]]){
+    strip(clay,1,(u,v)=>pt(edgeU+sign*.065/count*u,mix(.03,cap,v),d));
+    strip(soot,1,(u,v)=>pt(edgeU,mix(.03,3.26,u),d+v*1.55));
+   }
+   const far=(u,h,z)=>pt(mix(a,b,u),h,z);
+   strip(soot,4,(u,v)=>far(u,1.3*v,12.4));
+   strip(clay,4,(u,v)=>far(u,1.3+.1*v,12.34));
+   strip(soot,1,(u,v)=>far(.24+.115*u,cap*v,12.28));
+   if((i+(r.detailSeed>>>5))%3!==1){
+    strip(seam,4,(u,v)=>far(.38+.52*u,3.85+.095*v,14.32));
+    strip(clay,4,(u,v)=>far(.38+.52*u,3.33+.51*v,14.34));
+    const [x,,z]=far(.64,0,10.1);
+    globe247(p,orangeLantern,x,H+2.64,z,.24,.26,.24);
+    cord247(p,bronze,x,H+4.99,z,.024,4.7,.024)
+   }
+  }
+  const keep=seed;seed=(r.detailSeed^0x554b)>>>0;
+  for(let i=1;i<count;i+=2){
+   const [x,,z]=pt(i/count,.04,2.45);
+   broad(p,x,H+.04,z,1.95,8);
+   broad(p,x-side*.54,H+.04,z+1.04,1.33,5);
+   ivy(p,x,H+cap-.04,z,1.52,.18)
+  }
+  // Reuse the ground arcade palette and batches. Garden loggia, overlook,
+  // then progressively quieter upper walks. No extra lighting slots.
+  const upper=floors555(r).slice(1);
+  const violet=upper.length>1?basic(0x776789):null;
+  for(const {j,left,right,b,h} of upper){
+   const span=(right-left)/160*L;
+   const far=j===1?12.8:j===2?17.6:10.4;
+   const bays=clamp(Math.round(span/(j===1?9.8:13.4)),4,13);
+   const point=(u,y,d)=>{
+    const t=mix(left,right,u)/160;
+    return [bank(t)-side*d,b+y,Z(t)]
+   };
+   const high=h-b,stone=j>=3?soot:clay;
+   strip(shade,right-left,(u,v)=>point(u,v*high,far));
+   strip(soot,right-left,(u,v)=>point(u,.018,mix(-.18,far,v)));
+   strip(shade,right-left,(u,v)=>point(u,high,mix(-.23,far,v)));
+   for(const end of [0,1])strip(soot,1,(u,v)=>point(end,high*u,far*v));
+   const d=j===1?4.4:j===2?7.4:5.2;
+   for(let i=0;i<bays;i++){
+    const bay=(u,y,z)=>point((i+u)/bays,y,z);
+    const phase=(i+j+(r.detailSeed>>>7))%4;
+    const x=u=>.5-.438*cos(PI*u),y=u=>3.65+2.85*sin(PI*u);
+    strip(stone,14,(u,v)=>bay(x(u),mix(y(u),high,v),d));
+    strip(shade,14,(u,v)=>bay(x(u),y(u),d+1.25*v));
+    for(const sign of [-1,1]){
+     const q=.5+sign*.438;
+     strip(stone,1,(u,v)=>bay(q+sign*.062*u,high*v,d));
+     strip(shade,1,(u,v)=>bay(q,3.65*u,d+1.25*v))
+    }
+    if(j===1){
+     const [X,,Z0]=bay(.17,0,2.15);
+     if(phase!==2){
+      drum(p,shadow,X,H+b+.41,Z0,.96,.82,1.15);
+      broad(p,X,H+b+.77,Z0,1.68,7);
+      broad(p,X-side*.35,H+b+.88,Z0,1.18,5)
+     }
+     if(phase%2===0){
+      const [a,,c]=bay(.68,0,3.2);
+      globe247(p,orangeLantern,a,H+b+3.4,c,.31,.34,.31);
+      cord247(p,bronze,a,H+b+(high+3.4)/2,c,.028,high-3.4,.028)
+     }
+     strip(soot,4,(u,v)=>bay(u,1.6*v,10));
+     if(phase!==0)strip(seam,4,(u,v)=>bay(.08+.77*u,1.62+.09*v,9.97))
+    }else{
+     // Stagger the far parapet against the arch rhythm.
+     const level=j===2?2.35:1.4,back=far-2.8;
+     strip(soot,5,(u,v)=>bay(u,level*v,back));
+     strip(stone,5,(u,v)=>bay(u,level+.13*v,back-.06));
+     strip(soot,1,(u,v)=>bay(.29+.084*u,v*high,back-.22));
+     if(j===2||phase===1){
+      strip(violet,4,(u,v)=>bay(.39+.52*u,level+1.07+.09*v,back-.15));
+      for(const k of [.39,.65,.91])strip(clay,1,(u,v)=>bay(k+.013*u,level+v*1.08,back-.15))
+     }
+    }
+   }
+  }
+  seed=keep
+ }
  for(const [j,a] of bands.entries()){
   const y=a.y-.84,base=j?bands[j-1].y:0;
   const inner=t=>side>0?at(t).left:at(t).right;
@@ -64061,9 +64266,13 @@ function richCourt254(r,root,tile,edge){
   for(let i=0;i<N;i++){
    const t=a.start+(i+.5)*pitch/L,z=Z(t),rad=pitch*.456,top=y-.56;
    const point=(d,Y,v)=>[wall(t-d/L,v),Y,z+d];
+   if(innerGallery554(r)&&j<3&&t>.29&&t<.69){
+    (root.userData.angles556??=[]).push({x:wall(t,0)+side*.5,y:H+base+3.4,z,j})
+   }
    arch(point,rad,top,min(top-base-.6,rad*(sky?.73:1.04)),.82,40,j%2?light:pale,base);
    // A recessed second gallery inside the bank, sealed against the tiled shell.
-   if(j>0&&top-base>4){
+   const recess555=j>0&&innerGallery554(r)&&floors555(r)[j];
+   if(j>0&&top-base>4&&!(recess555&&t+.5*pitch/L>recess555.left/160&&t-.5*pitch/L<recess555.right/160)){
     const inside=u=>t+(u-.5)*pitch/L*.89;
     const depth=u=>side*(wall(inside(u),0)-inner(inside(u)));
     if([0,.25,.5,.75,1].every(u=>depth(u)>.52)){
@@ -64092,7 +64301,8 @@ function richCourt254(r,root,tile,edge){
    }
    if((i+2*j)%3===0||lush&&i%2===0){
     const x=a.edgeAt(t),Y=a.y+.08;
-    for(let d=-2;d<=2;d++)broad(p,a.edgeAt(t+d*.76/L)-side*.32,H+Y,z-d*.76,1.25,7);
+    const veil553=broadCourt553(r)&&((i+j)%3===0);
+    for(let d=-2;d<=2;d++)broad(p,a.edgeAt(t+d*.76/L)-side*.32,H+Y,z-d*.76,veil553?1.96-.28*abs(d):1.25,7);
     if(lush||j===0)ivy(p,x+side*.18,H+Y,z,2.15+(i%3),.22)
    }
   }
@@ -64157,7 +64367,17 @@ function sweepRoom(r,p,tile,edge){
  for(const z of [r.front,r.back]){portalWall(p,z,10.65,vault,finish,false,L,true);portalFrame(p,z,tile)}finish.side=T.DoubleSide;
  for(const b of [-1,1]){
   const x=t=>at(t)[b===1?'right':'left'];
-  const shell=grid(160,1,(t,v)=>[x(t),H+v*h,Z(t),null,t*L*.18,v*h*.18]);
+  const cut554=b!==side&&innerGallery554(r);
+  const doors555=cut554?floors555(r):[];
+  const rows555=cut554?[...doors555.flatMap(q=>[q.b,q.h]),h]:[0,h];
+  const shell=grid(160,rows555.length-1,(t,v,i,j)=>{
+   const y=rows555[j];
+   return [x(t),H+y,Z(t),null,t*L*.18,y*.18]
+  });
+  // Cut from the highest row down so earlier index offsets stay fixed.
+  for(let k=doors555.length-1;k>=0;k--){
+   const q=doors555[k];window253(shell,320*k+q.left,320*k+q.right)
+  }
   if(b===side){
    const i=shape===3?38:50,j=shape===3?77:102;
    window253(shell,i,j);wingView(r,p,b,Z(i/160),Z(j/160),z=>x((r.front-z)/L))
@@ -64167,6 +64387,7 @@ function sweepRoom(r,p,tile,edge){
   for(const y of [.35,3.4,h*.67,h-.8]){
    const skin=grid(112,1,(t,v)=>[x(t)-b*.11,H+y+v*(y>5?.48:.12),Z(t)]);
    if(b===side&&y>1.)window253(skin,shape===3?26:35,shape===3?54:72);
+   for(const q of doors555)if(y>=q.b&&y<q.h)window253(skin,Math.floor(q.left*.7),Math.ceil(q.right*.7));
    mesh(p,skin,y===.35?amberLine:y===3.4?bronze:edge,0,0,0,false);
    if(b===1)skin.setIndex(Array.from(skin.index.array).reverse())
   }
@@ -64216,7 +64437,7 @@ function sweepRoom(r,p,tile,edge){
   for(const v of [0,1])pipe(p,ivory,Array.from({length:84},(_,i)=>{const [x,z]=bank(i/83,v);return [x,H+.13,z]}),.14)
  }
   const bankDepth282=(t,j)=>{
-   const s=2.3+1.5*cos(t*TAU*3+j);
+   const s=2.3+1.5*cos(t*TAU*3+j)+(broadCourt553(r)&&j>0?1.65*max(0,sin(TAU*t*2+j))**2:0);
    if(shape!==1||L<165||W<25)return s;
    const q=at(t),u=(t-.22-.045*(j%2))*7;
    return min((q.right-q.left)*.24,s+4.6*max(0,1-u*u)**2)
@@ -64267,7 +64488,8 @@ function sweepRoom(r,p,tile,edge){
  const inner=t=>side>0?at(t).left:at(t).right;
  const tiers=min(levels,Math.floor((h-6)/9));
  for(let j=0;j<tiers;j++){
-  const y=8.3+j*9.4,start=.104+.047*j,end=.918-.026*j;
+  const offset553=broadCourt553(r)?((j+(r.detailSeed&1))%2?.039:-.024):0;
+  const y=8.3+j*9.4,start=.104+.047*j+max(0,offset553),end=.918-.026*j+min(0,offset553);
   const depth=t=>bankDepth282(t,j);
   const edgeAt=t=>inner(t)+side*depth(t);
   const ribbon=(mat,dy,dx,thickness)=>mesh(p,grid(96,1,(u,v)=>{
@@ -65633,29 +65855,40 @@ function tier(rad,y,r2,y2,skip=false){
  if(y!==56){ring(rad,y,.39,stone);ring(rad-.21,y+.28,.066,golden)}
 }
 for(let i=0;i<8;i++)tier(54,i*8,54,(i+1)*8,i>=6);
-for(let j=0;j<7;j++){const a=j*1.30/7,b=(j+1)*1.30/7;tier(54*cos(a),64+48*sin(a),54*cos(b),64+48*sin(b))}
-for(let i=0;i<piers485;i++){const a=TAU*(i+.5)/piers485,x=sin(a)*53,z=cos(a)*53;
+// One meridian from the spring of the dome to the sky. The cubic
+// shares tangents with both the ellipse and the straight upper lining.
+const roof=64+48*sin(1.3),lip=roof+86,curve559=[];
+function row559(r,y){
+ const prev=curve559.at(-1);
+ curve559.push({r,y,d:prev?prev.d+hypot(r-prev.r,y-prev.y):0})
+}
+const bend=.94,R=54*cos(bend),Y=64+48*sin(bend);
+for(let i=0;i<=24;i++){const a=bend*i/24;row559(54*cos(a),64+48*sin(a))}
+for(let i=1;i<=24;i++){
+ const t=i/24,u=1-t;
+ row559(R*u*u*u+3*(R-54*sin(bend)*.255)*u*u*t+10.8*t*t*(3-2*t),
+ Y*u*u*u+3*(Y+48*cos(bend)*.255)*u*u*t+3*(roof+6)*u*t*t+(roof+16)*t*t*t)
+}
+for(let i=1;i<=20;i++)row559(10.8,roof+16+70*i/20);
+const lining559=grid(96,curve559.length-1,(u,v,i,j)=>{
+ const {r,y,d}=curve559[j],a=TAU*u;
+ const shade=new C(0xffffff).lerp(new C(0x504466),smooth(y,91,129)).lerp(new C(0x241e41),smooth(y,129,161)).lerp(new C(0x947899),smooth(y,169,lip));
+ return [r*sin(a),y,r*cos(a),shade,16*u+.5,d/9.4]
+});
+mesh(out,lining559,new T.MeshBasicMaterial({map:tiles,vertexColors:true,side:T.DoubleSide}),0,0,0,false);
+ring(54,64,.42,stone);
+for(let i=0;i<piers485;i++){
+ const a=TAU*(i+.5)/piers485,x=sin(a)*53,z=cos(a)*53;
  const pier=box(out,stone,x,32,z,2,64,2,false);pier.rotation.y=a;
  const line=box(out,golden,x*.98,32,z*.98,.13,64,.13,false);line.rotation.y=a;
- const arc=[];for(let j=0;j<=24;j++){const b=1.3*j/24;arc.push([x*cos(b),64+48*sin(b),z*cos(b)])}pipe(out,stone,arc,.57,8)
+ const arc=[];
+ for(let j=0;j<curve559.length;j+=2){
+  const {r,y}=curve559[j],rr=r-.45;
+  arc.push([sin(a)*rr,y,cos(a)*rr])
+ }
+ pipe(out,stone,arc,.38,8)
 }
-const roof=64+48*sin(1.3),hole=54*cos(1.3);
-// Tapered oculus, opaque inside and out. Keep the moving iris below the lining.
-const throat523=new T.CylinderGeometry(10.8,hole,86,96,24,true);
-const colors523=[],pos523=throat523.attributes.position;
-for(let j=0;j<pos523.count;j++){
- const t=(pos523.getY(j)+43)/86;
- const c=new C(0x603745).lerp(new C(0x191827),smooth(t,0,.65)).lerp(new C(0x675580),smooth(t,.72,1));
- colors523.push(c.r,c.g,c.b)
-}
-throat523.setAttribute('color',new T.Float32BufferAttribute(colors523,3));
-mesh(out,throat523,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}),0,roof+43,0,false);
-for(let i=1;i<=10;i++){
- const t=i/10,y=roof+86*t,r=mix(hole,10.8,t);
- ring(r,y,i===10?.38:.22,i===10?amber:golden)
-}
-ring(hole,roof,.74,peach);ring(hole-.58,roof,.14,amber);
-const shutter417=mesh(parent,new T.RingGeometry(.001,hole+.1,128),stone,0,base+roof+.05,room.hatchZ,false);shutter417.rotation.x=-PI/2;
+ring(10.8,lip,.38,amber);
 const floorMap=map417(1536,(g,n)=>{
  g.translate(n/2,n/2);g.scale(n/112,n/112);g.fillStyle='#9c9dc5';g.fillRect(-56,-56,112,112);
  g.strokeStyle='#ee855b';g.lineWidth=2.6;
@@ -65699,7 +65932,7 @@ plants.forEach(([x,y,z,w,h,d,t],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w
  portalWall(parent,room.front-.46,10.9,15.6,wall,false,20,true);
  box(parent,stone,0,H-.48,room.front-.42,22,1.02,.86,false);
  for(const side of [-1,1])box(parent,stone,side*10.59,H+7.3,room.front-.72,.65,16.6,1.54,false);
- room.cat418={path,length:length417,base,hole,shutter417};
+ room.cat418={path,length:length417,base,profile:curve559};
  seed=saved418
 }
 function finalRotunda(p,r,wall,edge){
@@ -66318,6 +66551,8 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
  const vista267=!r.design&&!r.landmark&&!r.previewSize?.depth&&r.w>=21&&r.w<=42&&r.h>=30&&r.len>=120&&r.len<=270&&
  (r.kind==='cascade'||['river','grove','stack','balcony','lilies','lagoon'].includes(r.kind)&&r.detailSeed%3!==0)&&s===(r.detailSeed&4?1:-1);
  const mid267=z+r.len*.095,reach267=min(39,r.len*.211);
+ const flank553=broadCourt553(r)&&!r.hybrid&&!r.design&&!r.circuit508&&r.len>=108&&
+  ['gallery','stack','grove','river','balcony','lagoon','terrace'].includes(r.kind)&&s===(r.detailSeed&4?1:-1);
  if(vista267){
   const mid=mid267,reach=reach267;
   if(upperVoid(r))wallBox474(p,shadedWall,s*r.w,H+(r.h+vaultHeight526(r))*.5,mid,.52,vaultHeight526(r)-r.h,2*reach,false);
@@ -66326,15 +66561,19 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
   wingView(r,p,s,mid+reach,mid-reach,()=>s*r.w);
   for(const sign of [-1,1])wallBox474(p,shell474.get(r)||portalMat,s*(r.w-.65),H+r.h*.5,mid+sign*reach,1.5,r.h,1.36,false);
   box(p,portalMat,s*r.w,H+.51,mid,.73,1.02,2*reach,false)
- }else if(!r.landmark&&!r.hatch&&!r.dome&&!r.sweep253&&!r.circuit508&&r.kind!=='helix'&&r.h>=({grove:54,hanging:44,stack:44}[r.kind]||26)&&r.w>=19&&r.len>=80&&s===(r.detailSeed&4?-1:1)){
+ }else if(flank553||!r.landmark&&!r.hatch&&!r.dome&&!r.sweep253&&!r.circuit508&&r.kind!=='helix'&&r.h>=({grove:54,hanging:44,stack:44}[r.kind]||26)&&r.w>=19&&r.len>=80&&s===(r.detailSeed&4?-1:1)){
   // Carve one bounded opening behind the existing collision plane.
-  const span=min(74,r.len*.52),b=min(r.h*.81-10,({grove:34,hanging:25,stack:24.8,gallery:r.h>=38?18.8:9.4})[r.kind]||min(18,r.h*.37)),h=r.kind==="gallery"?8.2:min(21,r.h*.87-b),v=vaultHeight526(r);
-  const lo=z-span/2,hi=z+span/2;
+  const center553=z+(flank553?.092*s*r.len:0);
+  const span=flank553?min(56,r.len*.38):min(74,r.len*.52),b=flank553?(r.kind==='gallery'?9.4:1.4):min(r.h*.81-10,({grove:34,hanging:25,stack:24.8,gallery:r.h>=38?18.8:9.4})[r.kind]||min(18,r.h*.37)),h=r.kind==="gallery"?8.2:min(flank553?12:21,r.h*.87-b),v=vaultHeight526(r);
+  const lo=center553-span/2,hi=center553+span/2;
   for(const [a,c] of [[r.back,lo],[hi,r.front]])wallBox474(p,shadedWall,s*r.w,H+v/2,(a+c)/2,.52,v,c-a,false);
-  for(const [a,c] of [[0,b],[b+h,v]])wallBox474(p,shadedWall,s*r.w,H+(a+c)/2,z,.52,c-a,span,false);
-  const at=(u,y,d)=>[s*(r.w+7.5-7.84*d),y,mix(lo,hi,u)];
+  for(const [a,c] of [[0,b],[b+h,v]])wallBox474(p,shadedWall,s*r.w,H+(a+c)/2,center553,.52,c-a,span,false);
+  const depth553=broadCourt553(r)?14:7.5;
+  const at=(u,y,d)=>[s*(r.w+depth553-(depth553+.34)*d),y,mix(lo,hi,u)];
   arcadeDepth523(p,[[at,clamp(Math.round(span/19),3,4),b,h]],r);
-  p.userData.gallery535={side:s,mid:z,span,b,h}
+  const recess553={side:s,mid:center553,span,b,h};
+  (p.userData.recesses553??=[]).push(recess553);
+  if(!flank553||!p.userData.gallery535)p.userData.gallery535=recess553
  }else wallBox474(p,shadedWall,s*r.w,H+vaultHeight526(r)/2,z,.52,vaultHeight526(r),r.len,false);
  box(p,edge,s*(r.w-.3),H+.19,z,.11,.35,r.len,false);if(vista267){
   for(const [a,b] of [[r.back,mid267-reach267],[mid267+reach267,r.front]])
@@ -66348,7 +66587,8 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase')planCu
  const usable525=r.len-2*margin525,bays525=min(7,Math.floor(usable525/15));
  for(const yy of rows525(r,size525))for(let t=0;t<bays525;t++){
   const zz=r.front-margin525-(t+.5)*usable525/bays525;
-  if(inset505&&s===1&&yy<13||vista267&&abs(zz-mid267)<reach267+2)continue;
+  if(inset505&&s===1&&yy<13||vista267&&abs(zz-mid267)<reach267+2||
+     p.userData.recesses553?.some(a=>a.side===s&&abs(zz-a.mid)<a.span/2+1&&yy>a.b-1&&yy<a.b+a.h+1))continue;
   niche(p,s*(r.w-.37),H+yy,zz,-s*PI/2,size525,lit524(r))
  }
  }
@@ -68688,15 +68928,6 @@ spaceGroup.visible=false;
 const lip523=domeRoof524+(finalRoom.cat418?86:0);
 let spaceEntered=false;const hatchAt=(x,z)=>hypot(x,z-spaceZ)<(finalRoom.cat418?9.2:3.08);
 let trip418=null;
-function updateIris418(){
- const {shutter417,hole}=finalRoom.cat418;
- const a=spaceEntered?1:smooth(player.y,domeRoof524-43,domeRoof524-15);
- if(a===shutter417.userData.open418)return;
- shutter417.userData.open418=a;shutter417.visible=a<.99999;
- const pos=shutter417.geometry.attributes.position;
- for(let i=0;i<=128;i++){const angle=i*TAU/128;pos.setXYZ(i,hole*a*cos(angle),hole*a*sin(angle),0)}
- pos.needsUpdate=true
-}
 function catPoint418(d){
  const {path,length,base}=finalRoom.cat418;
  const p=path.getPointAt(clamp(d/length));p.y+=base;p.z+=spaceZ;return p
@@ -68768,7 +68999,21 @@ function catFlight418(dt,demand){
  dir.lerp(new V(13,spaceRoof+17,spaceZ-86).sub(p).normalize(),beyond).normalize();
  t.tilt=Math.asin(clamp(dir.y,-.999,.999));
  if(movie&&!xrActive){
-  const turn=Math.atan2(-dir.x,-dir.z)-yaw;
+  // In the shaft, horizontal tangent noise reads as roll. Guide the
+  // heading by progress and release to the island at the end of the arc.
+  const height=p.y-base,lock=smooth(height,82,102);
+  let heading=Math.atan2(-dir.x,-dir.z);
+  if(lock>0){
+   const island=Math.atan2(p.x-13,p.z-spaceZ+86);
+   const guided=mix(mix(1.51,.48,smooth(height,101,186)),island,smooth(t.distance,length-49,length));
+   if(lock===1)heading=guided;
+   else heading+=lock*Math.atan2(sin(guided-heading),cos(guided-heading));
+   const lift=smooth(height,99,120);
+   const reveal=smooth(t.distance,length-56,length);
+   const sky=Math.atan2(spaceRoof+17-p.y,Math.hypot(13-p.x,spaceZ-86-p.z));
+   t.tilt=mix(t.tilt,mix(1.512,sky,reveal),lift)
+  }
+  const turn=heading-yaw;
   yaw+=Math.atan2(sin(turn),cos(turn))*(1-exp(-dt*8));
   pitch=mix(pitch,t.tilt,1-exp(-dt*8));
   if(shot!=='cathedral'&&!spaceEntered)cutTo('cathedral');
@@ -69054,7 +69299,7 @@ function updateInterior(preview317=false){
   }
  }
  if(inExit&&finalRoom.cat418){
-  updateIris418();
+
   scene.fog.color.copy(domeAir462.color);scene.fog.density=domeAir462.density*(1-smooth(player.y,domeRoof524-13,domeRoof524+4));
   scene.background.set(0x070918);
  }
@@ -71807,7 +72052,11 @@ function airCap(x,z){
  if(inExit&&finalRoom.cat418&&z<=finalRoom.front){
   if(z>finalRoom.front-1)return doorwayCap(x);
   const rad=hypot(x,z-spaceZ)+1.5;
-  return H+15.2+48*sqrt(max(0,1-(rad/54)**2))-2.55
+  const {profile,base}=finalRoom.cat418;
+  let lo=0,hi=profile.length-1;
+  while(hi-lo>1){const mid=(lo+hi)>>1;if(profile[mid].r>rad)lo=mid;else hi=mid}
+  const a=profile[lo],b=profile[hi];
+  return base+mix(a.y,b.y,clamp((a.r-rad)/max(.00001,a.r-b.r)))-2.55
  }
  let r=roomByZ(z),l=linkByZ(z);
  if(r){let lx=localX(r,x),cap=H+r.h-(r.design?6:2.1);if(r.dome){let q=max(hypot(lx/r.w,(z-r.curve.mid)/r.curve.depth),abs(z-r.curve.mid)/(r.len/2));cap+=r.dome*sqrt(max(0,1-q*q))}
@@ -76252,6 +76501,7 @@ filmStart.onchange=()=>{
 addEventListener('keydown',e=>{
  if(gardenTest433&&running302)return;
  if(!movie||settings.open||dlg.open||startScreen.open)return;
+ if(e.code==='KeyP'&&photo557)return;
  const button=e.target instanceof HTMLButtonElement;
  const answerKey=!button&&!e.repeat&&(e.code==='Enter'||e.code==='Digit1')&&dialogueReady372();
  // Accepting a dialogue reply is not scene exploration or HUD activity.
@@ -76837,6 +77087,7 @@ function bakeField(s,ambientOnly515=false){
   // Every chamber has a lit side, a sheltered side and protected entrances.
   const contrast461=.14+.47*towardDay324-.09*towardNight324;
   const recess461=new Float32Array(64);
+  const wide553=broadCourt553(s),shade553=new Float32Array(64);
   const openCourt287=s.landmark==='oculus'||(!s.landmark&&!s.hatch&&
    !['original','violet','cascade','lagoon'].includes(s.kind)&&(pick===0||pick===4));
   const shade=openCourt287?.075:s.hatch?.14:s.landmark==='terraces'?.26:s.landmark?.35:
@@ -76865,6 +77116,12 @@ function bakeField(s,ambientOnly515=false){
    const half=(bounds.right-bounds.left)*.5;
    const reach=max(half,1),endDistance=min(t,1-t)*s.len;
    const phase=TAU*t+pick*.7;
+   // Separate pools of light on opposite banks. Follow the actual cross
+   // section of a bend, fading out at the throat and at both doorways.
+   const fade553=wide553?smooth(half,11,21)*smooth(endDistance,9,24):0;
+   const wave553=phase*1.83+(s.detailSeed%11)*.37;
+   const left553=fade553*(.22+.53*smooth(cos(wave553),-.81,.62));
+   const right553=fade553*(.24+.49*smooth(cos(wave553*1.12+2.13),-.69,.77));
    for(let i=0;i<64;i++){
     const x=2*i-63-(s.cx||0)-bounds.x;
     const side=smooth(abs(x),max(4.4,reach*.43),max(7.,reach*.96));
@@ -76872,6 +77129,7 @@ function bakeField(s,ambientOnly515=false){
     const edge=max(side,corner)*smooth(half,5.5,11);
     const pocket=.92+.08*sin(phase*2+(x>0?1.4:-1.4));
     edge281[i]=strength281*edge*pocket;
+    if(wide553)shade553[i]=smooth(abs(x),max(8,reach*.45),reach*.96)*(x<0?left553:right553);
     const away461=1-smooth(x,-.72*reach,.34*reach);
     recess461[i]=max(corner*.94,side*(.35+.65*away461)*pocket,away461*.55*(1-pocket)*6);
     // Broad shade under the side galleries. Keep the path and light wells legible.
@@ -76907,7 +77165,7 @@ function bakeField(s,ambientOnly515=false){
      const under451=shade451[i]*(1-roof)*(.55+.45*doors);
      const shelter461=fieldBytes[k]/255;
      const shade461=max(shelter461*(.21+.41*towardDay324-.12*towardNight324),
-       contrast461*recess461[i]*(1-.48*roof))*(1-opening*sky473);
+       contrast461*recess461[i]*(1-.48*roof),shade553[i]*(.91+.09*roof)*(1-.25*towardNight324))*(1-opening*sky473);
      const lifted448=(amb+day448*rim448*max(0,1-amb)*.67)*(1-.27*under451)*(1-shade461);
      const mouth448=opening*sky473*.32;
      fieldBytes[k]=Math.round(255*(1-.85*mix(lifted448,max(lifted448,.99),mouth448)));
@@ -81535,7 +81793,10 @@ function ahead486(r,start,arrival,reverse=false){
  const sample=z=>new V(cx+guideRoomBaseX(r,z)+guideCorrection(r,z)[0],H+revealRailHeight(r,z)+guideCorrection(r,z)[1]+.85,z);
  const aim=sample(mid),at=sample(ez);
  aim.y+=1.6;
- const gallery535=stillFlight501()&&!arrival&&!reverse&&r.group.userData.gallery535;
+ const arch556=!arrival&&!reverse&&ratio>1.08&&r.group.userData.angles556?.find(a=>abs(a.z-mid)<10&&abs(a.y-aim.y)<5.2);
+ const across553=!!arch556||broadCourt553(r)&&!arrival&&!reverse&&ratio>1.08&&((r.detailSeed>>>3)&3)!==0;
+ const side556=arch556?-r.sweep253.side:sideFocus553(r);
+ const gallery535=(stillFlight501()||across553)&&!arrival&&!reverse&&r.group.userData.gallery535;
  const frame535=gallery535&&abs(mid-gallery535.mid)<gallery535.span*.5+10;
  const subject=frame535?gallery535.side*4:subject520(r,mid);
  if(frame535){
@@ -81547,7 +81808,9 @@ function ahead486(r,start,arrival,reverse=false){
   aim.y+=min(1.2,max(0,(H+gallery535.b-aim.y)*.19))
  }
  if(feature526&&subject&&(!frame535||ratio>=1))aim.x+=Math.sign(subject)*min(1.65,r.w*.045);
- const preferred=subject?-Math.sign(subject):-(shot420.lastLens520||shot420.side);
+ if(across553)aim.x+=side556*min(3.4,r.w*.11);
+ if(arch556)aim.y=mix(aim.y,arch556.y,.2);
+ const preferred=across553?-side556:subject?-Math.sign(subject):-(shot420.lastLens520||shot420.side);
  const lintel525=stillFlight501()&&(falls525||arrival&&reverse);
  for(const sign of (lintel525?[0,preferred,-preferred]:[preferred,-preferred])){
   const eye=new V(at.x+sign*(reverse?2.6:frame535&&sign===preferred?min(r.w*.51,ratio<1?max(2.4,ratio*6):min(16,ratio*10)):min(r.w*.34,ratio<1?7:12)),clamp(sign===0?min(aim.y+6.8,max(at.y+4,H+entryH+.5)):at.y+(reverse?1:feature526?4.25:2),H+4,H+r.h-4),ez);
@@ -83156,7 +83419,7 @@ let startCinema=run?!!run.cinema:!!location.hash&&!shortcut457(location.hash)&&!
 try{
  const restart=JSON.parse(sessionStorage.getItem('everhalls-next'));
  sessionStorage.removeItem('everhalls-next');
- if(!run&&!hallEntry448&&!mode302&&location.hash&&restart?.seed===worldSeed){endless.checked=restart.endless;startCinema=restart.cinema===true;replace497(null,'',location.href.split('#')[0])}
+ if(!run&&!command556&&!hallEntry448&&!mode302&&location.hash&&restart?.seed===worldSeed){endless.checked=restart.endless;startCinema=restart.cinema===true;replace497(null,'',location.href.split('#')[0])}
 }catch{}
 resetRoute();
 
@@ -83744,7 +84007,7 @@ function animate(){
  if(gardenFirst432&&elapsed>.050&&prep441.last&&now-prep441.last<elapsed*1000+1){
   prep441.paused++;hold433=max(hold433,now+min(1800,elapsed*2600))
  }
- frameCost=mix(frameCost,Math.min(elapsed,.25),.09);pollPad(dt);if(lightingDirty){lightingDirty=false;streamLights();viewDirty=true;if(menuPaused)checkedDraw()}if(menuPaused&&!firstDraw)return;if(movie&&paused&&!firstDraw){if(!viewDirty)return;viewDirty=false;positionView();flightView(0);if(closeScene())farewell(0);checkedDraw();return;}time+=dt;frame++;priorPosition.copy(player);
+ frameCost=mix(frameCost,Math.min(elapsed,.25),.09);pollPad(dt);if(lightingDirty){lightingDirty=false;streamLights();viewDirty=true;if(menuPaused)checkedDraw()}if(menuPaused&&!firstDraw){if(photo557?.pending){checkedDraw();photo557.capture();photo557.schedule()}return}if(movie&&paused&&!firstDraw){if(!viewDirty)return;viewDirty=false;positionView();flightView(0);if(closeScene())farewell(0);checkedDraw();if(photo557?.pending)photo557.capture();return;}time+=dt;frame++;priorPosition.copy(player);
  if(xrActive&&needsHeight)fitWizard();
  if(xrActive&&vrOptionsFrame()){diag301.last=0;time-=dt;return}updateDoors(dt);process(dt);
  updateBoost(dt);if(finale.locked){if(xrActive)updateVR(dt)}else if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
@@ -83777,7 +84040,7 @@ function animate(){
  // Apply the adaptive framebuffer size BEFORE drawing, never after the frame.
  consider308(elapsed*1000);tuneResolution(elapsed);drawStart=performance.now();if(player.z>-20){const moving=[smallJaw,lipReach,jaw].some(v=>v>0&&v<1),pose=[smallJaw,lipReach,jaw].map(v=>v===0?'0':v===1?'1':'m').join('');if(pose!==lastShadowPose||!pc&&moving&&frame%30===0){lastShadowPose=pose;renderer.shadowMap.needsUpdate=true}}flight308.trace=true;flight308.programs.length=0;created306=flight308.programs;renderer.trace306=note306;phase306='main';
  timing308.priorQueue=score?.queue308?.()||0;
- try{checkedDraw()}finally{renderer.trace306=null;flight308.trace=false}
+ try{checkedDraw();if(photo557?.pending)photo557.capture()}finally{renderer.trace306=null;flight308.trace=false}
  if(current440)current440.cpu=[drawStart-now,flight308.endR-flight308.beginR,flight308.endMain-flight308.endR,performance.now()-flight308.endMain];
  if(gardenTest433||live438)sampleGarden433(now);record301(now,performance.now());if(stats)pcDone(now,pc);
  if(pace533&&!xrActive&&!firstDraw&&!contextPaused&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}if(frame>1&&!firstDraw&&!launchFailed&&(!questStartup||time>1.5))stageAhead();
@@ -87275,16 +87538,18 @@ function rtx502(gl){
  }catch{return false}
 }
 function flightJobs487(jobs,reflect,extra497=false){
- const next=destinationFor(2),exit=links[chambers.indexOf(next)],seen=new Set(),buckets=[[],[],[],[],[],[]];
+ const here=command556&&visit556>1?routeNumber:1;
+ const first=destinationFor(here),nearHall=links[chambers.indexOf(first)];
+ const next=destinationFor(here+1),exit=links[chambers.indexOf(next)],seen=new Set(),buckets=[[],[],[],[],[],[]];
  // A clear view through the second exit can show third-room geometry
  // seconds before handoff. Use only existing objects, never build a room here.
- const far=destinationFor(3),beyond=far&&links[chambers.indexOf(far)];
+ const far=destinationFor(here+2),beyond=far&&links[chambers.indexOf(far)];
  let farCount=0;
  // Keep real renderer layouts including vertex colors and instancing.
  // Avoid populating the driver queue with dialogue and procession assets.
  const env=jobs.find(j=>j.env);jobs.length=0;
- for(const [section,title,rank] of [[entry439,'Hands',0],[links[0],'Hall',0],[next,'Chamber',1],[wizardAssets,'Rider',2],[castAssets,'Flight',2],
-    [chambers[0],'Atrium',2],[exit,'Far hall',3],[far,'Distant architecture',3],[beyond,'Distant passage',3]]){
+ for(const [section,title,rank] of [[entry439,'Hands',0],[nearHall,'Hall',0],[next,'Chamber',1],[wizardAssets,'Rider',2],[castAssets,'Flight',2],
+    [first,'Atrium',2],[exit,'Far hall',3],[far,'Distant architecture',3],[beyond,'Distant passage',3]]){
   if(!section||section.pending251)continue;
   for(const j of preloadLists.get(section)?.jobs||[]){
    const o=j.object,m=o?.material,g=o?.geometry;
@@ -89143,6 +89408,27 @@ function stage536(done){
   try{tick()}catch(e){console.warn('Opening preview unavailable',e);finish('fallback')}
  }
 }
+// Enter each real threshold in order. Keep the generator, light atlas,
+ // adjacent halls, reverse traversal, visit counts and elevation history.
+ function enterVisit556(){
+  if(document.hidden||contextPaused||restarting)return;
+  try{
+   const n=routeNumber,from=destinationFor(n),entrance=chambers[deckIndex(n)+1];
+   bootText.textContent='Preparing room '+(n+1)+' of '+visit556;
+   const next=n+1;
+   if(next<exitAt&&needs286(next)){realizeRoom(next,true);return}
+   player.copy(line290(from.back+1));advanceRoute();
+   player.z=entrance.front-2.4;advanceRoute();
+   if(routeNumber!==next)throw Error('Room handoff failed at '+n);
+   prepareLeg();
+   player.copy(line290(player.z));priorPosition.copy(player);ghPreviousPlayer.copy(player);
+   yaw=ghHeading=sightline(player.z);guideAltitude=player.y;
+   cache306.valid=false;lastLightZ=Infinity;updateInterior();
+   if(routeNumber===visit556){
+    engineFrame=null;verifyWorld();finishVisit556()
+   }
+  }catch(e){console.error(e);engineFrame=null;stopLaunch('Could not prepare room '+visit556+'. Please retry.')}
+ }
 function firstFrame(){
  try{
   if(!quest501&&renderer.xr.isPresenting){
@@ -89161,7 +89447,24 @@ function firstFrame(){
    E302('bar302').hidden=false;E302('pass302').textContent='Cinematic garden · 2×';
    E302('progress302').removeAttribute('value');syncScreenLock()
   }
+  if(final559)visit556=normalExit;
+  if(command556&&visit556>normalExit){
+   if(command556.explicit556&&!command556.endless){
+    engineFrame=null;stopLaunch('This journey ends at room '+normalExit+'. Remove endless=0 to continue beyond the dome.');return
+   }
+   command556.endless=true;document.getElementById('start-endless').checked=true
+  }
+  if(command556)endless.checked=command556.endless;
   if(flight487)mount487(true);else if(run?.skip)skipFlight.onclick();
+  if(command556&&visit556>1){
+   endless.checked=command556.endless;endless.onchange();prepareLeg();updateInterior();
+   engineFrame=enterVisit556;return
+  }
+  finishVisit556()
+ }catch(e){console.error(e);stopLaunch('ForeverWalls could not start. Please retry.')}
+}
+function finishVisit556(){
+ try{
   if(startCinema&&!xrActive)beginMovie();else if(run&&!run.prelaunch316&&!xrActive)rememberCinema371(false);
   syncFlightMenu();resize();positionView();if(flight487)updateGhoulith(0);inside.visible=flight487;spaceGroup.visible=false;
   updateInterior();renderer.shadowMap.needsUpdate=true;
@@ -89262,7 +89565,7 @@ function startSaver457(){
  status552.textContent='Route seed · '+worldSeed;
  function load552(n){
   if(!n){status552.textContent='Enter four words or a number from 1 to 4294967295.';return}
-  const url=new URL(location.href);url.searchParams.set('saverSeed',seedWords(n));url.hash='screensaver';
+  const url=new URL(location.href);url.searchParams.delete('room');url.searchParams.set('saverSeed',seedWords(n));url.hash='screensaver';
   if(url.href===location.href)location.reload();else location.assign(url.href)
  }
  new552.onclick=()=>load552(freshSeed());
@@ -89501,6 +89804,7 @@ function startSaver457(){
  }
  function openShot(){
   const n=routeNumber=abs(shots[index]);
+  status552.textContent='Room '+(index+1)+' / '+shots.length+' · Seed '+worldSeed;
   for(let k=max(2,n-1);k<=min(exitAt-1,n+1);k++)realizeRoom(k);
   const r=destinationFor(n),l=links[deckIndex(n)];
   if(wood319?.upper319)wood319.routeProfile=n===canopyVisit319?wood319.upper319:wood319.lower319;
@@ -89521,8 +89825,29 @@ function startSaver457(){
   // Only use subjects with a clear line across the room, within the lens.
   let subject495=false;
   if(angle===1&&!fly){
-   const bank=!pref.cast&&waterFrame457(r,r.front-max(15,r.len*.15));
-   if(bank){eye.copy(bank.eye);aim.copy(bank.aim)}
+   // Plan a view across a real opening once per shot. Keep the rider
+   // pass and bridge lenses separate, and retain the pool fallback.
+   let gallery556=null;
+   if(!pref.cast&&r.group.userData.angles556){
+    let best=-Infinity;
+    for(const a of r.group.userData.angles556){
+     const dz=z-a.z,dx=a.x+r.cx-x;
+     if(dz<6||dz>40||abs(dx)<7)continue;
+     const score=(a.j===1?6:a.j===2?3:0)-abs(dz-18)*.36;
+     if(score<=best)continue;
+     const from=new V(x,a.y+.65,z),toward=new V(a.x+r.cx,a.y,a.z);
+     if(!lens520(r,from,toward))continue;
+     const samples=ceilSafe(hypot(dx,dz)/1.25);
+     let clear=true;
+     for(let m=0;m<samples-2&&clear;m++){
+      const u=m/samples;
+      clear=guideRoomClear(r,x-r.cx+dx*u,z-dz*u,a.y-H+.65*(1-u),.65)
+     }
+     if(clear){gallery556={eye:from,aim:toward};best=score}
+    }
+   }
+   const bank=gallery556||(!pref.cast&&waterFrame457(r,r.front-max(15,r.len*.15)));
+   if(bank){eye.copy(bank.eye);aim.copy(bank.aim);subject495=!!gallery556}
    else{
     const shift=side*(upright?.85:1.8);
     if(guideRoomClear(r,x+shift-r.cx,z,eye.y-H,.75))eye.x+=shift;
@@ -89550,6 +89875,18 @@ function startSaver457(){
     [side*.053,.052,-.032,-side*.28,upright?-11:-14]
   }
   if(reverse)view=[-side*.041,-.025,.048,side*.21,-3];
+  // A return view across the court. Keep the existing framing for bridges,
+  // riders, tracked details and rooms where a pier interrupts the view.
+  if(reverse&&!wide&&!pref.cast&&broadCourt553(r)){
+   const sign553=sideFocus553(r),offset=sign553*r.w*(upright?.29:.52);
+   const cross=aim.clone();cross.x+=offset;
+   let clear=lens520(r,eye,cross);
+   for(let j=1;j<=14&&clear;j++){
+    const t=j/15;
+    clear=guideRoomClear(r,mix(eye.x,cross.x,t)-r.cx,mix(eye.z,cross.z,t),mix(eye.y,cross.y,t)-H,.58)
+   }
+   if(clear)aim.copy(cross)
+  }
   if(wide){eye.copy(wide.eye);aim.copy(wide.aim)}
   if(!wide&&!fly&&!pref.cast){
    // Keep both ends of the existing slow dolly clear of the architecture.
@@ -89663,10 +90000,13 @@ function startSaver457(){
  }
  on476(document,'visibilitychange',()=>{last=0});
  for(let n=start;n<start+count457;n++)shots.push(n);
+ // Complete the same consecutive section builds as advancing through the
+ // loop. The requested composition still uses openShot and the regular draw.
+ index=(visit556-1)%shots.length;
  let cursor=start-1;
  engineFrame=()=>{
-  if(cursor<=start+1){
-   bootText.textContent='Preparing first view · '+(cursor-start+2)+' of 3';
+  if(cursor<=start+index+1){
+   bootText.textContent='Preparing room '+(index+1)+' · '+(cursor-start+2)+' of '+(index+3);
    realizeRoom(cursor++);return
   }
   bootText.textContent='Lighting the first view';
@@ -89887,6 +90227,140 @@ function show501(){
  panel302.scrollTop=0
 }
 
+var photo557;
+if(!mode302&&!quest501&&!saver457&&!labName&&!portals507&&!minimalBoot)photo557=setupPhotos557();
+function setupPhotos557(){
+ const gl=renderer.getContext(),shots=[],limit=(desktop?128:48)*1048576;
+ if(!gl.blitFramebuffer)return;const format=gl.getContextAttributes()?.alpha?gl.RGBA8:gl.RGB8;
+ const make=(tag,id,parent,txt='')=>{const n=document.createElement(tag);if(id)n.id=id;n.textContent=txt;parent.append(n);return n};
+ const hudEl=document.getElementById('hud'),mark=make('button','mark557',hudEl),note=make('output','note557',hudEl);
+ mark.setAttribute('aria-label',mark.title='Bookmark shot (P)');
+ mark.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h4l2-3h6l2 3h4v13H3Z" stroke-linejoin="round"/><circle cx="12" cy="13" r="4"/></svg>';
+ const open=make('button','galleryOpen557',settings);
+ document.getElementById('menu-shortcuts').after(open);
+ const gallery=make('dialog','gallery557',document.body),head=make('header','',gallery),title=make('strong','',head,'Shot gallery'),back=make('button','',head,'Back'),info=make('p','',gallery),grid=make('section','',gallery);
+ gallery.setAttribute('aria-label','Shot gallery');
+ let serial=0,used=0,busy=false,job=0,timer,selected=null;
+ const count=()=>open.textContent='Shot gallery  ·  '+shots.length;
+ count();
+ function tell(msg){note.textContent=msg;window.clearTimeout(timer);timer=window.setTimeout(()=>note.textContent='',2100)}
+ function request(){
+  if(xrActive||startScreen.open||settings.open||testingMusic||contextPaused||restarting||document.querySelector('dialog[open]'))return;
+  api.pending=true;if(movie&&paused)viewDirty=true
+ }
+ listen(mark,'click',request);
+ listen(window,'keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))request()},true);
+ function free(s){
+  if(s.fb){gl.deleteFramebuffer(s.fb);gl.deleteRenderbuffer(s.rb);used-=s.bytes;s.fb=s.rb=null}
+ }
+ function remove(s){
+  free(s);for(const url of [s.url,s.thumb])if(url)URL.revokeObjectURL(url);
+  shots.splice(shots.indexOf(s),1);count()
+ }
+ function clear(){
+  api.pending=false;selected=null;gallery.close();grid.replaceChildren();while(shots.length)remove(shots[0]);serial=0;note.textContent=''
+ }
+ function capture(){
+  api.pending=false;
+  if(xrActive||contextPaused||renderer.getRenderTarget())return tell('Shot unavailable');
+  const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,bytes=w*h*4;
+  if(!bytes)return;
+  if(used+bytes>limit)return tell('Buffer full · Open Shot gallery');
+  const s={w,h,bytes};
+  try{
+   const room=roomByZ(player.z);
+   Object.assign(s,{id:serial+1,seed:worldSeed,route:routeNumber,place:room?.name||(linkByZ(player.z)?'Hallway':current280?.name||stage),
+    time,position:player.toArray(),camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,zoom:camera.zoom});
+   s.details={stage,cinematic:!!movie,endless:endless.checked,angleMode,roomKind:room?.kind,detailSeed:room?.detailSeed,
+    lighting:{motif:room?.motif322,level:room?.level324,exposure:renderer.toneMappingExposure,toneA:toneA.value.toArray(),toneB:toneB.value.toArray(),printWeights:printWeights.value.toArray()},
+    reflections:{quality:quality306,water:liveMirrors,floor:liveFloorMirrors},
+    subjects:[ghoulith,mage].map((o,i)=>({name:i?'Wizard':'Ghoulith',visible:o.visible,matrixWorld:o.matrixWorld.toArray()}))};
+   s.fb=gl.createFramebuffer();s.rb=gl.createRenderbuffer();used+=bytes;
+   if(!s.fb){gl.deleteRenderbuffer(s.rb);used-=bytes}if(!s.fb||!s.rb)throw Error('No photo buffer');
+   gl.bindRenderbuffer(gl.RENDERBUFFER,s.rb);
+   gl.renderbufferStorage(gl.RENDERBUFFER,format,w,h);
+   gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,s.fb);
+   gl.framebufferRenderbuffer(gl.DRAW_FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,s.rb);
+   gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+   shots.unshift(s);serial++;count();tell('Shot '+serial+' bookmarked')
+  }catch(err){free(s);tell('Shot unavailable');console.warn(err)}
+  finally{gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null)}
+ }
+ function show(){
+  count();if(!gallery.open)return;
+  title.textContent=selected?'Shot '+selected.id:'Shot gallery · '+shots.length;
+  info.textContent=shots.length?'Local to this run. PNGs include world seed and camera data. Save before leaving.':'Tap the camera or press P during play to bookmark a shot.';
+  grid.classList.toggle('single',!!selected);
+  const cards=[];
+  for(const s of selected?[selected]:shots){
+   const card=s.card??=document.createElement('article');
+   if(!card.childNodes.length){
+    if(s.url){
+     const pic=make('button','',card),img=make('img','',pic);
+     img.alt='View shot '+s.id;img.src=s.thumb;pic.onclick=()=>{selected=selected?null:s;show();gallery.scrollTop=0};
+     s.img=img
+    }else make('div','',card,s.failed?'Photo unavailable':'Preparing photo…');
+    make('b','',card,'#'+s.id+' · '+s.place);
+    make('small','',card,(s.route?'Route '+s.route+' · ':'')+s.w+' × '+s.h);
+    const row=make('footer','',card);
+    if(s.url){const a=make('a','',row,'Save PNG');a.href=s.url;a.download='ForeverWalls-'+s.seed+'-'+s.id+'.png'}
+    const del=make('button','',row,'Delete');del.onclick=()=>{remove(s);selected=null;show()}
+   }
+   if(s.img&&s.img.src!==(selected?s.url:s.thumb))s.img.src=selected?s.url:s.thumb;
+   cards.push(card)
+  }
+  grid.replaceChildren(...cards)
+ }
+ const blob=(c,type)=>new Promise((resolve,reject)=>c.toBlob(v=>v?resolve(v):reject(Error('Encoding failed')),type));
+ // Insert a standard PNG tEXt chunk before IEND without decoding or copying IDAT.
+ function annotated(png,s){
+  const record={schema:'ForeverWalls/1',build:window.fwBuildName,shot:s.id,worldSeed:s.seed,seedWords:seedWords(s.seed),
+   route:s.route,location:s.place,worldTimeSeconds:s.time,playerXYZ:s.position,
+   camera:{matrixWorld:s.camera,projectionMatrix:s.projection,matrixOrder:'column-major',verticalFovDegrees:s.fov,zoom:s.zoom},
+   pixels:[s.w,s.h],...s.details};
+  const json=JSON.stringify(record).replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  const data=new TextEncoder().encode('tEXtForeverWalls\0'+json),chunk=new Uint8Array(data.length+8),view=new DataView(chunk.buffer);
+  view.setUint32(0,data.length-4);chunk.set(data,4);
+  let crc=0xffffffff;
+  for(const v of data){crc^=v;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  view.setUint32(data.length+4,~crc);
+  return new Blob([png.slice(0,-12),chunk,png.slice(-12)],{type:'image/png'})
+ }
+ function schedule(){if(!job&&!busy&&gallery.open&&settings.open&&shots.some(s=>s.fb&&!s.failed))job=requestAnimationFrame(prepare)}
+ async function prepare(){
+  job=0;if(!gallery.open||!settings.open||contextPaused)return;
+  const s=shots.find(x=>x.fb&&!x.failed);if(!s)return;
+  busy=true;
+  try{
+   const {w,h}=s,c=document.createElement('canvas');c.width=w;c.height=h;
+   const ctx=c.getContext('2d',{alpha:false}),pixels=ctx.createImageData(w,h),data=pixels.data;
+   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,s.fb);
+   try{
+    if(gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete photo');
+    gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(data.buffer))
+   }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)}
+   const stride=4*w,row=new Uint8ClampedArray(stride);
+   for(let y=0;y<Math.floor(h/2);y++){
+    const a=y*stride,b=(h-y-1)*stride;row.set(data.subarray(a,a+stride));data.copyWithin(a,b,b+stride);data.set(row,b)
+   }
+   ctx.putImageData(pixels,0,0);
+   const t=document.createElement('canvas'),scale=Math.min(1,384/Math.max(w,h));
+   t.width=Math.max(1,Math.round(w*scale));t.height=Math.max(1,Math.round(h*scale));
+   t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+   const [png,thumb]=await Promise.all([blob(c,'image/png'),blob(t,'image/jpeg')]);
+   c.width=t.width=0;
+   if(shots.includes(s)){s.url=URL.createObjectURL(annotated(png,s));s.thumb=URL.createObjectURL(thumb);free(s);s.card=null}
+  }catch(err){s.failed=true;s.card=null;free(s);console.warn(err)}
+  finally{busy=false;show();schedule()}
+ }
+ open.onclick=()=>{gallery.showModal();show();schedule()};
+ back.onclick=()=>{if(selected){selected=null;show()}else gallery.close()};
+ gallery.onclose=()=>{selected=null;grid.replaceChildren();for(const s of shots)if(s.img)s.img.src=s.thumb};
+ listen(settings,'close',()=>gallery.close());
+ listen(renderer.domElement,'webglcontextlost',()=>{api.pending=false;for(const s of shots)if(s.fb){free(s);s.failed=true;s.card=null}show()});
+ cleanups.push(()=>{clear();cancelAnimationFrame(job);window.clearTimeout(timer);for(const el of [mark,note,open,gallery])el.remove()});
+ const api={pending:false,capture,clear,schedule};return api
+}
 register476();engineFrame=quest501?null:saver457?startSaver457:firstFrame;
 if(quest501)launch501();
 if(!run||run.applyAA316)renderer.setAnimationLoop((...args)=>{

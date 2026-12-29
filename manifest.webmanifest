@@ -1,0 +1,35 @@
+{
+  "name": "ForeverWalls",
+  "short_name": "ForeverWalls",
+  "display": "standalone",
+  "start_url": "https://halls.m00k.me/",
+  "scope": "./",
+  "background_color": "#05030b",
+  "theme_color": "#05030b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
