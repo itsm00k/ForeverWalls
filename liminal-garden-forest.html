@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 572</title>
+<title>ForeverWalls · Beta 573</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -601,6 +601,11 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 #options #graphics-note{font:11px/1.45 system-ui;color:#afc8c7}
 #options #pc-report{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d6e8df;padding:10px 12px;background:#091d26;border:1px solid #4f6c70;border-radius:10px}
 #options #pc-report[hidden],#options #manual301[hidden],#options #status301:empty{display:none}
+#frameRow573[hidden]{display:none!important}
+body.film573{background:#000}
+body.film573>canvas.filmView573{position:fixed;left:var(--left573);top:var(--top573)}
+body.film573 #hud{background-size:var(--width573) var(--height573);background-repeat:no-repeat;background-position:var(--left573) var(--top573)}
+body.film573 #hud :is(#film-text,#eye-caption,#counsel,#invite,#orb-line){max-width:calc(var(--width573) - 20px)!important;min-width:0!important;overflow-wrap:anywhere}
 #options #recent572[hidden]{display:none!important}
 #options #recent572,#options #brief308,#options #copy301{background:#20474b;border:1px solid #9cdbce88;color:#c5f6e8;font-weight:600}
 #options #device301,#options #manual301{box-sizing:border-box;min-width:0;width:100%;font:16px system-ui;background:#0e232e;color:#fff5e0;border:1px solid #719491;border-radius:9px;padding:9px;user-select:text;-webkit-user-select:text}
@@ -1102,6 +1107,7 @@ if(window.boot440){
 <button id="apply302" hidden>Apply AA &amp; resume</button>
 <label class="setting">Render resolution<select id="res302"><option value="0">Preset limit</option><option value="50">50%</option><option value="75">75%</option><option value="100">100% · Native</option><option value="125">125%</option></select></label>
 <small id="size302"></small>
+<label class="setting" id="frameRow573">Framing<select id="frame573"><option value="auto">Fit window</option><option value="portrait">Portrait · 9:16</option></select></label>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
 <div id="limits302"><label>Adaptive min<select id="min302"></select></label><label>Adaptive max<select id="max302"></select></label></div>
 <small id="range302">Adaptive limits are percentages of the chosen render resolution.</small><div id="surface569"><label class="setting" for="ref306">Live reflections<select id="ref306" aria-describedby="refNote306"><option value="Off">Off</option><option value="Economy">Economy</option><option value="Balanced">Balanced</option><option value="Full">Full</option></select></label><small id="refNote306" aria-live="polite" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="adaptive-ref308">Adaptive reflections<input id="adaptive-ref308" type="checkbox" aria-describedby="refInfo308"></label><small id="refInfo308" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="live-mirrors">Water mirrors<input id="live-mirrors" type="checkbox"></label><label class="setting" for="live-floor-mirrors">Polished floors<input id="live-floor-mirrors" type="checkbox"></label><label class="setting" for="tile-geometry">Tile detail<input type="checkbox" role="switch" id="tile-geometry" checked></label></div><label class="setting" for="pc-stats">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small id="pc-report" hidden></small>
@@ -57078,6 +57084,7 @@ function splashOptions499(signal){
    }
    const aa=pick('Antialiasing','fw302-aa','auto','aa302');if(preset.value==='retro'){aa.value='off';aa.disabled=true}
    pick('Resolution','fw302-res',0,'res302');
+   if(!/OculusBrowser|Quest/i.test(navigator.userAgent))pick('Framing','fw.frame573','auto','frame573');
    const adaptive=check('Adaptive resolution','fw-adaptive-resolution',true,'1','0',sync);
    const limits=[40,50,60,62,70,75,80,85,90,95,100];
    const low=pick('Minimum','fw302-lo',62,limits,v=>{if(+v>+high.value)save('fw302-hi',high.value=v)});
@@ -57298,7 +57305,23 @@ function recover315(){
 }
 const view315=quest501?null:recover315();
 let pinned315=!!view315,native315=false,attempt315=0,rotated315=false;
-const width315=()=>pinned315?view315.w:innerWidth,height315=()=>pinned315?view315.h:innerHeight,dpr315=()=>pinned315?view315.dpr:devicePixelRatio;
+const frame573=E302('frame573'),allow573=!mode302&&!labName&&!saver457&&!questStartup&&!quest501&&!minimalBoot;
+E302('frameRow573').hidden=!allow573;
+let filmActive573=false,fw573=0,fh573=0;
+frame573.value=allow573&&read499('fw.frame573')==='portrait'?'portrait':'auto';
+function fit573(w,h,enabled){
+ filmActive573=enabled&&allow573&&frame573.value==='portrait'&&w>=9&&h>=16;
+ document.body.classList.toggle('film573',filmActive573);
+ if(!filmActive573)return;
+ const unit=Math.floor(Math.min(w/9,h/16));
+ fw573=9*unit;fh573=16*unit;
+ const css=document.body.style;
+ css.setProperty('--left573',Math.floor((w-fw573)/2)+'px');
+ css.setProperty('--top573',Math.floor((h-fh573)/2)+'px');
+ css.setProperty('--width573',fw573+'px');css.setProperty('--height573',fh573+'px')
+}
+fit573(innerWidth,innerHeight,true);if(filmActive573){camera.aspect=fw573/fh573;camera.updateProjectionMatrix()}
+const width315=()=>pinned315?view315.w:filmActive573?fw573:innerWidth,height315=()=>pinned315?view315.h:filmActive573?fh573:innerHeight,dpr315=()=>pinned315?view315.dpr:devicePixelRatio;
 
 
 // Budget is a planning target for preloads, never an unlocked frame gate.
@@ -57315,7 +57338,7 @@ if(!renderer)try{
  if(!minimalBoot)bootRetry.onclick=retrySafe;
  bootRetry.hidden=false;return
 }
-renderer.compact434=desktop;sharedRenderer=renderer;const canvas=renderer.domElement;canvas.style.imageRendering=retro500()?'pixelated':'';if(!canvas.isConnected)document.body.append(canvas);
+renderer.compact434=desktop;sharedRenderer=renderer;const canvas=renderer.domElement;canvas.style.imageRendering=retro500()?'pixelated':'';canvas.classList.add('filmView573');if(!canvas.isConnected)document.body.append(canvas);
 const gl302=renderer.getContext(),limit302=Math.min(gl302.getParameter(gl302.MAX_RENDERBUFFER_SIZE),gl302.getParameter(gl302.MAX_TEXTURE_SIZE));
 const nativeSamples331=gl302.getContextAttributes()?.antialias?gl302.getParameter(gl302.SAMPLES):0;
 let samples302=nativeSamples331,aaActual302=samples302>0,activeRequest331=contextAA302;
@@ -58309,6 +58332,17 @@ const reflection=new T.WebGLRenderTarget(renderer.capabilities.isWebGL2?320:256,
 reflection.mirror436=true;
 // The linear mirror and display share a program, including on flat Android WebGL2.
 let testState546=game569?Object.assign(test546.begin(),{kind:silentTest571?"SILENT":"GAMEPLAY"}):gardenTest433&&!quest501?test546.begin():run?.new546?test546.begin(false,true):null;
+// UA and touch describe the layout. Only positive host evidence changes scheduling.
+function appleMobileHost573(gl,ua){
+ if(desktop||questStartup||quest501||!/(?:Mobile|Android)/i.test(ua)||!/Chrome\//.test(ua)||/Edg|OPR|Oculus|; wv\)/i.test(ua))return false;
+ try{
+  const ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const name=ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+  return !!name&&/ANGLE Metal Renderer:\s*Apple M\d+\b/i.test(name)
+ }catch{return false}
+}
+const emulated573=appleMobileHost573(gl302,navigator.userAgent);
+const host573=desktop||emulated573;
 const android439=!questStartup&&/Android/i.test(navigator.userAgent)&&renderer.capabilities.isWebGL2;
 renderer.shared436=(desktop||android439)&&!minimalBoot;
 // Android retains the 530c cache, geometry and reflection paths.
@@ -73156,9 +73190,9 @@ function resetXRInput424(c){
  c.dot.visible=c.line.visible=c.mark.visible=false;
  if(c.cursor)c.cursor.visible=false
 }
-function resumeHeadset(){vrGlidePressed=vrGuidePressed=vrFlightPressed=false;resetFocus416();dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
+function resumeHeadset(){fit573(0,0,false);vrGlidePressed=vrGuidePressed=vrFlightPressed=false;resetFocus416();dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
 if(!quest501)listen(renderer.xr,'sessionstart',resumeHeadset);
-if(!quest501)listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);ctrls.forEach(resetXRInput424);vrGuidePressed=vrGlidePressed=false;resetFocus416();clearLasers()});
+if(!quest501)listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(allow573&&frame573.value==="portrait")requestAnimationFrame(resize);if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);ctrls.forEach(resetXRInput424);vrGuidePressed=vrGlidePressed=false;resetFocus416();clearLasers()});
 for(let i=0;i<2;i++){
  const c=renderer.xr.getController(i),line=new T.Line(new T.BufferGeometry().setFromPoints([new V(),new V(0,0,-1)]),new T.LineBasicMaterial({color:0xaefde4})),mark=mesh(scene,new T.RingGeometry(.23,.33,28),basic(0xbdf8ea),0,0,0,false);mark.rotation.x=-PI/2;mark.visible=line.visible=false;rig.add(c);c.add(line);
  const dot=mesh(scene,aimForms[aimShape],new T.MeshBasicMaterial({color:0xedffff,transparent:true,opacity:.3,fog:false,toneMapped:false,depthWrite:false,depthTest:false}),0,0,0,false);
@@ -75365,7 +75399,7 @@ const rtxPrep503=!comparison536b&&rtx502(renderer.getContext());
 renderer.rtxPrep503=rtxPrep503;
 const windows487=desktop&&/Win/i.test(navigator.platform||navigator.userAgent);
 const flight487=!!(run?.skip||start478?.skip||flight457&&!run)&&!mode302&&!labName;
-const mac478=desktop&&/Mac/i.test(navigator.platform||navigator.userAgent);
+const mac478=emulated573||desktop&&/Mac/i.test(navigator.platform||navigator.userAgent);
 let display478=null;
 function release478(){display478?.dispose();display478=null}
 cleanups.push(release478);
@@ -80297,11 +80331,11 @@ function release442(){
 }
 cleanups.push(release442);
 listen(canvas,'webglcontextlost',()=>{queue442.fence=null});
-function serial442(){return desktop&&ahead442()&&!parallel306&&!!pcGL.fenceSync}
+function serial442(){return host573&&ahead442()&&!parallel306&&!!pcGL.fenceSync}
 function ahead442(){return gardenFirst432&&!xrActive&&!minimalBoot&&!probe435}
 const pace478={until:0,lastPreview:0,lastProgram:-1,peak:0,limited:0,draws:0};
 // Reserve slack on desktop Chrome/Metal. Keep all preparation jobs queued.
-const metal569=mac478&&/Chrome\//.test(navigator.userAgent)&&!/(Edg|OPR|Android)/.test(navigator.userAgent)&&!mode302&&!labName&&!minimalBoot&&!saver457&&!quest501;
+const metal569=(emulated573||mac478&&/Chrome\//.test(navigator.userAgent)&&!/(Edg|OPR|Android)/.test(navigator.userAgent))&&!mode302&&!labName&&!minimalBoot&&!saver457&&!quest501;
 function bytes571(v){
  const raw=atob(v),out=new Uint8Array(raw.length);
  for(let k=0;k<raw.length;k++)out[k]=raw.charCodeAt(k);
@@ -80314,10 +80348,10 @@ const meter569={initialClips:0,tasks:0,longest:0,started:0,idle:0,peak:0,skips:0
 function limit478(){
  if(metal569&&!xrActive)return 1;
  if((rtxPrep503||windows487)&&parallel306)return 1;
- if(!desktop||!routeNumber&&!run302)return 4;
+ if(!host573||!routeNumber&&!run302)return 4;
  return performance.now()<pace478.until?1:2
 }
-function parallel442(){return ahead442()&&desktop&&parallel306&&!!window.requestIdleCallback}
+function parallel442(){return ahead442()&&host573&&parallel306&&!!window.requestIdleCallback}
 listen(canvas,'webglcontextrestored',()=>{queue442.pending.clear();inflight438=0;gardenJobs446.scan=null;gardenJobs446.shown=false;gardenJobs446.seen.clear()});
 
 let priorMirror305=false;
@@ -80911,7 +80945,7 @@ function primeDraw441(p){
   if(gardenTest433)prep441.events.push(place433()+' '+(main?'display':'reflection')+' #'+p.id+' at '+Math.round(t)+' ms · '+cost.toFixed(2)+' ms CPU · '+(p.warm441?'drawn':'deferred'))
  }
 }
-function idleLimit440(){return android439?.035:.023}
+function idleLimit440(){return !emulated573&&android439?.035:.023}
 function pumpAhead(deadline){
  warmPending=false;if(passage449.active||document.hidden||focus538.frames||focus538.away)return;
  if(active537()&&wash537()){stats537.protected++;return}
@@ -80940,7 +80974,7 @@ function pumpAhead(deadline){
    }
    if(rtxPrep503||active537()&&extend442)return;
    if(deadline.timeRemaining()>6&&prep441.errors<2&&(!extend442||frameCost<.020))primeDraw441(p);
-   else if(desktop&&prep441.errors<2&&!p.warm441&&(p.retry475||0)<2){
+   else if(host573&&prep441.errors<2&&!p.warm441&&(p.retry475||0)<2){
     p.retry475=(p.retry475||0)+1;ready440.add(p)
    }
    return
@@ -80954,9 +80988,9 @@ function pumpAhead(deadline){
   if(job)preloadPlan.unshift({family:'diffuse',cursor:0,jobs:[job]})
  }
  // Use spare frames to prepare the next visible architecture before reaching it.
- const quiet=quietIntroWarm()||(desktop&&!xrActive&&ghMounted&&routeNumber===0),timedOut=!!deadline?.didTimeout;
+ const quiet=quietIntroWarm()||(host573&&!xrActive&&ghMounted&&routeNumber===0),timedOut=!!deadline?.didTimeout;
  // Check again when the callback runs. The previous frame may have gone over budget.
- const tight342=!quiet&&(!mode302||gardenTest433&&!run302)&&(frameCost>(xrActive?.015:1.16/profileLimit532())||(desktop&&!xrActive&&gpuBusy));
+ const tight342=!quiet&&(!mode302||gardenTest433&&!run302)&&(frameCost>(xrActive?.015:1.16/profileLimit532())||(host573&&!xrActive&&gpuBusy));
  if(tight342)boot342.late++;
  const until=performance.now()+(metal569&&!xrActive?.7:entryBudget451()?.75:garden433?1:tight342?.8:quiet?(xrActive?1.8:3.5):(xrActive?1.0:2.25));
  let uploads=0,buffers=0,worked=0;
@@ -80995,7 +81029,7 @@ function pumpAhead(deadline){
       continue
      }
      const generation=context279,started=performance.now(),where=desk431?place433():'';
-     if((garden433||extend442)&&parallel306&&inflight438>=(desktop?limit478():garden433?1:2)){list.cursor--;if(!preloadPlan.includes(list))preloadPlan.unshift(list);return}
+     if((garden433||extend442)&&parallel306&&inflight438>=(host573?limit478():garden433?1:2)){list.cursor--;if(!preloadPlan.includes(list))preloadPlan.unshift(list);return}
      const overlap438=!!((garden433||extend442)&&parallel306);
      if(overlap438)queue442.pending.add(key);
      if(object.linkOnly444)stats444.paired++;if(layout444&&!mirror305)stats444.layout++;if(list.tier!=null)stats444.priority++;if(reduced446)gardenJobs446.issued++;
@@ -81068,13 +81102,13 @@ function stageAhead(){
  if(gardenFirst432&&!routeNumber&&!run302&&(!startup432.gpu||performance.now()-start284<startup432.gpu+70||frameCost>idleLimit440()||!window.requestIdleCallback))return;
  // Modest, frequent idle slices while frames are healthy. Do not add background
  // GPU jobs when the hardware is backed up or the scene is already late.
- const quiet=quietIntroWarm()||(desktop&&!xrActive&&ghMounted&&routeNumber===0);
+ const quiet=quietIntroWarm()||(host573&&!xrActive&&ghMounted&&routeNumber===0);
  if(parallel442()&&inflight438>=limit478()&&!ready440.size){queue442.limited++;return}
  const interval=gardenFirst432&&!routeNumber&&!parallel306?(serial442()?65:110):quiet?(xrActive?55:20):xrActive?52:frameCost>.029?85:30;
- if(contextPaused||restarting||(desktop&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
+ if(contextPaused||restarting||(host573&&!xrActive&&gpuBusy)||warmPending||warmCompiling||spaceEntered||document.hidden||performance.now()-lastWarmAt<interval||frameCost>(quiet?.065:.042))return;
  if(!gardenFirst432||routeNumber||run302){planAhead();if(!deferred540&&!preloadPlan.length&&!ready440.size)return}
  else if(!deferred540&&preloadRoute===0&&preloadQuiet===(quietIntroWarm()||ghMounted)&&!preloadPlan.length&&!ready440.size)return;
- const mobile439=android439&&!xrActive&&((!routeNumber&&!run302)||entryBudget451())&&!minimalBoot;
+ const mobile439=!emulated573&&android439&&!xrActive&&((!routeNumber&&!run302)||entryBudget451())&&!minimalBoot;
  if(mobile439){
   if(frameCost>idleLimit440()||!window.requestIdleCallback)return;
   if(idleFence439){
@@ -81096,7 +81130,7 @@ function stageAhead(){
   if(mobile439&&(deadline?.didTimeout||!(deadline?.timeRemaining()>3.5)||frameCost>idleLimit440())){
    warmPending=false;skipped439++;return
   }
-  if(desktop&&gardenFirst432&&!routeNumber&&!run302&&(gpuBusy||frameCost>idleLimit440()||deadline?.didTimeout||!(deadline?.timeRemaining()>4))){
+  if(host573&&gardenFirst432&&!routeNumber&&!run302&&(gpuBusy||frameCost>idleLimit440()||deadline?.didTimeout||!(deadline?.timeRemaining()>4))){
    warmPending=false;queue442.defers++;return
   }
   if(metal569&&!xrActive&&(gpuBusy||performance.now()<meter569.until||deadline&&(deadline.didTimeout||deadline.timeRemaining()<3))){
@@ -81108,7 +81142,7 @@ function stageAhead(){
   if((gardenTest433||live438)&&!run302){g433.idle=max(g433.idle,ms);idleSince439+=ms}
   trace571?.idle(ms);
   if(ms>4)prep441.slow++;
-  if((serial442()&&queue442.sent!==sent444||desktop&&gardenFirst432&&pcGL.fenceSync&&drawn474!==prep441.main+prep441.mirror)&&!queue442.fence){
+  if((serial442()&&queue442.sent!==sent444||host573&&gardenFirst432&&pcGL.fenceSync&&drawn474!==prep441.main+prep441.mirror)&&!queue442.fence){
    queue442.fence=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);
    pcGL.flush()
   }
@@ -81116,7 +81150,7 @@ function stageAhead(){
    idleFence439=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0)
   }
   if(mobile439&&ms>4)hold433=performance.now()+(entryBudget451()?min(220,ms*5):min(1500,ms*80));
-  if(desktop&&ms>4){hold433=performance.now()+(gardenFirst432&&!routeNumber?min(3000,ms*100):min(5000,ms*100));if(desk431)trace433.push(place433()+' idle CPU '+ms.toFixed(1)+' ms')}
+  if(host573&&ms>4){hold433=performance.now()+(gardenFirst432&&!routeNumber?min(3000,ms*100):min(5000,ms*100));if(desk431)trace433.push(place433()+' idle CPU '+ms.toFixed(1)+' ms')}
  };
  if(window.requestIdleCallback)window.requestIdleCallback(work,{timeout:quiet?150:240});
  else setTimeout(work,0)
@@ -84021,7 +84055,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 572 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 573 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -84244,7 +84278,7 @@ function snapshot301(){
  'Browser '+navigator.userAgent,
  'CPU '+([h.architecture,h.bitness?h.bitness+'-bit':''].filter(Boolean).join(' ')||'model not exposed')+' | Logical processors '+(navigator.hardwareConcurrency||'unknown')+' | RAM estimate '+(navigator.deviceMemory?'~'+navigator.deviceMemory+' GiB (browser capped)':'unavailable'),
  'GPU '+gpu,'API '+api+' | Antialias '+aa,
- 'Viewport '+width315()+'x'+height315()+' CSS | DPR '+dpr315()+' | Fullscreen '+yn(document.fullscreenElement),
+ 'Viewport '+width315()+'x'+height315()+' CSS | DPR '+dpr315()+' | Fullscreen '+yn(document.fullscreenElement)+(emulated573?' | Mac Metal pacing · mobile layout':'')+(filmActive573?' | Portrait 9:16':''),
  '', 'SETTINGS AT COPY',
  (xrActive?'WebXR '+(rate?rate+' Hz':'')+(layer?' '+layer.framebufferWidth+'x'+layer.framebufferHeight:''):desktop?'Desktop':'Mobile')+' | Preset '+pcMode+' | Flat target '+(unlocked501()?'Unlocked':flatFrameLimit()+' FPS')+' | Adaptive '+yn(adaptiveQuality)+' | Safe mode '+yn(minimalBoot),
  graphics302(),
@@ -84265,7 +84299,7 @@ function snapshot301(){
   a.push('Last '+d.n+' intervals | '+fmt(1000*d.n/g.reduce((x,y)=>x+y,0))+' FPS | '+g.filter(v=>v>50).length+' over 50 ms | '+g.filter(v=>v>100).length+' over 100 ms',
   'ms median / p95 / max | Frame '+line(d.frames)+' | Update '+line(d.update)+' | Draw submission '+line(d.draw),
   'Last frame '+(d.xr?'XR':'flat')+' | Canvas '+d.w+'x'+d.h+' | Scale '+Math.round(d.scale*100)+'% | Main pass '+d.calls+' calls, '+d.tris+' triangles, '+d.culled+' portal culled',
-  'Run peak gap '+fmt(d.peak)+' ms '+(d.peakXR?'XR':'flat')+' at '+d.room+' (route '+d.route+', z '+fmt(d.z)+') | GPU wait polls '+(desktop?d.waits:'n/a'))
+  'Run peak gap '+fmt(d.peak)+' ms '+(d.peakXR?'XR':'flat')+' at '+d.room+' (route '+d.route+', z '+fmt(d.z)+') | GPU wait polls '+(host573?d.waits:'n/a'))
  }else a.push('No completed gameplay intervals yet. Play briefly and copy again.');
  a.push('Run maxima ms | Preload '+fmt(d.warm)+' | Handoff '+fmt(d.leg)+' | Build step '+fmt(d.build)+' | Rebase '+fmt(d.rebase)+' | Forced steps '+d.forced,
  'Resident '+mem.geometries+' geometries, '+mem.textures+' textures, '+(renderer.info.programs?.length||0)+' programs');
@@ -84433,7 +84467,7 @@ function animate(stamp571){
   const brightness=.90+.085*sin(twinkleTime*(1.1+.13*(i%7))+i*2.39996)+.035*sin(twinkleTime*.63+i*1.71);
   nightOrb.children[i].material.color.setHex(orbStarColor(i)).multiplyScalar(min(1,brightness));
  }
- const pc=!quest501&&desktop&&!xrActive,now=performance.now(),stats=pc||!xrActive&&statSwitch.checked,cap=audioFrameCap(now),menuPaused=settings.open&&!liveLightingOpen();
+ const pc=!quest501&&host573&&!xrActive,now=performance.now(),stats=pc||!xrActive&&statSwitch.checked,cap=audioFrameCap(now),menuPaused=settings.open&&!liveLightingOpen();
  trace571?.callback(now,stamp571);
  if(!quest501&&!pc&&!pace533&&!xrActive&&!menuPaused&&!firstDraw){
   if(now+.65<nextAudioFrame)return;
@@ -84486,7 +84520,7 @@ function animate(stamp571){
  if(soundOn&&frame%2===0)updateAudio();updateLasers(dt);inside.visible=spaceEntered||player.z< -5&&!(!xrActive&&stage==='ride'&&talkStep===5&&jaw>0&&!templeMusic&&passage449.start===null&&player.z> -19);out.visible=!spaceEntered&&player.z> -31;sculpt.visible=!spaceEntered&&player.z> -34;updateInterior();animateDecorations(time);
  water.uniforms.time.value=time;indoorWaterMat.uniforms.time.value=time;
  // Apply the adaptive framebuffer size BEFORE drawing, never after the frame.
- consider308(elapsed*1000);tuneResolution(elapsed);drawStart=performance.now();if(player.z>-20){const moving=[smallJaw,lipReach,jaw].some(v=>v>0&&v<1),pose=[smallJaw,lipReach,jaw].map(v=>v===0?'0':v===1?'1':'m').join('');if(pose!==lastShadowPose||!pc&&moving&&frame%30===0){lastShadowPose=pose;renderer.shadowMap.needsUpdate=true}}flight308.trace=true;flight308.programs.length=0;created306=flight308.programs;renderer.trace306=note306;phase306='main';
+ consider308(elapsed*1000);tuneResolution(elapsed);drawStart=performance.now();if(player.z>-20){const moving=[smallJaw,lipReach,jaw].some(v=>v>0&&v<1),pose=[smallJaw,lipReach,jaw].map(v=>v===0?'0':v===1?'1':'m').join('');if(pose!==lastShadowPose||(!pc||emulated573)&&moving&&frame%30===0){lastShadowPose=pose;renderer.shadowMap.needsUpdate=true}}flight308.trace=true;flight308.programs.length=0;created306=flight308.programs;renderer.trace306=note306;phase306='main';
  timing308.priorQueue=score?.queue308?.()||0;
  try{checkedDraw();if(photo557?.pending)photo557.capture()}finally{renderer.trace306=null;flight308.trace=false}
  if(current440)current440.cpu=[drawStart-now,flight308.endR-flight308.beginR,flight308.endMain-flight308.endR,performance.now()-flight308.endMain];
@@ -84586,13 +84620,19 @@ if(pinned315){
  listen(document,'visibilitychange',()=>{if(running302&&!document.hidden){fit315();lock315()}});
  listen(document,'fullscreenchange',()=>{if(running302)lock315()})
 }
+listen(frame573,'change',()=>{
+ try{localStorage.setItem('fw.frame573',frame573.value);session499.delete('fw.frame573')}catch{session499.set('fw.frame573',frame573.value)}
+ resize()
+});
 function viewport315(){if(pinned315)fit315();else resize()}
 function resize(){
  if(quest501&&renderer.xr.isPresenting||xrActive||!innerWidth||!innerHeight||renderer.getContext().isContextLost())return;
- applyResolution();
  const docked=liveLightingOpen(),panel=docked?settings.getBoundingClientRect():null,land=matchMedia('(orientation:landscape)').matches;
- const w=pinned315?view315.w:docked&&land?max(1,Math.floor(panel.left)):innerWidth;
- const h=pinned315?view315.h:docked&&!land?max(1,Math.floor(panel.top)):innerHeight;
+ let w=pinned315?view315.w:docked&&land?max(1,Math.floor(panel.left)):innerWidth;
+ let h=pinned315?view315.h:docked&&!land?max(1,Math.floor(panel.top)):innerHeight;
+ fit573(w,h,true);
+ if(filmActive573){w=fw573;h=fh573}
+ applyResolution();
  camera.aspect=w/h;portrait.aspect=w/h;portrait.updateProjectionMatrix();
  updateViewLens();
  camera.updateProjectionMatrix();const size=renderer.getSize(new T.Vector2());if(size.x!==w||size.y!==h)renderer.setSize(w,h);viewDirty=true;captionMeasurePending=true;sizeInfo302()
@@ -87865,14 +87905,14 @@ function draw302(i,p,now,delta,scan311=null){
  }
  if(!run302.measuring&&(created306.length||end303-start>50))run302.events.push('Prep '+(i+1)+' '+Math.round(p*100)+'% | reflection/main/FX '+[reflected303-start,drawn303-reflected303,end303-drawn303].map(x=>x.toFixed(1)).join('/')+' ms | '+(created306.join(', ')||'no new programs'));
  previous302={i,tris314,created:created306,redraw:rendered306,reuse:!rendered306&&(floor303||water303),culled:skipped306,refPrograms:reflectedCount305-prog305,mainPrograms:(renderer.info.programs?.length||0)-reflectedCount305,position:Math.round(p*100),section:z<r.back?'hall':'chamber',mirror:reflected303-start,main:drawn303-reflected303,post:end303-drawn303,floor303,water303,aux303,draw:end303-start,update:start-now,calls:mainCalls,tris:mainTriangles,width:canvas.width};
- if(!quest501&&(desktop||pace533)&&pcGL.fenceSync&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}
+ if(!quest501&&(host573||pace533)&&pcGL.fenceSync&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}
  stageAhead()
 }
 function benchFrame302(){
  if(!running302||document.hidden||contextPaused)return;
  const now=performance.now(),b=run302;if(!b||b.preparing308)return;
- if(!quest501&&((desktop||pace533)?!pcReady(now):now+.65<nextTick))return;
- if(!desktop&&!pace533&&!quest501){const period=1000/flatFrameLimit();nextTick=now-nextTick>period?now+period:nextTick+period}
+ if(!quest501&&((host573||pace533)?!pcReady(now):now+.65<nextTick))return;
+ if(!host573&&!pace533&&!quest501){const period=1000/flatFrameLimit();nextTick=now-nextTick>period?now+period:nextTick+period}
  if(gardenTest433)mark440(now,'Flight');
  const delta=b.last?now-b.last:0;b.last=now;
  if(b.scan311){
@@ -88359,9 +88399,9 @@ function prepare453(resume){
  // The existing ready path exits as soon as all previews have completed.
  const stall540=30000;
  let gpuStart474=null;
- const pipeline475=desktop&&parallel306;
+ const pipeline475=host573&&parallel306;
  const cap487=rtxPrep503&&pipeline475?2:windows487?1:4;
- const serial478=serial474&&desktop&&!rtxPrep503&&!!gl.fenceSync;
+ const serial478=serial474&&host573&&!rtxPrep503&&!!gl.fenceSync;
  q.batches478=q.submitted478=0;
  // Keep the original order and actual preview draws. A fence is only a
  // scheduling hint on serial implementations, never a link-success signal.
@@ -90098,7 +90138,7 @@ function finishVisit556(){
   syncFlightMenu();resize();positionView();if(flight487)updateGhoulith(0);inside.visible=flight487;spaceGroup.visible=false;
   updateInterior();renderer.shadowMap.needsUpdate=true;
   renderer.garden446=gardenFirst432&&!flight487;
-  if(gardenFirst432&&desktop&&parallel306)renderer.batch438=scene;
+  if(gardenFirst432&&host573&&parallel306)renderer.batch438=scene;
   renderer.queue441=gardenFirst432?scene:null;
   study453.active=!!(gardenFirst432&&!xrActive&&!probe435&&!contextPaused&&(!routeNumber||flight487));
   if(study453.active&&(rtxPrep503||garden568)&&renderer.getContext().fenceSync){
