@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 532</title>
+<title>ForeverWalls · Beta 533b</title>
 <script>window.first435=performance.now();
 window.fwBuildName=document.title.split(' · ').pop().trim();
 window.load442={head:window.first435};
@@ -57954,6 +57954,9 @@ const android439=!questStartup&&/Android/i.test(navigator.userAgent)&&renderer.c
 renderer.shared436=(desktop||android439)&&!minimalBoot;
 // Android retains the 530c cache, geometry and reflection paths.
 const compact531=desktop;
+// Keep the mobile shadow cadence and input clock independent of GPU pacing.
+const gecko533=/Firefox\//i.test(navigator.userAgent)&&!questStartup&&!minimalBoot;
+const pace533=gecko533&&android439&&!!renderer.getContext().fenceSync;
 const legacy532=/Android/i.test(navigator.userAgent);renderer.largeCache531=false;
 renderer.compact434=compact531;
 renderer.reuse433=renderer.shared436;
@@ -59332,9 +59335,13 @@ function* court529(r,p,wall,edge){
  for(const s of [-1,1]){
   const wing=group(p,0,0,z);state.wings.push({wing,s});
   box(wing,tile,s*3.73,y+5.34,0,7.46,10.72,.32,false);
-  const half=new T.CircleGeometry(3.62,36,s>0?-PI/2:PI/2,PI);
-  mesh(wing,half,mark,0,y+5.1,.168,false);
-  box(wing,bronze,s*.032,y+5.34,.184,.064,10.68,.032,false);
+  // Raised half-medallions, with their backs embedded in the moving leaves.
+  const shape=new T.Shape();
+  shape.absarc(0,0,3.62,s>0?-PI/2:PI/2,s>0?PI/2:PI*1.5,false);
+  shape.closePath();
+  const half=new T.ExtrudeGeometry(shape,{depth:.16,curveSegments:18,bevelEnabled:false});
+  mesh(wing,half,mark,0,y+5.1,.12,false);
+  box(wing,bronze,s*.032,y+5.34,.242,.064,10.68,.224,false);
   volume(r,s*(span+entryW)*.5,z+.96,(span-entryW)*.5,1.68,0,crown+.57);
   collect482(p,s*6.7,7,z+1.9,1.28,r.light)
  }
@@ -61016,6 +61023,7 @@ function revealRailHeight(r,z){
  const t=clamp((r.front-z)/r.len),p=r.routeProfile||[[0,3.2],[1,3.2]];
  let h=p[p.length-1][1];
  for(let i=1;i<p.length;i++)if(t<=p[i][0]){h=mix(p[i-1][1],p[i][1],smooth(t,p[i-1][0],p[i][0]));break}
+ if(r.lowProfile533b&&h>4.1)h=4.1+(h-4.1)*.53;
  return lakeFlightClearance(r,z,H+h)-H
 }
 function revealBend(r,z){
@@ -61076,6 +61084,17 @@ function guideRoomClear(r,x,z,y,pad=.64){
 }
 function prepareSafeGuide(r){
  r.glide457=null;
+ // Test a lower arc only in open courts. Preserve every authored crossing if obstructed.
+ r.lowProfile533b=false;
+ if(r.routeProfile&&r.volumes&&!r.design&&!r.hybrid&&!r.sweep253&&!r.preview&&!r.layeredMaze&&!r.lowCourt&&!r.secondPass&&
+    ['gallery','grove','fountain','lagoon','court','forest','hanging','palace','atrium','river'].includes(r.kind)&&upperVoid(r)&&
+    r.routeProfile.some(p=>p[1]>5)&&r.routeProfile.every(p=>p[1]<17)){
+  r.lowProfile533b=true;
+  for(let i=0,n=Math.ceil(r.len/.85);i<=n;i++){
+   const z=mix(r.front,r.back,i/n);
+   if(!guideRoomClear(r,guideRoomBaseX(r,z),z,revealRailHeight(r,z),1.7)){r.lowProfile533b=false;break}
+  }
+ }
  prepareBaseGuide(r);
  if(r.kind==='showcase')return;
  if(!r.guideUnresolved&&!r.turn250)planTurn250(r);
@@ -61244,9 +61263,10 @@ function highWallShade(mat,r){
  const exposure=max(level324(r,phase),printRoom369(r));
  const soft=smooth(value,.13,.65)*smooth(exposure,.28,.92);
  const onset=max(min(10.5,r.h*.57),r.h*(phase===0?.50:phase===1?.41:.34));
- const start=H+mix(onset,max(7.5,onset-.122*r.h),soft);
+ const vault=vaultHeight526(r),extra=vault-r.h;
+ const start=H+onset+.045*r.h+.14*extra;
  const top=r.h*(phase===0?.95:phase===1?.91:.87);
- const end=H+mix(top,.978*r.h+.57*(vaultHeight526(r)-r.h),soft);
+ const end=H+min(.993*vault,mix(top+.077*r.h,.993*r.h,soft)+extra*(.77+.17*soft));
  finish.customProgramCacheKey=()=> 'fw530-upper-void';
  finish.onBeforeCompile=function(shader,gl){
   T.Material.prototype.onBeforeCompile.call(this,shader,gl);
@@ -61266,7 +61286,7 @@ function highWallShade(mat,r){
   `);
   shader.fragmentShader='varying float fwWallHeight;uniform vec3 fwShadeHeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    float fwD=smoothstep(fwShadeHeight.x,fwShadeHeight.y,fwWallHeight);
-   fwD+=fwShadeHeight.z*fwD*(1.-fwD);
+   fwD+=.23*fwShadeHeight.z*fwD*(1.-fwD);
    outgoingLight=mix(outgoingLight,vec3(.00152,.00182,.00478),fwD);
    #include <opaque_fragment>
   `);
@@ -78589,6 +78609,7 @@ function renderNeutralOrbStars(){
  const clear=renderer.autoClear;renderer.autoClear=false;
  try{renderer.render(neutralStarScene,closeScene()?portrait:camera)}finally{renderer.autoClear=clear}
 }
+const discardDepth533=[renderer.getContext().DEPTH];
 function capture331(w,h){
  if(!filmBuffer||w!==filmBuffer.image.width||h!==filmBuffer.image.height){
   filmBuffer?.dispose();filmBuffer=new T.FramebufferTexture(w,h);
@@ -78611,7 +78632,14 @@ function renderPrint(printTime=time,preserveDepth=false,source331=null){
  emulsion.uniforms.garden338.value=labName?0:1-smooth(-player.z,12,34);
  emulsion.uniforms.doFilm.value=film;emulsion.uniforms.doTone.value=tone;emulsion.uniforms.atriumLook.value=atrium;
  const w=canvas.width,h=canvas.height;if(!w||!h)return;
- if(!source331)capture331(w,h);
+ if(!source331){
+  // Only color survives this full-screen composite. The orb and XR need depth.
+  if(android439&&!preserveDepth&&!xrActive&&!renderer.xr.isPresenting&&renderer.autoClear&&renderer.autoClearDepth&&renderer.getRenderTarget()===null){
+   const gl=renderer.getContext();
+   gl.invalidateFramebuffer(gl.FRAMEBUFFER,discardDepth533)
+  }
+  capture331(w,h)
+ }
  emulsion.uniforms.sourceFrame.value=source331||filmBuffer;
  develop488(source331||filmBuffer);
  emulsion.uniforms.texel.value.set(1/w,1/h);
@@ -80058,7 +80086,7 @@ function stageAhead(){
    warmPending=false;queue442.defers++;return
   }
   const sent444=queue442.sent,drawn474=prep441.main+prep441.mirror,begin=performance.now();pumpAhead(deadline);prep441.last=performance.now();const ms=performance.now()-begin;warmMax=max(warmMax,ms);
-  if(gardenTest433&&rtxPrep503&&current440)current440.idle503=(current440.idle503||0)+ms;
+  if(gardenTest433&&current440)current440.idle503=(current440.idle503||0)+ms;
   if((gardenTest433||live438)&&!run302){g433.idle=max(g433.idle,ms);idleSince439+=ms}
   if(ms>4)prep441.slow++;
   if((serial442()&&queue442.sent!==sent444||desktop&&gardenFirst432&&pcGL.fenceSync&&drawn474!==prep441.main+prep441.mirror)&&!queue442.fence){
@@ -80539,7 +80567,9 @@ function updatePoolReflections(scan311=null){
   mirror.filter306=xrActive||!interior?null:filter306;
   activePolicy306=policy;
 
-  if(!legacy532)pass531++;mirror.finish311=policy.skip?(legacy532?reflected311:mirrorFinish531):null;
+  // One copy of the reflected finish per material per pass, never across frames.
+  const memo533=!legacy532||android439&&!minimalBoot;
+  if(memo533)pass531++;mirror.finish311=policy.skip?(memo533?mirrorFinish531:reflected311):null;
   try{
    if(scan311){collect311(scan311);return}
    renderer.render(scene,mirror)
@@ -80906,9 +80936,12 @@ function waterFrame457(r,z){
  const a=routeElevation(z),b=routeElevation(end),c=routeElevation(mid);
  if(min(a,b,c)>H+10||max(a,b,c)-min(a,b,c)>12)return null;
  const x=routeCenter(ez),w=Math.tan(camera.fov*PI/360)*camera.aspect;
- for(const side of [r.detailSeed&1?1:-1,r.detailSeed&1?-1:1]){
-  const eye=new V(x+side*min(8,r.w*.29),max(H+2.5,min(H+7,ey+.7)),ez);
-  const aim=new V(routeCenter(mid),c+1.35,mid);
+ const low=stillFlight501()&&r.lowProfile533b,subject=low?subject520(r,mid):0;
+ const firstSide=subject?-Math.sign(subject):r.detailSeed&1?1:-1;
+ for(const side of [firstSide,-firstSide]){
+  const skim=low&&side===firstSide;
+  const eye=new V(x+side*min(low&&camera.aspect<1?6*camera.aspect:8,r.w*.29),skim?max(H+1.85,min(H+4.1,ey-.85)):max(H+2.5,min(H+7,ey+.7)),ez);
+  const aim=new V(routeCenter(mid)+(skim?subject*.85:0),c+1.35,mid);
   const dir=aim.clone().sub(eye).normalize(),right=new V(dir.z,0,-dir.x).normalize();
   let ok=true;
   for(let i=0;i<=4&&ok;i++){
@@ -81216,10 +81249,16 @@ function direct488(dt){
  const dest=plan?.kind486==='arrival'?plan.r:s?.kind?s:null;
  const night=dest&&motif322(dest)===2,bright=dest&&motif322(dest)===0;
  const kind=e.space===s&&e.feature&&e.lead<.9?e.feature:'';
+ if(stillFlight501()&&old?.kind486==='pass507'&&plan?.kind486==='showcase')return transition488('cut',0);
  if(!e.span&&speed>1&&speed<33&&old?.kind486==='pass507'&&angleMode===0&&s===old.r&&player.z<=old.eye.z+1.4)return transition488('dissolve',.94);
  // Never stretch a recovery, a portrait reaction or a change of control.
  if(age<1.45||speed>32||speed<2||before===5||angleMode===5||e.span)return;
 
+ if(stillFlight501()){
+  if(plan?.kind486==='showcase'||old?.kind486==='showcase')return transition488('cut',0);
+  if(old?.masked523>=.075)return transition488('cut',0);
+  if(kind==='water'&&age>2.8&&speed<16&&e.external524)return transition488('dissolve',.69);
+ }
  if(kind)return transition488(kind,kind==='water'?.42:.27);
  // Keep the same vanishing point across a short double exposure. Leave
  // faster action and changes of screen direction on a clean edit.
@@ -81374,12 +81413,12 @@ function directFlight420(dt){
   d.lock457=null;d.room=r;d.decision=d.travel=d.probe=0;cut(0);return
  }
  if(stage529&&stillFlight501()&&!rail290?.active&&!drag&&!filmDrag&&!pinchSpan&&
-    z<r.front-3&&z>stage529.z+36&&z<stage529.z+59&&stage529.visit!==routeNumber&&
+    z<r.front-3&&z>stage529.z+36&&z<stage529.z+clamp(43/max(.6,camera.aspect),35,49)+clamp(step/max(dt,.001)*1.2,6,14)&&stage529.visit!==routeNumber&&
     (!d.lock457||lastCut421>2.5)){
   stage529.visit=routeNumber;
-  const x=r.cx||0,distance=clamp(43/max(.6,camera.aspect),30,49);
+  const x=r.cx||0,distance=clamp(43/max(.6,camera.aspect),35,49);
   d.lock457={kind486:'showcase',visit:routeNumber,r,aspect:camera.aspect,from:r.front,end:stage529.z-7,
-    eye:new V(x,H+2.35,stage529.z+distance),aim:new V(x,H+5.97,stage529.z)};
+    eye:new V(x,H+1.42,stage529.z+distance),aim:new V(x,H+5.97,stage529.z)};
   d.plan457=d.hall457=null;lastCut421=0;cut(2);return
  }
  const corridor421=!r&&(movie||autoGlide&&guided)&&!inExit&&!approach418()?linkByZ(z):null;
@@ -81460,7 +81499,7 @@ function directFlight420(dt){
   let plan=null;
   if(r&&r!==finalRoom&&r===destinationFor(n)){
    const l=links[chambers.indexOf(r)],left=z-r.back;
-   if(!mode302&&!angleMode&&lastCut421>5.1&&(d.eyeAge472<0||d.eyeAge472>=5.1)&&n-d.lastAhead486>=2&&n!==d.try507&&
+   if(!(stage529&&stillFlight501())&&!mode302&&!angleMode&&lastCut421>5.1&&(d.eyeAge472<0||d.eyeAge472>=5.1)&&n-d.lastAhead486>=2&&n!==d.try507&&
       r.front-z>18&&left>max(34,speed*5.7)+18&&speed<=19){
     d.try507=n;
     const flight=pass507(r,z,speed,n);
@@ -83087,15 +83126,15 @@ function animate(){
   nightOrb.children[i].material.color.setHex(orbStarColor(i)).multiplyScalar(min(1,brightness));
  }
  const pc=!quest501&&desktop&&!xrActive,now=performance.now(),stats=pc||!xrActive&&statSwitch.checked,cap=audioFrameCap(now),menuPaused=settings.open&&!liveLightingOpen();
- if(!quest501&&!pc&&!xrActive&&!menuPaused&&!firstDraw){
+ if(!quest501&&!pc&&!pace533&&!xrActive&&!menuPaused&&!firstDraw){
   if(now+.65<nextAudioFrame)return;
   const period=1000/Math.min(flatFrameLimit(),cap||Infinity);nextAudioFrame=now-nextAudioFrame>period?now+period:nextAudioFrame+period
  }else nextAudioFrame=0;
- if(!pc&&statSwitch.checked&&!xrActive&&!menuPaused&&!document.hidden){
+ if(!pc&&!pace533&&statSwitch.checked&&!xrActive&&!menuPaused&&!document.hidden){
   if(lastTick&&now-lastTick>peak){peak=now-lastTick;worst=routeNumber?'room '+routeNumber:stage}
   lastTick=now
  }
- if(pc){
+ if(pc||pace533&&!xrActive&&!firstDraw){
   if(document.hidden){lastTick=0;return}
   if(menuPaused||movie&&paused)lastTick=0;
   else if(!pcReady(now,cap))return
@@ -83142,7 +83181,8 @@ function animate(){
  timing308.priorQueue=score?.queue308?.()||0;
  try{checkedDraw()}finally{renderer.trace306=null;flight308.trace=false}
  if(current440)current440.cpu=[drawStart-now,flight308.endR-flight308.beginR,flight308.endMain-flight308.endR,performance.now()-flight308.endMain];
- if(gardenTest433||live438)sampleGarden433(now);record301(now,performance.now());if(stats)pcDone(now,pc);if(frame>1&&!firstDraw&&!launchFailed&&(!questStartup||time>1.5))stageAhead();
+ if(gardenTest433||live438)sampleGarden433(now);record301(now,performance.now());if(stats)pcDone(now,pc);
+ if(pace533&&!xrActive&&!firstDraw&&!contextPaused&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f)queue.push(f)}if(frame>1&&!firstDraw&&!launchFailed&&(!questStartup||time>1.5))stageAhead();
 }
 const screenBtn=document.getElementById('full-view'),rootEl=document.documentElement;
 const inFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -85957,7 +85997,8 @@ function mark440(now,name){
   if(queue442.issued>=current440.at)current440.submit442=queue442.tag
  }
  renderer.audit438.scope=name;
- current440={name,at:now,first:0,prior:0,ids:'',cpu:null}
+ current440={name,at:now,first:0,prior:0,ids:'',cpu:null};
+ if(name==='Garden water')current440.water533=stage==='dive'?'dive':stage!=='rise'||stageTime>=hoverLift?'hover':stageTime<washStart361?'emerge':stageTime<washStart361+washInterval?'wash 1':'wash 2'
 }
 listen(document,'visibilitychange',()=>{
  if(gardenTest433&&running302){interrupt440.push([document.visibilityState,Math.round(performance.now())]);current440=null}
@@ -85987,6 +86028,13 @@ function report440(){
   lines.push(label+' · '+n+' intervals · median '+times[n>>1].toFixed(1)+' p95 '+times[Math.ceil(.95*n)-1].toFixed(1)+' max '+times[n-1].toFixed(1)+' ms · >50/100/250 ms '+[50,100,250].map(t=>times.filter(x=>x>t).length).join('/')+' · excess above 50 ms '+Math.round(times.reduce((v,t)=>v+max(0,t-50),0))+' ms · CPU '+med)
  };
  stats('All',timeline440);
+ lines.push('533 · promoted garden jobs '+(study453.promoted533||0)+' · mobile fence pacing '+pace533+' · gap remainder includes idle tasks, GPU and browser scheduling.');
+ for(const zone of ['Loading','Opening','Garden','Handoff','Flight']){
+  const rows=timeline440.filter(r=>r.name.startsWith(zone)),timed=rows.filter(r=>r.callback503!=null);
+  const sum=f=>Math.round(rows.reduce((a,r)=>a+f(r),0));
+  lines.push('533 '+zone+' · measured callbacks '+timed.length+'/'+rows.length+' · intervals >50 ms inside callback / remainder '+timed.filter(r=>r.callback503>50).length+'/'+timed.filter(r=>r.ms-r.callback503>50).length+' · GPU timeout polls '+sum(r=>r.wait478||0)+' · total excess above 50 ms '+sum(r=>max(0,r.ms-50)));
+ }
+ for(const label of ['dive','emerge','wash 1','wash 2','hover'])stats('Water · '+label,timeline440.filter(r=>r.water533===label));
  const builds506=timeline440.filter(row=>row.build506);
  lines.push('Opening geometry uploads overlapped '+(renderer.audit438.uploads506||0)+' · shader expansions reused '+(renderer.audit438.expanded506||0));
  lines.push('Background construction · '+builds506.length+' intervals · '+builds506.filter(r=>r.ms>50).length+' over 50 ms · total CPU '+builds506.reduce((a,r)=>a+r.build506,0).toFixed(1)+' ms');
@@ -86439,14 +86487,14 @@ function draw302(i,p,now,delta,scan311=null){
  }
  if(!run302.measuring&&(created306.length||end303-start>50))run302.events.push('Prep '+(i+1)+' '+Math.round(p*100)+'% | reflection/main/FX '+[reflected303-start,drawn303-reflected303,end303-drawn303].map(x=>x.toFixed(1)).join('/')+' ms | '+(created306.join(', ')||'no new programs'));
  previous302={i,tris314,created:created306,redraw:rendered306,reuse:!rendered306&&(floor303||water303),culled:skipped306,refPrograms:reflectedCount305-prog305,mainPrograms:(renderer.info.programs?.length||0)-reflectedCount305,position:Math.round(p*100),section:z<r.back?'hall':'chamber',mirror:reflected303-start,main:drawn303-reflected303,post:end303-drawn303,floor303,water303,aux303,draw:end303-start,update:start-now,calls:mainCalls,tris:mainTriangles,width:canvas.width};
- if(!quest501&&desktop&&pcGL.fenceSync){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f)queue.push(f)}
+ if(!quest501&&(desktop||pace533)&&pcGL.fenceSync&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f)queue.push(f)}
  stageAhead()
 }
 function benchFrame302(){
  if(!running302||document.hidden||contextPaused)return;
  const now=performance.now(),b=run302;if(!b||b.preparing308)return;
- if(!quest501&&(desktop?!pcReady(now):now+.65<nextTick))return;
- if(!desktop&&!quest501){const period=1000/flatFrameLimit();nextTick=now-nextTick>period?now+period:nextTick+period}
+ if(!quest501&&((desktop||pace533)?!pcReady(now):now+.65<nextTick))return;
+ if(!desktop&&!pace533&&!quest501){const period=1000/flatFrameLimit();nextTick=now-nextTick>period?now+period:nextTick+period}
  if(gardenTest433)mark440(now,'Flight');
  const delta=b.last?now-b.last:0;b.last=now;
  if(b.scan311){
@@ -86747,6 +86795,33 @@ function opening474(jobs,reflect){
  jobs.push(...resident474,...ordered.filter(j=>j.env),...[...early474].filter(j=>!resident474.includes(j)),...ordered.filter(j=>!j.env&&!early474.has(j)));
 
 }
+// Pull only existing jobs forward. The active display and its balanced
+// reflection can use different finishes. Keep the rest in stable order.
+function serialOrder533(jobs,phone){
+ const groups=[orangeAssets,gateFace434,gate439,pool442,castAssets,exterior474];
+ const sets=groups.map(g=>new Set((preloadLists.get(g)?.jobs||[]).filter(x=>x.key).map(x=>x.object)));
+ const picked=new Set();
+ function take(i,test,limit){
+  for(const j of jobs){
+   if(!j.o||picked.has(j)||!sets[i].has(j.o)||!test(j.o,j.o.material,j.mirror))continue;
+   picked.add(j);if(!--limit)break
+  }
+ }
+ take(0,(o,m,r)=>!r&&m.userData.studioStrength,3);
+ take(1,o=>!!o.userData.templeLid396,1);
+ take(1,(o,m,r)=>!r&&m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial,3);
+ take(2,(o,m,r)=>!r&&m.isMeshStandardMaterial,2);
+ take(4,(o,m,r)=>!r&&m===ghPearl,1);
+ take(0,(o,m,r)=>r&&o.geometry.type==='BufferGeometry',2);
+ take(2,(o,m,r)=>r,2);
+ take(5,(o,m,r)=>r&&m.uniforms?.botMap,1);
+ take(1,(o,m,r)=>!r&&m.isMeshPhysicalMaterial,3);
+ take(3,(o,m,r)=>!r,2);
+ take(4,(o,m,r)=>!r&&(m===complexion||m===mantle.material),2);
+ const rest=jobs.filter(j=>!picked.has(j));
+ jobs.length=0;jobs.push(...picked,...rest);
+ return picked.size
+}
 function prepare453(resume){
  const q=study453,gen=context279,gl=renderer.getContext(),jobs=[],seen=new Set();
  const reflect=pcMode!=='light'&&!retro500()&&(liveMirrors||liveFloorMirrors)&&active308()!=='Off';
@@ -86766,9 +86841,9 @@ function prepare453(resume){
   if(!startup432.gpu||!serial478||!jobs.length||jobs[0].sent478||jobs[0].env||q.slow478)return false;
   const batch=[],t=performance.now();
   for(const j of jobs){
-   if(batch.length===3||j.env||j.sent478)break;
+   if(batch.length===(gecko533?5:3)||j.env||j.sent478)break;
    const m=j.o.material;
-   if(cold444(m)||m.transparent&&m.side===T.DoubleSide)break;
+   if(cold444(m)||m.transparent&&m.side===T.DoubleSide&&!(gecko533&&m.forceSinglePass))break;
    const proxy=Object.create(j.o);
    proxy.children=[];
    if(j.mirror&&mirrorClass311()==='diffuse')proxy.material=reflected311(m);
@@ -86985,6 +87060,8 @@ function prepare453(resume){
     }
     if(!flight487)for(const j of front)urgent503.push({family:j.mirror?mirrorClass311():null,jobs:[{object:j.o,key:j.key,mirror305:j.mirror}]})
    }
+   if(serial474&&!flight487&&!quest501&&!minimalBoot&&(gecko533||android439))
+    q.promoted533=serialOrder533(jobs,android439);
    q.count=jobs.length;
   }else mark440(now,'Loading garden preparation');
   if(q.last474)q.maxGap474=max(q.maxGap474,now-q.last474);
@@ -88804,9 +88881,9 @@ if(quest501)launch501();
 if(!run||run.applyAA316)renderer.setAnimationLoop((...args)=>{
  if(renderer.getContext().isContextLost())return;
  try{if(quest501)return frame501(...args);
-  const prev503=rtxPrep503&&gardenTest433?current440:null;
+  const prev503=gardenTest433?current440:null;
   engineFrame?.(...args);
-  if(rtxPrep503&&gardenTest433&&current440&&prev503!==current440)current440.callback503=performance.now()-current440.at
+  if(gardenTest433&&current440&&prev503!==current440)current440.callback503=performance.now()-current440.at
  }catch(error){
   if(quest501){console.error(error);stop501("Interrupted: "+error.message);return}
   if(mode302&&running302){console.error(error);finish302("Interrupted · "+error.message);return}
