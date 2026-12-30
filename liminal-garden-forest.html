@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 601</title>
+<title>ForeverWalls · Beta 602</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -608,10 +608,7 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
  @container (min-width:580px){.song-info dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 #options #pickArea599{display:grid;scroll-margin-top:82px;gap:8px;min-width:0;grid-column:1/-1;container-type:inline-size}
-#options #song-tools596{display:grid;grid-template-columns:minmax(0,1fr)}
-#options #song-picker596 #audio-test{min-height:44px;box-sizing:border-box;color:#f1e8ff;border-color:#978eb7;background:#383650;padding:9px 13px}
-#options #song-picker596 #audio-test:hover{background:#514b70}
-#options #song-picker596 #audio-test [aria-hidden]{font:22px/1 system-ui}
+#options #song-tools596{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #options .pickPair599,#options .pickDo599,#options #music-form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #options #pickArea599 :is(button,select){font-weight:600;min-height:44px;padding:8px 9px;gap:6px;line-height:1.2;font-size:13px}
 #options #pickArea599 #new-song{color:#ffe0a6;background:#2c4247;border-color:#bb9d6d;justify-content:space-between;padding:10px 13px}
@@ -738,6 +735,19 @@ body:has(#hud :is(#invite,#counsel,#orb-line,#eye-caption,#film-text):not([hidde
 @media(max-width:380px){#options{--menu-pad:12px;width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}#options #menu-shortcuts{gap:8px}#options #menu-shortcuts .shortcut-title{font-size:13px}#options .setting{font-size:12px;gap:7px}#options .opt-head{font-size:23px}}
 @media(max-height:460px){#options{--menu-pad:12px}#options .opt-head{padding-block:7px}#options #menu-shortcuts :is(#lighting-open,#audio-open,#builder-open,#controls-open){min-height:72px}}
 
+#options :is(#song-tools596,#audio-mix) .labShortcut602{display:flex;align-items:center;justify-content:center!important;min-width:0;min-height:44px;box-sizing:border-box;gap:6px;padding:9px 8px;background:#403958;border:1px solid #ac9ed4;color:#f6edff;border-radius:11px;text-decoration:none;font:650 14px/1.25 system-ui;cursor:pointer}
+#options :is(#song-tools596,#audio-mix) .labShortcut602:hover{background:#554d72}
+#options .labShortcut602:focus-visible{outline:2px solid #ffe0a6;outline-offset:2px}
+#options #audio-mix .audioTitle602{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#options #audio-mix .audioTitle602 h2{margin:0}
+#options #audio-mix #audio-lab602{padding-inline:16px}
+#options #audio-mix #audio-lab602[hidden]{display:none}
+#options #reports602{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+#options #reports602 button{padding:6px 4px;border-radius:9px;min-height:42px;font-size:13px;line-height:1.15}
+#options #pc-report{max-block-size:min(116px,22dvh);overflow:auto;touch-action:pan-y}
+#options #manual301{height:88px}
+body.bench302 #graphics #reports602{display:none}
+@media(max-width:345px){#options #song-tools596 .labShortcut602{gap:4px;font-size:12px;padding-inline:4px}}
 #run-seeds b,#audio-phrase{display:block;font:15px ui-monospace,SFMono-Regular,Consolas,monospace;color:#ffdfaf;user-select:text;overflow-wrap:anywhere}
  #run-seeds .seed-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0 16px}
  #run-seeds .seed-row button{min-width:64px;padding:8px 10px}
@@ -897,8 +907,9 @@ body.live-lighting #opts,body.live-lighting #full-view,body.live-lighting #toggl
 #hardware479 input{display:block;width:100%;box-sizing:border-box;padding:9px;margin-top:5px;border:1px solid #547b76;border-radius:9px;color:white;background:#071c1e;user-select:text;font:16px system-ui}
 #hardware479 input:focus,#notes478:focus{outline:2px solid #e7c58c}
 #notes478::placeholder{color:#94b6b4}
-#actions302{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
-#actions302 button{flex:1 0 41%}
+#panel302 #actions302{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+#panel302 #actions302 button{flex:1 0 calc(33.333% - 5px);padding:6px 4px;min-height:42px;min-width:0;white-space:normal;font-size:13px;line-height:1.16}
+@media(max-width:360px){#panel302 #actions302 button{flex-basis:calc(50% - 4px)}}
 #panel302 #quick302,#panel302 #copy302{background:#854529;color:#fff4de}
 #panel302 [hidden],#bar302[hidden],body.bench302 #hud,body.bench302 #frame-meter,body.bench302 #graphics #recent572,body.bench302 #graphics #brief308,body.bench302 #graphics #copy301,body.bench302 #pc-report,body.bench302 #graphics label[for=pc-stats],body.bench302 #options:not(.lighting-mode)>:not(.opt-head,#graphics,#menu-shortcuts),body.bench302 #menu-shortcuts>:not(#lighting-open),body.bench302 #open-builder,.studioLights #light302{display:none!important}
 #bar302{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(460px,94vw);display:flex;align-items:center;gap:12px;z-index:3000;padding:10px 14px;background:#091724da}
@@ -1101,9 +1112,6 @@ body:has(#options[open],#world-dialog[open]) #start-screen{visibility:hidden}
 @media(max-height:500px){#splash499 header,#splash499 footer{padding:5px 15px}#splash499 nav{padding-bottom:5px}}
 </style>
 <style>
-#start-screen #review-start594n:not([hidden]){width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;padding:9px 14px;min-height:44px;font:15px system-ui;border:1px solid #92c9b795;border-radius:13px;background:#183a38;color:#d6f1de}
-#review-start594n small{max-width:57%;text-align:right;line-height:1.25;color:#c8e4d9;font-size:12px}
-#start-screen #review-start594n:hover{background:#26514a}
 #options #review-menu594n{grid-column:1/-1;width:100%;background:#234744;border-color:#86bfa8;color:#d9f0db}
 #review-chip594n:not([hidden]){position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:8px;align-items:center;padding:8px 15px;min-height:39px;font:600 13px system-ui;font-variant-numeric:tabular-nums;border:1px solid #ffe0ad88;color:#ffe7c9;background:#112726e8;box-shadow:0 2px 18px #06181742;border-radius:30px;pointer-events:auto;touch-action:manipulation}
 #review-chip594n[data-live]::before{content:'';border-radius:50%;width:7px;height:7px;background:#ff977f;box-shadow:0 0 7px #ef806a88}
@@ -1173,7 +1181,6 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
  #replay594n .rrow{gap:4px}
  #replay594n .rfoot{display:none}
 }
-#start-screen #review-start594n small{margin:0;overflow-wrap:anywhere}
 #replay594n .rshort{font:normal 23px/1 Georgia;padding-block:3px}
 #replay594n .rrow button{text-align:center;justify-content:center}
 #replay594n .rtime span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -1204,7 +1211,7 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 <div class="frontActions601"><button type="button" id="shuffleFront601">Shuffle</button><button type="button" id="useFront601">Use song</button></div>
 <a href="#music" id="start-music">Music Lab</a>
 </details>
-</div><button type="button" id="review-start594n" hidden title="Record a local story replay with music and dialogue"><b>↶ &nbsp;Story replay</b><small>Ever Halls · Cinematic</small></button><div class="start-links"><button id="start-settings">Options</button><button type="button" id="check561">Check for Updates</button><button onclick="location.hash='passage507';location.reload()">Passage Lab</button><a href="#performance" id="start302">Performance hall</a><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · <span data-build></span></button><button id="play569" style="background:#184434;border-color:#bbdfcb" title="Cinematic garden and three chambers with sound">Gameplay test · 1× + audio</button><a href="#builder" id="start-builder">Builder</a></div>
+</div><div class="start-links"><button id="start-settings">Options</button><button type="button" id="check561">Check for Updates</button><button onclick="location.hash='passage507';location.reload()">Passage Lab</button><a href="#performance" id="start302">Performance hall</a><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · <span data-build></span></button><button id="play569" style="background:#184434;border-color:#bbdfcb" title="Cinematic garden and three chambers with sound">Gameplay test · 1× + audio</button><a href="#builder" id="start-builder">Builder</a></div>
 <div id="result561" role="status" aria-live="polite"></div>
 <style>
 #start-screen .start-links #start-settings{grid-column:auto}
@@ -1391,8 +1398,6 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
  #choices302 span{font:14px/1.5 system-ui}
  #choices302 label{display:grid;gap:8px;margin:20px 0 14px}
  #choices302 select{width:100%;font-size:16px}
- #actions302{gap:10px;margin:18px 0}
- #actions302 button{padding:9px 5px;min-height:48px;min-width:0}
  #scores302{overflow-x:auto;touch-action:pan-x pan-y}
  #scores302 td,#scores302 th{padding:9px 6px}
  #hardware479 dl{grid-template-columns:1fr;gap:2px}
@@ -1466,7 +1471,7 @@ if(window.boot440){
 <dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small><span data-build></span></small></div><button id="home510" type="button" style="min-height:42px;padding:5px 8px;font:600 13px system-ui;margin-left:auto;margin-right:6px">Main menu</button><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2>
 <div id="pickArea599">
-<div id="song-tools596"><button type="button" id="new-song" aria-expanded="false" aria-controls="song-picker596"><span>Song Seeds</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div id="song-tools596"><button type="button" id="new-song" aria-expanded="false" aria-controls="song-picker596"><span>Song Seeds</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><a class="labShortcut602" id="audio-test" href="#music"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg>Music Lab</a></div>
 <div id="song-picker596" role="group" aria-labelledby="new-song" hidden>
  <div id="song-actions596"><div class="pickGroup599" role="group" aria-label="Song"><div class="pickLine599"><b>Song</b><button type="button" class="pin599" id="lockSong599" aria-pressed="false" aria-label="Lock song"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
  <div class="pickPair599"><select id="pickSongA599" aria-label="Song first word"></select><select id="pickSongB599" aria-label="Song second word"></select></div></div><div class="pickGroup599" role="group" aria-label="Artist"><div class="pickLine599"><b>Artist</b><button type="button" class="pin599" id="lockArtist599" aria-pressed="false" aria-label="Lock artist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
@@ -1476,7 +1481,6 @@ if(window.boot440){
  <form id="music-form" hidden><input id="music-entry" aria-label="Song and artist or music seed" aria-describedby="music-hint589" placeholder="Crystal Linen — Dawn Vale" autocomplete="off" spellcheck="false"><small id="music-hint589">Enter a song and artist, an artist, a seed number or a music link.</small>
  <div><button type="button" id="back-seed596">‹ Picker</button><button type="submit">Play</button></div></form>
  <div class="entryTools599"><button type="button" id="enter-song" aria-controls="music-form" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15.5h8"/></svg>Keyboard</button><button type="button" id="songPaste" aria-controls="music-form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h5"/></svg>Paste</button><button type="button" id="songCopy" aria-label="Copy current music seed">Copy seed</button></div>
- <a id="audio-test" href="#music"><span>Music Lab</span><span aria-hidden="true">›</span></a>
 </div>
 <small id="song-status" role="status" hidden></small>
 </div>
@@ -1490,14 +1494,14 @@ if(window.boot440){
 <label class="setting" id="frameRow573">Framing<select id="frame573"><option value="auto">Fit window</option><option value="portrait">Portrait · 9:16</option></select></label>
 <label class="setting" for="adaptive-quality">Adaptive resolution<input id="adaptive-quality" type="checkbox" checked></label>
 <div id="limits302"><label>Adaptive min<select id="min302"></select></label><label>Adaptive max<select id="max302"></select></label></div>
-<small id="range302">Adaptive limits are percentages of the chosen render resolution.</small><div id="surface569"><label class="setting" for="ref306">Live reflections<select id="ref306" aria-describedby="refNote306"><option value="Off">Off</option><option value="Economy">Economy</option><option value="Balanced">Balanced</option><option value="Full">Full</option></select></label><small id="refNote306" aria-live="polite" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="adaptive-ref308">Adaptive reflections<input id="adaptive-ref308" type="checkbox" aria-describedby="refInfo308"></label><small id="refInfo308" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="live-mirrors">Water mirrors<input id="live-mirrors" type="checkbox"></label><label class="setting" for="live-floor-mirrors">Polished floors<input id="live-floor-mirrors" type="checkbox"></label><label class="setting" for="tile-geometry">Tile detail<input type="checkbox" role="switch" id="tile-geometry" checked></label></div><label class="setting" for="pc-stats">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small id="pc-report" hidden></small>
-<button id="brief308" type="button">Copy for chat</button><button type="button" id="recent572" hidden>Copy last 15 seconds</button><button type="button" id="scene574" hidden>Copy scene trace</button><button id="copy301" type="button">Save full report (.txt)</button>
+<small id="range302">Adaptive limits are percentages of the chosen render resolution.</small><div id="surface569"><label class="setting" for="ref306">Live reflections<select id="ref306" aria-describedby="refNote306"><option value="Off">Off</option><option value="Economy">Economy</option><option value="Balanced">Balanced</option><option value="Full">Full</option></select></label><small id="refNote306" aria-live="polite" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="adaptive-ref308">Adaptive reflections<input id="adaptive-ref308" type="checkbox" aria-describedby="refInfo308"></label><small id="refInfo308" style="display:block;line-height:1.4;margin:4px 0 10px;color:inherit"></small><label class="setting" for="live-mirrors">Water mirrors<input id="live-mirrors" type="checkbox"></label><label class="setting" for="live-floor-mirrors">Polished floors<input id="live-floor-mirrors" type="checkbox"></label><label class="setting" for="tile-geometry">Tile detail<input type="checkbox" role="switch" id="tile-geometry" checked></label></div><label class="setting" for="pc-stats">Frame diagnostics<input type="checkbox" id="pc-stats"></label><small id="pc-report" tabindex="0" hidden></small>
+<div id="reports602" role="group" aria-label="Performance reports"><button id="brief308" type="button">Copy for chat</button><button type="button" id="recent572" hidden title="Copy last 15 seconds">Copy last 15 s</button><button type="button" id="scene574" hidden>Copy scene trace</button><button id="copy301" type="button" title="Save full report (.txt)">Save report (.txt)</button></div>
 <small role="status" id="status301"></small>
 <textarea readonly aria-label="Performance report" id="manual301" hidden></textarea>
 <details id="device-note301"><summary>Device details &amp; optional label</summary>
 Includes recent frames, seeds, settings and available hardware details even with the meter off. Nothing is sent automatically. Add a device or CPU name if your browser hides it. Saved locally on supported browsers.
 <input type="text" id="device301" aria-label="Optional device label" placeholder="Device name or CPU" maxlength="100" autocomplete="off"></details><button id="gfx302">Performance test</button></section>
-<section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><div id="air-game"></div>
+<section id="audio-mix"><button id="audio-back">‹ Back to options</button><div class="audioTitle602"><h2>Audio</h2><a class="labShortcut602" id="audio-lab602" href="#music"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg>Music Lab</a></div><div id="air-game"></div>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Cinematic Sounds<input aria-label="Cinematic Sounds volume" id="mix-garden" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="45"><output>45%</output></label><label class="setting" for="mix-other-audio">Mix with other apps<input id="mix-other-audio" type="checkbox"></label><small id="mix-other-status">Audio focus depends on your browser and device.</small><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><small>Song &amp; artist</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details></section>
@@ -57467,6 +57471,11 @@ function read499(k){
  if(session499.has(k))return session499.get(k);
  try{return localStorage.getItem(k)}catch{return null}
 }
+const musicDefault602=45;
+function savedLevel602(storage,fallback){
+ const v=read499(storage);
+ return v!==null&&/^([0-9]{1,2}|100)$/.test(v)?+v:fallback
+}
 function labels501(select,limit){
  for(const o of select.options){
   o.dataset.presetTitle??=o.text;
@@ -57713,7 +57722,7 @@ function front478(){
   showTrack601();
   const refreshFront601=frontSeeds601(()=>pendingTrack586?.n,n=>{
    pendingTrack586={n,st:station586(),mix:linkedMix591(n)};
-   showTrack601();name()
+   showTrack601()
   },listen.signal);
   on(track,()=>{pendingTrack586=null;showTrack601();refreshFront601()});
   function leave(plan){
@@ -57728,21 +57737,13 @@ function front478(){
    if(pendingTrack586){plan.music586=pendingTrack586;pendingTrack586=null;track.hidden=true}
    return plan
   };
-  const startPlay569=(test=false,review=false)=>{
+  const startPlay569=(test=false)=>{
    const plan=test?{...journey478(),game569:true,cinema:true,skip:false,endless:true}:journey478();plan.play=true;
-   if(review){
-    plan.review594n=true;plan.skip=false;plan.cinema=true;
-    if(!pendingTrack586)plan.music586={n:feature589,mix:linkedMix591(feature589)}
-   }
    // Keep the original click as the audio gesture, with no score until ready.
    if(!(test&&silent571())&&read499('foreverwalls-sound')!=='off')primeSound598(plan);
    leave(test?plan:takeStation586(plan))
   };
   on($('start-first'),()=>startPlay569());
-  const review=$('review-start594n');
-  review.hidden=!canReview594n();
-  const name=()=>review.querySelector('small').textContent=(pendingTrack586?prettyMusic589(pendingTrack586.n):'Ever Halls')+' · Cinematic';
-  name();on(track,name);on(review,()=>startPlay569(false,true));
   on($('play569'),()=>startPlay569(true));
   on($('start-settings'),()=>splashOptions499(listen.signal));
   on(vr,()=>leave(takeStation586({vr:true})));
@@ -73645,7 +73646,7 @@ function enterCosmos(){
  spaceEntered=true;templeMusic=true;runPhase=null;
  if(finale.active)return;
  finale.active=true;finale.reveal425=time;finale.until=performance.now()+12000*60/tuning.tempo;
- document.getElementById('new-song').disabled=true;elBy('audio-test').setAttribute('aria-disabled','true');elBy('audio-test').tabIndex=-1;elBy('enter-song').disabled=true;score?.handoff?.()
+ document.getElementById('new-song').disabled=true;elBy('audio-lab602').hidden=true;elBy('audio-test').setAttribute('aria-disabled','true');elBy('audio-test').tabIndex=-1;elBy('enter-song').disabled=true;score?.handoff?.()
 }
 // A stopped rider may already see space while their movement origin
 // is still below the climb trigger. Check arrival even on idle frames.
@@ -74791,10 +74792,10 @@ function flightWind(speed,bank,ramp){
   if(flow)gain.gain.setTargetAtTime(0,now+.26,.17)
  }
 }
-const mixLevels={ambient:90,garden:90,music:45,wind:38,bank:60,rush:65};
+const mixLevels={ambient:90,garden:90,music:musicDefault602,wind:38,bank:60,rush:65};
 for(const key of Object.keys(mixLevels)){
  const el=document.getElementById('mix-'+key),storage='foreverwalls.volume.'+key;
- try{const v=read499(storage);if(v!==null&&/^([0-9]{1,2}|100)$/.test(v))mixLevels[key]=+v}catch{}
+ mixLevels[key]=savedLevel602(storage,mixLevels[key]);
  // guardRange wraps touch inputs after setup. Keep the original readout.
  const levelOutput=el.closest('label')?.querySelector('output');
  if(levelOutput)levelOutput.htmlFor.add(el.id);
@@ -75055,9 +75056,9 @@ function openMusicStudio(e){
   if(soundOn)unlockAudio();
   clock.getDelta();viewDirty=true;
   if(settings.open)settings.close()
- },initialPhase)
+ },initialPhase,false,mixLevels.music)
 }
-elBy('audio-test').onclick=openMusicStudio;document.getElementById('space-music').onclick=openMusicStudio;
+elBy('audio-test').onclick=elBy('audio-lab602').onclick=openMusicStudio;document.getElementById('space-music').onclick=openMusicStudio;
 elBy('audio-open').onclick=()=>soundPage(true);
 elBy('audio-back').onclick=()=>soundPage(false);
 elBy("options").addEventListener('cancel',e=>{if(elBy("options").classList.contains('sound-page')){e.preventDefault();soundPage(false)}});
@@ -77108,6 +77109,9 @@ function drawVRMenu(){
  if(finale.locked)return drawCosmicMenu();
  const map=vrPanel.material.map,c=map.image.getContext('2d');
  const action=(label,value,run,extra={})=>({label,value,run,...extra});
+ const lab602=()=>action('Music Lab · Exit VR','',()=>{
+   toggleVRMenu(false);openMusicFromSpaceVR()
+  },{kind:'shortcut',disabled:spaceMusicLaunching||songButton596.disabled});
  function slider(label,id,unit='%'){
   const el=document.getElementById(id),lo=+el.min,hi=+el.max,step=+el.step||1;
   return {label,value:el.value+unit,fraction:(+el.value-lo)/(hi-lo),run:u=>{
@@ -77175,10 +77179,10 @@ function drawVRMenu(){
    {label:'Opacity',value:dotPercent+'%',fraction:dotPercent/100,run:u=>{dotPercent=5*Math.round(20*clamp((u-390)/395));saveAimDots()}},
    action('Reset to defaults','↺',()=>{aimMode=2;aimShape=0;aimSize=100;dotPercent=30;saveAimDots()})];
  }else if(vrPage===12){
-  body=[back(0),action('Song Seeds','›',()=>{resetPicker599();vrPage=9},{disabled:songButton596.disabled}),
+  body=[back(0),action('Song Seeds','›',()=>{resetPicker599();vrPage=9},{disabled:songButton596.disabled}),lab602(),
    action('Endless mode',flag(endless.checked),()=>{endless.checked=!endless.checked;endless.onchange()},{disabled:endless.disabled})];
  }else if(vrPage===3){
-  body=[back(0),
+  body=[back(0),lab602(),
    action('All sound',flag(soundOn),()=>soundButton.click()),slider('Ambient','mix-ambient'),slider('Cinematic Sounds','mix-garden'),slider('Music','mix-music'),
    action('Mix other audio',flag(mixedAudioBox.checked),()=>{mixedAudioBox.checked=!mixedAudioBox.checked;mixedAudioBox.onchange()}),
    slider('Flight wind','mix-wind'),slider('Banking wind','mix-bank'),slider('Boost wind','mix-rush'),
@@ -77203,9 +77207,7 @@ function drawVRMenu(){
    action('Play selection','',()=>{if(commitPicker599())vrPage=12},{kind:'shortcut',disabled:!valid})],580,99);
   columns([action('Keyboard','',()=>openSeed(false),{kind:'header'}),
    action('Paste','',()=>openSeed(true),{kind:'header'})],696,94);
-  columns([back(12),action('Music Lab · Exit VR','',()=>{
-   toggleVRMenu(false);openMusicFromSpaceVR()
-  },{kind:'shortcut',disabled:spaceMusicLaunching||songButton596.disabled})],813,97)
+  columns([back(12),lab602()],813,97)
  }else if(vrPage===11){
   // Alphabet index keeps every word reachable without scrolling or repeated stepping.
   const role=vrWord599>>1,all=menus599[role],letters=[...new Set(all.map(word=>word[0]))];
@@ -86665,7 +86667,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 601 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 602 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -89200,15 +89202,11 @@ function play478(plan){
  else{rememberCinema371(false);if(movie)endMovie();else syncFlightMenu()}
 }
 document.getElementById('start-first').onclick=()=>play478(journey478());
-const reviewStart594n=document.getElementById('review-start594n');
-reviewStart594n.hidden=!canReview594n();
-reviewStart594n.querySelector('small').textContent=prettyMusic589(songSeed)+' · Cinematic';
-reviewStart594n.onclick=()=>play478({...journey478(),review594n:true,cinema:true,skip:false});
 startVR.onclick=()=>{if(!vr.disabled){startVR.disabled=true;enterHeadset.onclick()}};
 document.getElementById('start-settings').onclick=()=>opts.click();
 const menuLifetime601=new AbortController();
 cleanups.push(()=>menuLifetime601.abort());
-frontSeeds601(()=>songSeed,n=>{chooseSong(n,linkedMix591(n));reviewStart594n.querySelector('small').textContent=prettyMusic589(n)+' · Cinematic'},menuLifetime601.signal);
+frontSeeds601(()=>songSeed,n=>chooseSong(n,linkedMix591(n)),menuLifetime601.signal);
 document.getElementById('start-music').onclick=e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  openMusicStudio(e)
@@ -94022,7 +94020,7 @@ let menu594n;
 if(canCapture594n){
  menu594n=document.createElement('button');menu594n.id='review-menu594n';
  menu594n.textContent='Story replay · Record from here';
- document.getElementById('menu-shortcuts').after(menu594n);
+ document.getElementById('views').append(menu594n);
  menu594n.onclick=()=>{
   if(xrActive){toast('Story replay is available outside the headset.');return}
   settings.close();
@@ -94343,7 +94341,7 @@ function setupReview594n(auto){
   pause();
   const t=position,c=chord(t);
   const delta=id=>{const at=near(id);return at==null?'':labels[id]+' '+fmt(at)+' ('+(t>=at?'+':'')+(t-at).toFixed(2)+'s)'};
-  const message=['ForeverWalls 601 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
+  const message=['ForeverWalls 602 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
   const out=$('copied');out.hidden=false;
   try{await navigator.clipboard.writeText(message);out.textContent='Timing copied · '+fmt(t)}
   catch{out.textContent=message;const r=document.createRange();r.selectNodeContents(out);const selection=getSelection();selection.removeAllRanges();selection.addRange(r)}
@@ -95954,7 +95952,7 @@ async function encodeJourney(buffer,format,update,signal){
  return {blob:await journeyWav(buffer,gain,update,signal),format:'wav'}
 }
 
-function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
+function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false,entryVolume=null){
  let linkedSeed=0;
  const airState586=station586(holder?.station586);
  const entry=location.hash.match(/^#music-(.+)$/i);
@@ -96403,7 +96401,7 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
 
  </style><div id="studio"><main><header>FOREVERWALLS　 /　 ${buildVersion} <a href="#" id="returnGame">Back to world</a></header>
  <div class="lab-title589"><h1>Music Lab</h1><div id="links589"><button id="jump589" type="button">Song &amp; artist ↓</button><button id="patchJump589" type="button">Instruments ↓</button></div></div>
- <nav><div class="studio-transport"><div class="playing589"><div class="track594"><span id="now589"></span><small id="remix589" hidden>Remix</small></div></div><button id="play">Play score</button><button id="newTheme" type="button">Shuffle</button><button id="progressMix" aria-pressed="false" title="Start, pause or resume automatic mix progression">Progress mix</button><button id="stopMix" title="Stop mix progression and return to Standing">Stop mix</button></div><label class="studio-listening" for="studioVolume">Music volume <output id="studioVolumeValue">36%</output><input type="range" id="studioVolume" min="0" max="100" value="36" aria-label="Music volume"></label><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div><div id="phaseProgress" role="slider" tabindex="0" aria-label="Seek song mix timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-running="false" title="Tap a phase or position to seek"><div class="phase-track" aria-hidden="true"><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span></div><span id="status">Preview stopped</span></div></nav>
+ <nav><div class="studio-transport"><div class="playing589"><div class="track594"><span id="now589"></span><small id="remix589" hidden>Remix</small></div></div><button id="play">Play score</button><button id="newTheme" type="button">Shuffle</button><button id="progressMix" aria-pressed="false" title="Start, pause or resume automatic mix progression">Progress mix</button><button id="stopMix" title="Stop mix progression and return to Standing">Stop mix</button></div><label class="studio-listening" for="studioVolume">Music volume <output id="studioVolumeValue"></output><input type="range" id="studioVolume" min="0" max="100" aria-label="Music volume"></label><div id="ticks"></div><div class="studio-modes" role="group" aria-label="Score state"><button id="landed" aria-pressed="false">Standing</button><button id="still" aria-pressed="false">Riding</button><button id="fly" aria-pressed="true">Flying</button><button id="crescendo" aria-pressed="false" title="Preview the established full flight arrangement">Crescendo</button><button id="extreme" aria-pressed="false" title="Preview the cosmic finale with expressive peaks and breakdowns">Galactic</button></div><div id="phaseProgress" role="slider" tabindex="0" aria-label="Seek song mix timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-running="false" title="Tap a phase or position to seek"><div class="phase-track" aria-hidden="true"><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span><span class="phase-segment"></span></div><span id="status">Preview stopped</span></div></nav>
  <section id="seedbox" aria-labelledby="pickTitle589">
  <div class="labSeedHead599">
  <h2 id="pickTitle589" tabindex="-1">Song &amp; artist</h2>
@@ -96649,15 +96647,14 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
  $('songRows589').insertAdjacentHTML('beforeend','<p class="timing589">Boarding brings in the bells. Drums enter inside the temple. Crescendo and Galactic add the live kit and longer fills.</p>');
  const androidLab594=/Android/i.test(navigator.userAgent)&&!/Quest|OculusBrowser/i.test(navigator.userAgent);
  let c,g,listening,directOut,mediaOut,mediaDest,mediaEl,studioMode='fly',studioRequested=null;
- const volumeKey='fw.music.listeningVolume';
- let studioVolume=36;
- try{const stored=localStorage.getItem(volumeKey);if(stored!==null&&/^([0-9]{1,2}|100)$/.test(stored))studioVolume=+stored}catch{}
+ // Snapshot the live slider or its saved game setting on direct Lab entry.
+ // This listening level stays out of saved settings and the score returned by Keep.
+ let studioVolume=entryVolume??savedLevel602('foreverwalls.volume.music',musicDefault602);
  const volumeControl=$('studioVolume');volumeControl.value=studioVolume;guardRange(volumeControl);
  $('studioVolumeValue').textContent=studioVolume+'%';
  volumeControl.oninput=()=>{
   studioVolume=+volumeControl.value;$('studioVolumeValue').textContent=studioVolume+'%';
   listening?.setVolume(studioVolume);player.volume=studioVolume/100;
-  try{localStorage.setItem(volumeKey,String(studioVolume))}catch{}
  };
  let mixOthers=wantsMixedAudio();$('studioMixOther').checked=mixOthers;
  $('studioMixOther').onchange=()=>{
