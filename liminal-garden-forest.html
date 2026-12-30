@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 596</title>
+<title>ForeverWalls · Beta 598</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -261,6 +261,16 @@ dialog.starting458>:not(#launch){display:none!important}
 @keyframes sweep458{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 @media(prefers-reduced-motion:reduce){#launch[data-test] #load453::after{animation:none}}
 #launch{grid-template-columns:minmax(0,400px);padding-inline:16px;overflow-y:auto;align-content:safe center;touch-action:pan-y}
+#sound-start598{position:fixed;inset:0;z-index:9998;display:grid;align-content:safe center;justify-items:center;gap:10px;padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));overflow-y:auto;background:radial-gradient(ellipse at center,#061014c9,#0614197a);text-shadow:0 1px 9px #000;color:#eefbf6;text-align:center;touch-action:manipulation}
+#sound-start598[hidden]{display:none}
+#sound-start598 .track598{font:italic clamp(25px,5vw,38px)/1.1 Georgia,serif;color:#ffe4ba;text-wrap:balance;overflow-wrap:anywhere;max-width:min(500px,92vw)}
+#sound-start598 .credit598{font:500 14px/1.35 system-ui;margin-bottom:10px;color:#e1eceb}
+#sound-start598 button{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-height:46px;padding:11px 22px;border:1px solid transparent;background:#b6ead4;color:#0b2b28;border-radius:28px;font:650 16px/1.25 system-ui;touch-action:manipulation}
+#sound-start598 button:last-child{min-height:44px;background:#0c2228df;color:#ebf4ef;font:500 13px/1.25 system-ui;border-color:#cfede549}
+#sound-start598 button:focus-visible{outline:3px solid #ffdaa1;outline-offset:3px}
+#sound-start598 button:hover{filter:brightness(1.08)}
+#sound-start598 [role=status]{font:14px/1.4 system-ui;max-width:310px;text-wrap:balance}
+#sound-start598 [role=status]:empty{display:none}
 #launch #activity284{width:100%;min-width:0;text-align:center}
 #launch #task284{margin-inline:auto;max-width:100%;min-height:2.9em;text-wrap:balance}
 #launch #aside579{font:italic 19px/1.4 Georgia,serif;color:#ffdfae;min-height:1.4em;margin:20px auto 0}
@@ -285,6 +295,7 @@ dialog.starting458>:not(#launch){display:none!important}
 #task284{min-height:1.5em;max-width:min(82vw,360px)}
 #load453{height:6px;width:min(68vw,290px);border-radius:8px;margin:5px auto 14px;background:#c7d6dc33;overflow:hidden}
 #load453 b{display:block;height:100%;background:linear-gradient(90deg,#7fb8ae,#ffe0ad);transition:width .14s linear}
+#load453[aria-valuenow="100"] b{transition:none}
 #load453 b::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#fffa,transparent);animation:move453 1.7s linear infinite}
 @keyframes move453{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){#load453 b::after{animation:none}}
@@ -25562,6 +25573,8 @@ function WebGLState( gl, extensions, capabilities ) {
 }
 
 function WebGLTextures( _gl, extensions, state, properties, capabilities, utils, info ) {
+ let retired597=false;
+ this.retire597=()=>{retired597=true};
 
 	const isWebGL2 = capabilities.isWebGL2;
 	const multisampledRTTExt = extensions.has( 'WEBGL_multisampled_render_to_texture' ) ? extensions.get( 'WEBGL_multisampled_render_to_texture' ) : null;
@@ -25802,6 +25815,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		texture.removeEventListener( 'dispose', onTextureDispose );
 
+		if(retired597)return;
 		deallocateTexture( texture );
 
 		if ( texture.isVideoTexture ) {
@@ -25818,6 +25832,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		renderTarget.removeEventListener( 'dispose', onRenderTargetDispose );
 
+		if(retired597)return;
 		deallocateRenderTarget( renderTarget );
 
 	}
@@ -30299,7 +30314,8 @@ class WebGLRenderer {
 
 			info = new WebGLInfo( _gl );
 			properties = new WebGLProperties();
-			textures = new WebGLTextures( _gl, extensions, state, properties, capabilities, utils, info );
+			if(textures)textures.retire597();
+   textures = new WebGLTextures( _gl, extensions, state, properties, capabilities, utils, info );
 			cubemaps = new WebGLCubeMaps( _this );
 			cubeuvmaps = new WebGLCubeUVMaps( _this );
 			attributes = new WebGLAttributes( _gl, capabilities );
@@ -57456,6 +57472,16 @@ const silent571=()=>new URLSearchParams(location.search).get('test')==='silent';
 function canReview594n(){
  return !!(window.MediaRecorder&&window.MediaStream&&HTMLCanvasElement.prototype.captureStream)
 }
+function primeSound598(plan){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ try{
+  if(!plan.context||plan.context.state==='closed'){
+   try{plan.context=new AC({latencyHint:.12,sampleRate:32000})}catch{plan.context=new AC({latencyHint:'playback'})}
+  }
+  if(plan.context.state!=='running')plan.context.resume().catch(()=>{})
+ }catch{}
+}
 function front478(){
  return new Promise(resolve=>{
   const $=id=>document.getElementById(id),menu=$('start-screen'),guide=$('brief477a'),vr=$('start-vr');
@@ -57487,13 +57513,7 @@ function front478(){
     if(!pendingTrack586)plan.music586={n:feature589,mix:linkedMix591(feature589)}
    }
    // Keep the original click as the audio gesture, with no score until ready.
-   try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(AC&&!(test&&silent571())){
-     try{plan.context=new AC({latencyHint:.12,sampleRate:32000})}catch{plan.context=new AC({latencyHint:'playback'})}
-     plan.context.resume().catch(()=>{})
-    }
-   }catch{}
+   if(!(test&&silent571())&&read499('foreverwalls-sound')!=='off')primeSound598(plan);
    leave(test?plan:takeStation586(plan))
   };
   on($('start-first'),()=>startPlay569());
@@ -57598,6 +57618,18 @@ function clearTimeout(job){
  window.clearTimeout(job)
 }
 
+// A shared link has no Start button. A gesture during preparation
+// can unlock its one context, but must never roll the score early.
+if(command556?.cinema&&!command556.skip&&read499('foreverwalls-sound')!=='off'){
+ const onPrep598=e=>{
+  if(e.isTrusted&&!document.hidden&&!panel284.hidden&&panel284.contains(e.target))primeSound598(command556)
+ };
+ const events598=['pointerdown','pointerup','keydown','click'];
+ for(const name of events598)window.addEventListener(name,onPrep598,true);
+ const retire598=()=>{for(const name of events598)window.removeEventListener(name,onPrep598,true)};
+ command556.endPrime598=retire598;
+ cleanups.push(()=>{retire598();command556.context?.close().catch(()=>{})})
+}
 await startupStage('1 / 5 · Starting graphics…');
 const T=THREE,V=T.Vector3,C=T.Color,PI=Math.PI,TAU=2*PI,{sin,cos,pow,exp,sqrt,abs,max,min,hypot}=Math;
 const clamp=(x,a=0,b=1)=>max(a,min(x,b)),mix=(x,y,t)=>x+(y-x)*t,smooth=(x,a=0,b=1)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},gauss=(x,y)=>exp(-x*x-y*y);
@@ -57900,7 +57932,8 @@ function noise(base,strength=1,n=256){return texture((ctx,w,h)=>{
 function repeat(m,x,y){m=m.clone();m.repeat.set(x,y);return m}
 const std=(color,roughness=.65,ex={})=>new T.MeshStandardMaterial({color,roughness,...ex}),basic=color=>new T.MeshBasicMaterial({color}),lam=(color,ex={})=>new T.MeshLambertMaterial({color,...ex});
 await startupStage('2 / 5 · Shaping the landscape…');
-const env=texture((c,w,h)=>{let grad=c.createLinearGradient(0,0,0,h);for(const [stop,val] of [[0,'#80badf'],[.26,'#98b1c5'],[.47,'#f4dbcd'],[.52,'#283741'],[.8,'#182825'],[1,'#696450']])grad.addColorStop(stop,val);c.fillStyle=grad;c.fillRect(0,0,w,h);for(let i=0;i<180;i++){let x=rand()*w,y=rr(.29,.55)*h;c.fillStyle=choose(['#1a372f','#375744','#294438']);c.beginPath();c.ellipse(x,y,rr(5,34),rr(15,76),0,0,TAU);c.fill()}c.fillStyle='#fff';for(let i of [90,249,274,300,586,710,878])c.fillRect(i,72,18,100)},1024,512);env.mapping=T.EquirectangularReflectionMapping;
+const envSeed597=seed,paintEnv597=(c,w,h)=>{let grad=c.createLinearGradient(0,0,0,h);for(const [stop,val] of [[0,'#80badf'],[.26,'#98b1c5'],[.47,'#f4dbcd'],[.52,'#283741'],[.8,'#182825'],[1,'#696450']])grad.addColorStop(stop,val);c.fillStyle=grad;c.fillRect(0,0,w,h);for(let i=0;i<180;i++){let x=rand()*w,y=rr(.29,.55)*h;c.fillStyle=choose(['#1a372f','#375744','#294438']);c.beginPath();c.ellipse(x,y,rr(5,34),rr(15,76),0,0,TAU);c.fill()}c.fillStyle='#fff';for(let i of [90,249,274,300,586,710,878])c.fillRect(i,72,18,100)};
+const env=texture(paintEnv597,1024,512);env.mapping=T.EquirectangularReflectionMapping;
 const stoneTex=noise([190,191,194],1.45),pathTex=noise([191,190,191],.92),soilTex=noise([63,76,47],1.22),barkTex=noise([95,73,53],1.9),cream=std(0xe7e8e9,.55,{map:stoneTex,bumpMap:stoneTex,bumpScale:.055}),rockMat=std(0xe6e7e9,.9,{map:stoneTex,bumpMap:stoneTex,bumpScale:.16,flatShading:true}),shadowGreen=lam(0x203923,{map:soilTex}),bark=lam(0xddd8b9,{map:repeat(barkTex,2,6)}),ink=basic(0x060d15),black=basic(0x040307);
 const pathMat=std(0xeff0f0,.81,{vertexColors:true,map:repeat(pathTex,6,12),bumpMap:repeat(pathTex,6,12),bumpScale:.042});
 const skin=new T.MeshPhysicalMaterial({vertexColors:true,envMap:env,envMapIntensity:.56,roughness:.19,clearcoat:.89,clearcoatRoughness:.06,specularIntensity:1.12,side:T.DoubleSide});
@@ -58734,11 +58767,12 @@ if(!baked536&&desktop&&!minimalBoot&&!labName&&!questStartup&&(!mode302||gardenT
 const floorMirrorStrength={value:0},floorMirrorHeight={value:0};
 // A softly lit indoor panorama for the glazed tiles and the headset water fallback.
 // Shared indoor probe: smooth color only, no painted geometry.
-const courtMap=texture((c,w,h)=>{
+const paintCourt597=(c,w,h)=>{
  const sky=c.createLinearGradient(0,0,0,h);
  for(const [u,color] of [[0,'#34374e'],[.30,'#686882'],[.49,'#817584'],[.58,'#465865'],[1,'#23283a']])sky.addColorStop(u,color);
  c.fillStyle=sky;c.fillRect(0,0,w,h)
-},256,128);
+};
+const courtMap=texture(paintCourt597,256,128);
 courtMap.mapping=T.EquirectangularReflectionMapping;
 const gardenMap536=env;let probeCount536=0;
 if(baked536){
@@ -72338,7 +72372,8 @@ function wizardGreeting594j(speaker){
  if(!counsel.hidden)typeLine(document.getElementById('speech'),pleaLine594j,plea594j.late?span:age,span)
 }
 const seedFace420=new V();
-let visibleHold575e=-1,startingCinema594q=false;
+let visibleHold575e=-1,startingCinema594q=false,visibleStamp598=0;
+let startPanel598=null,checkClock598=null,opened598=false,releaseNote598='',waitSince598=0;
 let openingGaze378=0,smallJaw=0,lipReach=0,parade=0,nearSmall=false,lastReach=-1,processionStarted=false,gateGathered=false,gateCeremonyTime=-1,gateCeremonyDone=false,gateGlanced=false;
 const lipStart=2.49,lipEnd=5.78,lipHalf346=.433;
 function carpetOffset384(z){return .31*smooth(z,2.89,5.57)*(1-smooth(z,lipEnd,6.48))}
@@ -72438,7 +72473,7 @@ function updateSmallJaw(t){
  for(const n of smallNostrils)n.obj.position.lerpVectors(n.rest,n.open,t)
 }
 function resetSmall(){
- visibleHold575e=-1;
+ visibleHold575e=-1;visibleStamp598=0;resetOpening598();
  returnToSpeaker415=null;
  farewellSpeaker=null;
  for(const r of robes){r.grieving=false;r.body.rotation.set(0,0,0);r.body.position.y=0;r.mouth.scale.y=.013}
@@ -74150,7 +74185,7 @@ let gameAudioStarted=!!run&&!run.prelaunch316,builderAudioEnabled=false;
 let sceneReady592=false;
 function releaseSound592(){
  if(sceneReady592||firstDraw||!bootPanel.hidden||launchFailed||contextPaused)return;
- sceneReady592=true;
+ start478?.endPrime598?.();sceneReady592=true;
  if(gameAudioStarted&&soundOn&&!document.hidden&&!score)unlockAudio()
 }
 function dismissStart(){
@@ -74649,7 +74684,7 @@ function cue338(i,start,length,volume,rate=1,pan=0,retry=true){
  if(i===4&&gardenCue>=4){harpClear594k=end;replay594n?.audio('harp',t)}
  played344[i===4?10:i===7?(start<2?1:2):i===8?7:i===9?8:i===6?6:i===5?5:i===0?(start<3?0:start<6?1:2):i+2]++
 }
-function buildAudio(){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Audio unavailable');if(start478?.context){audioCtx=start478.context;start478.context=null}else try{audioCtx=new AC({latencyHint:.12,sampleRate:32000})}catch{audioCtx=new AC({latencyHint:'playback'})}audioMaster=audioCtx.createGain();audioMaster.gain.value=0;audioMaster.connect(audioCtx.destination);buildMix();
+function buildAudio(){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Audio unavailable');if(start478?.context&&start478.context.state!=='closed'){audioCtx=start478.context;start478.context=null}else try{audioCtx=new AC({latencyHint:.12,sampleRate:32000})}catch{audioCtx=new AC({latencyHint:'playback'})}audioMaster=audioCtx.createGain();audioMaster.gain.value=0;audioMaster.connect(audioCtx.destination);buildMix();
  let chord=audioCtx.createGain();chord.gain.value=.028;chord.connect(ambientBus);
  let len=audioCtx.sampleRate*3,buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buffer.getChannelData(0),last=0;
  for(let i=0;i<len;i++){last=(last+.075*(Math.random()*2-1))/.995;last=clamp(last,-1,1);d[i]=last*.45+(Math.random()*2-1)*.22}
@@ -74669,7 +74704,7 @@ function unlockAudio(explicit=false){
   mixedAudioBox.checked=wantsMixedAudio();if(mixedAudioBox.checked)requestAudioSession('ambient');
   if(!audioCtx)buildAudio();
   if(!builderAudioEnabled&&(!sceneReady592||(!score&&document.hidden))){
-   if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+   if(audioCtx.state==='suspended'||audioCtx.state==='interrupted')audioCtx.resume().catch(()=>{});
    return
   }
   if(!score)score=newGameScore();
@@ -74679,7 +74714,10 @@ function unlockAudio(explicit=false){
   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().then(()=>{
    if(epoch===audioEpoch&&soundOn&&ctx===audioCtx)score?.handoff?.()
   }).catch(()=>{if(explicit)toast('Audio is unavailable in this browser.')});
- }catch(e){if(explicit)toast('Audio is unavailable in this browser.')}
+ }catch(e){
+  console.warn('Game audio startup',e);
+  if(explicit)toast('Audio is unavailable in this browser.')
+ }
 }
 function suspendSound(){beamSound338(0);
  clearTimeout(audioSuspendTimer);const epoch=++audioEpoch,ctx=audioCtx;
@@ -74871,8 +74909,67 @@ listen(document,'visibilitychange',recoverGameAudio);
 listen(document,'resume',recoverGameAudio);
 listen(window,'pageshow',recoverGameAudio);
 listen(window,'focus',recoverGameAudio);
-function openSound(e){if(mode302||testingMusic||e.composedPath()[0]?.id==='builderMute')return;if(soundOn&&(!audioCtx||audioCtx.state!=='running')&&e.target!==soundButton)unlockAudio()}
+function openSound(e){if(startPanel598?.contains(e.target)||mode302||testingMusic||e.composedPath()[0]?.id==='builderMute')return;if(soundOn&&(!audioCtx||audioCtx.state!=='running')&&e.target!==soundButton)unlockAudio()}
 for(const event of ['pointerdown','pointerup','keydown','click'])addEventListener(event,openSound,{capture:true,passive:true});
+// A score can exist on a browser-blocked AudioContext. Keep the opening
+// still and its musical origin together until we observe a real clock tick.
+function hideStart598(){
+ if(startPanel598){startPanel598.remove();startPanel598=null}
+}
+function resetOpening598(){
+ hideStart598();opened598=false;checkClock598=null;waitSince598=0;releaseNote598=''
+}
+cleanups.push(hideStart598);
+function promptStart598(){
+ if(startPanel598)return;
+ const box=startPanel598=document.createElement('div');
+ box.id='sound-start598';box.setAttribute('role','group');box.setAttribute('aria-label','Start cinematic');
+ box.innerHTML='<div class="track598"></div><div class="credit598"></div><button type="button" id="play-sound598"><svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path fill="currentColor" d="M1 1L12 8 1 15Z"/></svg>Play with sound</button><div role="status"></div><button type="button" id="silent598">Continue without sound</button>';
+ box.children[0].textContent=title586(songSeed);
+ box.children[1].textContent=actName586(songSeed&65535);
+ const play=box.children[2],status=box.children[3],silent=box.children[4];
+ const playNow=()=>{
+  if(startPanel598!==box)return;
+  unlockAudio(true);
+  status.textContent='Starting audio…';
+  setTimeout(()=>{if(startPanel598===box)status.textContent='Sound could not start. Try again or continue without sound.'},1500)
+ };
+ play.onclick=playNow;
+ box.onclick=e=>{if(e.target===box||e.target===box.firstChild||e.target===box.children[1])playNow()};
+ silent.onclick=()=>{
+  if(startPanel598!==box)return;
+  // This is a one-run choice. Never write it over saved audio preferences.
+  soundOn=false;soundLabel();suspendSound();hideStart598();releaseNote598='silent by choice'
+ };
+ document.body.append(box);play.focus({preventScroll:true})
+}
+function waitForOpening598(){
+ const atOpening=movie&&!xrActive&&!mode302&&!game569&&!gardenTest433&&!labName&&
+  stage==='eyes'&&!processionStarted&&talkStep===0&&visibleHold575e<.5;
+ if(!atOpening||!gameAudioStarted||!sceneReady592||!soundOn||!mixLevels.music||paused||settings.open||testingMusic||restarting){
+  if(startPanel598)hideStart598();
+  if(!soundOn||!mixLevels.music||paused||settings.open)checkClock598=null;
+  return false
+ }
+ const c=audioCtx,now=performance.now();
+ if(c&&score&&c.state==='running'&&audioMaster){
+  if(checkClock598?.c!==c||checkClock598.owner!==score)checkClock598={c,owner:score,from:c.currentTime};
+  if(c.currentTime>checkClock598.from){
+   if(!opened598){
+    opened598=true;
+    releaseNote598=(startPanel598?'tap':'automatic')+' · clock moving';
+    hideStart598();clock.getDelta()
+   }
+   return false
+  }
+ }else checkClock598=null;
+ if(!waitSince598||opened598)waitSince598=now;
+ opened598=false;
+ if(!document.hidden&&bootPanel.hidden&&!firstDraw&&!contextPaused&&now-waitSince598>(c?.state==='running'&&score?900:260))promptStart598();
+ clock.getDelta();lastTick=nextTick=nextAudioFrame=perf296.last=diag301.last=0;
+ return true
+}
+listen(document,'visibilitychange',()=>{visibleStamp598=0});
 const waterVoices=[],roomReturns=[],ambientRooms=[],earPos=new V(),earInv=new T.Quaternion(),soundDelta=new V();
 const splashSamples={},activeSplashes=new Set();
 // Short, original water sounds synthesized once; no downloads or per-frame noise generation.
@@ -78301,7 +78398,7 @@ function endMovie(){
  // Hand the actual view back to the player, including any free-look offset.
  if((stage!=='ride'||templeRide)&&!xrActive){yaw+=panX;pitch=clamp(pitch+panY,-1.54,1.54);panX=panY=0;filmDrag=null}
  recoverOpening420=false;
- movie=false;paused=false;releaseCinemaAudio596();syncScreenLock();strollWeight371=0;shot='';shotAge=openingStall371=0;openingAlternate371=null;filmStart.checked=false;hud.classList.remove('movie');filmText.hidden=true;
+ hideStart598();movie=false;paused=false;releaseCinemaAudio596();syncScreenLock();strollWeight371=0;shot='';shotAge=openingStall371=0;openingAlternate371=null;filmStart.checked=false;hud.classList.remove('movie');filmText.hidden=true;
  flightSpeed=savedSpeed;guided=savedGuide;guideWasActive=false;clearKeys();clearLasers();filmExit.blur();synchronizeFilmCamera();updateGlideButton();syncFlightMenu();viewDirty=true
 }
 // Hold the game clock and already scheduled audio as one transport. The
@@ -78353,7 +78450,7 @@ function releaseCinemaAudio596(){
 }
 function pauseMovie(){
  if(shot==='end'){freshRun(true);return}
- resetFocus416();paused=!paused;syncScreenLock();if(paused){beamSound338(0);holdCinemaAudio596()}else releaseCinemaAudio596();filmPause.textContent=paused?'▶ Resume':'Ⅱ Pause';pages(filmPause,2,paused?1:0);filmPause.blur()
+ visibleStamp598=0;resetFocus416();paused=!paused;syncScreenLock();if(paused){beamSound338(0);holdCinemaAudio596()}else releaseCinemaAudio596();filmPause.textContent=paused?'▶ Resume':'Ⅱ Pause';pages(filmPause,2,paused?1:0);filmPause.blur()
 }
 filmStart.onchange=()=>{
  if(filmStart.checked)beginMovie();else endMovie();
@@ -85272,6 +85369,7 @@ function candidate286(){
  return 0
 }
 function queue251(){
+ if(restoring597()){resume286=true;return}
  if(idleBuild251||restarting||spaceEntered)return;
  if(document.hidden||contextPaused){resume286=true;return}
  resume286=false;
@@ -85281,6 +85379,7 @@ function queue251(){
  const work=deadline=>{
   if(ticket300!==epoch300)return;
   idleBuild251=false;
+  if(restoring597()){resume286=true;return}
   if(restarting||spaceEntered)return;
   if(document.hidden||contextPaused){resume286=true;return}
   // Resolve the live destination after each yield, including exit toggles.
@@ -85516,6 +85615,172 @@ function uploadTreeMaps(){
 listen(canvas,'webglcontextrestored',uploadTreeMaps);
 // Android may preserve the WebGL context while the tab is suspended.
 let parked465=false,refresh465=null,total465=0;
+var return597=null;
+let lastReturn597='',lost597=false;
+function restoring597(){return !!return597}
+function releaseFence597(){
+ const q=return597;
+ if(q?.sync&&q.gen===context279&&!pcGL.isContextLost())pcGL.deleteSync(q.sync);
+ if(q)q.sync=null
+}
+cleanups.push(releaseFence597);
+function wait597(q){
+ const gl=pcGL;
+ if(!gl.fenceSync||!gl.clientWaitSync){gl.finish();return}
+ q.sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+ if(q.sync){gl.flush();q.issued=performance.now()}else gl.finish()
+}
+function ready597(q){
+ if(!q.sync)return true;
+ const gl=pcGL,state=gl.clientWaitSync(q.sync,0,0);
+ if(state===gl.TIMEOUT_EXPIRED&&performance.now()-q.issued<10000)return false;
+ releaseFence597();
+ if(state===gl.WAIT_FAILED||state===gl.TIMEOUT_EXPIRED)gl.finish();
+ return !gl.isContextLost()
+}
+function logReturn597(q,stage){
+ lastReturn597='Lighting restore '+(q.lost?'context':'focus')+' · '+stage+' · '+Math.round(performance.now()-restoreStart457)+' ms · maps '+(total465-(refresh465?.length||0))+'/'+total465+' · probes '+q.built+' · checks '+q.checks+' · retries '+q.retry+' · draws '+q.draws
+}
+function stage597(q,percent,label){
+ bootStatus.textContent=label;detail284='Chamber '+routeNumber+' · '+Math.round(percent)+'%';
+ progress453(percent);tick284();logReturn597(q,label)
+}
+function uniforms597(){
+ // A preserved program may have lost the values stored in the driver.
+ // Drop the CPU-side comparison cache only on programs used before.
+ function forget(u){
+  if(Array.isArray(u.cache))u.cache.length=0;
+  if(u.seq)for(const child of u.seq)forget(child)
+ }
+ for(const p of renderer.info.programs||[])if(p.program&&p.use433!=null)forget(p.getUniforms());
+ renderer.resetState()
+}
+function probe597(t){
+ // These two static panoramas are procedural. Repaint from exactly the
+ // same world state if Android reclaimed a 2D backing store as well.
+ const w=t===courtMap?256:1024,h=w/2,save=seed;
+ const backing=document.createElement('canvas');backing.width=w;backing.height=h;
+ try{
+  seed=envSeed597;
+  const paint=t===courtMap?paintCourt597:paintEnv597;
+  paint(backing.getContext('2d'),w,h)
+ }finally{seed=save}
+ t.dispose();t.image=backing;t.needsUpdate=true;
+ const prior=renderer.compileLayout444;
+ try{
+  renderer.compileLayout444=false;
+  const map=renderer.prepareEnv435(t);
+  if(!map?.image?.height||!renderer.envPrepared433(t))throw Error('Environment was not rebuilt')
+ }finally{renderer.compileLayout444=prior;renderer.setRenderTarget(null)}
+}
+function restoreMaps597(){
+ // Force a complete upload, including unchanged rows, before validating
+ // either map. A matching JS texture version is insufficient after sleep.
+ for(const t of [fieldMap,glade283]){
+  t.dispose();t.rows455=null;t.needsUpdate=true;renderer.initTexture(t)
+ }
+ renderer.setRenderTarget(null);uniforms597();fixtureIndexDirty=true;
+ lastLightZ=Infinity;syncLightingProfile();updateInterior(true);syncActorLights();
+ renderer.shadowMap.needsUpdate=true;viewDirty=true
+}
+function verifyMaps597(q){
+ const gl=pcGL,room=roomByZ(player.z)||linkByZ(player.z)||destinationFor(routeNumber);
+ if(!room||!Number.isFinite(room.front)||!Number.isFinite(room.back))return false;
+ const lo=max(0,Math.ceil(-room.front/fieldStep-.5)),hi=min(fieldRows,Math.ceil(-room.back/fieldStep-.5));
+ const prev=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),fb=gl.createFramebuffer(),pixel=new Uint8Array(4);
+ if(!fb||lo>=hi){if(fb)gl.deleteFramebuffer(fb);return false}
+ try{
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,fb);
+  for(const t of [fieldMap,glade283]){
+   const tex=renderer.properties.get(t).__webglTexture;
+   if(!tex||!gl.isTexture(tex))return false;
+   gl.framebufferTexture2D(gl.READ_FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+   if(gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)return false;
+   const {width,data}=t.image;
+   // Sample one high-energy pixel in each half of the current room.
+   // Empty planting fields are valid in rooms without lit foliage.
+   const mid=(lo+hi)>>1;
+   for(const [a,b] of [[lo,mid],[mid,hi]]){
+    let best=-1,pos=-1;
+    for(let i=a*width*4,end=b*width*4;i<end;i+=4){
+     const light=data[i]+data[i+1]+(t===fieldMap?data[i+2]:0);
+     if(light>best){best=light;pos=i}
+    }
+    if(pos<0)continue;
+    gl.readPixels((pos>>2)%width,Math.floor(pos/(width*4)),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    for(let j=0;j<4;j++)if(pixel[j]!==data[pos+j])return false;
+    q.checks++
+   }
+  }
+  return !gl.isContextLost()
+ }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,prev);gl.deleteFramebuffer(fb)}
+}
+function restoreFrame597(){
+ const q=return597;
+ if(!q||document.hidden||contextPaused||launchFailed||restarting||q.gen!==context279||pcGL.isContextLost())return;
+ if(!innerWidth||!innerHeight)return;
+ try{
+  if(!ready597(q))return;
+  if(q.phase===0){
+   if(!q.fitted){resize();q.fitted=true}
+   const until=performance.now()+5;
+   while(refresh465.length){
+    const t=refresh465[refresh465.length-1];
+    if(t.isCanvasTexture&&t.image?.getContext?.('2d')?.isContextLost?.())throw Error('Canvas unavailable');
+    t.needsUpdate=true;renderer.initTexture(t);refresh465.pop();
+    if(performance.now()>=until)break
+   }
+   stage597(q,5+45*(total465-refresh465.length)/max(1,total465),'Restoring surfaces');
+   if(refresh465.length)return;
+   q.phase=1;uniforms597();wait597(q);return
+  }
+  if(q.phase===1){
+   if(q.maps.length){
+    const src=q.maps[q.maps.length-1];probe597(src);q.maps.pop();q.built++;
+    stage597(q,50+9*q.built,'Restoring reflections');wait597(q);return
+   }
+   restoreMaps597();stage597(q,74,'Uploading chamber lighting');q.phase=2;wait597(q);return
+  }
+  if(q.phase===2){
+   if(!verifyMaps597(q))throw Error('Lighting data mismatch');
+   stage597(q,82,'Checking chamber lighting');q.phase=3
+  }
+  if(q.phase===3){
+   if(!innerWidth||!innerHeight||!gl302.drawingBufferWidth||!gl302.drawingBufferHeight)return;
+   if(q.w!==canvas.width||q.h!==canvas.height){q.draws=0;q.w=canvas.width;q.h=canvas.height}
+   lastLightZ=Infinity;updateInterior(true);syncActorLights();
+   const before=study453.active;
+   study453.active=true;mainCalls=0;
+   try{checkedDraw()}finally{study453.active=before}
+   if(contextPaused||launchFailed||pcGL.isContextLost())return;
+   if(!mainCalls||firstDraw||shaderFailed)throw Error('Chamber draw incomplete');
+   q.draws++;stage597(q,q.draws===1?90:97,'Drawing current chamber');
+   if(q.draws>=2)q.phase=4;
+   wait597(q);return
+  }
+  if(q.phase===4){
+   if(q.w!==canvas.width||q.h!==canvas.height){q.phase=3;q.draws=0;return}
+   if(!verifyMaps597(q))throw Error('Lighting changed during restore');
+   stage597(q,100,'Chamber ready');q.phase=5;return
+  }
+  restoreMs457=Math.round(performance.now()-restoreStart457);
+  logReturn597(q,'ready');return597=null;refresh465=null;restore457=0;
+  perf296.last=diag301.last=lastTick=nextTick=nextAudioFrame=0;
+  clock.getDelta();viewDirty=true;bootPanel.hidden=true;releaseSound592();
+  if(resume286&&!spaceEntered)queue251()
+ }catch(error){
+  if(contextPaused||pcGL.isContextLost()||launchFailed)return;
+  console.warn('Lighting restore',error);
+  releaseFence597();
+  if(++q.retry<=2){
+   q.draws=0;q.checks=0;
+   if(q.phase>1)q.phase=1;
+   renderer.setRenderTarget(null);uniforms597();stage597(q,56,'Retrying chamber lighting')
+  }else{
+   logReturn597(q,'failed');stopLaunch('Lighting could not be restored. Please retry.')
+  }
+ }
+}
 function park465(){
  if(android439&&!xrActive&&!saver457&&!labName&&!mode302&&routeNumber>0&&engineFrame===animate)parked465=true
 }
@@ -85523,6 +85788,8 @@ function beginReturn465(){
  if(!parked465||document.hidden||contextPaused||restarting||xrActive||renderer.getContext().isContextLost())return;
  parked465=false;
  if(engineFrame!==animate||routeNumber<1||launchFailed)return;
+ releaseFence597();
+ if(android439){suspend300();bootPanel.hidden=false;begin284()}
  restoreStart457=performance.now();restore457=2;
  launchMessage('Restoring chamber lighting…');
  renderer.setRenderTarget(null);renderer.resetState();
@@ -85542,7 +85809,15 @@ function beginReturn465(){
   for(const k of ['map','alphaMap','emissiveMap','normalMap','roughnessMap','aoMap','lightMap','bumpMap'])record(m[k]);
   if(m.uniforms)for(const u of Object.values(m.uniforms))record(u?.value)
  }
+ maps.delete(courtMap);maps.delete(env);
  refresh465=Array.from(maps).reverse();total465=maps.size;
+ if(android439){
+  const needed=new Set([courtMap]);
+  for(const m of materials)if(m.envMap===env)needed.add(env);
+  if(renderer.envPrepared433(env)||scene.environment===env)needed.add(env);
+  return597={gen:context279,lost:lost597,phase:0,sync:null,draws:0,retry:0,checks:0,built:0,maps:[...needed]};
+  lost597=false;stage597(return597,3,'Restoring chamber lighting')
+ }
  syncLightingProfile();if(innerHeight&&innerWidth)resize();
  renderer.shadowMap.needsUpdate=true;viewDirty=true;clock.getDelta()
 }
@@ -85553,7 +85828,9 @@ listen(document,'visibilitychange',()=>{if(document.hidden)park465();else beginR
 listen(window,'focus',beginReturn465);
 listen(window,'pageshow',beginReturn465);
 listen(document,'resume',beginReturn465);
-listen(canvas,'webglcontextlost',()=>{parked465=false;refresh465=null});
+listen(canvas,'webglcontextlost',()=>{
+ parked465=false;refresh465=null;return597=null;restore457=0;lost597=true
+});
 function reviveLighting(restored=false){
  if(portals507&&canvas.id==='viewport')return;
  // A preserved Android context already has a staged upload and two current
@@ -85569,12 +85846,15 @@ listen(canvas,'webglcontextrestored',()=>{
  renderer.setRenderTarget(null);renderer.resetState();
  plane458.owner=null;plane458.frame=-5;cache306.valid=false;fieldMap.rows455=glade283.rows455=null;
  fieldMap.needsUpdate=glade283.needsUpdate=true;
- renderer.initTexture(fieldMap);renderer.initTexture(glade283);
+ if(!(android439&&!saver457&&!mode302&&!labName&&!xrActive&&routeNumber>0&&engineFrame===animate)){
+  renderer.initTexture(fieldMap);renderer.initTexture(glade283)
+ }
  if(buffer331)setAA331(activeRequest331);
  if(filmBuffer){filmBuffer.dispose();filmBuffer=null}
  if(!saver457&&!mode302&&!labName&&!xrActive&&routeNumber>0&&engineFrame===animate){
   restore457=2;restoreStart457=performance.now();
-  launchMessage('Restoring chamber lighting…')
+  launchMessage('Restoring chamber lighting…');
+  if(android439){parked465=true;beginReturn465()}
  }
  scene.traverse(o=>{if(o.isLight&&o.shadow){o.shadow.map=null;o.shadow.mapPass=null;o.shadow.needsUpdate=true}});
  reviveLighting(true)
@@ -85607,6 +85887,10 @@ function checkedDraw(){
   if(contextPaused||renderer.getContext().isContextLost())return;
   if(shaderFailed){
    if(!postDisabled&&!xrActive){postDisabled=true;shaderFailed=false;continue}
+   if(slots.length<=6&&fieldEnabled&&restoring597()){
+    logReturn597(return597,'shader failed');
+    stopLaunch('The chamber lighting shader could not be restored. Please retry.');return
+   }
    if(slots.length<=6&&fieldEnabled){
     fieldEnabled=false;shaderFailed=false;
     T.Material.prototype.onBeforeCompile=function(shader,gl){baseCompile.call(this,shader,gl);gradeOutput(shader)};
@@ -85919,7 +86203,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 596 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 598 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -86067,7 +86351,7 @@ function shortGame308(report,recent=false){
   const end=trace571?.elapsed()||0,latest=events.filter(e=>e.at+e.gap>=end-15000).reverse();
   const worst=latest.reduce((a,b)=>!a||b.gap>a.gap?b:a,null);
   if(worst)latest.unshift(...latest.splice(latest.indexOf(worst),1));
-  return fit571c([get('ForeverWalls'),get('M3 display test'),get('World '),get('Location '),'Last 15 s ending at '+(end/1000).toFixed(1)+'s · '+latest.length+' retained gaps ≥25 ms · worst first, then latest',get('Last 180 intervals'),get('Focus >50'),...latest.map(e=>e.text)])
+  return fit571c([get('ForeverWalls'),get('M3 display test'),get('World '),get('Location '),get('Lighting restore '),'Last 15 s ending at '+(end/1000).toFixed(1)+'s · '+latest.length+' retained gaps ≥25 ms · worst first, then latest',get('Last 180 intervals'),get('Focus >50'),...latest.map(e=>e.text)])
  }
  const worst=events.sort((a,b)=>b.gap-a.gap).slice(0,6).map(e=>e.text);
  return fit571c([...data,...(worst.length?worst:lines.filter(x=>/^\d+(\.\d+)? ms · /.test(x)).map(x=>x.slice(0,136))),get('ms median'),get('Music timing'),get('Last frame flat'),get('Run maxima')])
@@ -86140,6 +86424,7 @@ function snapshot301(){
  'World '+seedWords(worldSeed)+' ('+worldSeed+') | Music '+seedWords(songSeed)+' ('+songSeed+')',
  'Location '+(l?'Hall '+(links.indexOf(l)+1)+' '+l.mode:r?r.name:activeTitle||'Garden / '+stage)+(r&&r.motif322>=0?' | '+['Day','Twilight','Night'][r.motif322]+' '+Math.round(r.level324*100)+'/100':'')+(r&&!l&&night567(r)?' | Lighting '+['','Moonlight amber','Moonlight ivory','Coral accents','Ruby globes'][night567(r)]:'')+' | Route '+routeNumber+' | XYZ '+player.toArray().map(fmt).join(', '),
  ...(movie||cinemaFallback371||cinemaRecoveries371?[('Cinema '+(movie?(paused?'paused':'active'):'off')+' · '+(shot||stage)+' · '+shotAge.toFixed(1)+' s · repairs '+cinemaRecoveries371+(cinemaFallback371?' · manual fallback':'')+' · accept '+(autoAccept372?'on':'off')+' · immersive '+(immersive372?'on':'off'))]:[]),
+ ...(lastReturn597?[lastReturn597]:[]),
  'Elevation '+altitude338().toFixed(1)+' m relative to first atrium | Local deck '+(levels338.get(routeNumber)||0)+' m',
  'Travel '+(movie?'Cinematic':autoGlide?'Auto':'Manual')+' / '+(guided?'Path':'Free')+' / '+(third()?'third person':'first person')+' | Speed '+flightSpeed+' boost '+boostTarget+' | Endless '+yn(document.getElementById('endless').checked),
  '', 'DEVICE',
@@ -86155,6 +86440,7 @@ function snapshot301(){
  'FX '+activeGrade+' | Weights '+printWeights.value.toArray().map(v=>Math.round(v*100)).join('/')+' | Post processing '+yn(!postDisabled&&!minimalBoot&&!xrActive),
  'Graphics controls '+Array.from(document.querySelectorAll('#surface569 input')).map(e=>e.id+'='+yn(e.checked)).join(' '),
  'Lighting controls '+Array.from(document.querySelectorAll('#lighting input[type=checkbox],#lighting input[type=range]')).filter(e=>!e.id.startsWith('mix-part-')).map(e=>e.id+'='+ (e.type==='checkbox'?yn(e.checked):e.value)).join(' '),
+ ...(releaseNote598?['Cinematic opening '+releaseNote598]:[]),
  'Audio '+(audioCtx?.state||'inactive')+' | Sound '+yn(soundOn)+' | Music '+mixLevels.music+' | Cinematic Sounds '+mixLevels.garden+'% · clips '+foley338.filter(Boolean).length+'/10 · mouth/steps/gate layers/cloth/woo/charge/drips/eyes/washes/beam/harp '+played344.join('/')+' | Audio FPS cap '+(audioFrameCap(performance.now())||'none'),
  '', 'GAMEPLAY | overlay '+yn(statSwitch.checked)
  ];
@@ -86307,6 +86593,8 @@ function finish569(done){
 }
 
 function animate(stamp571){
+ if(parked465&&lost597&&!document.hidden&&!contextPaused&&!xrActive)beginReturn465();
+ if(return597&&!xrActive){restoreFrame597();return}
  if(restore457&&!contextPaused&&!document.hidden&&!xrActive&&!launchFailed){
   if(refresh465){
    const until=performance.now()+5;
@@ -86341,7 +86629,9 @@ function animate(stamp571){
   if(settings.open&&lightingDirty){lightingDirty=false;streamLights()}
   return
  }
- if(testingMusic)return;checkEnding();
+ if(testingMusic)return;
+ if((visibleHold575e<.5||startPanel598)&&!contextPaused&&!launchFailed&&waitForOpening598())return;
+ checkEnding();
  if(contextPaused||launchFailed)return;
  const twinkleTime=performance.now()*.001;
  if(nightOrb.visible)for(let i=1;i<nightOrb.children.length;i++){
@@ -86374,8 +86664,14 @@ function animate(stamp571){
  const hold575e=movie&&!xrActive&&!mode302&&!game569&&!gardenTest433&&stage==='eyes'&&!processionStarted&&talkStep===0;
  if(hold575e&&visibleHold575e<.5){
   if(visibleHold575e>=0&&bootPanel.hidden&&!settings.open){
-   visibleHold575e+=Math.min(.04,dt);
-   if(visibleHold575e>=.5&&songSeed===feature589)score?.handoff?.()
+   // This still lasts half a visible second, even when the GPU is busy.
+   const tick598=performance.now();
+   visibleHold575e+=visibleStamp598?Math.max(0,tick598-visibleStamp598)/1000:0;
+   visibleStamp598=tick598;
+   if(visibleHold575e>=.5){
+    score?.handoff?.();
+    if(score&&soundOn&&mixLevels.music)releaseNote598+=' · score '+(score.queue308?.()||0)+' ms queued'
+   }
   }
   dt=0
  }
@@ -86415,7 +86711,9 @@ function animate(stamp571){
  const sm=trace571&&!xrActive?trace571.mark:null;
  if(sm){sm.begin();renderer.mainWorld574=scene;if(movie&&shot==='procession')renderer.sceneTouch574=sm}
  try{checkedDraw();if(photo557?.pending)photo557.capture();replay594n?.frame()}finally{renderer.sceneTouch574=null;renderer.trace306=null;flight308.trace=false}
- if(hold575e&&visibleHold575e<0&&bootPanel.hidden&&!firstDraw&&!settings.open&&!startScreen.open&&!document.hidden)visibleHold575e=0;
+ if(hold575e&&visibleHold575e<0&&bootPanel.hidden&&!firstDraw&&!settings.open&&!startScreen.open&&!document.hidden){
+  visibleHold575e=0;visibleStamp598=performance.now()
+ }
  if(current440)current440.cpu=[drawStart-now,flight308.endR-flight308.beginR,flight308.endMain-flight308.endR,performance.now()-flight308.endMain];
  if(gardenTest433||live438)sampleGarden433(now);record301(now,performance.now());if(stats)pcDone(now,pc);if(game569&&sample569(now))return;
  if(pace533&&!xrActive&&!firstDraw&&!contextPaused&&queue.length<2){const f=pcGL.fenceSync(pcGL.SYNC_GPU_COMMANDS_COMPLETE,0);if(f){queue.push(f);if(firefox542&&gardenTest433)fences542.set(f,performance.now())}}if(frame>1&&!firstDraw&&!launchFailed&&(!questStartup||time>1.5))stageAhead();
@@ -93552,7 +93850,7 @@ function setupReview594n(auto){
   pause();
   const t=position,c=chord(t);
   const delta=id=>{const at=near(id);return at==null?'':labels[id]+' '+fmt(at)+' ('+(t>=at?'+':'')+(t-at).toFixed(2)+'s)'};
-  const message=['ForeverWalls 596 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
+  const message=['ForeverWalls 598 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
   const out=$('copied');out.hidden=false;
   try{await navigator.clipboard.writeText(message);out.textContent='Timing copied · '+fmt(t)}
   catch{out.textContent=message;const r=document.createRange();r.selectNodeContents(out);const selection=getSelection();selection.removeAllRanges();selection.addRange(r)}
@@ -100909,7 +101207,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(c.state!=='running'&&!preview?.offline)return;
   // Warm the graph normally. Start the opening wash on the first
   // moving picture, after the startup still and any shader preparation.
-  if(film594q&&!step&&!inside&&gameOptions?.openingHold594q?.())return;
+  if(!step&&!inside&&gameOptions?.openingHold594q?.())return;
   const now=c.currentTime,dt=Math.min(preview&&!preview.offline?3.2:.30,Math.max(0,now-lastFlowTick));lastFlowTick=now;quietScore(now);
   Object.assign(p,baseParams);
   wire577=Number.isInteger(p.stringVoice)&&p.stringVoice>0&&p.stringVoice<=strings589.length?p.stringVoice-1:take586.wire;
