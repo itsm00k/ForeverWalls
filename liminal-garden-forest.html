@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 600</title>
+<title>ForeverWalls · Beta 601</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -607,8 +607,12 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
  .song-info .wide dd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:500}
  @container (min-width:580px){.song-info dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-#options #pickArea599{display:grid;gap:8px;min-width:0;grid-column:1/-1;container-type:inline-size}
-#options #song-tools596,#options .pickPair599,#options .pickDo599,#options #music-form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#options #pickArea599{display:grid;scroll-margin-top:82px;gap:8px;min-width:0;grid-column:1/-1;container-type:inline-size}
+#options #song-tools596{display:grid;grid-template-columns:minmax(0,1fr)}
+#options #song-picker596 #audio-test{min-height:44px;box-sizing:border-box;color:#f1e8ff;border-color:#978eb7;background:#383650;padding:9px 13px}
+#options #song-picker596 #audio-test:hover{background:#514b70}
+#options #song-picker596 #audio-test [aria-hidden]{font:22px/1 system-ui}
+#options .pickPair599,#options .pickDo599,#options #music-form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #options #pickArea599 :is(button,select){font-weight:600;min-height:44px;padding:8px 9px;gap:6px;line-height:1.2;font-size:13px}
 #options #pickArea599 #new-song{color:#ffe0a6;background:#2c4247;border-color:#bb9d6d;justify-content:space-between;padding:10px 13px}
 #options #new-song[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -632,7 +636,6 @@ body:has(#enter-headset:not([hidden])) #hud{--reserved:140px}
 #options #pickArea599 #music-entry{width:100%;min-width:0;box-sizing:border-box;background:#13202a;color:white;border:1px solid #9cb7b5;padding:12px;border-radius:10px;font:16px system-ui;cursor:text;touch-action:auto;user-select:text;scroll-margin-top:85px}
 @media(max-height:480px) and (min-width:570px){
  #options:not(.lighting-mode):not(.controls-mode){width:min(710px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
- #options #song-tools596{grid-template-columns:1fr 1fr}
  #options #pickArea599 #song-actions596 .pickPair599{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  #options #pickArea599 #song-actions596 .pickPair599 select{font-size:14px;padding:5px}
  #options #pickArea599 #song-actions596 .long599 .pickPair599 select{font-size:12px}
@@ -1188,13 +1191,40 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 <button id="start-vr" disabled aria-describedby="start-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2.4 3l1 8q0 3-3 3h-3l-3-4h-2.8l-3 4h-3q-3 0-3-3l1-8Q3 5 5 5Z"/><circle cx="7" cy="11" r="1.5"/><circle cx="17" cy="11" r="1.5"/></svg>VR</button>
 
 </div><div id="choices478" role="group" aria-label="Journey options">
+<h2>Journey</h2>
 <label><input type="checkbox" id="start-cinema" autocomplete="off">Cinematic</label>
 <label><input type="checkbox" id="start-skip" autocomplete="off">Skip intro</label>
 <label><input type="checkbox" id="start-endless" autocomplete="off">Endless mode</label>
-</div><button type="button" id="review-start594n" hidden title="Record a local story replay with music and dialogue"><b>↶ &nbsp;Story replay</b><small>Ever Halls · Cinematic</small></button><div class="start-links"><button id="start-settings">Options</button><button type="button" id="check561">Check for Updates</button><button onclick="location.hash='passage507';location.reload()">Passage Lab</button><a href="#performance" id="start302">Performance hall</a><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · <span data-build></span></button><button id="play569" style="background:#184434;border-color:#bbdfcb" title="Cinematic garden and three chambers with sound">Gameplay test · 1× + audio</button><a href="#builder" id="start-builder">Builder</a><a href="#music" id="start-music">Music Lab</a></div>
+<details id="frontSeeds601"><summary>Song Seeds</summary>
+<div class="frontGrid601">
+<b>Song</b><select aria-label="First song word"></select><select aria-label="Second song word"></select>
+<b>Artist</b><select aria-label="First artist word"></select><select aria-label="Second artist word"></select>
+</div>
+<div id="seedName601" role="status"></div>
+<div class="frontActions601"><button type="button" id="shuffleFront601">Shuffle</button><button type="button" id="useFront601">Use song</button></div>
+<a href="#music" id="start-music">Music Lab</a>
+</details>
+</div><button type="button" id="review-start594n" hidden title="Record a local story replay with music and dialogue"><b>↶ &nbsp;Story replay</b><small>Ever Halls · Cinematic</small></button><div class="start-links"><button id="start-settings">Options</button><button type="button" id="check561">Check for Updates</button><button onclick="location.hash='passage507';location.reload()">Passage Lab</button><a href="#performance" id="start302">Performance hall</a><button id="run440" style="background:#184434;border-color:#bbdfcb">Run full test · <span data-build></span></button><button id="play569" style="background:#184434;border-color:#bbdfcb" title="Cinematic garden and three chambers with sound">Gameplay test · 1× + audio</button><a href="#builder" id="start-builder">Builder</a></div>
 <div id="result561" role="status" aria-live="polite"></div>
 <style>
 #start-screen .start-links #start-settings{grid-column:auto}
+#start-screen #start-builder{grid-column:1/-1}
+#choices478 h2,#frontSeeds601{width:100%;flex:0 0 100%;min-width:0;text-align:left}
+#choices478 h2{margin:7px 0 2px;padding-left:3px;color:#c4dcd3;font:650 12px/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase}
+#frontSeeds601{border-top:1px solid #aaccbd44;font:600 14px system-ui}
+#frontSeeds601 summary{list-style:none;padding:0 3px;min-height:42px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+#frontSeeds601 summary::-webkit-details-marker{display:none}
+#frontSeeds601 summary::after{content:'›';font:22px/1 system-ui;color:#c8e7db}
+#frontSeeds601[open] summary::after{transform:rotate(90deg);transform-origin:center}
+#frontSeeds601 .frontGrid601,#frontSeeds601 .frontActions601{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7px}
+#frontSeeds601 .frontGrid601{grid-template-columns:auto repeat(2,minmax(0,1fr))}
+#frontSeeds601 b{font-size:13px;color:#c9e5dc}
+#frontSeeds601 select{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:4px;background:#143636;border:1px solid #567775;border-radius:9px;color:#fff9ee;font:500 14px system-ui;color-scheme:dark}
+#seedName601{font:13px/1.35 system-ui;color:#d7dedf;margin:9px 0;overflow-wrap:anywhere}
+#start-screen #useFront601{background:#b6ead4;color:#0b2b28}
+#start-screen #useFront601:disabled{opacity:.75}
+#start-screen #start-music{margin:7px 0;background:#383650;border-color:#978eb7;color:#f1e8ff}
+@media(max-width:370px){#frontSeeds601 .frontGrid601{grid-template-columns:repeat(2,minmax(0,1fr))}#frontSeeds601 b{grid-column:1/-1}}
 #start-screen #check561{color:#e7c9ff}
 #start-screen #check561:disabled{opacity:.75}
 #result561:not(:empty){padding:9px;margin-top:8px;background:#091f25ed;color:#f5f1e9;font:14px/1.4 system-ui;border-radius:12px}
@@ -1434,7 +1464,23 @@ if(window.boot440){
 <button id="toggle-ui" aria-label="Hide UI" title="Hide UI" aria-controls="hud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="open-eye"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></g><path class="closed-eye" d="M2 9Q12 21 22 9M5 12l-2 3M9.4 14.7l-.8 3.5M14.6 14.7l.8 3.5M19 12l2 3"/></svg></button>
 <button id="opts" aria-haspopup="dialog" aria-label="Options">☰<span>Options</span></button>
 <dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small><span data-build></span></small></div><button id="home510" type="button" style="min-height:42px;padding:5px 8px;font:600 13px system-ui;margin-left:auto;margin-right:6px">Main menu</button><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Lighting, Room,<span>and FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
-<section id="journey"><h2>Journey</h2><div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
+<section id="journey"><h2>Journey</h2>
+<div id="pickArea599">
+<div id="song-tools596"><button type="button" id="new-song" aria-expanded="false" aria-controls="song-picker596"><span>Song Seeds</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div id="song-picker596" role="group" aria-labelledby="new-song" hidden>
+ <div id="song-actions596"><div class="pickGroup599" role="group" aria-label="Song"><div class="pickLine599"><b>Song</b><button type="button" class="pin599" id="lockSong599" aria-pressed="false" aria-label="Lock song"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
+ <div class="pickPair599"><select id="pickSongA599" aria-label="Song first word"></select><select id="pickSongB599" aria-label="Song second word"></select></div></div><div class="pickGroup599" role="group" aria-label="Artist"><div class="pickLine599"><b>Artist</b><button type="button" class="pin599" id="lockArtist599" aria-pressed="false" aria-label="Lock artist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
+ <div class="pickPair599"><select id="pickArtistA599" aria-label="Artist first word"></select><select id="pickArtistB599" aria-label="Artist second word"></select></div></div>
+ <small id="pickHint599" aria-live="polite"></small>
+ <div class="pickDo599"><button type="button" id="shuffle596"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c2-2 2-3 5-3h2m-3-3 3 3-3 3"/></svg><span>Shuffle</span></button><button type="button" id="playSelection599">Play selection</button></div></div>
+ <form id="music-form" hidden><input id="music-entry" aria-label="Song and artist or music seed" aria-describedby="music-hint589" placeholder="Crystal Linen — Dawn Vale" autocomplete="off" spellcheck="false"><small id="music-hint589">Enter a song and artist, an artist, a seed number or a music link.</small>
+ <div><button type="button" id="back-seed596">‹ Picker</button><button type="submit">Play</button></div></form>
+ <div class="entryTools599"><button type="button" id="enter-song" aria-controls="music-form" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15.5h8"/></svg>Keyboard</button><button type="button" id="songPaste" aria-controls="music-form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h5"/></svg>Paste</button><button type="button" id="songCopy" aria-label="Copy current music seed">Copy seed</button></div>
+ <a id="audio-test" href="#music"><span>Music Lab</span><span aria-hidden="true">›</span></a>
+</div>
+<small id="song-status" role="status" hidden></small>
+</div>
+<div id="endless-row"><label for="endless">Endless mode<input type="checkbox" role="switch" id="endless" aria-describedby="route-info"></label><small id="route-info"></small></div></section>
 <section id="graphics" aria-labelledby="graphics-title"><h2 id="graphics-title">Graphics</h2>
 <div id="desktop-controls"><label class="setting" for="pc-mode">Graphics preset<select id="pc-mode" aria-describedby="graphics-note"><option value="balanced">Balanced · 60 FPS</option><option value="light">Light · 45 FPS</option><option value="fast">High refresh · 90 FPS</option><option value="retro">Retro · PS1 · 120 FPS</option><option value="ultra">Ultra · Native + MSAA</option></select></label><label class="setting" id="fpsRow501" hidden>Frame limit<select id="fps501"><option value="unlocked">Unlocked</option><option value="90">90 FPS</option><option value="60">60 FPS</option><option value="preset">Use preset</option></select></label><small id="graphics-note">Light reduces resolution and skips Vintage FX and live reflections. Retro uses simpler shapes, dithered color and static reflections. It turns off MSAA, tile relief and film effects. Targets depend on the display.</small></div>
 <label class="setting">Antialiasing<select id="aa302"><option value="auto">Auto · benchmark</option><option value="off">Off</option><option value="on">MSAA</option></select></label>
@@ -1451,21 +1497,7 @@ if(window.boot440){
 <details id="device-note301"><summary>Device details &amp; optional label</summary>
 Includes recent frames, seeds, settings and available hardware details even with the meter off. Nothing is sent automatically. Add a device or CPU name if your browser hides it. Saved locally on supported browsers.
 <input type="text" id="device301" aria-label="Optional device label" placeholder="Device name or CPU" maxlength="100" autocomplete="off"></details><button id="gfx302">Performance test</button></section>
-<section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><div id="pickArea599">
-<div id="song-tools596"><button type="button" id="new-song" aria-expanded="false" aria-controls="song-picker596"><span>Song &amp; artist</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><a id="audio-test" href="#music"><span>Music Lab</span><span aria-hidden="true">›</span></a></div>
-<div id="song-picker596" role="group" aria-labelledby="new-song" hidden>
- <div id="song-actions596"><div class="pickGroup599" role="group" aria-label="Song"><div class="pickLine599"><b>Song</b><button type="button" class="pin599" id="lockSong599" aria-pressed="false" aria-label="Lock song"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
- <div class="pickPair599"><select id="pickSongA599" aria-label="Song first word"></select><select id="pickSongB599" aria-label="Song second word"></select></div></div><div class="pickGroup599" role="group" aria-label="Artist"><div class="pickLine599"><b>Artist</b><button type="button" class="pin599" id="lockArtist599" aria-pressed="false" aria-label="Lock artist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
- <div class="pickPair599"><select id="pickArtistA599" aria-label="Artist first word"></select><select id="pickArtistB599" aria-label="Artist second word"></select></div></div>
- <small id="pickHint599" aria-live="polite"></small>
- <div class="pickDo599"><button type="button" id="shuffle596"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c2-2 2-3 5-3h2m-3-3 3 3-3 3"/></svg><span>Shuffle</span></button><button type="button" id="playSelection599">Play selection</button></div></div>
- <form id="music-form" hidden><input id="music-entry" aria-label="Song and artist or music seed" aria-describedby="music-hint589" placeholder="Crystal Linen — Dawn Vale" autocomplete="off" spellcheck="false"><small id="music-hint589">Enter a song and artist, an artist, a seed number or a music link.</small>
- <div><button type="button" id="back-seed596">‹ Picker</button><button type="submit">Play</button></div></form>
- <div class="entryTools599"><button type="button" id="enter-song" aria-controls="music-form" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15.5h8"/></svg>Keyboard</button><button type="button" id="songPaste" aria-controls="music-form"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h5"/></svg>Paste</button><button type="button" id="songCopy" aria-label="Copy current music seed">Copy seed</button></div>
-</div>
-<small id="song-status" role="status" hidden></small>
-</div>
-<div id="air-game"></div>
+<section id="audio-mix"><button id="audio-back">‹ Back to options</button><h2>Audio</h2><div id="air-game"></div>
 <label>Ambient<input aria-label="Ambient sound volume" id="mix-ambient" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Cinematic Sounds<input aria-label="Cinematic Sounds volume" id="mix-garden" type="range" min="0" max="100" value="90"><output>90%</output></label>
 <label>Music<input aria-label="Music volume" id="mix-music" type="range" min="0" max="100" value="45"><output>45%</output></label><label class="setting" for="mix-other-audio">Mix with other apps<input id="mix-other-audio" type="checkbox"></label><small id="mix-other-status">Audio focus depends on your browser and device.</small><h2>Flight wind</h2><label>Volume<input aria-label="Flight wind volume" id="mix-wind" type="range" min="0" max="100" value="38"><output>38%</output></label><label>Banking<input aria-label="Flight wind banking" id="mix-bank" type="range" min="0" max="100" value="60"><output>60%</output></label><label>Boost<input aria-label="Flight wind boost" id="mix-rush" type="range" min="0" max="100" value="65"><output>65%</output></label><h2>Soundtrack</h2><small>Song &amp; artist</small><b id="audio-phrase"></b><details class="song-info" id="game-song-info"><summary>Song Info</summary><dl id="game-song-facts"></dl></details></section>
@@ -57635,18 +57667,55 @@ function beginLink599(plan){
   check()
  })
 }
+// Populate the word lists only when opened. A draft is never allowed
+// to replace a random run or a kept Lab mix until the player chooses it.
+function frontSeeds601(current,commit,signal){
+ const panel=document.getElementById('frontSeeds601'),lab=document.getElementById('start-music');
+ const fields=Array.from(panel.querySelectorAll('select')),use=document.getElementById('useFront601');
+ const status=document.getElementById('seedName601'),shuffle=document.getElementById('shuffleFront601');
+ const pair=(role,save=false)=>pair592(role,fields.slice(role*2,role*2+2).map(el=>el.value),save);
+ const seed=(save=false)=>pair(0,save).id*65536+pair(1,save).id;
+ function refresh(){
+  const n=seed(),active=current()===n&&title586(n)===pair(0).name&&actName586(n)===pair(1).name;
+  use.disabled=!n||active;use.textContent=active?'Selected':'Use song';
+  const sound=n?lineup601(n):null;
+  status.textContent=n?sound.tag+' · '+sound.groove:'Choose another word to make a valid seed.';
+  lab.href=n?'#music-'+fields.map(el=>el.value.toLowerCase()).join('-'):'#music'
+ }
+ function fill(n){
+  const words=[...title586(n).split(' '),...actName586(n).split(' ')];
+  fields.forEach((el,i)=>{
+   if(!el.options.length){const all=document.createDocumentFragment();for(const w of menus599[i>>1])all.append(new Option(w,w));el.append(all)}
+   el.value=words[i]
+  });
+  refresh()
+ }
+ panel.open=false;
+ panel.addEventListener('toggle',()=>{if(panel.open)fill(current()||feature589)},{signal});
+ panel.addEventListener('change',refresh,{signal});
+ shuffle.addEventListener('click',()=>fill(nextSongSeed(seed())),{signal});
+ use.addEventListener('click',()=>{if(seed()){commit(seed(true));refresh()}},{signal});
+ return ()=>{if(panel.open)refresh()}
+}
 function front478(){
  return new Promise(resolve=>{
   const $=id=>document.getElementById(id),menu=$('start-screen'),guide=$('brief477a'),vr=$('start-vr');
   const listen=new AbortController(),on=(el,fn)=>el.addEventListener('click',fn,{signal:listen.signal});
   panel284.hidden=true;menu.classList.add('front478');menu.oncancel=e=>e.preventDefault();
   const track=$('clear-track586');
-  track.hidden=!pendingTrack586;
-  if(pendingTrack586){
-   track.textContent=mixName589(pendingTrack586.n,pendingTrack586.mix);
-   track.setAttribute('aria-label','Clear selected song '+track.textContent);
-   on(track,()=>{pendingTrack586=null;track.hidden=true})
+  function showTrack601(){
+   track.hidden=!pendingTrack586;
+   if(!track.hidden){
+    track.textContent=mixName589(pendingTrack586.n,pendingTrack586.mix);
+    track.setAttribute('aria-label','Clear selected song '+track.textContent)
+   }
   }
+  showTrack601();
+  const refreshFront601=frontSeeds601(()=>pendingTrack586?.n,n=>{
+   pendingTrack586={n,st:station586(),mix:linkedMix591(n)};
+   showTrack601();name()
+  },listen.signal);
+  on(track,()=>{pendingTrack586=null;showTrack601();refreshFront601()});
   function leave(plan){
    if(listen.signal.aborted)return;
    listen.abort();route476=null;pending476=false;
@@ -74923,17 +74992,10 @@ for(const [kind,current] of [['world',()=>worldSeed],['music',()=>songSeed]]){
  }
 }
 function soundPage(open){
- if(!open)closeSong596(false);
+ closeSong596(false);
  const panel=elBy("options"),wasOpen=panel.classList.contains('sound-page');
  if(open){renderSongInfo(elBy("game-song-facts"),songSeed,tuning);radioGame586?.update();if(!wasOpen)menuScroll=panel.scrollTop}
  panel.classList.toggle('sound-page',open);
- if(open){
-  elBy('air-game').before(pickArea599);
-  if(!songButton596.disabled){if(songPicker596.hidden)openPicker599();else raw599(false)}
- }else if(wasOpen){
-  elBy('menu-shortcuts').before(pickArea599);
-  if(panel.open&&!songButton596.disabled){songPicker596.hidden=false;songButton596.setAttribute('aria-expanded','true');drawDraft599()}
- }
  elBy('audio-open').setAttribute('aria-expanded',String(open));
  if(open||wasOpen)panel.scrollTop=open?0:menuScroll;
  if(panel.open&&(open||wasOpen))elBy(open?'audio-back':'audio-open').focus({preventScroll:true})
@@ -75038,11 +75100,12 @@ function drawDraft599(){
  }
  const n=draftId599(),song=pairDraft599(0),artist=pairDraft599(1);
  const changed=n!==songSeed||song.name!==title586(songSeed)||artist.name!==actName586(songSeed);
+ const sound601=n?lineup601(n,changed?readSongMix(n):tuning):null;
  submit599.disabled=!n||!changed;
  submit599.textContent=changed?'Play selection':'Selected';
  const info=held===0?'Song locked. Shuffle changes the artist.':held===1?'Artist locked. Shuffle changes the song.':
   liveStation586.mode==='radio'?'Radio shuffles similar artists.':'Lock the song or artist to keep it when you shuffle.';
- hint599.textContent=!n?'Choose another word. Seed zero is unavailable.':changed?'Current · '+prettyMusic589(songSeed)+' · '+info:info;
+ hint599.textContent=!n?'Choose another word. Seed zero is unavailable.':sound601.tag+' · '+sound601.groove+' · '+(changed?'Current · '+prettyMusic589(songSeed)+' · ':'')+info;
  elBy('shuffle596').querySelector('span').textContent=held===0?'Shuffle artist':held===1?'Shuffle song':'Shuffle'
 }
 function resetPicker599(){
@@ -75096,7 +75159,7 @@ function playSeed596(raw){
 for(const [i,f] of picks599.entries())f.onchange=()=>editWord599(i,f.value);
 for(const [i,b] of pins599.entries())b.onclick=()=>togglePin599(pairRoles599[i]);
 songButton596.onclick=()=>{
- if(songPicker596.hidden){openPicker599();songPicker596.scrollIntoView({block:'nearest'})}
+ if(songPicker596.hidden){openPicker599();pickArea599.scrollIntoView({block:'nearest'})}
  else closeSong596()
 };
 backPicker599.onclick=()=>{raw599(false);songStatus596.hidden=true;elBy('enter-song').focus()};
@@ -75104,8 +75167,9 @@ elBy('shuffle596').onclick=()=>shuffleGame596();
 submit599.onclick=()=>commitPicker599();
 listen(elBy('air-game'),'pick599',()=>{
  if(songButton596.disabled)return;
+ if(settings.classList.contains('sound-page'))soundPage(false);
  if(songPicker596.hidden)openPicker599();else raw599(false);
- songPicker596.scrollIntoView({block:'start'});picks599.find(x=>!x.disabled)?.focus({preventScroll:true})
+ pickArea599.scrollIntoView({block:'start'});picks599.find(x=>!x.disabled)?.focus({preventScroll:true})
 });
 listen(elBy('air-game'),'station599',drawDraft599);
 function showEntry599(paste){
@@ -77058,9 +77122,9 @@ function drawVRMenu(){
  const cinematic=vrCinematic&&autoGlide;
  let body=[];
  vrRows=[];
- const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color','Preset blend','Artists & favorites','Saved artists','Saved songs','New Song','Enter seed','Choose a word'];
+ const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color','Preset blend','Artists & favorites','Saved artists','Saved songs','Song Seeds','Enter seed','Choose a word','Journey'];
  const subtitles=[(roomNameSwitch.checked&&activeTitle)?activeTitle+' · Y to close':'Aim and pull trigger · Y to close','VR lighting is saved separately','Adjust the pointer and crosshair',prettyMusic589(songSeed),'VR material and color settings','VR color and lighting · no screen effects',prettyMusic589(songSeed)+'   ·   '+artist586(songSeed).tag,'Choose a band to hear another song','Choose a recording to replay its saved mix',prettyMusic589(songSeed),
-  vrNote599||'Type a song and artist, an artist or a number.',''];
+  vrNote599||'Type a song and artist, an artist or a number.','','Current track · '+prettyMusic589(songSeed)];
  function place(row,x,y,w,h){vrRows.push({...row,rect:{x,y,w,h}})}
  function columns(rows,y,h){
   const gap=12,w=(896-gap*(rows.length-1))/rows.length;
@@ -77085,7 +77149,7 @@ function drawVRMenu(){
    action('Movement',guideActive()?(vrCinematic&&autoGlide?'Cinematic':autoGlide?'Auto':'Manual'):'Locked',cycleVRTravel),
    action('Navigation',guided?'Path':'Free',toggleGuide,{disabled:cinematic}),
    action('Flight · R stick',locked()?'Locked':flag(flying),()=>{if(!locked())setFlight(!flying)},{disabled:cinematic||locked()}),
-   action('Endless mode',flag(endless.checked),()=>{endless.checked=!endless.checked;endless.onchange()},{disabled:endless.disabled}),
+   action('Journey','›',()=>vrPage=12),
    action('Room name',flag(roomNameSwitch.checked),()=>{roomNameSwitch.checked=!roomNameSwitch.checked;roomNameSwitch.onchange()}),
    action('Crosshairs','›',()=>vrPage=2),
    action('Invert stick turning',flag(viewSign.x<0),()=>{const input=document.getElementById('invert-x');input.checked=!input.checked;input.onchange()})];
@@ -77110,8 +77174,11 @@ function drawVRMenu(){
    {label:'Size',value:aimSize+'%',fraction:(aimSize-25)/225,run:u=>{aimSize=25+5*Math.round(45*clamp((u-390)/395));saveAimDots()}},
    {label:'Opacity',value:dotPercent+'%',fraction:dotPercent/100,run:u=>{dotPercent=5*Math.round(20*clamp((u-390)/395));saveAimDots()}},
    action('Reset to defaults','↺',()=>{aimMode=2;aimShape=0;aimSize=100;dotPercent=30;saveAimDots()})];
+ }else if(vrPage===12){
+  body=[back(0),action('Song Seeds','›',()=>{resetPicker599();vrPage=9},{disabled:songButton596.disabled}),
+   action('Endless mode',flag(endless.checked),()=>{endless.checked=!endless.checked;endless.onchange()},{disabled:endless.disabled})];
  }else if(vrPage===3){
-  body=[back(0),action('New Song','›',()=>{resetPicker599();vrPage=9},{disabled:songButton596.disabled}),
+  body=[back(0),
    action('All sound',flag(soundOn),()=>soundButton.click()),slider('Ambient','mix-ambient'),slider('Cinematic Sounds','mix-garden'),slider('Music','mix-music'),
    action('Mix other audio',flag(mixedAudioBox.checked),()=>{mixedAudioBox.checked=!mixedAudioBox.checked;mixedAudioBox.onchange()}),
    slider('Flight wind','mix-wind'),slider('Banking wind','mix-bank'),slider('Boost wind','mix-rush'),
@@ -77133,10 +77200,12 @@ function drawVRMenu(){
   }
   const shuffle=pin==='song'?'Shuffle artist':pin==='artist'?'Shuffle song':'Shuffle';
   columns([action(shuffle,'',()=>shuffleGame596(),{kind:'shortcut'}),
-   action('Play selection','',()=>{if(commitPicker599())vrPage=3},{kind:'shortcut',disabled:!valid})],580,99);
+   action('Play selection','',()=>{if(commitPicker599())vrPage=12},{kind:'shortcut',disabled:!valid})],580,99);
   columns([action('Keyboard','',()=>openSeed(false),{kind:'header'}),
    action('Paste','',()=>openSeed(true),{kind:'header'})],696,94);
-  place(back(3),32,813,896,97)
+  columns([back(12),action('Music Lab · Exit VR','',()=>{
+   toggleVRMenu(false);openMusicFromSpaceVR()
+  },{kind:'shortcut',disabled:spaceMusicLaunching||songButton596.disabled})],813,97)
  }else if(vrPage===11){
   // Alphabet index keeps every word reachable without scrolling or repeated stepping.
   const role=vrWord599>>1,all=menus599[role],letters=[...new Set(all.map(word=>word[0]))];
@@ -77160,7 +77229,7 @@ function drawVRMenu(){
   columns([key596('Space',()=>{if(vrSeed596.length<64)vrSeed596+=' '}),
    key596('Delete',()=>vrSeed596=vrSeed596.slice(0,-1)),key596('Clear',()=>vrSeed596=''),key596('Paste',pasteMusicVR599)],693,99);
   columns([key596('‹ Back',()=>vrPage=9),key596('Play',()=>{
-   if(playSeed596(vrSeed596))vrPage=3;else vrNote599='Check the song, artist or seed number.'
+   if(playSeed596(vrSeed596))vrPage=12;else vrNote599='Check the song, artist or seed number.'
   },!vrSeed596.trim())],806,105)
  }else if(vrPage===6){
   const now=songSeed,id=now&65535,saved=read586('artist').includes(id),has=read586('song').some(e=>e.n===now);
@@ -85453,7 +85522,7 @@ restartChoice.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropag
 settings.addEventListener('close',cancelRestart);
 menuItem('motion','fly','Flight mode');menuItem('motion','speed-panel');
 menuItem('guide-actions','guide-toggle','Navigation');menuItem('guide-actions','cruise-toggle','Movement');
-menuItem('audio-mix','sound','All sound');document.getElementById('pickArea599').before(soundButton.closest('.setting'));settings.insertBefore(vr,document.getElementById('pad-help'));
+menuItem('audio-mix','sound','All sound');document.getElementById('air-game').before(soundButton.closest('.setting'));settings.insertBefore(vr,document.getElementById('pad-help'));
 document.getElementById('new-world').textContent='Choose world';
 const next525=document.createElement('button');
 next525.id='next-song525';next525.type='button';next525.style.minHeight='45px';
@@ -85479,9 +85548,7 @@ opts.onclick=()=>{
  for(let k of Object.keys(keys))keys[k]=false;
  drag=filmDrag=null;touch.x=touch.y=touchVertical=0;fireMouse=fireTouch=false;
  syncFlightMenu();
- if(!songButton596.disabled){
-  elBy('menu-shortcuts').before(pickArea599);openPicker599()
- }else pickArea599.hidden=true;
+ closeSong596(false);pickArea599.hidden=songButton596.disabled;
  settings.showModal();settings.scrollTop=0
 };
 settings.addEventListener('click',e=>{
@@ -86598,7 +86665,7 @@ function make571(){
    for(const r of [...peaks,...slots])if(r.gap)events.set(r.at,r);
    const rows=['','Focus >50 ms (count/peak ms) '+groups572.map(b=>b.label+' '+b.n+'/'+f(b.max)).join(' · '),
     'Visible returns '+focus538.count+' · max wait to first frame start '+f(focus538.longest)+' ms · fence timeouts '+focus538.polls+' · fallback '+focus538.fail,
-    'HITCH TRACE 600 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
+    'HITCH TRACE 601 · normal gameplay · '+frames+' intervals · >=25 ms '+count+' · retained '+events.size,
     'Previous submission CPU ms U/R/Main/FX. Tail includes diagnostics and fence submission. Idle and build may overlap.',
     'CB = animation callbacks including skipped frames. MaxCB = longest spacing. Stamp lag includes browser frame timing. Busy = existing GPU fence timeouts, not GPU duration.',
     'Long task overlap in ms (main thread >=50 ms) · '+(observer?observed+' entries, latest 256 retained':'unavailable')+' · times relative to first gameplay frame.'];
@@ -89139,7 +89206,13 @@ reviewStart594n.querySelector('small').textContent=prettyMusic589(songSeed)+' ·
 reviewStart594n.onclick=()=>play478({...journey478(),review594n:true,cinema:true,skip:false});
 startVR.onclick=()=>{if(!vr.disabled){startVR.disabled=true;enterHeadset.onclick()}};
 document.getElementById('start-settings').onclick=()=>opts.click();
-document.getElementById('start-music').onclick=openMusicStudio;
+const menuLifetime601=new AbortController();
+cleanups.push(()=>menuLifetime601.abort());
+frontSeeds601(()=>songSeed,n=>{chooseSong(n,linkedMix591(n));reviewStart594n.querySelector('small').textContent=prettyMusic589(n)+' · Cinematic'},menuLifetime601.signal);
+document.getElementById('start-music').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ openMusicStudio(e)
+};
 document.getElementById('start-builder').onclick=launchBuilder;
 // Flat rendering controls. Only a fresh context can change default framebuffer MSAA.
 const return302=Number(match302?.[2])||worldSeed;
@@ -94270,7 +94343,7 @@ function setupReview594n(auto){
   pause();
   const t=position,c=chord(t);
   const delta=id=>{const at=near(id);return at==null?'':labels[id]+' '+fmt(at)+' ('+(t>=at?'+':'')+(t-at).toFixed(2)+'s)'};
-  const message=['ForeverWalls 600 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
+  const message=['ForeverWalls 601 · '+recordingTitle,'Playhead '+fmt(t)+' · bass '+c.bass+' · wash '+c.notes+(c.beat?' · beat '+c.beat:''),...['mouth','cry1','lift','harp','ask','cry2','waitCry','wait','waitText','waitQuestion','waitReply','waitResolve','waitNo','tear','board','seated','rideCry','hover','emerge','rideReply','unfold','ridePeak','rideResolve','flight'].map(delta)].filter(Boolean).join('\n');
   const out=$('copied');out.hidden=false;
   try{await navigator.clipboard.writeText(message);out.textContent='Timing copied · '+fmt(t)}
   catch{out.textContent=message;const r=document.createRange();r.selectNodeContents(out);const selection=getSelection();selection.removeAllRanges();selection.addRange(r)}
@@ -95074,14 +95147,14 @@ const leadPresetProfiles=[
  {"base":1.12,"level":0.88,"attack":0.78,"release":0.94,"edge":1.19,"q":1.04,"motion":1.11,"core":[0,0.79,0.39,-0.33,-0.18,0.11,0.08,-0.05],"edgeWave":[0,0,0.28,-0.37,-0.2,0.12,0.09,-0.06],"soloCore":[0,0.79,0.3666,-0.2904,-0.1548,0.0891,0.0616],"soloEdge":[0,0,0.28,-0.3478,-0.176,0.1032,0.0729,-0.0462]}
 ];
 const safeLeadPreset=n=>Math.max(0,Math.min(leadPresetNames.length-1,Math.round(Number(n)||0)));
-const grooveNames=["Rolling trip-hop","Space funk","Motorik","Broken cinematic","Progressive rock","Sparse bass"];
+const grooveNames=["Rolling trip-hop","Space funk","Motorik","Broken cinematic","Progressive rock","Sparse bass","Half-time","Shuffle","Dusty breaks","Dream house","Dub","Live fusion","Rolling 12/8","Hand percussion","Machine"];
 function arpColour(seed){
  let x=Math.imul(seed^(seed>>>16),0x45d9f3b);
  x=Math.imul(x^(x>>>16),0x45d9f3b);
  const value=((x^(x>>>16))>>>0)/4294967296;
  return value<.22?2:value<.61?1:0
 }
-const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,5],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98],mood:[0,100],ensembleSync:[75,96],bassVirtuosity:[78,98],piano:[50,77],rhythmShifts:[58,84],electronicFills:[12,27],climaxMomentum:[62,84],atmosphere:[0,100],upperWash:[0,2],washVoice:[0,4]};
+const songRanges={sync:[45,85],swing:[2,15],density:[67,96],drums:[68,86],light:[37,68],pulse:[29,59],lead:[65,79],vibrato:[34,61],rate:[24,42],bite:[57,84],res:[34,53],room:[34,57],bass:[62,78],motion:[56,92],arp:[60,82],activity:[57,84],high:[55,86],soloDrive:[78,96],orbitDrive:[78,97],spaceFx:[66,90],drumDrive:[77,96],grooveStyle:[0,grooveNames.length-1],grooveMix:[60,87],radiance:[68,94],extremeDrive:[73,95],kitLoose:[66,88],kitSize:[82,96],extremeDensity:[86,98],mood:[0,100],ensembleSync:[75,96],bassVirtuosity:[78,98],piano:[50,77],rhythmShifts:[58,84],electronicFills:[12,27],climaxMomentum:[62,84],atmosphere:[0,100],upperWash:[0,2],washVoice:[0,4]};
 const galacticDials=['ensembleSync','bassVirtuosity','piano','rhythmShifts','electronicFills','climaxMomentum'];
 const scorePhaseNames={landed:'Standing',still:'Riding',fly:'Flying',crescendo:'Crescendo',extreme:'Galactic'};
 const scorePhaseKeys=Object.keys(scorePhaseNames);
@@ -95238,6 +95311,69 @@ const writing586=[
  ['Slow-burning vamps',0,2,.61,8,27,75]
 ];
 const specialties586=['Bass runs','Drum breaks','Lead improvisation','Extended chords','Interlocking rhythms','Melodic restraint'];
+// Keep the ten original writing families and their entrance calls. The artist
+// chooses a touring ensemble once. Songs borrow a related beat or wash without
+// drawing from the random streams for the harmony, story, solos or world.
+const sets601=[
+ // sound, normal + alternate wash, lead, picked, keys, bass, satellites, kit, phrasing, grooves
+ ['Orbital synths',4,9,2,0,4,4,2,3,3,[2,14,9]],
+ ['Deep currents',2,6,4,1,3,1,5,4,4,[0,10,6]],
+ ['Glass pop',3,8,2,3,9,4,3,3,2,[9,1,2]],
+ ['Choral drift',1,5,0,1,1,6,1,1,0,[3,6,12]],
+ ['Electric fusion',2,11,1,2,3,2,1,0,5,[11,1,4]],
+ ['Solar funk',4,10,3,10,2,3,2,2,1,[1,7,11]],
+ ['Space chamber pop',7,3,7,7,1,2,3,1,0,[12,7,3]],
+ ['Dream funk',5,1,1,8,3,2,6,4,5,[7,1,8]],
+ ['Night arcade',9,4,8,3,4,4,2,3,1,[14,2,8]],
+ ['Lunar rock',1,7,3,9,2,3,4,0,2,[4,11,2]],
+ ['Planetarium bells',8,12,10,14,9,1,7,3,3,[9,14,6]],
+ ['Tidal dub',6,2,11,10,3,1,4,4,4,[10,5,0]],
+ ['Moonlit marimba',12,8,5,11,11,6,6,2,2,[13,12,7]],
+ ['Nocturne trio',5,7,7,4,1,6,5,1,0,[5,3,0]],
+ ['Brass and velvet',11,2,6,2,9,2,1,1,5,[7,11,12]],
+ ['Copper soul',10,11,12,10,3,5,4,2,1,[8,1,13]],
+ ['Garden folk',7,5,5,8,10,6,7,2,2,[12,13,4]],
+ ['Afterglow',12,6,9,13,6,1,5,4,4,[6,0,10]],
+ ['Tape breaks',6,9,8,12,2,5,6,2,1,[8,3,14]],
+ ['Cathedral rock',10,1,11,9,10,3,4,0,3,[4,2,12]]
+];
+const feels601=['Long breaths and quiet accompaniment','Clipped leads with offbeat accents',
+ 'Alternating picked and high parts','High answers at the end of each bar',
+ 'Wide bass space and late replies','Keyboard accents between lead phrases'];
+const kitNames601=['Studio','Brushed','Dry wood','Electronic','Deep round'];
+function cast601(b){
+ if(b.id===glum589)return;
+ // Dawn Vale keeps its signature instruments. The same-title sampler pairs
+ // different players so their approaches can be heard on one song.
+ const sample=[4011,1438,5681,11610,52414,1411].indexOf(b.id);
+ const index=sample>=0?[0,12,14,11,17,18][sample]:b.rig+(lift576(b.id^0x7b601)<.52?10:0);
+ const [tag,wash,second,lead,wire,keys,bass,sky,kit,feel,beats]=sets601[index];
+ const rhythm=lift576(b.id^0x198a);
+ Object.assign(b,{tag,wash,lead,wire,keys601:keys,bass601:bass,sky601:sky,kit601:kit,
+  voice:washNames585[wash]+', '+leadPresetNames[lead].split(' · ')[0]+' and '+keys589List[keys-1][0],
+  leadGarden601:b.lead,second601:second,feel601:feel,beats601:beats,
+  groove:sample>=0||rhythm<.68?beats[0]:beats[rhythm<.89?1:2]})
+}
+function beat601(n,b,departure){
+ const beats=b.beats601||[0,8,6],r=lift576(n^0x9735);
+ if(!departure&&r<.70)return b.id===glum589?0:b.groove;
+ const primary=beats.indexOf(b.id===glum589?0:b.groove);
+ return beats[(primary+(lift576(n^0x95ee)<.57?1:2))%3]
+}
+// 0 always follows the artist. The last choice recalls the classic sound.
+// Resolve on a scheduling copy, so an automatic choice stays automatic when
+// someone changes artist, saves a remix or shares the seed.
+function part601(id,automatic,bank){return id===bank.length+1?0:id||automatic||0}
+function lineup601(n,p={}){
+ const a=treatment586(n),b=a.band,g=p.grooveStyle??a.groove;
+ const name=(bank,id,auto,classic)=>bank[part601(id,auto,bank)-1]?.[0]||classic;
+ return {tag:b.tag,voice:b.voice,habit:feels601[b.feel601]||b.style,
+  groove:n===feature589&&g===2?'Ever Halls beat':grooveNames[g],
+  kit:b.id===glum589?'Glum Lot':kitNames601[b.kit601],
+  keys:name(keys589List,p.keysVoice,b.keys601,'Tine piano'),bass:name(bassList589,p.bassVoice,b.bass601,'Classic bass'),
+  sky:name(skyList589,p.skyVoice,b.sky601,'Classic satellites'),lead:leadPresetNames[safeLeadPreset(p.leadPreset??b.lead)].split(' · ')[0],
+  wash:washNames585[washType585(n,p)],strings:strings589[wireChoice589(n,p.stringVoice)]}
+}
 const bands586=new Map();
 function artist586(id){
  id&=65535;
@@ -95257,6 +95393,7 @@ function artist586(id){
   wash:1,lead:4,wire:2,chip:.28,air:31,turn:1.08,groove:2,family:1,
   vamp:.15,swing:3,mood:33,density:74,skillLevel:.92,lean:2,drive:14,colour:8
  });
+ cast601(band);
  if(matching589)return band;
  if(bands586.size>=24)bands586.delete(bands586.keys().next().value);
  bands586.set(id,band);
@@ -95268,7 +95405,7 @@ function distance586(x,y){
  return .001+.17*(a.wash!==b.wash)+.12*(a.lead!==b.lead)+.08*(a.wire!==b.wire)
   +.14*(a.groove!==b.groove)+.12*Math.abs(a.vamp-b.vamp)+.07*(a.family!==b.family)
   +.11*(a.gift!==b.gift)+.08*Math.abs(a.air-b.air)/100+.05*Math.abs(a.skillLevel-b.skillLevel)
-  +.05*Math.abs(a.mood-b.mood)/100
+  +.05*Math.abs(a.mood-b.mood)/100+.07*(a.kit601!==b.kit601)+.06*(a.bass601!==b.bass601)
 }
 let lastTake586;
 function treatment586(n){
@@ -95282,14 +95419,14 @@ function treatment586(n){
  const book=departure?(band.book+1+Math.floor(roll(0x5787)*7))%8:band.book;
  const [,groove,family,vamp,swing,mood,density]=writing586[book];
  const alternate=departure||roll(0x3887)<.16;
- const wash=alternate?1+(band.wash+Math.floor(roll(0x58a1)*3))%4:band.wash;
+ const wash=alternate?(band.second601||2):band.wash;
  const choice=roll(0x2c585),form=choice<vamp*.42?2:choice<vamp?3:choice<vamp+.19?4:8;
  const colour=roll(0x3298)<(band.gift===3?.94:.22);
  const character=['','','Two-chord vamp','Vamp with a bridge','Four-chord refrain',,,,colour?'Extended harmony':'Long progression'][form];
  return lastTake586={n,band,departure,character,form,colour,wash,
-  wire:roll(0xdcd6)<.18?Math.floor(4*roll(0x37b11)):band.wire,
+  wire:departure&&band.wire!==0?band.keys601?band.keys601+3:1:band.wire,
   family:roll(0x5cbd)<.62?family:Math.floor(4*roll(0xd961)),
-  groove:roll(0x9735)<.76?groove:Math.floor(6*roll(0x95ee)),
+  groove:beat601(n,band,departure),
   swing,mood,density,air:departure?100-band.air:band.air,turn:band.turn*(.88+.24*roll(0x33ac))}
 }
 function shape586(n,p){
@@ -95326,11 +95463,10 @@ function matchBands589(n,p,reference,touched){
  try{
   const head=n>>>16,base=head*65536,origin=treatment586(n);
   const edited=k=>!!touched?.has(k)&&p[k]!==reference?.[k];
-  // Look up related legacy families for the new manual patches. A search never
-  // assigns the edited waveform to a band.
-  const w=washType585(n,p),l=p.leadPreset??origin.band.lead;
-  const wash=w<5?w:[1,2,1,3,4,4,2,3][w-5],lead=l<5?l:[4,1,4,3,1,2,0,3][l-5],beat=p.grooveStyle??origin.groove;
-  const picked=wireChoice589(n,p.stringVoice),wire=picked<4?picked:[1,2,2,3,1,3,2,2][picked-4],es=edited('stringVoice')&&p.stringVoice>0;
+  const wash=washType585(n,p),lead=p.leadPreset??origin.band.lead,beat=p.grooveStyle??origin.groove;
+  const wire=wireChoice589(n,p.stringVoice),es=edited('stringVoice')&&p.stringVoice>0;
+  const parts=[['keysVoice','keys601',keys589List],['bassVoice','bass601',bassList589],['skyVoice','sky601',skyList589]]
+   .filter(([key])=>edited(key)&&p[key]>0).map(([key,k,bank])=>[k,part601(p[key],0,bank)]);
   const ew=edited('washVoice')&&p.washVoice>0,el=edited('leadPreset'),eg=edited('grooveStyle');
   const ranges={atmosphere:60,mood:40,swing:14,density:25,sync:45,light:25,bite:29,
    pulse:25,lead:30,arp:30,motion:43,activity:39,soloDrive:46,drumDrive:37,
@@ -95348,7 +95484,7 @@ function matchBands589(n,p,reference,touched){
    const t=treatment586(seed),b=t.band;
    // Resolve explicit instrument and groove choices first, even for a
    // departure from the band's usual lineup. Fall back to partial fits.
-   const misses=Number(es&&t.wire!==wire)+Number(ew&&t.wash!==wash)+Number(el&&b.lead!==lead)+Number(eg&&t.groove!==beat);
+   const misses=parts.reduce((m,[k,id])=>m+Number((b[k]||0)!==id),0)+Number(es&&t.wire!==wire)+Number(ew&&t.wash!==wash)+Number(el&&b.lead!==lead)+Number(eg&&t.groove!==beat);
    if(matches.length===3&&misses>matches[2].misses)continue;
    const q=songMix(seed);
    let cost=.26*(t.wire!==wire)+.48*(t.wash!==wash)+.44*(q.leadPreset!==lead)+.48*(q.grooveStyle!==beat)
@@ -95360,7 +95496,7 @@ function matchBands589(n,p,reference,touched){
    while(at&&(matches[at-1].misses>misses||matches[at-1].misses===misses&&matches[at-1].cost>cost))at--;
    if(at<3){
     const voice=leadPresetNames[q.leadPreset].split(' · ')[0],groove=grooveNames[q.grooveStyle];
-    const why=[...(ew?[washNames585[t.wash]+' wash']:[]),...(es?[t.wire?strings589[t.wire]:'No string synth']:[]),...(!ew||el?[voice]:[]),groove].join(' · ');
+    const why=[...parts.map(([k])=>lineup601(seed,q)[k.slice(0,-3)]),...(ew?[washNames585[t.wash]+' wash']:[]),...(es?[t.wire?strings589[t.wire]:'No string synth']:[]),...(!ew||el?[voice]:[]),groove].join(' · ');
     matches.splice(at,0,{n:seed,why:why+' · '+b.skill,misses,cost});if(matches.length>3)matches.pop()
    }
   }
@@ -95368,8 +95504,8 @@ function matchBands589(n,p,reference,touched){
  }finally{lastTake586=saved;matching589=previous}
 }
 
-// Manual options have their own IDs. Band generation and its random sequence
-// only see the original rig table. Series are sine partials from the fundamental.
+// Keep all original patch IDs stable in shared mixes. A second, rapidly
+// decaying resonator gives each plucked voice its own attack.
 const keys589List=[
  // name, fundamental spectrum, transient spectrum, transient ratio,
  // attack seconds, body life, knee, transient life, edge, level, register
@@ -95380,14 +95516,18 @@ const keys589List=[
  ['Nylon guitar',[.88,.35,-.17,-.12,-.035,.033,.013],[.54,.47,.26,.12,-.11,-.078],2.002,.006,1.21,.48,.125,.39,1.03,-12],
  ['Steel guitar',[.78,.44,.18,-.09,-.11,.07,.18,.095,.06,.023],[.71,.24,.38,.1,.13],3.011,.003,.98,.40,.195,.41,.93,-12],
  ['Palm mute',[.87,.29,.18,.074,.071,.026],[.71,.32,.22,.13],1.993,.003,.34,.26,.068,.44,1.12,-12],
- ['Rosewood',[.99,.028,.019],[.92,.13,.03],4.03,.004,.69,.32,.12,.51,1.02,-12]
+ ['Rosewood',[.99,.028,.019],[.92,.13,.03],4.03,.004,.69,.32,.12,.51,1.02,-12],
+ ['Hammered dulcimer',[.83,.30,.12,.15,.05,.048,.029],[.65,.19,.14,.085],2.019,.004,1.67,.53,.29,.36,.91,0],
+ ['Spinet',[.79,.36,.17,.12,.11,.05,.06,.035],[.56,.36,.18,.08],3.015,.003,.83,.49,.085,.30,.92,0],
+ ['Kalimba',[.98,.07,-.02,.016],[.77,.16,.055],5.91,.004,.79,.38,.13,.35,1,-12]
 ];
 const bassList589=[
  ['Round sub',[.99,.11,.025],.032,.94],
  ['Fretless',[.86,.39,.24,.075,-.039,.029],.026,1.01],
  ['Muted pick',[.87,.30,.16,.094,.062,.043,.038,.019],.004,1.04],
  ['Pulse bass',[.90,-.03,.30,.01,.16,-.02,.089,.01,.055],.007,.94],
- ['Reed bass',[.82,.39,-.31,.19,-.12,.08,.06,-.04],.014,.97]
+ ['Reed bass',[.82,.39,-.31,.19,-.12,.08,.06,-.04],.014,.97],
+ ['Upright bass',[.84,.36,.24,-.11,.065,.043,-.026,.021],.012,1.06]
 ];
 const skyList589=[
  // name, spectrum, attack, gate, echo release, level
@@ -95396,12 +95536,13 @@ const skyList589=[
  ['Ice bell',[.91,.012,.024,.30,.01,.12],.003,.18,.68,.93],
  ['Shortwave',[.74,.51,.09,-.27,.03,.15,.015],.011,.85,.17,.89],
  ['Soft radar',[.92,.12,-.17,.01,.05],.056,.97,.52,1.02],
- ['Firefly',[.96,-.04,.16,.06,.14],.004,.26,.15,1.09]
+ ['Firefly',[.96,-.04,.16,.06,.14],.004,.26,.15,1.09],
+ ['Glass harmonics',[.91,.021,.12,.034,.045,.074],.038,.66,.77,.95]
 ];
 const opts589={
- keysVoice:['Tine piano',...keys589List.map(x=>x[0])],
- bassVoice:['Artist bass',...bassList589.map(x=>x[0])],
- skyVoice:['Artist satellites',...skyList589.map(x=>x[0])],
+ keysVoice:['Artist keys',...keys589List.map(x=>x[0]),'Tine piano'],
+ bassVoice:['Artist bass',...bassList589.map(x=>x[0]),'Classic bass'],
+ skyVoice:['Artist satellites',...skyList589.map(x=>x[0]),'Classic satellites'],
  bandSize:['Original arrangement','Artist lineup','Trio','Quartet','Quintet','Sextet']
 };
 const patchKeys589=Object.keys(opts589);
@@ -95458,7 +95599,7 @@ function readSongMix(n,override){
  const values=songMix(n);
  try{
   const old=override===undefined?JSON.parse(localStorage.getItem('fw.arrangements')||'[]').find(a=>a[0]===n)?.[1]:override;
-  for(const k of Object.keys(songRanges))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:k==='washVoice'?washNames585.length-1:k==='upperWash'?2:k==='grooveStyle'?5:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
+  for(const k of Object.keys(songRanges))if(Number.isInteger(old?.[k])&&old[k]>=0&&old[k]<=(k==='rate'?85:k==='washVoice'?washNames585.length-1:k==='upperWash'?2:k==='grooveStyle'?grooveNames.length-1:100)&&(k!=='rate'||old[k]>=5))values[k]=old[k]
   if(Number.isInteger(old?.stringVoice)&&old.stringVoice>=0&&old.stringVoice<=strings589.length)values.stringVoice=old.stringVoice;
   Object.assign(values,patchSettings589(old));
   if(old?.leadPreset!=null)values.leadPreset=safeLeadPreset(old.leadPreset);values.phaseTuning=cleanPhaseTuning(old?.phaseTuning);values.levels591=cleanDesk591(old?.levels591)
@@ -95605,6 +95746,7 @@ function songHarmony(seed,mood=50,key589=null){
 }
 // Pitch spelling follows the transposed parent diatonic collection.
 function songInfoRows(seed,p){
+ const lineup=lineup601(seed,p),rolling=p.grooveStyle===12,shuffle=p.grooveStyle===7;
  const {family,transpose,chords,route,mode,scale,center}=songHarmony(seed,p.mood,p.key589);
  const sharpNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],flatNames=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
  const useFlats=isKey589(p.key589)?[0,2,3,5,7,8,10].includes(p.key589):transpose<0||transpose===1;
@@ -95624,20 +95766,22 @@ function songInfoRows(seed,p){
   ...((seed>>>16)===ever589?[['Theme','Transcribed for the garden, gate, flight and Galactic'],
    ['Garden',name(0)+'maj9 → '+name(0)+'maj13 → '+name(4)+'m7/'+name(11)],
    ['Bridge',name(9)+'m(add9) → '+name(7)+'add9 → '+name(2)+'sus2 → '+name(9)+'m(add9)']]:(seed>>>16)===bloom589?[['Theme','5 + 5 + 6 sixteenths · rising pairs']]:[]),
-  ['Usual instruments',artist586(seed).voice],['Writing',artist586(seed).style],['Specialty',artist586(seed).skill],
+  ['Band sound',lineup.tag],['Usual instruments',lineup.voice],['Playing style',lineup.habit],
+  ['Writing',artist586(seed).style],['Specialty',artist586(seed).skill],
   ['Song form',(treatment586(seed).departure?'Departure · ':'')+treatment586(seed).character],
-  ['Tempo',p.tempo+' BPM'],['Time signature','4/4 · Galactic excursions'],['Song mood',moodName(p.mood)+' · '+p.mood],['Phase tuning',phaseTuningCount(p.phaseTuning)?scorePhaseKeys.filter(k=>p.phaseTuning?.[k]).map(k=>scorePhaseNames[k]).join(' · '):'Default'],
+  ['Tempo',p.tempo+' BPM'],['Time signature',rolling?'4/4 with a 12/8 feel':'4/4 · Galactic excursions'],['Song mood',moodName(p.mood)+' · '+p.mood],['Phase tuning',phaseTuningCount(p.phaseTuning)?scorePhaseKeys.filter(k=>p.phaseTuning?.[k]).map(k=>scorePhaseNames[k]).join(' · '):'Default'],
   ['Key',name(center)+' minor (modal)'],['Mode',mode==='Aeolian'?'Aeolian (natural minor)':mode],
   ['Diatonic palette',ordered.map(name).join(' · ')],
   ['Chord progression · Roman numerals',route.map(i=>roman(chords[i])).join(' – ')],
   ['Chord progression · names',route.map(i=>name(chords[i].root)+chords[i].quality).join(' – ')],
   ['Opening',song590(seed)?'Three voicings before the gate':route[0]===route[2]&&route[1]===route[3]&&route[0]!==route[1]?'Two alternating chords':'Full progression'],['Harmonic cycle',route.length*2+' measures · '+time],
   ['Chord duration','2 measures / 8 beats'],['Chamber voicing',treatment586(seed).colour?'Open voicings and sevenths':'Open triads and suspensions'],['Solo harmony','Modal with resolving chromatic approaches'],
-  ['Rhythm grid','16th notes · 32nd-note flourishes'],
-  ['Percussion cycle','8 measures'],['Primary beat',grooveNames[Math.round(p.grooveStyle)]||grooveNames[0]],['Beat variation',p.grooveMix+'%'],['Flight pulse',(p.flightPulse??76)+'%'],
+  ['Rhythm grid',rolling?'Three subdivisions per beat':shuffle?'Shuffled eighths':'16th notes · 32nd-note flourishes'],
+  ['Percussion cycle','8 measures'],['Primary beat',lineup.groove],['Drum kit',lineup.kit],['Beat variation',p.grooveMix+'%'],['Flight pulse',(p.flightPulse??76)+'%'],
   ['Syncopation control',p.sync+'%'],['Swing control',p.swing+'%'],
   ['Reference tuning',song590(seed)?'A4 ≈ 448 Hz · measured':'A4 = 446 Hz'],
-  ['Wash voice',washNames585[washType585(seed,p)]+(p.washVoice?'':' · By seed')],['Lead timbre',leadPresetNames[safeLeadPreset(p.leadPreset)]],['Picked part',strings589[wireChoice589(seed,p.stringVoice)]],['Keys',opts589.keysVoice[p.keysVoice||0]],['Bass sound',opts589.bassVoice[p.bassVoice||0]],['Satellites',opts589.skyVoice[p.skyVoice||0]],['Ensemble',seating589(seed,p.bandSize)],['Arpeggio delay',['Short','Soft repeats','Long repeats'][arpColour(seed)]],
+  ['Wash voice',lineup.wash],['Lead timbre',lineup.lead],['Picked part',lineup.strings],['Keys',lineup.keys],
+  ['Bass sound',lineup.bass],['Satellites',lineup.sky],['Ensemble',seating589(seed,p.bandSize)],['Arpeggio delay',['Short','Soft repeats','Long repeats'][arpColour(seed)]],
   ['Arrangement',song590(seed)?'Gate vamp → flight → bridge → return':'Flying → Crescendo → Galactic · evolving seeded themes'],
   ['Galactic ensemble',song590(seed)?'Low voicings and a returning upper voice':'Shared accents · bass features · voice-led organ'],['Galactic rhythm','Steady 4/4 · locked kick and bass · offbeat answers'],['Peak drive','Backbeat lift and hat accents · '+(p.climaxMomentum??73)+'%']
  ]
@@ -95820,8 +95964,8 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
   else linkedSeed=parsePhrase(phrase,'music')
  }catch{}
  const groups=[
- ['Rhythm',['tempo','Tempo',84,55,240,' BPM'],['flightPulse','Flight pulse',76],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,5,''],['grooveMix','Beat variation',68]],
- ['Tone & space',['atmosphere','Atmosphere',50,0,100,''],['washVoice','Wash',0,0,washNames585.length-1,''],['stringVoice','Picked part',0,0,strings589.length,''],['keysVoice','Keys',0,0,8,''],['bassVoice','Bass',0,0,5,''],['skyVoice','Satellites',0,0,6,''],['bandSize','Band size',0,0,5,''],['upperWash','Upper wash',1,0,2,''],['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['leadPreset','Lead',0,0,leadPresetNames.length-1,''],['vibrato','Vibrato depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
+ ['Rhythm',['tempo','Tempo',84,55,240,' BPM'],['flightPulse','Flight pulse',76],['sync','Syncopation',65],['swing','Swing',6,0,40],['density','Hat density',85],['drums','Percussion level',80],['grooveStyle','Beat style',0,0,grooveNames.length-1,''],['grooveMix','Beat variation',68]],
+ ['Tone & space',['atmosphere','Atmosphere',50,0,100,''],['washVoice','Wash',0,0,washNames585.length-1,''],['stringVoice','Picked part',0,0,strings589.length,''],['keysVoice','Keys',0,0,opts589.keysVoice.length-1,''],['bassVoice','Bass',0,0,opts589.bassVoice.length-1,''],['skyVoice','Satellites',0,0,opts589.skyVoice.length-1,''],['bandSize','Band size',0,0,5,''],['upperWash','Upper wash',1,0,2,''],['mood','Mood',50,0,100,''],['light','Pad brightness',48],['pulse','Pad movement',43],['lead','Lead level',70],['leadPreset','Lead',0,0,leadPresetNames.length-1,''],['vibrato','Vibrato depth',48],['rate','LFO speed',32,5,85,' Hz'],['bite','Lead bite',64],['res','Resonance',44],['room','Reverb',42],['levelMatch','Level matching',100]],
  ['Bass & orbit',['bass','Bass level',70],['motion','Bass movement',65],['arp','Astral arpeggios',62],['activity','Flourish frequency',52],['high','High flourishes',70]],
  ['Crescendo & Galactic',['soloDrive','Solo intricacy',88],['orbitDrive','Arpeggio intensity',91],['spaceFx','Psychedelic FX',82],['drumDrive','Drum solo intricacy',89],['radiance','Harmonic radiance',81],['extremeDrive','Galactic dynamics',86],['kitLoose','Acoustic looseness',78],['kitSize','Acoustic kit size',90],['extremeDensity','Galactic ensemble density',94]],
  ['Galactic musicians',['ensembleSync','Ensemble coordination',84],['bassVirtuosity','Virtuoso bass',88],['piano','Keys level',62],['rhythmShifts','Offbeat accents',70],['electronicFills','Electronic fill accents',20],['climaxMomentum','Peak drive',73]],
@@ -96172,6 +96316,8 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
  #studio #seedbox .pickHead589 .labPin599[aria-pressed=false] svg path:first-of-type{d:path("M7 10V7a5 5 0 0 1 10 0")}
  #studio #seedbox .pickHead589 .labPin599[aria-pressed=true]{background:#a9ebcc;color:#102320}
  #studio #seedbox select:disabled{opacity:1;background:#203c40;border-color:#64978f;color:#c6e4db;-webkit-text-fill-color:#c6e4db;cursor:default}
+ #studio #seedbox #artistSound601{display:block;color:#a9d8d0;font:500 13px/1.4 system-ui;margin-top:3px;overflow-wrap:anywhere;text-wrap:pretty}
+ #studio #seedbox #artistSound601:empty{display:none}
  #studio #seedbox #labLockHint599{display:block;margin-top:10px;line-height:1.4;color:#c5e8de}
  #studio #seedbox #seedForm{margin:8px 0 4px}
  #studio #seedInfo{margin:6px 0}
@@ -96271,7 +96417,7 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
  <div class="pickHead589"><span id="artistLabel589">Artist</span><button class="labPin599" type="button" id="labLockArtist599" aria-pressed="false" aria-label="Lock artist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><path d="M12 14v3"/></svg><span>Lock</span></button><button type="button" id="shuffleArtist589" aria-label="Shuffle artist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.4-1.2 5-3.2M14 9c1.5-1.9 3-3 5-3h2m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
  <select id="artistWord1" aria-label="Artist, first word"></select><select id="artistWord2" aria-label="Artist, second word"></select></div></div>
  <small id="labLockHint599" role="status"></small>
- <div class="take589"><div><small id="pickState589"></small><strong id="seedDisplay" aria-live="polite"></strong></div><button type="button" id="pickUndo589" hidden>Reset</button><button type="button" id="playPick589">Play selection</button></div>
+ <div class="take589"><div><small id="pickState589"></small><strong id="seedDisplay" aria-live="polite"></strong><small id="artistSound601"></small></div><button type="button" id="pickUndo589" hidden>Reset</button><button type="button" id="playPick589">Play selection</button></div>
  <div class="keyRow589"><label for="tonic589">Key</label><select id="tonic589" aria-describedby="keyHint589"></select><small id="keyHint589">Choose a key to hold it across artists.</small></div>
  <details id="seedTools589"><summary>Copy seed or link</summary><div class="current589"><small id="raw589"></small><button type="button" id="labCopy">Copy seed</button><button type="button" id="shareMusic">Copy link</button></div></details>
  <div class="singles589" role="group" aria-label="Featured songs">
@@ -96452,17 +96598,17 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
   const card=document.createElement('section');card.innerHTML='<h2>'+name+'</h2>';$(area+'Rows589').append(card);
   if(name==='Instruments'){
    card.id='patches589';card.tabIndex=-1;
-   card.insertAdjacentHTML('beforeend','<div id="patchButtons589"><button type="button" id="blend589" aria-pressed="false">Hear blend</button><button type="button" id="restore589">Reset sounds</button></div><small id="patchHint589">Try all six parts over two chords. In the full arrangement, keys join in Galactic. Manual patches are yours to choose.</small>')
+   card.insertAdjacentHTML('beforeend','<div id="patchButtons589"><button type="button" id="blend589" aria-pressed="false">Hear blend</button><button type="button" id="restore589">Reset sounds</button></div><small id="patchHint589">Hear all six parts over two chords. Choose a sound to replace the artist’s pick. Reset sounds restores the band’s choices.</small>')
   }
   for(const [id,title,v,min=0,max=100,u='%'] of rows){
    if(opts589[id]||id==='stringVoice'||id==='grooveStyle'||id==='leadPreset'||id==='upperWash'||id==='washVoice'){
     const l=document.createElement('label'),sel=document.createElement('select');
     l.textContent=title;sel.id='dial-'+id;sel.setAttribute('aria-label',title);
     const choices=opts589[id]||(id==='stringVoice'?['Artist',...strings589]:id==='washVoice'?washNames585:id==='upperWash'?['Original','Restrained','Pronounced']:id==='leadPreset'?leadPresetNames.map(x=>x.split(' · ')[0]):grooveNames);
-    const manual={washVoice:5,leadPreset:5,stringVoice:5,keysVoice:1,bassVoice:1,skyVoice:1}[id];
+    const part601={washVoice:'wash',stringVoice:'strings',keysVoice:'keys',bassVoice:'bass',skyVoice:'sky'}[id];
     let dst=sel;
     choices.forEach((item,i)=>{
-     if(i===manual){dst=document.createElement('optgroup');dst.label='Manual patches';sel.append(dst)}
+     if(part601&&i===1){dst=document.createElement('optgroup');dst.label='Choose a sound';sel.append(dst)}
      dst.append(new Option(item,String(i)))
     });
     l.append(sel);
@@ -96471,10 +96617,14 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
     }
     card.append(l);
     const show=()=>{
-     if(id==='washVoice')sel.options[0].textContent='Artist · '+washNames585[washType585(previewSeed,{})];
+     if(part601)sel.options[0].textContent='Artist · '+lineup601(previewSeed,{})[part601];
+     if(id==='leadPreset'){
+      const lead=songMix(previewSeed).leadPreset;
+      for(let i=0;i<choices.length;i++)sel.options[i].textContent=choices[i]+(i===lead?' · Artist':'')
+     }
+     if(id==='grooveStyle')sel.options[2].textContent=previewSeed===feature589?'Ever Halls beat':choices[2];
      if(id==='bandSize')sel.options[0].textContent=(previewSeed&65535)===glum589?'Original · Trio':'Original arrangement';
      if(id==='bandSize')sel.options[1].textContent='Artist · '+seating589(previewSeed,1);
-     if(id==='stringVoice')sel.options[0].textContent='Artist · '+strings589[treatment586(previewSeed).wire];
      sel.value=Math.round(p[id])
     };inputs.push(show);show();
     sel.onchange=()=>{p[id]=+sel.value;save();score?.pump()};
@@ -97010,8 +97160,10 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
   $('songTitle589').textContent=title586(previewSeed);
   $('bandTitle589').textContent=actName586(previewSeed);
   $('songKey589').textContent=tonic+' '+h.mode+' · '+p.tempo+' BPM · '+treatment586(previewSeed).character;
-  $('bandStyle589').textContent=band.tag+' · '+band.skill;
-  $('lineup589').textContent=washNames585[washType585(previewSeed,p)]+' wash · '+leadPresetNames[safeLeadPreset(p.leadPreset)].split(' · ')[0]+' lead · '+(wireChoice589(previewSeed,p.stringVoice)?strings589[wireChoice589(previewSeed,p.stringVoice)]:'Strings off');
+  const lineup=lineup601(previewSeed,p);
+  $('bandStyle589').textContent=lineup.tag+' · '+lineup.habit;
+  $('lineup589').textContent=[lineup.groove,lineup.kit,lineup.lead+' lead',lineup.wash+' wash'].join(' · ');
+  if(pick589()===previewSeed)showArtist601(lineup);
   if(source589)for(const button of $('results589').children)button.setAttribute('aria-pressed',String(+button.dataset.seed===previewSeed))
  }
  function setTab589(area){
@@ -97026,7 +97178,7 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
   blendActive589=on;
   $('blend589').setAttribute('aria-pressed',String(on));
   $('blend589').textContent=on?'End blend':'Hear blend';
-  $('patchHint589').textContent=on?'Looping the first two chords. Changes follow the beat. End blend to hear the full arrangement.':'Try all six parts over two chords. In the full arrangement, keys join in Galactic. Manual patches are yours to choose.'
+  $('patchHint589').textContent=on?'Looping the first two chords. Changes follow the beat. End blend to hear the full arrangement.':'Hear all six parts over two chords. Choose a sound to replace the artist’s pick. Reset sounds restores the band’s choices.'
  }
  $('blend589').onclick=()=>{
   if(exportAbort)return;
@@ -97101,6 +97253,9 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
  function pickPair592(role,save=false){
   return pair592(role,words589.slice(role*2,role*2+2).map(f=>f.selectedOptions[0].text),save)
  }
+ function showArtist601(lineup){
+  $('artistSound601').textContent=lineup?[lineup.tag,lineup.groove].join(' · '):''
+ }
  function drawPick589(){
   const song=pickPair592(0),artist=pickPair592(1),label=song.name+' — '+artist.name;
   $('cover589').textContent='Play Signal Bloom with '+artist.name;
@@ -97111,6 +97266,7 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false){
   keyPick589.options[0].textContent='Original · '+original+' '+h.mode;
   $('keyHint589').textContent=key===null?'Choose a key to hold it across artists.':tones589[key]+' '+h.mode+' · '+(delta?(delta>0?'+':'−')+Math.abs(delta)+' semitone'+(Math.abs(delta)===1?'':'s'):'original pitch')+' · Held across artists';
   $('seedDisplay').textContent=n?label:'Choose another word';
+  showArtist601(n?lineup601(n,n===previewSeed?p:studioCache.get(n)||readSongMix(n)):null);
   $('pickState589').textContent=changed?'New selection':isRemix589(previewSeed,p)?'Current track · Remix':'Current track';
   $('pickUndo589').hidden=!changed;
   $('playPick589').textContent=changed?'Play selection':'Replay';
@@ -97654,7 +97810,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const tail=Math.min(.19,span*.37),end=t+span+tail,pluck=p.bassVoice===3;
   const g=amp(0,bassBus),l=g.gain;
   l.setValueAtTime(0,t);l.linearRampToValueAtTime(v*level,t+attack);
-  l.exponentialRampToValueAtTime(v*level*(pluck?.20:.95-.15*drive),t+span);
+  l.exponentialRampToValueAtTime(v*level*(pluck?.20:p.bassVoice===6?.44:.95-.15*drive),t+span);
   l.exponentialRampToValueAtTime(.00001,end);soloOsc(patchWave589(spectrum),f,g,t,end+.009)
  }
  function specialSky589(t,n,index,weight,span,dest){
@@ -97689,6 +97845,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
  function placeGarden589(standing,atGate,riding){
   garden589=standing?(atGate?1:0):riding?2:3;
   shade589=garden589===0?0:garden589===1?.12:garden589===2?.58:1;
+  // Let the first held chord and gate keep their familiar tone, then
+  // introduce the bass and the rest of the band as their parts enter.
+  if(trackSeed!==feature589&&garden589<2&&p.leadPreset===band586.lead&&band586.leadGarden601!=null)
+   p.leadPreset=band586.leadGarden601;
+  p.bassVoice=part601(p.bassVoice,garden589>=2?band586.bass601:0,bassList589);
+  p.keysVoice=part601(p.keysVoice,garden589>=2?band586.keys601:0,keys589List);
+  p.skyVoice=part601(p.skyVoice,garden589>=2?band586.sky601:0,skyList589);
   if(shade589>=1)return;
   for(const [key,neutral] of openingMix589){
    const v=p[key];
@@ -97768,6 +97931,21 @@ function liveScore(c,out,preview=null,gameOptions=null){
    }
   }
   if(call587)trim*=front?.8:.60;
+  // Existing note slots only. Back off under a lead and let the room
+  // open up again in Galactic. Leave the entrance and composed score alone.
+  if(!arranged590&&!opening587&&!blend589()){
+   const late=(step&15)>=8,reply=(step&31)>=16;
+   let weight=1;
+   switch(band586.feel601){
+    case 0: weight=carrying?.54:front?.94:.73;break;
+    case 1: weight=step%4===0?.74:1.08;break;
+    case 2: weight=front!==reply?1.06:.42;break;
+    case 3: weight=front||late?1.05:.45;break;
+    case 4: weight=late&&!attack?.97:.38;break;
+    case 5: weight=carrying?.68:role===KEY587?1.13:.94;break;
+   }
+   trim*=lift587?.5+.5*weight:weight
+  }
   if(parts587&&fresh)trim*=parts587===1?.86:.61;
   if(n+natural589>=80){
    trim*=1-Math.min(.37,.10*light587+.07*loud587+.073*Math.max(0,ring587-2)+(t-crash587<beat*.36?.11:0));
@@ -98198,6 +98376,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
  // Preserve short articulations on fast runs and glide into held answers.
  let leadSlur=null,leadSlurs=0,leadAttacks=0,leadSteps=0;
  function phraseLead(t,n,len,v,expression,solo,accent=false){
+  if(scene587&&!arranged590&&!solo&&!opening587&&!blend589()){
+   if(band586.feel601===1&&len>.11&&len<beat*1.3)len*=.68;
+   if(band586.feel601===0&&len>.18)len+=Math.min(beat*.09,len*.12)
+  }
   noteLead587(t,n,len);
   if(scoreMuted||retiring||!p.lead){leadSlur=null;return}
   const prev=leadSlur,interval=prev?Math.abs(n-prev.n):99,gap=prev?t-prev.noteEnd:Infinity;
@@ -98305,6 +98487,14 @@ function liveScore(c,out,preview=null,gameOptions=null){
  // Glum Lot's electronic drums. The song still owns the groove and
  // all accents. Both render contexts use the same voice settings.
  const glumKit600=band586.id===glum589;
+ // Pitch, decay, filter and attack define the kit without extra voices.
+ // Glum Lot keeps its dedicated 600 kick, snare and closed hat.
+ const kitVoice601=glumKit600?null:[null,
+  {floor:55,pitch:.83,tail:1.09,body:176,snap:.76,snHz:2180,snTime:.32,snHold:.021,snAttack:.007,snGain:.75,hatHz:2850,hatTime:1.48,hatGain:.72},
+  {floor:63,pitch:1.12,tail:.82,body:271,snap:1.31,snHz:1280,snTime:.12,snHold:.004,snAttack:.001,snGain:.92,hatHz:3420,hatTime:.74,hatGain:1.02},
+  {floor:57,pitch:1.24,tail:.94,body:228,snap:1.13,snHz:3080,snTime:.17,snHold:.009,snAttack:.001,snGain:.89,hatHz:5120,hatTime:.86,hatGain:1.29},
+  {floor:47,pitch:.79,tail:1.24,body:153,snap:.86,snHz:1460,snTime:.205,snHold:.016,snAttack:.003,snGain:1,hatHz:2980,hatTime:1.18,hatGain:.84}
+ ][band586.kit601]||null;
  const snareWaves600=glumKit600?new WeakMap():null;
  function snareWave600(ctx){
   let wave=snareWaves600.get(ctx);
@@ -98315,7 +98505,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   return wave
  }
  function drumVoices(ctx,dest,random,dusty=true){
-  const focusKit=dusty&&glumKit600;
+  const focusKit=dusty&&glumKit600,kit601=dusty&&kitVoice601&&dest!==entryBus?kitVoice601:null;
   const live=ctx===c;
   const gainNode=()=>live?reusable('gain'):ctx.createGain();
   const panNode=()=>live?reusable('pan'):ctx.createStereoPanner();
@@ -98331,6 +98521,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const voices={
    hit(t,f,v,r,body=0){
     if(body){
+     if(kit601){
+      const kick=body<100;
+      f*=kick?kit601.pitch:kit601.snap;
+      body=kick?kit601.floor:body>=240?body:kit601.body;
+      r*=kick?kit601.tail:Math.min(1.08,kit601.snTime/.21);
+      v*=kick?1/Math.sqrt(kit601.tail):Math.min(1.22,1/Math.sqrt(kit601.snTime/.21))
+     }
      // Keep the transient short but let the fundamental speak before decay.
      const g=gainNode(),a=g.gain,o=sourceNode(ctx.createOscillator());
      if(focusKit){
@@ -98393,8 +98590,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
      s.connect(q);q.connect(g);g.connect(drumTap591(ctx,'snare',dest));
      s.start(t,random()*.5,.15);if(!live)s.onended=()=>{s.disconnect();q.disconnect();g.disconnect()};return
     }
-    const r=sn?.21:.082,s=sourceNode(ctx.createBufferSource()),q=filterNode(),g=envelope(t,v,.002,r,hold);
-    s.buffer=noise;q.type=sn?'bandpass':'highpass';q.frequency.value=sn?(dusty?1720:1840):dusty?4400:6900;s.connect(q);q.connect(g);
+    const brush=sn&&kit601;
+    if(brush){v*=kit601.snGain;hold=hold?kit601.snHold:0}
+    const r=brush?kit601.snTime:sn?.21:.082,s=sourceNode(ctx.createBufferSource()),q=filterNode(),g=envelope(t,v,brush?kit601.snAttack:.002,r,hold);
+    s.buffer=noise;q.type=sn?'bandpass':'highpass';q.frequency.value=brush?kit601.snHz:sn?(dusty?1720:1840):dusty?4400:6900;s.connect(q);q.connect(g);
     let pan=null;if(sn)g.connect(drumTap591(ctx,'snare',dest));else{pan=panNode();pan.pan.value=v<.01?-.32:.23;g.connect(pan);pan.connect(drumTap591(ctx,'hat',dest))}
     s.start(t,random()*.5,r+.03);if(!live)s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan?.disconnect()}
    },
@@ -98411,17 +98610,19 @@ function liveScore(c,out,preview=null,gameOptions=null){
      pan.pan.value=side*.24;s.connect(q);q.connect(g);g.connect(pan);pan.connect(drumTap591(ctx,'hat',dest));
      s.start(t,random()*.7,.105);if(!live)s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan.disconnect()};return
     }
-    const r=open?.235:.093,s=sourceNode(ctx.createBufferSource()),q=filterNode(),g=envelope(t,v,.002,r),pan=panNode();
-    s.buffer=noise;q.type='highpass';q.frequency.value=dusty?(open?3200:3870):(open?5400:7300);
+    if(kit601)v*=kit601.hatGain;
+    const r=(open?.235:.093)*(kit601?kit601.hatTime:1),s=sourceNode(ctx.createBufferSource()),q=filterNode(),g=envelope(t,v,.002,r),pan=panNode();
+    s.buffer=noise;q.type='highpass';q.frequency.value=kit601?kit601.hatHz*(open?.83:1):dusty?(open?3200:3870):(open?5400:7300);
     pan.pan.value=side*(open?.38:.24);s.connect(q);q.connect(g);g.connect(pan);pan.connect(drumTap591(ctx,'hat',dest));
-    s.start(t,random()*.7,r+.02);if(!live)s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan.disconnect()}
+    s.start(t,random()*(kit601?.61:.7),r+.02);if(!live)s.onended=()=>{s.disconnect();q.disconnect();g.disconnect();pan.disconnect()}
    }
   };
   const low=(t,b,id,gain)=>stem360(ctx,dest,t,b,id,gain);
   voices.low=low;
   return live?{low:voiceScope(low),hit:voiceScope(voices.hit),rustle:voiceScope(voices.rustle),hat:voiceScope(voices.hat)}:voices
  }
- // Six stable rhythmic identities. Positions are sixteenths in a 4/4 bar.
+ // Two-bar patterns. Triplet parts use slots 0, 1 and 2 inside each
+ // quarter, locally retimed to thirds. The story clock never changes.
  // Each pair of measures shares its low accents with the bass line.
  const grooveProfiles=[
   {kick:[[0,3,10],[0,6,10,15]],sn:[[4,12],[4,12]],push:[[3,10],[6,10]],extra:[7,13],open:[6,14],hat:[.86,.52,1,.80,.62,.55,1.2,.61],lag:.024,tone:362},
@@ -98429,10 +98630,38 @@ function liveScore(c,out,preview=null,gameOptions=null){
   {kick:[[0,3,10],[0,3,8,10]],sn:[[4,12],[4,12]],push:[[3,10],[3,10]],extra:[15,6],open:[6,14],hat:[.78,.65,1.16,.62,.81,.67,1.12,.68],lag:.021,tone:415},
   {kick:[[0,6,11],[0,3,10,13]],sn:[[4,12],[4,12]],push:[[6,11],[3,10]],extra:[2,7],open:[3,10],hat:[1,.33,.66,1.14,.38,.65,1.13,.39],lag:.017,tone:350},
   {kick:[[0,3,6,10,12],[0,5,8,11,14]],sn:[[4,12],[4,12]],push:[[6,10],[5,11]],extra:[9,15],open:[3,6,10,14],hat:[1.16,.52,.65,1,.44,.71,1.06,.49],lag:.009,tone:447},
-  {kick:[[0,6,10],[0,6,14]],sn:[[4,12],[4,12]],push:[[6,10],[6,14]],extra:[15,3],open:[14],hat:[.95,.23,.61,.42,.76,.24,1,.51],lag:.018,tone:320}
+  {kick:[[0,6,10],[0,6,14]],sn:[[4,12],[4,12]],push:[[6,10],[6,14]],extra:[15,3],open:[14],hat:[.95,.23,.61,.42,.76,.24,1,.51],lag:.018,tone:320},
+  // Half-time. Leave beat two empty and answer the long snare.
+  {kick:[[0,6,11],[0,3,10,14]],sn:[[8],[8]],push:[[6,11],[3,10]],extra:[14,6],open:[6,14],hat:[1,0,.68,0,.44,0,1.12,.42],lag:.026,tone:304,ghost:[7,15],low:48},
+  // A two-to-one shuffle, with just a hint of the middle triplet.
+  {kick:[[0,6,8,14],[0,2,8,10]],sn:[[4,12],[4,12]],push:[[6,14],[2,10]],extra:[10,14],open:[6,14],hat:[.81,0,1.16,0,1,.42,1.26,0],lag:.018,tone:392,ghost:[9],low:58},
+  // A dusty two-bar cut, with the second backbeat pushed ahead.
+  {kick:[[0,3,9,10],[0,2,7,10,15]],sn:[[4,12],[4,11,14]],push:[[3,10],[7,10]],extra:[6,13],open:[2,9],hat:[.74,.72,1.2,.35,.82,0,.95,1.08],lag:.009,tone:435,ghost:[6,13],low:57},
+  // Four steady kicks and open offbeats.
+  {kick:[[0,4,8,12],[0,4,8,12]],sn:[[4,12],[4,12]],push:[[4,12],[4,12]],extra:[-1,-1],open:[2,6,10,14],hat:[.41,0,1.36,.34,.40,0,1.28,0],lag:.004,tone:501,ghost:[15],low:52},
+  // A sparse low conversation. Omit the second snare in the answer bar.
+  {kick:[[0,6,12],[0,5,14]],sn:[[6,12],[8]],push:[[6,12],[5,14]],extra:[10,11],open:[2,10],hat:[.4,0,1.22,0,0,.38,1,0],lag:.029,tone:355,ghost:[3],low:47},
+  // Alternating live accents. The second phrase anticipates beat two.
+  {kick:[[0,5,7,10,13],[0,6,8,11,14]],sn:[[4,12],[3,12]],push:[[5,10],[6,11]],extra:[15,4],open:[7,14],hat:[1,.47,.94,1.20,.53,.88,1.13,.38],lag:.013,tone:411,ghost:[2,9,15],low:59},
+  // Three even strokes per beat, grouped in fours.
+  {kick:[[0,5,8,14],[0,2,8,10]],sn:[[4,12],[4,12]],push:[[5,14],[2,10]],extra:[10,13],open:[6,14],hat:[1.22,.61,.88,0,.97,.73,1.09,0],lag:.014,tone:385,ghost:[9,13],low:55},
+  // Muted palm strikes answer low notes across the bar.
+  {kick:[[0,6,10],[0,3,8,14]],sn:[[3,7,12],[6,10,13]],push:[[6,10],[3,14]],extra:[13,10],open:[7],hat:[.78,0,1.12,.54,0,.59,.83,0],lag:.006,tone:326,ghost:[1,9,15],low:61},
+  // A tight repeating machine with a displaced second answer.
+  {kick:[[0,4,10,14],[0,6,8,12]],sn:[[4,12],[4,10]],push:[[4,10],[6,12]],extra:[8,14],open:[14],hat:[1,.44,.91,.48,1.13,.45,.93,.48],lag:0,tone:477,ghost:[],low:54}
  ];
+ // The caller has already swung odd sixteenths. Move only the players
+ // who share this feel. Both queued and pre-rendered drums use it.
+ function pocketOffset601(index,style,params){
+  const k=index&3;
+  if(style===7||style===12){
+   if(k===1)return 1/12-swingOffset(params);
+   if(k===2)return 1/6
+  }
+  return style===14&&(k&1)?-swingOffset(params):0
+ }
  function grooveStyleAt(index,params){
-  return Math.max(0,Math.min(5,Math.round(params.grooveStyle||0)))
+  return Math.max(0,Math.min(grooveProfiles.length-1,Math.round(params.grooveStyle||0)))
  }
  const relaxedFlight=drumRandom(0x2e591)()<.17;
  function pulseAmount(params){
@@ -98455,15 +98684,16 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const f=hz(n),unit=beat/4,shift=beat*swingOffset(p);
   const g=amp(0,pan(.23*Math.sin((j+bar*32)*.38),tap591('pulse',currentBus)));
   const v=.034*(.76+.005*p.pulse)*(state?.roll?.64:1);
-  for(let k=0;k<4;k++){
-   const a=t+k*unit+(k%2?shift:0),span=unit+(k%2?-shift:shift);
+  const style=grooveStyleAt(j,p),count=style===7||style===12?3:4,feel=style===14?0:shift;
+  for(let k=0;k<count;k++){
+   const a=count===3?t+k*beat/3:t+k*unit+(k%2?feel:0),span=count===3?beat/3:unit+(k%2?-feel:feel);
    // A repeating pair of bright eighths above the slow chord cycle.
    const running=pulseInFlight&&!state;
    const peak=v*(running?(j%8?[.76,1.14,1.52,.58]:[.82,1.38,.80,1.13]):[1.28,.48,1.55,.54])[k];
    g.gain.setValueAtTime(k?peak*.10:0,a);
    g.gain.linearRampToValueAtTime(peak,a+span*.16);
    g.gain.exponentialRampToValueAtTime(peak*.15,a+span*.89);
-   g.gain.linearRampToValueAtTime(k===3?0:peak*.10,a+span)
+   g.gain.linearRampToValueAtTime(k===count-1?0:peak*.10,a+span)
   }
   osc('triangle',f,g,t,t+beat+.005);
   osc('sine',f*3.004,amp(.83,g),t,t+beat+.005)
@@ -98479,6 +98709,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const style=grooveStyleAt(i,params),pat=grooveProfiles[style];
   const hits=style===1&&lift>.78?drive576[h]:pat.kick[h];
   if(hits.includes(k)){
+   if(style>=6)return 1;
    const omit=m===3?hits[1]:m===6?hits[hits.length-1]:-1;
    return k===omit?0:1
   }
@@ -98490,6 +98721,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  function pulseBass(t,j,bar,pickups,strength){
   const step=bar*32+j,k=j%16,half=j>>4;
+  const style601=grooveStyleAt(step,p),delay601=pocketOffset601(step,style601,p);
+  if(delay601)t+=beat*delay601;
   const cell=pulseCell(step,p),anchor=k===0||k===8;
   const motion=p.motion/100;
   const forward=strength>.45&&motion>.36;
@@ -98497,7 +98730,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const rebound=forward&&k===6&&cell[0]<=4;
   // An offbeat answer after the first snare, then anticipate the next root.
   if(forward&&k===14&&half&&cell[1]!==14&&bar%4!==2){
-   low(t-.009,approach,pickupLength(j,.395,pickups.bass),.061,bassBus,strength);
+   low(t-.009,approach,pickupLength(j,.395-delay601,pickups.bass),.061,bassBus,strength);
    return
   }
   if(forward&&k===12&&cell[1]===10&&!half){
@@ -98514,10 +98747,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // Restate the same low note over the kick. Turn the second measure
   // toward the next chord with a mode-safe pickup.
   let note=rebound?oct:k===0?root:k===8?(half&&bar%4===3?fifth:root):
-   k===cell[0]?([fifth,oct,root,third,oct,fifth][grooveStyleAt(step,p)]):
+   k===cell[0]?([fifth,oct,root,third,oct,fifth,root,fifth,oct,root,fifth,third,fifth,third,oct][style601]):
    half&&k>=14?approach:half?third:oct;
   const next=k===0?cell[0]:k<8?8:k===8?cell[1]:k<14?14:16;
-  const room=(next-k)/4;
+  const room=(next-k)/4+pocketOffset601(next,style601,p)-delay601;
   const len=pickupLength(j,Math.min(room-.07,anchor?(k===8?.45:1.04-.42*strength):.55-.18*strength),pickups.bass);
   const velocity=anchor?(k===0?.077-.012*strength:.064-.014*strength):(.032+.047*strength)*(note>47?.79:1)*(lift?.78:1);
   const lock=kickAt(step,p);
@@ -98541,6 +98774,30 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const vary=drumRandom(0x72a1+measure)()<params.grooveMix/100;
   const human=()=>.93+.14*random(),weight=early?.88:1;
   const kick=kickAt(index,params),push=pat.push[half].includes(j);
+  if(style>=6){
+   // No sample substitution here. The drummer owns both the rests and
+   // the backbeat; the second layer adds colour on the same clock.
+   const at=t+beat*pocketOffset601(index,style,params);
+   const machine=style===14,hand=style===13,straight=style===9;
+   const velocity=machine?1:human(),gain=weight*velocity;
+   if(kick){
+    const first=j===0,strength=first?.171:kick===2?.078:straight?.148:push?.120+.032*drive:.126;
+    voices.hit(at,(first?137:127),strength*gain,style===10||style===6?.31:machine?.20:.257,pat.low)
+   }
+   if(pat.sn[half].includes(j)){
+    const when=at+Math.min(.022,beat*pat.lag),snap=gain*(style===8&&j===14?.62:1);
+    const pitch=hand?(j%2?324:245):155+pat.tone*.112;
+    voices.hit(when,pat.tone+(machine?0:10*random()),(hand?.074:.065)*snap,hand?.11:.155,pitch);
+    voices.rustle(when,true,(hand?.044:.116)*snap,hand?.004:.012)
+   }else if(!early&&vary&&pat.ghost.includes(j)&&random()<sync*.88)
+    voices.rustle(at+.004,true,.024*human());
+   const shape=pat.hat[j&7];
+   if(!density||!shape)return;
+   const open=pat.open.includes(j)&&(straight||!early&&random()<.31+.54*drive);
+   const v=(.019+.013*drive)*shape*(open?1.14:1)*density*gain;
+   if(v>.001)voices.hat(at,v,open,j%4>1?-1:1);
+   return
+  }
   const extra=kick===2,edit=edit360(measure,params,0),take=edit?.clip??-1;
   if(take>=0&&j===0)voices.low(t,beat,take,.134*weight);
   const bed367=lowBed367(take,j);
@@ -100632,10 +100889,33 @@ function liveScore(c,out,preview=null,gameOptions=null){
   {kick:[0,7,8,14],snare:[4,12],hat:[2,6,10,13],open:[6,13],ride:[0,8],ghost:[7,15]},
   {kick:[0,6,11],snare:[4,12],hat:[3,6,10,14],open:[3,14],ride:[0,8],ghost:[11,15]}
  ];
+ // Keep the drummer's placement through the acoustic handover. The
+ // existing fills, breakdowns and featured solo still take precedence.
+ function acousticPocket601(t,k,style,build,kick,back,lift,loose,r){
+  const pat=grooveProfiles[style],machine=style===14,hand=style===13;
+  const at=t+beat*pocketOffset601(k,style,p),amp=build*(machine?1:.91+r()*.18);
+  if(kick)shell(at,pat.low+3,(k===0?.102:.086)*amp*(1+.07*lift),0);
+  if(back){
+   const when=at+beat*pat.lag*loose;
+   shell(when,hand?(k%2?217:144):machine?191:177+15*r(),(hand?.065:.086)*amp,!hand?-.12:k%2?.19:-.18,!hand||k%2===1)
+  }else if(pat.ghost.includes(k)&&r()<loose*.5)
+   shell(at+.006,183,.019*amp,-.16,true);
+  const hat=pat.hat[k&7];
+  if(p.density&&hat){
+   const open=pat.open.includes(k)&&(style===9||r()<.46+.49*loose);
+   acousticHat(at,(open?.022:.016)*hat*amp*p.density/85,open,-.39)
+  }
+ }
  function openAcousticGroove(t,step,state,build,slot=null){
   const k=state.k,loose=Math.max(0,Math.min(1,(p.kitLoose??78)/100)),random=drumRandom(step+0x51b9),phrase=drumRandom(Math.floor(state.measure/2)+0xc97);
   const human=()=>.86+random()*.26;
   const lag=(base,range)=>Math.max(0,beat*(base+(random()-.5)*range)*loose);
+  const style601=grooveStyleAt(step,p);
+  if(style601>=6&&!state.roll&&!state.drumSolo){
+   const half=state.measure&1,pat=grooveProfiles[style601];
+   acousticPocket601(t,k,style601,build,pat.kick[half].includes(k),pat.sn[half].includes(k),0,loose,random);
+   return
+  }
   if(loose===0){
    // At zero use the original tight, closed articulation.
    if(k%2===0)cymbal(t,(k%4===0?.021:.014)*build*human());
@@ -100827,6 +101107,12 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const answer=k===(pick===6?12:4);
    const variation=(k===14&&pick===6||k===6&&pick!==6)&&!sustain&&!s.roll&&pattern()<feel*.48;
    const lift=clampBand((p.climaxMomentum??73)/100)*(s.arrival?.76:s.kind==='peak'?.45+.55*Math.sin(Math.PI*s.sectionProgress):s.kind==='rebuild'?clampBand((s.sectionProgress-.68)/.32)*.82:0);
+   if(style>=6&&!s.roll&&!s.drumSolo){
+    const kick=voices.kick[half].includes(k),answer601=voices.push[half].includes(k)&&!sustain&&pattern()<feel;
+    const bass=motion>0?(anchor||s.age===0||answer601):q===0||s.age===0;
+    slot.pocket={anchor,back:voices.sn[half].includes(k),kick,bass,lift,pickup:answer601,variation:false,groove601:style};
+    continue
+   }
    const kick=anchor||pickup||back&&voices?.kick[half].includes(k)&&lift>.42;
    const bass=motion>0?(anchor||s.age===0||pickup||answer&&motion>.34&&!sustain||variation&&motion>.66):q===0||s.age===0;
    slot.pocket={anchor,back,kick,bass,lift,pickup,variation};
@@ -100839,6 +101125,12 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const weight=build*(.96+.08*r()),accent=slot.accent;
   if(lift&&k===0)peakLiftBars++;
   if(state.roll)grooveFillSteps++;
+  if(slot.pocket.groove601){
+   acousticPocket601(t,k,slot.pocket.groove601,build,kick,back,lift,loose,r);
+   if(kick)grooveKicks++;
+   if(back)grooveBackbeats++;
+   return
+  }
   if(kick){
    shell(t+beat*.004*loose,57+4*r(),(anchor?.105:pickup?.083:.067)*weight*(1+.08*lift+.06*accent),0);
    grooveKicks++
@@ -100909,7 +101201,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const {pickup}=slot.pocket;
    const down=s.age===0||s.age===48||s.k===0&&(s.sectionLocal===0||s.measure%4===0);
    if((down||pickup)&&seed()<cohesion*(down?1:role==='ensemble dialogue'?.94:.65)){
-    slot.accent=down?.93:.74+.11*seed();slot.offset=.004;slot.clear=true
+    slot.accent=down?.93:.74+.11*seed();slot.offset=.004+(slot.pocket.groove601?pocketOffset601(q,slot.pocket.groove601,p):0);slot.clear=true
    }
   }
   // Reserve a quiet part of the prepared lead for a bass phrase which
@@ -100972,7 +101264,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
    a.e[2]=Math.max(.055,Math.min(a.e[2],(b?.pos??8)-a.pos-.012,boundary/4-a.pos-.014))
   }
   let lastBass=ch.bass[0];
-  const addBass=(q,n,o,len,v,slur=false)=>{if(q>=0&&q<32)slots[q].bass.push({n,offset:o,len,v,slur})};
+  const addBass=(q,n,o,len,v,slur=false)=>{if(q>=0&&q<32)slots[q].bass.push({n,offset:o+(slots[q].pocket?.groove601?pocketOffset601(q,slots[q].pocket.groove601,p):0),len,v,slur})};
   for(const slot of slots){
    const q=slot.q,s=states[q];if(!s?.extreme||s.breakdown||!p.bass)continue;
    const {anchor,bass,pickup}=slot.pocket;if(!bass)continue;
@@ -101096,7 +101388,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   }
   const offset=age===0?0:k;
   if(age===0||age===48||k===0&&measure%4===0)cymbal(t,.048*build,true);
-  mix360=percussionAllowed&&!roll&&!state.drumSolo&&(!slot||slot.pocket)?edit360(measure,p,state.extreme?2:1):null;
+  mix360=percussionAllowed&&!roll&&!state.drumSolo&&grooveStyleAt(step,p)<6&&(!slot||slot.pocket)?edit360(measure,p,state.extreme?2:1):null;
   if(mix360)mix360.step367=k;
   try{
    if(mix360&&mix360.clip>=0&&k===0)kitStem360(t,mix360.clip,.17*build);
@@ -102262,8 +102554,9 @@ function liveScore(c,out,preview=null,gameOptions=null){
      if(pulseInFlight&&percussionAllowed&&pulseStep591>=0&&kickAt(pulseStep591,p)===1){
       const depth=.29*pulseAmount(p)*Math.min(1,drumLevel317*p.drums/80)*(1-.85*fullness);
       const a=padRoom.gain;
-      a.setValueAtTime(1,t);a.linearRampToValueAtTime(1-depth,t+.009);
-      a.linearRampToValueAtTime(1,t+Math.min(.235,beat*.31))
+      const duck=t+beat*pocketOffset601(pulseStep591,grooveStyleAt(pulseStep591,p),p);
+      a.setValueAtTime(1,duck);a.linearRampToValueAtTime(1-depth,duck+.009);
+      a.linearRampToValueAtTime(1,duck+Math.min(.235,beat*.31))
      }
      if(blend589()){
       rehearsal589(t,j,bar);step++;at+=beat/4;continue
