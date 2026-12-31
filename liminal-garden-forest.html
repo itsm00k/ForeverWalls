@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 620</title>
+<title>ForeverWalls · Beta 621</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -1428,7 +1428,13 @@ body.bench302 :is(#toggle-ui,#enter-headset,#opts,#full-view,#quick-camera,#quic
  #options.organized610:is([data-page610="home"],.lighting-mode,.sound-page,.controls-mode) .opt-head #done{grid-column:3;grid-row:2}
 }
 </style>
-</head>
+<style>
+#options #new-song,#options #song-picker596,#start-screen #frontSeeds601{display:none!important}
+#options #song-tools596{grid-template-columns:minmax(0,1fr)!important}
+#options #song-tools596 #audio-test{width:100%;justify-content:center!important}
+#start-screen .frontTools603{display:grid;grid-template-columns:minmax(0,1fr)}
+#start-screen .frontTools603 #start-music{position:static!important;width:100%!important;justify-content:center!important}
+</style></head>
 <body><section id="cosmic-end" aria-label="Journey complete" hidden>
 <div><small>Temple seed</small><strong id="temple-phrase"></strong><a id="space-builder" href="#builder">Open Builder</a></div>
 <div class="endMusic593"><div class="pair593">
@@ -1644,7 +1650,7 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 <label><input type="checkbox" id="start-endless" autocomplete="off">Endless mode</label><details class="song607" id="frontSong607"><summary><canvas aria-hidden="true" width="40" height="40"></canvas><span><b>Now playing</b><span class="now607"></span></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div id="frontDock603" class="dock603">
 <div id="air-front603"></div>
 <div class="frontTools603">
-<details id="frontSeeds601"><summary>Song Seeds<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+<details id="frontSeeds601" hidden inert><summary>Song Seeds<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="frontBody603">
 <div id="picks603"><div role="group" aria-label="Song" class="pickGroup599">
  <div class="pickLine599"><b>Song</b><button id="lockSong603" type="button" aria-label="Lock song" aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
@@ -2074,8 +2080,8 @@ if(window.boot440){
 <dialog id="options" aria-label="Options"><div class="opt-head"><div class="menu-heading">Options<small><span data-build></span></small></div><button id="home510" type="button" style="min-height:42px;padding:5px 8px;font:600 13px system-ui;margin-left:auto;margin-right:6px">Main menu</button><button id="done" autofocus>Done</button></div><div id="menu-shortcuts"><button id="lighting-open" aria-controls="lighting" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span class="shortcut-title">Visuals<span>Lighting &amp; FX</span></span></button><button id="audio-open" aria-controls="audio-mix" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span class="shortcut-title">Audio &amp; Music</span></button><a id="builder-open" href="#builder"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5"/></svg><span class="shortcut-title">Builder</span></a><button id="controls-open" aria-controls="pad-help" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a4 4 0 0 1 4 3l2 6c.6 2-1.5 3.5-3 2l-3-3H7l-3 3c-1.5 1.5-3.6 0-3-2l2-6a4 4 0 0 1 4-3Zm0 2v5m-2.5-2.5h5"/><circle cx="17" cy="10" r=".6"/><circle cx="19" cy="12" r=".6"/></svg><span class="shortcut-title">Controls</span></button></div>
 <section id="journey"><h2>Journey</h2><details class="song607" id="gameSong607"><summary><canvas aria-hidden="true" width="40" height="40"></canvas><span><b>Now playing</b><span class="now607"></span></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="dock603" id="musicDock603"><button id="audio-back">‹ Back to options</button><div id="air-game"></div>
 <div id="pickArea599">
-<div id="song-tools596"><button type="button" id="new-song" aria-expanded="false" aria-controls="song-picker596"><span>Song Seeds</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><a class="labShortcut602" id="audio-test" href="#music"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg>Music Lab</a></div>
-<div id="song-picker596" role="group" aria-labelledby="new-song" hidden>
+<div id="song-tools596"><button type="button" id="new-song" hidden inert aria-expanded="false" aria-controls="song-picker596"><span>Song Seeds</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><a class="labShortcut602" id="audio-test" href="#music"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg>Music Lab</a></div>
+<div id="song-picker596" inert role="group" aria-labelledby="new-song" hidden>
  <div id="song-actions596"><div class="pickGroup599" role="group" aria-label="Song"><div class="pickLine599"><b>Song</b><button type="button" class="pin599" id="lockSong599" aria-pressed="false" aria-label="Lock song"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
  <div class="pickPair599"><select id="pickSongA599" aria-label="Song first word"></select><select id="pickSongB599" aria-label="Song second word"></select></div></div><div class="pickGroup599" role="group" aria-label="Artist"><div class="pickLine599"><b>Artist</b><button type="button" class="pin599" id="lockArtist599" aria-pressed="false" aria-label="Lock artist"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="hook599" d="M8 11V6a4 4 0 0 1 8 0v2"/><path d="M12 15v2"/></svg><span>Lock</span></button></div>
  <div class="pickPair599"><select id="pickArtistA599" aria-label="Artist first word"></select><select id="pickArtistB599" aria-label="Artist second word"></select></div></div>
@@ -58164,7 +58170,7 @@ function splashOptions499(signal){
    const adapt=check('Adaptive reflections','fw-adaptive-mirrors',false);
    for(const c of [water,floors,tier,adapt])c.disabled=preset.value==='light'||preset.value==='retro'||(c===tier||c===adapt)&&!water.checked&&!floors.checked;
   }else if(name==='Audio & Music'){
-   const openSong=el(area,'button','Song seeds & Music Lab');
+   const openSong=el(area,'button','Now playing & Music Lab');
    openSong.id='audioSong607';
    openSong.onclick=()=>{
     const row=document.getElementById('frontSong607');
@@ -58362,7 +58368,7 @@ function frontSeeds601(current,commit,signal,live=null){
  });
  const card=mount586(slot,{station:st,now:()=>current().n,params:()=>current().mix,choose:apply,world:()=>pendingWorld610,
   togglePlay:()=>$('start-radio609').click(),playing:()=>false,
-  editSeeds:i=>{fold.open=panel.open=true;if(!loaded)fill(current().n);raw(false);fields[2*i].focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})},
+  commitStation:()=>apply(current().n,current().mix),
   stationChanged:on=>{apply(current().n,current().mix);if(on)$('start-radio609').click()}});
 
  function sync(){
@@ -76024,7 +76030,7 @@ function playGame614(on){
  radioGame586?.transport()
 }
 radioGame586=mount586(elBy('air-game'),{station:liveStation586,now:()=>songSeed,params:()=>tuning,world:()=>worldSeed,playing:()=>soundOn&&mixLevels.music>0,
- togglePlay:()=>playGame614(!(soundOn&&mixLevels.music>0)),editSeeds:i=>{if(songPicker596.hidden)openPicker599();raw599(false);picks599[i*2].focus({preventScroll:true});pickArea599.scrollIntoView({block:'nearest'})},
+ togglePlay:()=>playGame614(!(soundOn&&mixLevels.music>0)),
  choose:(n,p,replay,act)=>chooseSong(n,p,act==='next'),stationChanged:on=>{if(!on)radioPhaseLabel609(null);else playGame614(true);syncNext525();if(soundOn)unlockAudio();score?.handoff?.()},canPlay:()=>!finale.active||finale.locked});
  listen(elBy('mix-music'),'input',()=>radioGame586?.transport());
  listen(soundButton,'click',()=>radioGame586?.transport());
@@ -95754,7 +95760,7 @@ function transportLabel614(button,playing){
  button.setAttribute('aria-label',playing?'Pause music':'Play music');button.setAttribute('aria-pressed',String(playing));
  const cap=button.closest('.air586,.player614')?.querySelector('.air-cap');if(cap?.textContent){cap.textContent=cap.textContent.replace(/^(Playing|Paused) · /,playing?'Playing · ':'Paused · ')}
 }
-function mount586(slot,{station:st,now,params,choose,stationChanged=()=>{},canPlay=()=>true,playing=()=>false,togglePlay=()=>{},world=null,editSeeds=null}){
+function mount586(slot,{station:st,now,params,choose,stationChanged=()=>{},commitStation=()=>{},canPlay=()=>true,playing=()=>false,togglePlay=()=>{},world=null,editSeeds=null}){
  const root=document.createElement('div');root.className='air586';
  const button=(act,label)=>'<button type="button" data-act="'+act+'">'+label+'</button>';
  root.innerHTML='<div class="air-head"><button type="button" class="air-disc"><canvas aria-hidden="true"></canvas></button><div class="air-id"><span class="air-cap"></span><button type="button" class="air-title" aria-label="Choose song and artist"></button><button type="button" class="air-by" aria-label="Choose artist and song"></button></div></div>'+
@@ -95884,7 +95890,7 @@ function mount586(slot,{station:st,now,params,choose,stationChanged=()=>{},canPl
   if(st.mode==='radio'){
    st.radioSong=held[0]?n>>>16:null;st.radioArtist=held[1]?n&65535:null;retuneRadio610(st,n)
   }else switch586(st,held[0]?'song':held[1]?'artist':'free',held[0]?n>>>16:n&65535);
-  if(n===now()){update();return}
+  if(n===now()){commitStation();update();return}
   note586(st,n);choose(n,linkedMix591(n),false,'selection614');update()
  });
  function collapse(){
