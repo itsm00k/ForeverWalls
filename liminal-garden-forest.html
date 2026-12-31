@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 640</title>
+<title>ForeverWalls · Beta 642</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -63022,6 +63022,124 @@ const linkCenter=bend;
 const localX=(r,x)=>x-(r.cx||0);
 const roomCenter=r=>r.cx||0;
 const crystals=[],waterSoundPositions=[];
+// Editorial metadata: one compact, local-coordinate index per generated
+// room. No raycaster, render pass, mesh traversal, or scene construction.
+const editorialCache642=new WeakMap();
+function rememberWater642(q){
+ waterSoundPositions.push(q);
+ if(q.fall&&q.room?.group){
+  const list=q.room.group.userData.editorialWater642??=[];
+  if(list.length<8)list.push({x:q.x-(q.room.cx||0),z:q.z,y:q.y})
+ }
+}
+function roomEditorial642(r){
+ const g=r?.group;if(!g)return null;
+ let cached=editorialCache642.get(g);if(cached)return cached;
+ const data=g.userData||{},subjects=[];
+ const add=(kind,x,y,z,size,weight)=>{
+  if(![x,y,z,size,weight].every(Number.isFinite)||z<r.back+2||z>r.front-2||
+     abs(x)>r.w+12||y<-(r.drop||0)-.5||y>r.h+4)return;
+  subjects.push({kind,x,y,z,size:clamp(size,1,16),weight})
+ };
+ const take=(list,n,fn)=>{
+  if(!list?.length)return;
+  // Sample evenly so a large garden doesn't always favor its first bay.
+  const count=min(n,list.length);
+  for(let i=0;i<count;i++)fn(list[Math.floor((i+.5)*list.length/count)])
+ };
+ take(data.editorialWater642,6,q=>add('waterfall',q.x,q.y+2.1,q.z,4.4,5.8));
+ take(r.mallPools,6,b=>add(b.kind==='monument'?'monument':b.kind==='rock'?'waterfall':'pool',b.x,(b.water??0)+1.45,b.z,min(10,max(b.rx,b.rz)),b.kind==='rock'?5.3:b.kind==='monument'?5.1:3.7));
+ take(r.lakeOverlooks,4,b=>add('overlook',b.x,b.y+1.8,b.z,max(b.rx||3,b.rz||3),5.3));
+ take(r.lakeIslands,4,b=>add('garden',b.x,b.y+2.5,b.z,max(b.rx||2,b.rz||2),4.5));
+ take(data.gardens518,7,b=>add(b.y>5?'terrace':'garden',b.x,b.y+2.4,b.z,max(b.rx,b.rz),b.y>5?4.5:3.3));
+ take(r.jadeCourts,4,b=>add('garden',b.x,(b.y||0)+2.6,b.z,max(b.rx||3,b.rz||3),4.4));
+ take(r.portalMezzanines,2,b=>{
+  const path=b.path,q=path?.[Math.floor(path.length*.53)];if(q)add('stairs',q.x,q.y+1.1,q.z,4.4,4.8)
+ });
+ take(r.gates,4,b=>add('arch',b.x||0,min(r.h-2,(b.ry||6)*.76),b.z,b.rx||5,4.2));
+ take(data.angles556,4,b=>add('arch',b.x,b.y-H,b.z,5.6,4.9));
+ const gallery=data.gallery535;
+ if(gallery)add('overlook',gallery.side*r.w*.64,gallery.b+2.4,gallery.mid,min(12,gallery.span*.19),5.5);
+ if(r.kind==='oval'){
+  const count=r.archCount||5;
+  for(let i=1;i<=min(4,count);i++){
+   const k=max(1,Math.round(i*count/ min(4,count)));
+   add('arch',0,5.7,ovalZ(r,k),7.8,4.8)
+  }
+ }
+ if(data.stage529)add('monument',0,5.4,data.stage529.z,9,6.4);
+ const composition=r.compositionPlan;
+ if(composition){
+  const kind=({waterfront:'pool',ascending:'stairs',clearing:'garden',canopy:'terrace',overlook:'overlook',layered:'arch',radial:'monument',monument:'monument',rhythm:'arch',intimate:'garden'})[composition.type]||'arch';
+  const z=mix(r.front,r.back,composition.t),x=['monument','garden','arch'].includes(kind)?0:composition.side*r.w*.24;
+  add(kind,x,clamp(r.h*.18,3,10),z,min(12,r.w*.25),3.2)
+ }
+ // The shared fallback is the room's existing central vista, not an invented object.
+ add('vista',0,clamp(r.h*.22,3,12),mix(r.front,r.back,.51),min(12,r.w*.32),2);
+ subjects.sort((a,b)=>b.weight-a.weight||abs(a.z-(r.front-r.len*.49))-abs(b.z-(r.front-r.len*.49)));
+ const hash=mix487(worldSeed^r.detailSeed^0x642bfa),primary=subjects[0]||{kind:'vista',x:0,y:5,z:(r.front+r.back)*.5,size:5,weight:2};
+ const typ=primary.kind==='waterfall'||primary.kind==='pool'?'bank':primary.kind==='overlook'||primary.kind==='terrace'||primary.kind==='stairs'?'overlook':primary.kind==='arch'?'reveal':'monument';
+ cached={subjects,primary,typ,hash,trigger:clamp((r.front-primary.z)/r.len-.16,.17,.43)};
+ editorialCache642.set(g,cached);
+ return cached
+}
+function editorialSubject642(r,z,role='any'){
+ const e=roomEditorial642(r);if(!e)return null;
+ let best=null,score=-Infinity;
+ for(const a of e.subjects){
+  if(role==='side'&&abs(a.x)<=1.8)continue;
+  const bias=role==='overlook'?['overlook','terrace','stairs','monument'].includes(a.kind)?2.3:-.5:
+   role==='detail'?['waterfall','pool','garden','arch'].includes(a.kind)?1.5:-.4:
+   role==='monument'?['monument','arch','vista','overlook'].includes(a.kind)?1.4:0:0;
+  const v=a.weight+bias-min(7,abs(z-a.z)/max(12,r.len*.24));
+  if(v>score){best=a;score=v}
+ }
+ return best
+}
+// Deterministic editorial timing. 1–3 compositions rather than 3 every room;
+// flight/cast preferences remain authoritative. No work in the frame loop
+// other than walking the at-most-three precomputed durations.
+function exhibitionStory642(e,r,n,pref){
+ e??={hash:mix487(r.detailSeed||0),primary:{kind:'vista'},typ:'monument'};
+ const key=mix487(e.hash^Math.imul(n+1,0x9e3779b1)),k=key%9;
+ const large=r.h>=32||r.len>=140,feature=e.primary.kind,role=e.typ==='overlook'?'overlook':e.typ==='bank'?'detail':e.typ==='reveal'?'reveal':'monument';
+ let p;
+ if(pref.fly){
+  p=k%3===0?[['establish',0,.45],['flight',1,.55]]:[['establish',0,.35],['flight',1,.35],['return',2,.30]];
+ }else if(pref.cast){
+  p=k%3===0?[['establish',0,.44],['pass',1,.56]]:[['establish',0,.39],['pass',1,.32],['return',2,.29]];
+ }else if(large&&k===0||k===1){
+  p=[[role==='detail'?'monument':role,0,1]];
+ }else if(k<5){
+  p=[['establish',0,large?.49:.57],[role,1,large?.51:.43]];
+ }else if(k===5){
+  p=[['reveal',0,.41],['detail',1,.26],['return',2,.33]];
+ }else if(k===6&&large){
+  p=[['establish',0,.46],['overlook',1,.54]];
+ }else{
+  p=[['establish',0,large?.43:.36],[role,1,.31],['return',2,large?.26:.33]];
+ }
+ const sum=p.reduce((t,a)=>t+a[2],0);let start=0;
+ return p.map(([role,angle,weight],i)=>{
+  const lo=start;start+=weight/sum;
+  return {role,angle,lo,hi:i===p.length-1?1:start}
+ })
+}
+function exhibitionBeat642(p,u){
+ for(let i=0;i<p.length;i++)if(u<p[i].hi||i===p.length-1){
+  return {index:i,u:clamp((u-p[i].lo)/max(.001,p[i].hi-p[i].lo))}
+ }
+ return {index:0,u:0}
+}
+function exhibitionNext642(shots,index,enabled){
+ if(enabled&&index===shots.length-1){
+  const start=shots[index]+1;
+  for(let i=0;i<shots.length;i++)shots[i]=start+i;
+  return 0
+ }
+ return (index+1)%shots.length
+}
+
 const links=[],rooms=[],indoorFloors=[],indoorWater=[],fountainJets=[];
 const roomByZ=z=>chambers.find(r=>z<=r.front&&z>=r.back);
 const linkByZ=z=>links.find(r=>z<=r.front&&z>=r.back);
@@ -63475,7 +63593,7 @@ function basin(p,desc,x,z,rx,rz,mat,fountain=false,fixedCenter548=false){
   if(organic&&desc.kind!=='sculpture'&&rx>=2.5&&rz>=2.7&&key%3!==0){
    const phase=rr(0,TAU); // retain the original fountain's random draw
    poolRockFall(p,desc,x,z,rx*.93,rz*.93,.196,2.43,key);
-   waterSoundPositions.push({room:desc,x:x+(desc.cx||0),y:1,z,fall:true});
+   rememberWater642({room:desc,x:x+(desc.cx||0),y:1,z,fall:true});
    desc.obstacles.push({x,z,rx:rx*.47,rz:rz*.53,top:2.5});
    desc.mallPools[desc.mallPools.length-1].kind='rock';desc.mallPools[desc.mallPools.length-1].surface.userData.waterFamily=key%2?'jade':'cyan';
    return
@@ -63483,7 +63601,7 @@ function basin(p,desc,x,z,rx,rz,mat,fountain=false,fixedCenter548=false){
   drum(p,ivory,x,H+.44,z,.49,.55,.49);drum(p,bronze,x,H+.78,z,.28,.19,.28);let jets=group(p,x,H+.89,z);
   const reach=organic?.70:1;
   arcs513(jets,8,rx*reach*.67,rz*reach*.67,1.85,.71,rr(0,TAU));
-  waterSoundPositions.push({room:desc,x:x+(desc.cx||0),y:1,z});desc.obstacles.push({x,z,rx:.6,rz:.6,top:2.5});
+  rememberWater642({room:desc,x:x+(desc.cx||0),y:1,z});desc.obstacles.push({x,z,rx:.6,rz:.6,top:2.5});
  }
 }
 // Continuous mineral bands with fine forks. Loop both axes for stone repeats.
@@ -63871,14 +63989,47 @@ function quiet632(value,limit=.48){
  // Keep value and hue, but soften high-chroma ceramic pigments.
  return c.setHSL(q.h,Math.min(q.s,limit),q.l,T.SRGBColorSpace)
 }
+// Curated finishes sit alongside the existing 632 hue families. Their
+// luminance is bounded against the prior palette, not against the scene
+// exposure, so night lighting and the established light direction survive.
+const ceramic642={
+ Amethyst:[['#776982','#A8A0BB','#F0E6DF','#B79A78'],['#6F7792','#B7A6C4','#E3DCEB','#A4B9B7'],['#88768E','#B5A3B3','#EEE3EC','#C6A989']],
+ Peach:[['#BA8C80','#D7AB9B','#F1E2CF','#8698AC'],['#A88475','#D0A691','#EDE0D2','#B6A484'],['#C39C90','#D6B7A9','#F2E6DC','#9CAFB1']],
+ Jade:[['#678B7A','#ACC5B1','#E9E9D9','#C1A36D'],['#74958A','#B1C7C0','#E3E8DF','#B29D82'],['#7D9585','#BDCBB1','#E9E3D4','#C4AD8B']],
+ Midnight:[['#5B7091','#ADBED3','#E4E7E7','#B99A72'],['#738599','#B1C1D2','#E1E3EC','#A8BBB9'],['#647995','#C2CBD9','#E9E4D9','#D0AA82']],
+ Rosewood:[['#A16D80','#D2A1AD','#EEDDDA','#C8AB86'],['#AF868D','#C9AFBA','#E6DEDF','#B7A0B8'],['#9F788C','#D6AFB5','#F0E1D8','#A4BDC1']],
+ Opal:[['#ACB9C4','#CED9E0','#EEE9DC','#AD9A7D'],['#B7B3C2','#DACFD9','#ECE8EB','#A8B9B1'],['#A5B6BA','#C8D7D6','#ECE8DC','#B99F80']],
+ Honey:[['#B79B74','#DCCDA8','#F0E6D3','#9EAFA3'],['#C4A77D','#E0CBA8','#F1E1CC','#9BAABF'],['#C1AE8B','#DCD3C1','#F0E9DA','#829B8D']],
+ Lagoon:[['#659A97','#ABD0C5','#E4E9DF','#C3A87E'],['#789BA6','#BBCCD6','#E6E8E6','#BFA78D'],['#77A699','#BDD5C8','#ECE9DB','#A7ADB8']]
+};
+function luminance642(c){return .2126*c.r+.7152*c.g+.0722*c.b}
+function boundedColor642(c,reference,low,high){
+ // Correct luminance in linear color space; do not lift exposure or
+ // produce emissive pigments. Dark finishes remain dark.
+ const y=luminance642(c),ref=luminance642(reference),target=clamp(y,ref*low,ref*high);
+ if(y>target&&y>.00001)c.multiplyScalar(target/y);
+ else if(y<target&&y<.99999)c.lerp(new C(0xffffff),(target-y)/(1-y));
+ return c
+}
+function finishPalette642(old,p,key){
+ const base0=quiet632(old.color,.52).lerp(new C(p.base),.38);
+ const mode=(key>>>6)%4;
+ const trim0=mode===0?new C(p.ink).lerp(new C(p.base),.48):mode===1?new C(p.paper):new C(p.trim);
+ const floor0=new C(p.floor).lerp(new C(p.paper),.30+((key>>>9)%3)*.11);
+ const variant=(key>>>17)%3,s=ceramic642[p.name][variant];
+ const base=boundedColor642(base0.clone().lerp(new C(s[0]),.29),base0,.89,1.025);
+ const trimTarget=mode===0?p.ink:mode===1?s[2]:s[3];
+ const trim=boundedColor642(trim0.clone().lerp(new C(trimTarget),.38),trim0,.86,1.07);
+ const floor=boundedColor642(floor0.clone().lerp(new C(s[1]),.40).lerp(new C(s[2]),.12),floor0,1.01,1.115);
+ const ink0=new C(p.ink),paper0=new C(p.paper);
+ const ink=boundedColor642(ink0.clone().lerp(base,.10),ink0,.87,1.01);
+ const paper=boundedColor642(paper0.clone().lerp(new C(s[2]),.45),paper0,.99,1.055);
+ return {name:p.name,variant,base:hex632(base),trim:trim.getHex(),floor:hex632(floor),ink:hex632(ink),paper:hex632(paper)}
+}
+
 function materialPalette632(r){
  const old=r.paletteOriginal632||r,p=identify632(old.color),key=(r.detailSeed||0)>>>0;
- // Small independent variation gives coordinated tone-on-tone or warm metal.
- const base=quiet632(old.color,.52).lerp(new C(p.base),.38);
- const trim=((key>>>6)%4===0?new C(p.ink).lerp(new C(p.base),.48):
-  (key>>>6)%4===1?new C(p.paper):new C(p.trim));
- const floor=new C(p.floor).lerp(new C(p.paper),.30+((key>>>9)%3)*.11);
- return {name:p.name,base:hex632(base),trim:trim.getHex(),floor:hex632(floor),ink:p.ink,paper:p.paper}
+ return finishPalette642(old,p,key)
 }
 function applyPalette632(r){
  if(r.preview||r.hatch||r.kind==='original'||r.kind==='astral'||r.kind==='switchbacks'||r.kind==='lanternwood'||r.landmark&&r.kind!=='showcase'||r.paletteOriginal632)return;
@@ -63886,12 +64037,18 @@ function applyPalette632(r){
  const p=r.material632=materialPalette632(r);r.color=p.base;r.accent=p.trim;
  if(r.kind==='showcase')r.mark529=new C(p.ink).lerp(new C(p.trim),.26).getHex();
 }
-function hallPalette632(l,next){
+function hallPalette632(l,next,prev){
  const source=l.tint||next?.paletteOriginal632?.color||next?.color||'#bba1d8',p=identify632(source);
  const target=identify632(next?.paletteOriginal632?.color||next?.color||source);
  const base=quiet632(source,.45).lerp(new C(p.base),.28).lerp(new C(target.base),l.mode==='helix'?.06:.16);
  const trim=new C(p.trim).lerp(new C(target.trim),.16);
- return {body:hex632(base),trim:hex632(trim),ink:p.ink};
+ // Echo the previous chamber subtly in the passage body and use the
+ // approaching chamber's ceramic finish on existing portal trim only.
+ const from=identify632(prev?.paletteOriginal632?.color||prev?.color||source);
+ const body=boundedColor642(base.clone().lerp(new C(from.base),.08).lerp(new C(target.base),.10),base,.94,1.005);
+ const targetTrim=next?new C(materialPalette632(next).trim):new C(target.trim);
+ const rim=boundedColor642(trim.clone().lerp(targetTrim,.27),trim,.91,1.035);
+ return {body:hex632(body),trim:hex632(rim),ink:p.ink};
 }
 function chamberTones(r,lighting=false){
  if(lighting&&r.paletteOriginal632)r={...r,...r.paletteOriginal632};
@@ -64043,23 +64200,37 @@ function lightRoom(p,r){
  const c=r.compositionPlan;
  fixedPoint(p,r.light||0xffd2a1,(c?128:95)*strength,29,c&&['monument','waterfront','ascending','overlook'].includes(c.type)?c.side*r.w*.30:0,H+min(11,r.h*.54),mix(r.front,r.back,c?.t??.5));
 }
-const ovalInnerW=7.8,ovalInnerH=11.4,ovalLip=.22,ovalRadius=2.95,ovalOuterW=9.25,ovalOuterH=13.1;
+const ovalInnerW=7.8,ovalInnerH=11.4,ovalLip=1.08,ovalRadius=2.95,ovalOuterW=9.25,ovalOuterH=13.1;
+// The lower ceramic rim is a complete, raised architectural object.
+// Low piers touch its underside without swallowing the rounded corners.
+const ovalLift641=.58,ovalLanding641=ovalLift641+ovalLip+.10,ovalStairHalf641=3.4,ovalLandingHalf641=.94,ovalTread641=.32,ovalRisers641=10;
+const ovalStairExtent641=ovalLandingHalf641+(ovalRisers641-1)*ovalTread641;
+function ovalStairAt641(d){
+ if(d<=ovalLandingHalf641)return ovalLanding641;
+ if(d>=ovalStairExtent641)return 0;
+ return ovalLanding641*(ovalRisers641-1-Math.floor((d-ovalLandingHalf641)/ovalTread641))/ovalRisers641
+}
+function ovalStairSurface641(r,x,z){
+ if(abs(x)>ovalStairHalf641)return 0;
+ const pitch=r.len/((r.archCount||5)+1),k=Math.round((r.front-z)/pitch);
+ return k>=1&&k<=(r.archCount||5)?ovalStairAt641(abs(z-ovalZ(r,k))):0
+}
 function roundedPath(w,h,r,b=0){let pts=[],bot=b,top=h;for(let [cx,cy,start] of [[w-r,bot+r,-PI/2],[w-r,top-r,0],[-w+r,top-r,PI/2],[-w+r,bot+r,PI]])for(let j=0;j<=14;j++){let a=start+j*PI/28;pts.push(new T.Vector2(cx+r*cos(a),cy+r*sin(a)))}return pts}
 const ovalFrameGeo=(()=>{let shape=new T.Shape(roundedPath(ovalOuterW,ovalOuterH,3.6,0));let hole=new T.Path(roundedPath(ovalInnerW,ovalInnerH,ovalRadius,ovalLip).reverse());shape.holes.push(hole);return new T.ExtrudeGeometry(shape,{depth:.74,bevelEnabled:true,bevelSegments:3,bevelThickness:.085,bevelSize:.075})})();
 function ovalZ(r,k){return r.front-k*r.len/((r.archCount||5)+1)}
-function ovalBottom(x){let q=max(0,abs(x)-(ovalInnerW-ovalRadius));return ovalLip+ovalRadius-sqrt(max(0,ovalRadius*ovalRadius-q*q))}
-function ovalTop(x){let q=max(0,abs(x)-(ovalInnerW-ovalRadius));return ovalInnerH-ovalRadius+sqrt(max(0,ovalRadius*ovalRadius-q*q))}
+function ovalBottom(x){let q=max(0,abs(x)-(ovalInnerW-ovalRadius));return ovalLift641+ovalLip+ovalRadius-sqrt(max(0,ovalRadius*ovalRadius-q*q))}
+function ovalTop(x){let q=max(0,abs(x)-(ovalInnerW-ovalRadius));return ovalLift641+ovalInnerH-ovalRadius+sqrt(max(0,ovalRadius*ovalRadius-q*q))}
 function landmark270(r,tile,edge){
  const p=r.group,{band,finish}=arcadeKit(r,p),Z=t=>r.front-t*r.len;
  const rose=basic(r.landmark==='oculus'?0xd79098:0xff9b96),aqua=basic(r.landmark==='oculus'?0x8daab5:0x76ded9);
  if(r.landmark==='oculus'){
   // Trace the actual rounded passage profiles, including the threshold clearance.
-  const paths=[0,.105].map(d=>roundedPath(8.08+d,11.71+d,3.12+d,.08-d));
+  const paths=[0,.105].map(d=>roundedPath(8.08+d,11.71+d,3.12+d,.65-d));
   for(let j=1;j<=r.archCount;j++){
    const z=ovalZ(r,j);
    for(const side of [-1,1])band(j%2?rose:aqua,paths[0].length-1,(u,v)=>{
     const pt=paths[v][Math.round(u*(paths[v].length-1))];
-    return [pt.x,pt.y,z+side*.47]
+    return [pt.x,pt.y+ovalLift641,z+side*.47]
    });
    for(const b of [-1,1]){
     const x=b*10.7;
@@ -64130,10 +64301,17 @@ function landmark270(r,tile,edge){
  finish()
 }
 function buildOculus(p,r,portalMat,edge){
- const count=r.archCount=max(4,r.plantCount||5),z=(r.front+r.back)/2;
+ const count=r.archCount=max(1,min(max(4,r.plantCount||5),Math.floor(r.len/(2*ovalStairExtent641+.46))-1)),z=(r.front+r.back)/2;
  const pinkWell=new T.MeshStandardMaterial({color:0xffc4dd,emissive:0xff83b3,emissiveIntensity:.42,roughness:.42});
  for(let k=1;k<=count;k++){
-  let zz=ovalZ(r,k);mesh(p,ovalFrameGeo,portalMat,0,H,zz-.37,false);
+  let zz=ovalZ(r,k);mesh(p,ovalFrameGeo,portalMat,0,H+ovalLift641,zz-.37,false);
+  for(const side of [-1,1]){
+   // Small under-rim ceramic supports, deliberately narrower and inset
+   // from the frame face so the entire lower silhouette remains visible.
+   const x=side*5.45,base=ovalLift641+.015;
+   box(p,edge,x,H+base*.5,zz,.86,base,.68,false);
+   volume(r,x,zz,.43,.34,0,base,false)
+  }
   // Repeated rosy circular wells in a dark ceiling, like a retro covered concourse.
   for(let side of [-1,1]){
    const x=side*(r.w*.43),bay=r.len/(count+1),wellZ=zz+bay*.5;
@@ -64144,9 +64322,14 @@ function buildOculus(p,r,portalMat,edge){
    let px=side*(wallReach(r,zz)-(r.curve?4.6:3.25));if(k%2){placePalm(p,px,zz,2.15,7.2,portalMat);r.obstacles.push({x:px,z:zz,rx:2.35,rz:2.35,top:8.5})}
    else basin(p,r,px,zz,1.9,2.65,portalMat,true);
   }
-  // Low sloping threshold makes the central opening usable on foot too.
-  const rampMat=portalMat;for(let i=0;i<4;i++){let t=(i+1)/4,h=(i+1)*.078;box(p,rampMat,0,H+h*.5,zz+(1.08-i*.20),9.3,h,.22,false);box(p,rampMat,0,H+h*.5,zz-(1.08-i*.20),9.3,h,.22,false)}
-  box(p,rampMat,0,H+.158,zz,9.3,.316,1.45,false)
+  // True stair bridge through the raised opening. Broad enough for
+  // walking, narrow enough to leave the frame and its lighting exposed.
+  const w=ovalStairHalf641*2,l=ovalLandingHalf641*2;
+  box(p,portalMat,0,H+ovalLanding641*.5,zz,w,ovalLanding641,l,false);
+  for(const side of [-1,1])for(let j=0;j<ovalRisers641-1;j++){
+   const d=ovalLandingHalf641+(j+.5)*ovalTread641,h=ovalStairAt641(d);
+   box(p,portalMat,0,H+h*.5,zz+side*d,w,h,ovalTread641,false)
+  }
  }
 }
 // Layered circular botanical islands recall elaborate indoor gardens suspended over tiled concourses.
@@ -64630,7 +64813,7 @@ function buildCascade(p,r,mat,edge){
    let h=base+tier*3.0,rx=5.2-tier*1.14,rz=5.5-tier*.95;
    drum(p,mat,x,H+h/2,z,rx,h,rz,false);volume(r,x,z,rx,rz,0,h,true,'disc');
    drum(p,edge,x,H+h+.10,z,rx+.06,.20,rz+.06,false);drum(p,cascadeMat,x,H+h+.23,z,rx-.3,.06,rz-.3,false);
-   if(tier===0)waterSoundPositions.push({room:r,x:x+(r.cx||0)-side*4,y:h+1,z,fall:true});
+   if(tier===0)rememberWater642({room:r,x:x+(r.cx||0)-side*4,y:h+1,z,fall:true});
    if(tier<2){
     // Follow the upper bowl's rim in plan. Every stream stays plumb.
     const a=rx-1.14,b=rz-.95;
@@ -64786,8 +64969,11 @@ function guideRoomClear(r,x,z,y,pad=.64){
    if(abs(x)>entryW*archScale(r)-.70||foot>guideDoorCap(x/archScale(r))-.25)return false
   }
  }
- if(r.kind==='oval')for(let k=1;k<=(r.archCount||5);k++)if(abs(z-ovalZ(r,k))<1.05&&abs(x)<ovalOuterW+.6){
-  if(abs(x)>ovalInnerW-.60||foot>H+ovalTop(x)-2.35||abs(x)>4.6&&foot<H+ovalBottom(x)+.4)return false
+ if(r.kind==='oval'){
+  if(y<ovalStairSurface641(r,x,z)+1.05)return false;
+  for(let k=1;k<=(r.archCount||5);k++)if(abs(z-ovalZ(r,k))<1.05&&abs(x)<ovalOuterW+.6){
+   if(abs(x)>ovalInnerW-.60||foot>H+ovalTop(x)-2.35||foot<H+ovalBottom(abs(x)+.32)+.10)return false
+  }
  }
  if(r.kind==='balcony'&&abs(abs(x)-(r.w-balconyWidth+.13))<.68&&z<r.front-2.1&&z>r.back+2.1&&y<balconyProfile(r,(r.cx||0)+Math.sign(x||1)*(r.w-2),z)+1.65)return false;
  for(const v of r.volumes||[]){
@@ -65485,7 +65671,7 @@ function oasis(p,r,mat,edge){
   for(let s of [-1,1])for(let k=0;k<5;k++){
    const z=r.front-r.len*(.14+.178*k+.025*s),x=s*(r.w-8.6),h=dy*(1+((k+(s>0?1:0))%2));
    drum(p,bank,x,H+h-.55,z,3.1,1.1,4.6,false);volume(r,x,z,3.1,4.6,h-1.1,h,true,'disc');
-   waterSoundPositions.push({room:r,x:x+(r.cx||0)-s*3.4,y:h*.44,z,fall:true});
+   rememberWater642({room:r,x:x+(r.cx||0)-s*3.4,y:h*.44,z,fall:true});
    outlet476(p,.18,h,.56,(u,d)=>{
     const dz=(u-.5)*5.6;
     return [x-s*(3.1*sqrt(1-(dz/4.6)**2)+.26+d),z+dz]
@@ -65908,7 +66094,7 @@ function betaCourt(p,r,mat,edge){
    waterfall(p,.18-depth,2.35,.62,(u,d)=>{
     const z=zz+5*(u-.5);return [bypass(r,z)+side*(4.41+d),z]
    });
-   waterSoundPositions.push({room:r,x:r.cx+bypass(r,zz)+side*4.72,y:.8,z:zz,fall:true});
+   rememberWater642({room:r,x:r.cx+bypass(r,zz)+side*4.72,y:.8,z:zz,fall:true});
    fixedPoint(p,r.fill,98,19,bypass(r,zz)+side*4,H-depth+3,zz)
   }
   // Swept terraces share the centreline of the channel, including its bends.
@@ -66082,7 +66268,7 @@ function* buildCourt506(p,r,mat,edge){
   box(p,offLamp,0,H+top-.49,z+.49,width*1.92,.084,.62,false);
   waterfall(p,bottom,top-.512,.52,(u,d)=>[(2*u-1)*width*.94,z+.49+d]);
   volume(r,0,z,width+.42,2.38,0,top+.46);
-  waterSoundPositions.push({room:r,x:r.cx,y:1,z,fall:true});fixedPoint(p,r.fill,117,19,0,H+3,z+3)
+  rememberWater642({room:r,x:r.cx,y:1,z,fall:true});fixedPoint(p,r.fill,117,19,0,H+3,z+3)
  }
  if(d.focus==='cascade')veil(mid,min(26,r.h*.56),3.64);
  else{
@@ -66576,7 +66762,7 @@ function scenicVistas(r,mat,edge){
     }else{
      drum(p,edge,x,H+bowl+.33,z,.49,.52,.49);
      arcs513(group(p,x,H+bowl+.54,z),6,rx*.69,rz*.69,1.42*scale,.40,abs(x+z)%TAU);
-     waterSoundPositions.push({room:r,x:x+r.cx,y:bowl+1+(r.drop||0),z,fall:false})
+     rememberWater642({room:r,x:x+r.cx,y:bowl+1+(r.drop||0),z,fall:false})
     }break
    }
   }
@@ -66876,7 +67062,7 @@ const spellGlowTexture=texture((c,w,h)=>{let g=c.createRadialGradient(w/2,h/2,0,
    if(j===2&&big)fitted282(p,r,x,top,z,4.2*scale,2.1*scale,y-1.42,min(W*.107,d*.44))
   }
   fixedPoint(p,0x7ad6ee,154,21,b*W*.21,H+3,z);
-  waterSoundPositions.push({room:r,x:b*W*.21+(r.cx||0),y:2,z,fall:true});
+  rememberWater642({room:r,x:b*W*.21+(r.cx||0),y:2,z,fall:true});
   hallLilyPads(p,-b*W*.29,z,4*scale,6*scale,.17,k+i,12)
  }
  for(let i=0;i<6;i++){
@@ -67262,7 +67448,7 @@ function wingView(r,p,side,za,zb,boundary){
   const x=W+24,z=-side*D*.37;
   waterfall(p,-34,h*.83,.42,(u,v)=>[side*(x+v),mid+side*z+(u-.5)*min(17,span*.36)]);
   solid(wingStone,x,h*.83,z,4,1,min(17,span*.36)+1);
-  waterSoundPositions.push({room:r,x:(r.cx||0)+side*(W+5),z:mid+side*z,y:7+(r.drop||0),fall:true,wing:true})
+  rememberWater642({room:r,x:(r.cx||0)+side*(W+5),z:mid+side*z,y:7+(r.drop||0),fall:true,wing:true})
  }
  r.wing253={side,mid,span,fall}
 }
@@ -67943,7 +68129,7 @@ function sweepRoom(r,p,tile,edge){
   box(p,edge,x,H+top,z,2.5,.95,6.4,false);
   box(p,blueGlow,x-side*1.28,H+top-.25,z,.1,.19,6.4,false);
   volume(r,x,z,1.32,3.23,0,top+.5);
-  waterSoundPositions.push({room:r,x:x+(r.cx||0),z,y:1.6,fall:true})
+  rememberWater642({room:r,x:x+(r.cx||0),z,y:1.6,fall:true})
  }
  // A round suspended garden or a constellation above the last wide bay.
  const t=shape===2?.77:shape===3?.52:.74,z=Z(t),q=at(t),cx=q.x,rad=min(8,(q.right-q.left)*.28);
@@ -68470,7 +68656,7 @@ function lakeStoneOverlook(r,q,half,mat,edge,key){
     box(p,mat,fallX,H+top-.21,zz-.075,curtain476+.26,.22,.39,false);
     box(p,offLamp,fallX,H+top-.345,zz,curtain476+.065,.079,.236,false);
     waterfall(p,receiving-.018,top-.375,.14,(u,d)=>[fallX+(u-.5)*curtain476,zz+d]);
-    waterSoundPositions.push({room:r,x:fallX+(r.cx||0),z:zz,y:top+(r.drop||0)-.6,fall:true})
+    rememberWater642({room:r,x:fallX+(r.cx||0),z:zz,y:top+(r.drop||0)-.6,fall:true})
    }
   }
   r.lakeOverlooks.push({x:deckX,z,y:top,steps,base,start,end,side:sign,run,tread,rise,rx,rz});
@@ -68710,7 +68896,7 @@ function buildCircuit508(p,r,wall,edge){
  box(p,ivory,ledge+side*.72,H+rise508*.32,fz,1.44,rise508*.64,7.2,false);
  waterfall(p,.20,rise508*.64+.035,.14,(u,d)=>[ledge-side*(.085+d),fz+(u-.5)*6.84]);
  r.obstacles.push({x:fx,z:fz,rx:rx*.56,rz:7,top:5.8});
- waterSoundPositions.push({room:r,x:fx+(r.cx||0),z:fz,y:2,fall:true});
+ rememberWater642({room:r,x:fx+(r.cx||0),z:fz,y:2,fall:true});
  // A curved fascia and matching soffit follow the long outside bank.
  const bank=u=>{const a=(side>0?-.5:.5)*PI+PI*u,b=sin(a);
  return [x+rx*cos(a)*(.93-.12*b)+side*1.55,z+rz*b]};
@@ -71492,7 +71678,7 @@ function* moldedHallSteps506(p,l){
 
 }
 function buildPassage277(l,prev,next){for(const _ of passageShellSteps506(l,prev,next) ){} }
-function* passageShellSteps506(l,prev,next){l.material632=hallPalette632(l,next);let p=group(inside);p.userData.interior=p.userData.hall488=true;l.group=p;
+function* passageShellSteps506(l,prev,next){l.material632=hallPalette632(l,next,prev);let p=group(inside);p.userData.interior=p.userData.hall488=true;l.group=p;
  l.downlights468=null;l.frames=[];l.plants=[];l.ponds=[];l.wallPonds=[];l.basinStations=[];l.approachRocks=[];l.destinationPlan=null;l.destinationGarden=null;
  l.molded288=l.mode==='vault'&&l.len>=55&&l.rose289===true;
  if(scenic294[l.mode]){yield* scenicHallSteps506(p,l);return}
@@ -73868,7 +74054,7 @@ function portalLandscaping(r,trim){
          const fx=xx+side*rx*.24,fz=zz-end*rz*.76,hi=floor+height*.58;
          box(p,trim,fx,H+hi-.10,fz+end*.20,rx*.42,.20,.48,false);
          outlet476(p,floor+.46,hi-.04,.15,(u,d)=>[fx+(u-.5)*rx*.32,fz-end*d]);
-         waterSoundPositions.push({room:r,x:fx+(r.cx||0),z:fz,y:hi+(r.drop||0)-.2,fall:true})
+         rememberWater642({room:r,x:fx+(r.cx||0),z:fz,y:hi+(r.drop||0)-.2,fall:true})
         }
        }
        reserve(xx,zz,rx,rz,floor,cap,end);mallStats(r).facings++;
@@ -74076,7 +74262,7 @@ function plantedMallPond(r,x,z,rx,rz,y,style,key){
    for(let i=0;i<3;i++){const a=i*TAU/3; broad(p,ix+rad*.56*cos(a),H+soil+.05,iz+rad*.56*sin(a),min(.36,rad*.54),4)}
    volume(r,ix,iz,rad*1.5,rad*1.5,y,soil+2.45,false,'disc');
    volume(r,x,z+sign*rz*.19,rx*.54,rz*.51,y,top+(style==='tiered'?2.55:1.95),false,'disc');
-   waterSoundPositions.push({room:r,x:x+(r.cx||0),z,y:top+1+(r.drop||0),fall:true})
+   rememberWater642({room:r,x:x+(r.cx||0),z,y:top+1+(r.drop||0),fall:true})
   }else{
    const pair523=min(rx,rz)>=4.5&&key%3!==0&&
     planterFitsWater(record,x+rx*.29,z,rx*.29,rz*.34)&&
@@ -74088,7 +74274,7 @@ function plantedMallPond(r,x,z,rx,rz,y,style,key){
     drum(p,bronze,fx,H+level+.4,z,.24,.19,.24);
     arcs513(group(p,fx,H+level+.49,z),4,rx*.19,rz*.21,1.43,.51,key%6);
     volume(r,fx,z,.45,.45,bottom,level+.53,false,'disc');
-    waterSoundPositions.push({room:r,x:fx+(r.cx||0),z,y:level+.5+(r.drop||0)});
+    rememberWater642({room:r,x:fx+(r.cx||0),z,y:level+.5+(r.drop||0)});
    }
    drum(p,mat,ix,H+(bottom+soil)/2,iz,rad,soil-bottom,rad*1.18);
    drum(p,ivory,ix,H+soil,iz,rad+.08,.14,rad*1.18+.08);
@@ -76111,7 +76297,7 @@ function surfaceHeight(x,z,atY){
   }
  }
  let r=roomByZ(z);
- if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01||r.wellCuts?.some(q=>abs(localX(r,x)-q.x)<q.rx+.001&&abs(z-q.z)<q.rz+.001))return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval'){let lx=localX(r,x);if(abs(lx)<4.6)for(let k=1;k<=(r.archCount||5);k++){let d=abs(z-ovalZ(r,k));if(d<1.18)return H+.316*(1-smooth(d,.72,1.18))}}if(z<-34&&(r||linkByZ(z)))return H-(r?.drop||0);if(onSideStair(x,z))return stairLevel(x,z);if(z<=-9.4&&z>=-34&&abs(x)<1.15)return H+throatRise(z);if(z<=-14.8&&z>=-34)return H;if(z<=-13.1&&abs(x)<11.5)return 2.3;if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z,x)}
+ if(r?.volumes?.length){let top=deckSurface(r,localX(r,x),z,atY);if(r.drop||top>H+.01||r.wellCuts?.some(q=>abs(localX(r,x)-q.x)<q.rx+.001&&abs(z-q.z)<q.rz+.001))return top}if(r&&r.kind==='balcony')return H+balconyProfile(r,x,z);if(r&&r.kind==='oval')return H+ovalStairSurface641(r,localX(r,x),z);if(z<-34&&(r||linkByZ(z)))return H-(r?.drop||0);if(onSideStair(x,z))return stairLevel(x,z);if(z<=-9.4&&z>=-34&&abs(x)<1.15)return H+throatRise(z);if(z<=-14.8&&z>=-34)return H;if(z<=-13.1&&abs(x)<11.5)return 2.3;if(z>17.35&&abs(sx(x,z))<1.52&&sz(x,z)<smallFront+.1)return smallFloor(sz(x,z));return groundHeight(z,x)}
 function doorwayCap(x,w=entryW,h=entryH,r=entryR){let a=abs(x),limit=w-.46;if(a>limit)return -99;let q=max(0,(a-(w-r))/r);return H+h-r+r*sqrt(max(0,1-q*q))-2.1}
 function airCap(x,z){
  const seam=crossing338(z);if(seam)return seam[1]-H+doorwayCap(x-seam[0]);
@@ -76197,7 +76383,14 @@ function blocked(x,z,y=0,air=false){
   if(r.kind==='showcase'&&abs(z-(r.nave534?r.front-89:r.back+13))<1.28&&(ax>entryW-.6||air&&y>doorwayCap(lx)-.4))return true;
   if(abs(z-r.front)<.85&&ax>(r.kind==='original'?3.71:entryW)-.48)return true;if(abs(z-r.back)<.85&&ax>(r.kind==='original'?oldW:entryW)-.48)return true;
   for(const a of r.lowArches||[])if(abs(z-a.z)<.82&&ax>entryW*a.scale-.48&&ax<8.05*a.scale+.38)return true;
-  if(r.kind==='oval')for(let k=1;k<=(r.archCount||5);k++){if(abs(z-ovalZ(r,k))<.78&&ax<ovalOuterW+.45){if(ax>ovalInnerW-.4)return true;if(ax>4.6&&(!air||y<H+ovalBottom(lx)+.14))return true}}
+  if(r.kind==='oval'){
+   const foot=air?y:floorHeight(x,z);
+   const stairs=ovalStairSurface641(r,lx,z);
+   if(air&&foot<H+stairs-.04)return true;
+   for(let k=1;k<=(r.archCount||5);k++)if(abs(z-ovalZ(r,k))<.78&&ax<ovalOuterW+.45){
+    if(ax>ovalInnerW-.4||foot<H+ovalBottom(ax+.28)+.075||foot>H+ovalTop(ax+.28)-1.88)return true
+   }
+  }
   if(!r.lowCourt&&(r.kind==='portal'||r.kind==='arcade'))for(let k=1;k<=(r.archCount||5);k++){let zz=r.front-k*r.len/((r.archCount||5)+1);let scale=archScale(r);if(abs(z-zz)<.62&&ax>entryW*scale-.45&&ax<8.05*scale+.45)return true}
   if(r.kind==='balcony'){
     const rail=abs(ax-(r.w-balconyWidth+.13))<.38&&z<r.front-2.1&&z>r.back+2.1;let h=balconyProfile(r,(r.cx||0)+Math.sign(lx||1)*(r.w-2),z);
@@ -87176,6 +87369,10 @@ function lens520(r,eye,aim){
 }
 // Only evaluate on shot proposals. Garden footprints and downlights are already indexed.
 function subject520(r,z){
+ if(saver457||stillFlight501()&&!['switchbacks','canyon','showcase'].includes(r.kind)){
+  const a=editorialSubject642(r,z,'side');
+  return a?Math.sign(a.x)*clamp(a.weight*(1-abs(z-a.z)/max(26,r.len*.42)),0,4):0;
+ }
  const data=r.group?.userData;
  let score=0,side=0;
  function weigh(x,pz,span,weight){
@@ -87197,14 +87394,14 @@ function subject520(r,z){
  }
  return side*score
 }
-function ahead486(r,start,arrival,reverse=false){
+function ahead486(r,start,arrival,reverse=false,editorial=null){
  if(!r||r.pending251||r.hatch||r.guideUnresolved||r===wood319||r.len<78||!r.group?.visible)return null;
  const ratio=camera.aspect,half=Math.tan(camera.fov*PI/360),cx=r.cx||0;
  const grove593=stillFlight501()&&r.kind==='switchbacks'&&!arrival&&!reverse;
  const falls525=stillFlight501()&&r.kind==='canyon'&&!arrival;
  const feature526=stillFlight501()&&!arrival&&!reverse&&!falls525&&!!(r.mallPools?.length||r.jadeCourts?.length||r.group.userData?.gardens518?.length);
  const early593=grove593&&r.front-start<r.len*.30;
- const reach=arrival?24:grove593?min(early593?38:54,start-r.back-23):falls525?min(78,start-r.back-19):feature526?min(74,start-r.back-19):39,finish=start-reach;
+ const reach=arrival?24:grove593?min(early593?38:54,start-r.back-23):falls525?min(78,start-r.back-19):editorial?min(72,start-r.back-20,max(42,editorial.speed*(editorial.role==='monument'?6.7:5.8))):feature526?min(74,start-r.back-19):39,finish=start-reach;
  const ez=finish-(arrival?14:12),mid=start-(arrival?10:26);
  if(ez<r.back+5)return null;
  const sample=z=>new V(cx+guideRoomBaseX(r,z)+guideCorrection(r,z)[0],H+revealRailHeight(r,z)+guideCorrection(r,z)[1]+.85,z);
@@ -87227,13 +87424,26 @@ function ahead486(r,start,arrival,reverse=false){
  if(feature526&&subject&&(!frame535||ratio>=1))aim.x+=Math.sign(subject)*min(1.65,r.w*.045);
  if(across553)aim.x+=side556*min(3.4,r.w*.11);
  if(arch556)aim.y=mix(aim.y,arch556.y,.2);
- const preferred=across553?-side556:subject?-Math.sign(subject):-(shot420.lastLens520||shot420.side);
+ const preferred=editorial?.subject&&abs(editorial.subject.x)>1.8?-Math.sign(editorial.subject.x):across553?-side556:subject?-Math.sign(subject):-(shot420.lastLens520||shot420.side);
  const lintel525=stillFlight501()&&(grove593||falls525||arrival&&reverse);
  if(grove593){aim.x=early593?sample(start-17).x:cx;aim.y=H+7.2}
+ const originalAim642=editorial?aim.clone():null;
  for(const sign of (lintel525?[0,preferred,-preferred]:[preferred,-preferred])){
+  if(originalAim642)aim.copy(originalAim642);
   const eye=new V(at.x+sign*(reverse?2.6:frame535&&sign===preferred?min(r.w*.51,ratio<1?max(2.4,ratio*6):min(16,ratio*10)):min(r.w*.34,ratio<1?7:12)),clamp(sign===0?min(aim.y+6.8,max(at.y+4,H+entryH+.5)):at.y+(reverse?1:feature526?4.25:2),H+4,H+r.h-4),ez);
   if(grove593&&sign===0){eye.x=cx+(r.detailSeed&1?1:-1)*(early593?-4.35:0);eye.y=H+(early593?9.3:11.6)}
   else if(sign===0&&ez-r.back<26){eye.z=r.back+1.65;eye.x=cx;eye.y=H+min(entryH+.74,r.h-2)}
+  const special642=editorial&&sign===preferred&&!grove593&&!falls525&&!arrival&&!reverse;
+  if(special642){
+   const a=editorial.subject,role=editorial.role;
+   // Keep the rider inside the checked frame; the feature pulls the
+   // composition, but does not replace its moving subject.
+   if(a){aim.x+=clamp(cx+a.x-aim.x,-3.4,3.4)*.66;aim.y+=clamp(H+a.y-aim.y,-2.9,3.9)*.45}
+   if(role==='monument'){eye.x=at.x+sign*min(r.w*.46,ratio<1?7:16);eye.y=clamp(eye.y+2.2,H+4,r.h+H-4)}
+   else if(role==='overlook')eye.y=clamp(eye.y+min(4.8,r.h*.14),H+4,r.h+H-4);
+   else if(role==='bank')eye.y=clamp(at.y+.42,H+2.7,r.h+H-4);
+   else if(role==='reveal'){eye.x=at.x+sign*min(r.w*.37,ratio<1?5.8:11);eye.y=clamp(eye.y+.35,H+3,r.h+H-4)}
+  }
   if(abs(aim.y-eye.y)>8||!lens520(r,eye,aim))continue;
   const dir=aim.clone().sub(eye).normalize(),right=new V(dir.z,0,-dir.x).normalize(),up=new V().crossVectors(dir,right);
   let ok=true;
@@ -87263,7 +87473,7 @@ function ahead486(r,start,arrival,reverse=false){
     if(!visible)break;
     end=z
    }
-   return {r,eye,aim,end,side520:sign,aspect:ratio,kind486:arrival?'arrival':'interior'}
+   return {r,eye,aim,end,side520:sign,aspect:ratio,kind486:arrival?'arrival':'interior',editorial642:special642?editorial.role:null};
   }
  }
  return null
@@ -87309,7 +87519,7 @@ function transition488(kind,span){
  if(kind==='cut'||kind==='match'||kind==='pillar'||kind==='arch'||!e.last||!active488())return;
  // In embedded previews or with a late frame, blend the previous resolved
  // image. Never start a second world draw in these configurations.
- if(kind==='dissolve'&&e.external524&&e.saved524&&abs(player.z-e.lastZ)<5&&liveDissolve594()){
+ if(kind==='dissolve'&&!saver457&&e.external524&&e.saved524&&abs(player.z-e.lastZ)<5&&liveDissolve594()){
   e.old525??=slots.map(()=>({position:new V(),color:new C()}));
   for(let i=0;i<slots.length;i++)copyLamp525(e.old525[i],slots[i]);
   const sc=min(1,768/max(canvas.width,canvas.height));
@@ -87442,7 +87652,7 @@ function cover488(s,speed){
    const count=s.archCount||5;
    for(let j=1;j<=count;j++)arch(s.front-j*s.len/(count+1),entryW*archScale(s),entryH)
   }
-  if(s.kind==='oval')for(let j=1;j<=(s.archCount||5);j++)arch(ovalZ(s,j),ovalInnerW,ovalInnerH);
+  if(s.kind==='oval')for(let j=1;j<=(s.archCount||5);j++)arch(ovalZ(s,j),ovalInnerW,ovalInnerH+ovalLift641);
   for(const a of s.gates||[])arch(a.z,entryW,entryH)
  }
 }
@@ -87481,6 +87691,7 @@ function direct488(dt){
  if(age<1.45||speed>32||speed<2||before===5||angleMode===5||e.span)return;
 
  if(stillFlight501()){
+  if(plan?.editorial642)return transition488(plan.match488?'match':'cut',0);
   if(plan?.kind486==='nave534'||plan?.kind486==='showcase'||old?.kind486==='showcase')return transition488('cut',0);
   if(old?.masked523>=.075)return transition488('cut',0);
   if(kind==='water'&&age>2.8&&speed<16&&e.external524)return transition488('dissolve',.69);
@@ -87741,7 +87952,7 @@ function directFlight420(dt){
   if(r&&r!==finalRoom&&r===destinationFor(n)){
    const l=links[chambers.indexOf(r)],left=z-r.back;
    if(!(stage529&&stillFlight501())&&!mode302&&!angleMode&&lastCut421>5.1&&(d.eyeAge472<0||d.eyeAge472>=5.1)&&n-d.lastAhead486>=2&&n!==d.try507&&
-      r.front-z>18&&left>max(34,speed*5.7)+18&&speed<=19){
+      r.front-z>18&&left>max(34,speed*5.7)+18&&speed<=19&&(!stillFlight501()||r.len<112||['switchbacks','canyon','showcase'].includes(r.kind)||(roomEditorial642(r)?.hash??0)%3===0)){
     d.try507=n;
     const flight=pass507(r,z,speed,n);
     if(flight&&!repeatView526(2,1,flight)){
@@ -87787,8 +87998,12 @@ function directFlight420(dt){
      }
     }
    }else if((stillFlight501()?n>=2:n>=3&&n%3===0)&&n-d.lastAhead486>=1&&z-r.back>68&&
-     r.front-z>r.len*(stillFlight501()&&(r.mallPools?.length||r.jadeCourts?.length||r.kind==='switchbacks'||r.group?.userData.gallery535)?.19:.28)&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
-    d.tried486='i'+n;plan=ahead486(r,z,false)
+     r.front-z>r.len*(stillFlight501()?(['switchbacks','canyon','showcase'].includes(r.kind)?((r.mallPools?.length||r.jadeCourts?.length||r.kind==='switchbacks'||r.group?.userData.gallery535)?.19:.28):roomEditorial642(r)?.trigger??.22):.28)&&r.front-z<r.len*.65&&lastCut421>4.8&&d.tried486!=='i'+n){
+    d.tried486='i'+n;
+    const e642=stillFlight501()&&!['switchbacks','canyon','showcase'].includes(r.kind)?roomEditorial642(r):null;
+    // No extra proposal on a busy frame. The established framing remains.
+    const feature642=e642&&!gpuBusy&&frameCost<=.030?{role:e642.typ,subject:editorialSubject642(r,z-min(32,speed*2.5),e642.typ==='bank'?'detail':e642.typ),speed}:null;
+    plan=ahead486(r,z,false,false,feature642)
    }
   }else if(corridor421&&!mode302&&edit488.space===corridor421&&edit488.feature==='arch'&&
      edit488.lead<=.95&&!angleMode&&lastCut421>3.4&&speed<19&&n-d.lastAhead486>=2&&
@@ -88724,7 +88939,10 @@ function step296(i){
    if(!job.visit)visitAssets(s.group,o=>sharedAssets.add(o));
    else{const off=sectionOffset(s);placeSection(s,off?.dx||0,off?.dz||0)}
    indexAssets(s,s.group);delete s.pending251;preloadRoute=-1;lastLightZ=Infinity;
-   if(phase===3){waiting251.delete(i);return true}
+   if(phase===3){
+    if(saver457||(!mode302&&!labName&&!xrActive&&still501&&director420&&autoCamera))roomEditorial642(s);
+    waiting251.delete(i);return true
+   }
   }
   job.phase=job.steps?phase:phase+1;job.seed=seed;return false
  }finally{patches=priorPatches286;seed=saved}
@@ -91306,6 +91524,13 @@ function chamberStudio(standalone){
   }else if(['portal','midnight','rose','oculus'].includes(kind)){
    const gate=mesh(local,kind==='oculus'?ovalFrameGeo:narrowArch,kind==='rose'?glaze(0xd693aa):tile,0,H,0);
    gate.scale.setScalar(.58);gate.rotation.y=side*.65;
+   if(kind==='oculus'){
+    gate.position.y+=ovalLift641*.58;
+    for(const j of [-1,1]){
+     const a=j*5.45*.58,o=box(local,trim,a*cos(gate.rotation.y)+.37*.58*sin(gate.rotation.y),H+ovalLift641*.58*.5,-a*sin(gate.rotation.y)+.37*.58*cos(gate.rotation.y),.86*.58,ovalLift641*.58,.68*.58,false);
+     o.rotation.y=gate.rotation.y
+    }
+   }
    for(const j of [-1,1])flowerIsland(local,boxRoom,2.8*j,-2.4*j,1.42,trim)
   }else if(['waterveil','canyon','lilies'].includes(kind)){
    basin(local,boxRoom,0,0,5.4,5.1,tile);
@@ -96399,12 +96624,12 @@ function startSaver457(){
  }
  cleanups.push(()=>{style.remove();document.body.style.cursor='';document.title='ForeverWalls · '+buildVersion});
  const panel=document.createElement('section');panel.id='quiet457';
- panel.innerHTML='<h2>ForeverWalls</h2><button class="dismiss459" aria-label="Close screensaver menu">×</button>'+[['pan','Slow pans'],['fly','Flight shots'],['first','Include first person'],['cast','Wizard &amp; Ghoulith']].map(([k,v])=>'<label>'+v+'<input type="checkbox" name="'+k+'"></label>').join('')+
+ panel.innerHTML='<h2>ForeverWalls</h2><button class="dismiss459" aria-label="Close screensaver menu">×</button>'+[['pan','Slow pans'],['fly','Flight shots'],['first','Include first person'],['cast','Wizard &amp; Ghoulith'],['exhibition','Endless exhibition']].map(([k,v])=>'<label>'+v+'<input type="checkbox" name="'+k+'"></label>').join('')+
  '<div class="duration459"><label for="seconds459">Room duration</label><input id="seconds459" type="number" inputmode="numeric" min="15" max="300" step="1"><span>sec</span><input id="range459" aria-label="Seconds per room" type="range" min="15" max="300" step="1"></div><div class="duration459"><label for="haze459">Haze darkness</label><output style="grid-column:2/-1;text-align:right" id="hazeValue459"></output><input type="range" id="haze459" min="0" max="100" step="1"></div><label>Scale haze to room size<input type="checkbox" name="scaleHaze"></label><label>Graphics<select name="quality"><option>Economy</option><option>Balanced</option><option>High</option><option>Ultra</option></select></label><label>Frame limit<select name="rate"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label><div><button>Pause</button><button>Next room</button><button>Fullscreen</button></div>';
  document.body.append(panel);
  const options552='<option>Auto</option><option>Off</option><option>Economy</option><option>Balanced</option><option>Full</option>';
  panel.insertAdjacentHTML('beforeend','<label>Water reflections<select name="water552">'+options552+'</select></label><label>Floor reflections<select name="floor552">'+options552+'</select></label><div id="route552"><input id="seed552" aria-label="Route seed" autocomplete="off" spellcheck="false" autocapitalize="none"><button>New route</button><button>Use seed</button><button>Copy seed</button><small id="status552" role="status"></small></div>');
- const pref={water552:'Auto',floor552:'Auto',pan:true,fly:false,first:false,cast:false,roomSeconds:69,haze:86,scaleHaze:true,quality:desktop&&!minimalBoot?"High":"Balanced",rate:"30"},key='fw-saver-1';
+ const pref={water552:'Auto',floor552:'Auto',pan:true,fly:false,first:false,cast:false,exhibition:true,roomSeconds:69,haze:86,scaleHaze:true,quality:desktop&&!minimalBoot?"High":"Balanced",rate:"30"},key='fw-saver-1';
  try{const v=JSON.parse(localStorage.getItem(key));for(const k in pref)if(typeof v?.[k]===typeof pref[k])pref[k]=v[k];if(v?.scaleHaze===undefined&&v?.haze===72)pref.haze=86}catch{}
  const [dismiss,pause,next,full]=panel.querySelectorAll('button');
  let hide,still=false,index=0,age=0,last=0,scene457,dirty=true;
@@ -96566,10 +96791,11 @@ function startSaver457(){
   if(worldSeed!==1413170548)score+=mix487(worldSeed^Math.imul(n,65537))/4294967296*9;
   if(score>best){start=n;best=score}
  }
+ const exhibitStart642=start;
  let ahead552=0,shown552=false,due552=0,opening552=0;
  function stage552(){
   const n=shots[index]+2;
-  ahead552=n<=start+count457&&needs286(n)?n:0;
+  ahead552=(pref.exhibition||n<=start+count457)&&needs286(n)?n:0;
   shown552=false;due552=opening552=0
  }
  function advance(){
@@ -96577,7 +96803,9 @@ function startSaver457(){
   // Keep the canvas visible as the next room replaces the prior view.
   if(still||edit488.span)clear488();
   else transition488('dissolve',min(2.5,pref.roomSeconds*.12));
-  cancel459();restore459();index=(index+1)%shots.length;age=0;angle=0;openShot();stage552();last=0
+  cancel459();restore459();
+  index=exhibitionNext642(shots,index,pref.exhibition);start=shots[0];
+  age=0;angle=0;openShot();stage552();last=0
  }
  next.onclick=advance;
  for(const el of panel.querySelectorAll('[name]')){
@@ -96590,7 +96818,7 @@ function startSaver457(){
    if(k==='first'&&el.checked){pref.fly=true;panel.querySelector('[name=fly]').checked=true}
    save();
    if(k==='scaleHaze')shade459(pref.haze);
-   if(k==='quality')fit();if(k.endsWith('552'))mirrors552();if(['fly','cast','first'].includes(k)&&scene457)openShot();dirty=true
+   if(k==='quality')fit();if(k.endsWith('552'))mirrors552();if(['fly','cast','first'].includes(k)&&scene457)openShot();if(k==='exhibition'&&scene457){stage552();openShot()}dirty=true
   }
  }
  inside.visible=true;out.visible=sculpt.visible=spaceGroup.visible=false;
@@ -96654,18 +96882,54 @@ function startSaver457(){
   }
   return null
  }
+// Choose a static architectural subject using the same index as Director.
+// At most two lens attempts per composition; reuse the existing clearance
+// checks. Never aim a moving shot through an unchecked foreground object.
+function exhibitionLens642(r,role,side,upright,fromEye){
+ if(!['detail','overlook','monument','reveal'].includes(role))return null;
+ const e=roomEditorial642(r);if(!e)return null;
+ const target=editorialSubject642(r,role==='reveal'?fromEye.z-28:e.primary.z,role);
+ if(!target||target.kind==='vista'&&role==='detail')return null;
+ const cx=r.cx||0,aim=new V(cx+target.x,H+target.y,target.z);
+ if(role==='overlook')aim.y=H+max(2.8,min(target.y,r.h*.32));
+ const distance=role==='detail'?clamp(target.size*2.1+13,17,32):clamp(target.size*2.3+22,28,47);
+ const forward=target.z+distance<r.front-4?1:-1;
+ for(let attempt=0;attempt<2;attempt++){
+  const z=clamp(target.z+forward*distance*(attempt?.82:1),r.back+7,r.front-7);
+  const gx=guideRoomBaseX(r,z)+guideCorrection(r,z)[0],preferred=target.x===0?side:-Math.sign(target.x);
+  const x=cx+gx+(attempt?-preferred:preferred)*min(upright?2.6:6.2,r.w*.19);
+  const base=H+revealRailHeight(r,z)+guideCorrection(r,z)[1];
+  const y=clamp(role==='overlook'?max(base+3.5,min(H+r.h*.48,H+target.y+4)):role==='detail'?mix(base,H+target.y,.32)+.4:base+1.35,H+1.6,H+r.h-3.2);
+  const eye=new V(x,y,z);
+  if(!guideRoomClear(r,x-cx,z,y-H,.82)||!lens520(r,eye,aim))continue;
+  const len=eye.distanceTo(aim),end=clamp(1-(max(1.8,target.size*.68)/len),.46,.94);
+  let safe=true;
+  for(let j=1;j<=10;j++){
+   const t=end*j/10;
+   if(!guideRoomClear(r,mix(x,aim.x,t)-cx,mix(z,aim.z,t),mix(y,aim.y,t)-H,.50)){safe=false;break}
+  }
+  if(safe)return {eye,aim,kind:target.kind}
+ }
+ return null
+}
+
+ let story642=null,storyKey642='',shotIndex642=0;
  function openShot(){
   const n=routeNumber=abs(shots[index]);
-  status552.textContent='Room '+(index+1)+' / '+shots.length+' · Seed '+worldSeed;
+  status552.textContent=(pref.exhibition?'Exhibition · Room '+(n-exhibitStart642+1):'Room '+(index+1)+' / '+shots.length)+' · Seed '+worldSeed;
   for(let k=max(2,n-1);k<=min(exitAt-1,n+1);k++)realizeRoom(k);
   const r=destinationFor(n),l=links[deckIndex(n)];
+  const key642=[r.group?.id,n,pref.fly,pref.cast,pref.first].join('|');
+  if(storyKey642!==key642){story642=exhibitionStory642(roomEditorial642(r),r,n,pref);storyKey642=key642}
+  shotIndex642=exhibitionBeat642(story642,clamp(age/pref.roomSeconds)).index;
+  const shot642=story642[shotIndex642];angle=shot642.angle;
   if(wood319?.upper319)wood319.routeProfile=n===canopyVisit319?wood319.upper319:wood319.lower319;
   // A room has three compositions. Reframe the same beat after rotation.
   const upright=camera.aspect<1;
   const wide=angle===2&&frame457(l,camera.aspect,upright?77:63);
-  const fly=pref.fly&&angle===1,first=fly&&pref.first&&index%2===0;
-  const reverse=angle===2,style495=mix487(r.detailSeed^Math.imul(n,7919));
-  const side=(index+(style495>>>15))%2?1:-1;
+  const fly=pref.fly&&shot642.role==='flight',first=fly&&pref.first&&n%2===0;
+  const reverse=shot642.role==='return',style495=mix487(r.detailSeed^Math.imul(n,7919));
+  const side=(n+(style495>>>15))%2?1:-1;
   const z=mix(r.front,r.back,reverse?.84:angle===1?.29:.075);
   const x=routeCenter(z),y=routeElevation(z),rise=r.kind==='hanging';
   const depth=min(r.len*.41,upright?30:39);
@@ -96676,7 +96940,20 @@ function startSaver457(){
   // An unoccupied lens can favor a real water feature or a lit island.
   // Only use subjects with a clear line across the room, within the lens.
   let subject495=false;
-  if(angle===1&&!fly){
+  // Feature lenses replace the old unbounded global water/bed scan.
+  // If blocked, use the existing route-aligned view.
+  const featureRole642=['detail','overlook','monument','reveal'].includes(shot642.role);
+  const feature642=!wide&&!fly&&!pref.cast&&featureRole642&&exhibitionLens642(r,shot642.role,side,upright,eye);
+  if(feature642){
+   eye.copy(feature642.eye);aim.copy(feature642.aim);subject495=true;
+   view=shot642.role==='detail'?[side*.025,-.016,.025,0,upright?-8:-12]:
+    shot642.role==='overlook'?[side*.022,-.018,.024,0,-3]:[side*.055,-.02,.035,0,-4]
+  }else if(featureRole642&&angle===1){
+   const shift=side*(upright?.85:1.8);
+   if(guideRoomClear(r,x+shift-r.cx,z,eye.y-H,.75))eye.x+=shift;
+   aim.y+=upright?2:1;
+   view=[side*.053,.052,-.032,-side*.28,upright?-8:-10]
+  }else if(angle===1&&!fly){
    // Plan a view across a real opening once per shot. Keep the rider
    // pass and bridge lenses separate, and retain the pool fallback.
    let gallery556=null;
@@ -96749,10 +97026,10 @@ function startSaver457(){
    view=[view[0],view[1],view[2],slide,view[4]]
   }
   // Use the Director's checked bank angle for a framed pass between wides.
-  const pass=angle===1&&pref.cast&&!fly&&waterFrame457(r,r.front-max(15,r.len*.15));
+  const pass=shot642.role==='pass'&&pref.cast&&!fly&&waterFrame457(r,r.front-max(15,r.len*.15));
   if(pass){eye.copy(pass.eye);aim.copy(pass.aim);view=[0,0,0,0,0]}
-  const track=!wide&&!fly&&!pass&&reveal550(r,eye,aim,side,upright,reverse);
-  scene457={wide,fly,first,eye,aim,r,view,subject495,track,pass};
+  const track=!wide&&!fly&&!pass&&!feature642&&reveal550(r,eye,aim,side,upright,reverse);
+  scene457={wide,fly,first,eye,aim,r,view,subject495,track,pass,role642:shot642.role};
   // Keep the room's fixture selection tied to the composition during a
   // crossing. Release it for travelling lenses and ordinary empty views.
   holdLights523(!fly&&(pref.cast||wide)?scene457:null);
@@ -96783,26 +97060,19 @@ function startSaver457(){
   const delta=last&&!still?max(0,(now-last)/1000):0;last=now;
   if(!ahead552)age+=delta;else opening552+=delta;
   if(age>=pref.roomSeconds&&!still){advance();return}
-  // Allow more time for height to read, or for the narrower detail in a
-  // smaller garden. The three intervals still sum to the user's duration.
-  const room495=scene457.r,portion495=clamp(age/pref.roomSeconds);
-  const scale495=smooth(max(room495.h,room495.len*.22),25,48);
-  const first495=.35+.036*scale495,last495=.64+.02*scale495;
-  const beat=min(2.999999,portion495<first495?portion495/first495:
-   portion495<last495?1+(portion495-first495)/(last495-first495):2+(portion495-last495)/(1-last495));
-  const wanted=Math.floor(beat);
+  const portion642=clamp(age/pref.roomSeconds),beat642=exhibitionBeat642(story642,portion642),wanted=beat642.index;
   edit488.age+=min(delta,.12);
-  if(wanted!==angle){
-   const old=scene457;angle=wanted;openShot();last=now;
+  if(wanted!==shotIndex642){
+   const old=scene457;openShot();last=now;
    if(old&&delta<.55&&!still&&!old.fly&&!scene457.fly){
-    const short=angle===2&&(scene457.wide||motif322(old.r)===2);
-    const kind=angle===1&&motif322(old.r)===0?'light':'dissolve';
-    transition488(kind,min(pref.roomSeconds*.085,short?1.55:kind==='light'?1.85:2.2))
+    const short=scene457.wide||motif322(old.r)===2;
+    // Cached previous image, not an additional live scene render.
+    transition488('dissolve',min(pref.roomSeconds*.065,short?1.25:1.8))
    }else clear488()
   }
   const dt=min(.1,delta);time+=dt;frame++;
   const {wide,fly,first,eye,aim,r,track,pass}=scene457;
-  const u=clamp(beat-angle),t=.5*u+.25*(1-cos(PI*u));
+  const u=beat642.u,t=.5*u+.25*(1-cos(PI*u));
   const z=pass?mix(pass.start,pass.end,t):wide?mix(wide.start,wide.end,t):mix(r.front,r.back,fly?mix(.14,.80,t):pref.cast?mix(.035,.72,t):clamp((r.front-eye.z)/r.len,.05,.95));
   priorPosition.copy(player);player.set(routeCenter(z),routeElevation(z),z);
   if(!dt)priorPosition.copy(player);
@@ -96823,9 +97093,10 @@ function startSaver457(){
    const moving=pref.pan&&!wide&&!pass;
    // Delay the opening reveal, then leave the last third of the closing
    // wide still. Short room durations leave enough time for the move.
-   const hold=angle===2?.36:angle===0?.24:.16;
-   const lead=angle===0?max(.105,opening552/(pref.roomSeconds*first495)):.06;
-   const phase=clamp((u-lead)/(1-lead-hold*min(1,pref.roomSeconds/36)));
+   const last642=shotIndex642===story642.length-1,hold=last642?.39:angle===0?.25:.19;
+   const span642=story642[shotIndex642].hi-story642[shotIndex642].lo;
+   const lead=shotIndex642===0?min(.42,max(.105,opening552/(pref.roomSeconds*span642))):.06;
+   const phase=clamp((u-lead)/max(.13,1-lead-hold*min(1,pref.roomSeconds/36)));
    const ease=phase*phase*phase*(10+phase*(6*phase-15));
    camera.position.copy(eye);
    if(moving&&track){
