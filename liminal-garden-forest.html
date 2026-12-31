@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 627</title>
+<title>ForeverWalls · Beta 629</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -1461,7 +1461,7 @@ body:has(#cosmic-end:not([hidden])) :is(#opts,#full-view,#toggle-ui,#enter-heads
  .air-id .air-kind622{flex:0 0 17px;width:17px;height:17px;opacity:.84}
  .air-id :is(.air-title,.air-by)::after{flex:none;margin-left:0}
 
-/* Beta 627: readable speaker identity, fixed top alignment and full-face reply fill. */
+/* Beta 629: readable speaker identity, fixed top alignment and full-face reply fill. */
 #hud :is(#counsel,#invite,#orb-line,#eye-caption,#film-text) small,#hud #speaker595{display:none!important}
 #hud :is(#counsel,#invite,#orb-line,#eye-caption)[data-turn599]:not([hidden]){
  justify-content:flex-start!important;align-items:center
@@ -1834,7 +1834,7 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 #art607 .artGrip625{position:absolute;right:-10px;bottom:-10px;width:24px;height:24px;border:2px solid #19333b;background:#d3f4df;border-radius:50%;cursor:nwse-resize;touch-action:none}
 #art607 .artEdit625{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #art607 .artEdit625 label{display:flex;gap:5px;align-items:center;min-height:36px}
-#art607 .artColors625 input{width:100%;height:34px;padding:2px;background:#1d3941;border:1px solid #729b9b;border-radius:7px}
+#art607 .artColors625 input,#art607 .artPanel628 input[type=color]{width:100%;height:34px;padding:2px;background:#1d3941;border:1px solid #729b9b;border-radius:7px}
 #art607 #artReset625{min-height:36px;font-size:12px;padding:6px 10px}
 #art607 .artFooter{display:grid;gap:12px;min-width:0;padding:12px 2px 2px}
 #art607 strong{font:24px/1.15 Georgia,serif;color:#ffdfae;display:block;overflow-wrap:anywhere}
@@ -1852,6 +1852,38 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 #art607 button[data-save]{background:#b4e4d2;color:#123136}
 #art607 :is(button,select):focus-visible{outline:2px solid #ffdeb4;outline-offset:2px}
 @media(orientation:landscape) and (min-width:600px){#art607[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px);gap:15px;align-items:center;width:min(94vw,calc(88dvh + 250px),850px)}#art607 .artStage625{width:min(100%,86dvh)}#art607 .artFooter{padding:0}}
+/* Beta 629: artwork-first viewer; export controls live in four compact panels. */
+#art607[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:center;justify-items:stretch;width:min(96vw,calc(92dvh - 63px),680px);max-width:96vw;max-height:96dvh;overflow:hidden;padding:10px}
+#art607 .artStage625{width:100%;max-width:100%;min-height:0;margin:auto;align-self:center}
+#art607 .artFooter{display:grid;min-height:0;gap:8px;padding:0}
+#art607 .commands{margin:0;gap:8px}
+#art607 button[data-edit-export]{background:#b4e4d2;color:#123136}
+#art607 .commands button,#art607 .artTabs628 button{text-align:center;justify-content:center}
+#art607:not(.artExport628) .artFooter{grid-template-rows:auto}
+#art607.artExport628[open]{width:min(96vw,480px);height:min(94dvh,790px);grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+#art607.artExport628 .artStage625{width:min(100%,34dvh);align-self:center;justify-self:center}
+#art607 .artControls623{gap:7px;min-height:0;overflow:visible}
+#art607 .artTabs628{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#art607 .artTabs628 button{padding:6px 2px;font-size:12px;min-height:40px}
+#art607 .artTabs628 button[aria-selected=true]{background:#c7b4e9;color:#211b30;border-color:#e4d4ff}
+#art607 .artTabs628 button:disabled{opacity:.34;cursor:default}
+#art607 .artPanels628{min-height:0;max-height:32dvh;overflow:auto;overscroll-behavior:contain}
+#art607 .artPanel628:not([hidden]){display:grid;gap:6px;padding:2px}
+#art607 .artPanel628 label{font-size:13px}
+#art607 .artPanel628 select{min-height:42px}
+#art607 .artPanel628>div:not([hidden]){display:grid;gap:5px}
+#art607 .artPanel628 .artEdit625:not([hidden]){display:flex}
+#art607 .artMeta623{display:none}
+#art607 .artSize623{margin:0;text-align:center;font-size:12px}
+#art607 .artFooter .commands{grid-template-columns:1fr 1fr}
+@media(orientation:landscape) and (min-width:600px){
+ #art607.artExport628[open]{width:min(96vw,950px);height:min(94dvh,740px);grid-template-columns:minmax(0,1fr) minmax(224px,300px);grid-template-rows:minmax(0,1fr);gap:14px;align-items:center}
+ #art607.artExport628 .artStage625{width:min(100%,82dvh)}
+ #art607.artExport628 .artFooter{align-self:center}
+ #art607 .artPanels628{max-height:calc(94dvh - 135px)}
+}
+@media(max-height:480px) and (orientation:portrait){#art607.artExport628 .artStage625{width:min(100%,25dvh)}#art607 .artPanels628{max-height:32dvh}}
+
 #splash499 #audioSong607{display:block;width:100%;color:#ffdfa7;background:#233d45;border-color:#ae9d73;margin-top:5px}
 #options #gameSong607{scroll-margin-top:90px}
 
@@ -95907,10 +95939,10 @@ window.brandCover625=(canvas,n)=>{
 };
 function inspect607(n){
  const box=document.createElement('dialog'),title=title586(n),performer=actName586(n);
- box.id='art607';box.setAttribute('aria-label','Album art export for '+title+' by '+performer);
+ box.id='art607';box.setAttribute('aria-label','Album artwork for '+title+' by '+performer);
  const opt=(v,label)=>'<option value="'+v+'">'+label+'</option>';
  const positions=['top','middle','bottom'].flatMap(v=>['left','center','right'].map(h=>opt(v+'-'+h,(v==='middle'?'Middle':v[0].toUpperCase()+v.slice(1))+' '+h))).join('');
- box.innerHTML='<div class="artStage625"><canvas width="1200" height="1200" role="img" aria-label="Export preview"></canvas><div class="artHandles625"></div></div><div class="artFooter"><div class="artMeta623"><strong></strong><small></small></div><div class="artControls623"><label for="artLayout623">Export layout</label><select id="artLayout623"><option value="only">Album only</option><option value="frame">Album in frame</option><option value="overlay">Text on album</option></select><div id="artText623" hidden><label for="artTextMode623">Text on artwork</label><select id="artTextMode623"><option value="both">Song &amp; artist</option><option value="song">Song only</option><option value="artist">Artist only</option></select></div><div id="artDesign624" hidden><div class="artPair624"><div data-style-role="song"><label for="artStyle624">Song style</label><select id="artStyle624">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div><div data-style-role="artist"><label for="artArtistStyle627">Artist style</label><select id="artArtistStyle627">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div></div><div class="artPair624"><div><label for="artPlace624">Placement</label><select id="artPlace624">'+positions+'</select></div><div id="artFramePlace624" hidden><label for="artFrame624">Caption</label><select id="artFrame624">'+opt('bottom-center','Below art')+opt('top-center','Above art')+'</select></div><div data-finish-role="song"><label for="artFinish624">Song finish</label><select id="artFinish624">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div><div data-finish-role="artist"><label for="artArtistFinish627">Artist finish</label><select id="artArtistFinish627">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div></div><div class="artPair624 artColors625"><div data-color-role="song"><label for="artSongColor625">Song color</label><input type="color" id="artSongColor625"></div><div data-color-role="artist"><label for="artArtistColor625">Artist color</label><input type="color" id="artArtistColor625"></div></div><div class="artEdit625"><label><input id="artMove625" type="checkbox"> Move &amp; resize text</label><button type="button" id="artReset625">Reset text</button></div></div><small class="artSize623">Preview · 1200 × 1200 PNG</small><div class="commands"><button type="button" data-save>Export PNG</button><button type="button" data-done autofocus>Done</button></div></div></div>';
+ box.innerHTML='<div class="artStage625"><canvas width="1200" height="1200" role="img" aria-label="Export preview"></canvas><div class="artHandles625"></div></div><div class="artFooter"><div class="artMeta623"><strong></strong><small></small></div><div class="artControls623"><label for="artLayout623">Export layout</label><select id="artLayout623"><option value="only">Album only</option><option value="frame">Album in frame</option><option value="overlay">Text on album</option></select><div id="artText623" hidden><label for="artTextMode623">Text on artwork</label><select id="artTextMode623"><option value="both">Song &amp; artist</option><option value="song">Song only</option><option value="artist">Artist only</option></select></div><div id="artDesign624" hidden><div class="artPair624"><div data-style-role="song"><label for="artStyle624">Song style</label><select id="artStyle624">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div><div data-style-role="artist"><label for="artArtistStyle627">Artist style</label><select id="artArtistStyle627">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div></div><div class="artPair624"><div><label for="artPlace624">Placement</label><select id="artPlace624">'+positions+'</select></div><div id="artFramePlace624" hidden><label for="artFrame624">Caption</label><select id="artFrame624">'+opt('bottom-center','Below art')+opt('top-center','Above art')+'</select></div><div data-finish-role="song"><label for="artFinish624">Song finish</label><select id="artFinish624">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div><div data-finish-role="artist"><label for="artArtistFinish627">Artist finish</label><select id="artArtistFinish627">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div></div><div class="artPair624 artColors625"><div data-color-role="song"><label for="artSongColor625">Song color</label><input type="color" id="artSongColor625"></div><div data-color-role="artist"><label for="artArtistColor625">Artist color</label><input type="color" id="artArtistColor625"></div></div><div class="artEdit625"><label><input id="artMove625" type="checkbox"> Move &amp; resize text</label><button type="button" id="artReset625">Reset text</button></div></div><small class="artSize623">Preview · 1200 × 1200 PNG</small><div class="commands"><button type="button" data-edit-export>Export…</button><button type="button" data-save hidden>Save PNG</button><button type="button" data-done autofocus>Done</button></div></div></div>';
 
  box.querySelector('strong').textContent=title;
  box.querySelector('.artMeta623 small').textContent=performer;
@@ -95920,7 +95952,35 @@ function inspect607(n){
  const style=box.querySelector('#artStyle624'),place=box.querySelector('#artPlace624'),framePlace=box.querySelector('#artFrame624'),finish=box.querySelector('#artFinish624');
  const artistStyle=box.querySelector('#artArtistStyle627'),artistFinish=box.querySelector('#artArtistFinish627');
  const d=albumDesign625(n),handles=box.querySelector('.artHandles625'),edit=box.querySelector('#artMove625'),songColor=box.querySelector('#artSongColor625'),artistColor=box.querySelector('#artArtistColor625');
- let custom={},palette={},boxes={},active=null;
+ let custom={},palette={},boxes={},active=null,exporting=false,page='layout';
+ const controls=box.querySelector('.artControls623'),design=box.querySelector('#artDesign624'),modeWrap=box.querySelector('#artText623'),size=box.querySelector('.artSize623'),exportButton=box.querySelector('[data-edit-export]');
+ const tabs=document.createElement('div');tabs.className='artTabs628';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Export settings');
+ const panels=document.createElement('div');panels.className='artPanels628';
+ const group={};
+ for(const [key,label] of [['layout','Layout'],['song','Song'],['artist','Artist'],['position','Position']]){
+  const bt=document.createElement('button');bt.type='button';bt.textContent=label;bt.dataset.page=key;bt.setAttribute('role','tab');bt.id='artTab628-'+key;bt.setAttribute('aria-controls','artPanel628-'+key);tabs.append(bt);
+  const panel=document.createElement('div');panel.className='artPanel628';panel.id='artPanel628-'+key;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',bt.id);panels.append(panel);group[key]=panel;
+  bt.onclick=()=>{page=key;sync628()}
+ }
+ group.layout.append(layout.previousElementSibling,layout,modeWrap);
+ for(const role of ['song','artist']){
+  group[role].append(design.querySelector('[data-style-role="'+role+'"]'),design.querySelector('[data-finish-role="'+role+'"]'),design.querySelector('[data-color-role="'+role+'"]'))
+ }
+ group.position.append(place.parentElement,framePlace.parentElement,design.querySelector('.artEdit625'));
+ design.remove();controls.append(tabs,panels);
+ const footer=box.querySelector('.artFooter');footer.append(size,box.querySelector('.commands'));
+ function sync628(){
+  const hasText=layout.value!=='only',overlay=layout.value==='overlay';
+  const enabled={layout:true,song:hasText&&(!overlay||mode.value!=='artist'),artist:hasText&&(!overlay||mode.value!=='song'),position:hasText};
+  if(!enabled[page])page='layout';
+  for(const bt of tabs.children){const selected=bt.dataset.page===page;bt.disabled=!enabled[bt.dataset.page];bt.setAttribute('aria-selected',String(selected));group[bt.dataset.page].hidden=!selected}
+  controls.hidden=!exporting;size.hidden=!exporting;exportButton.hidden=exporting;save.hidden=!exporting;
+  box.classList.toggle('artExport628',exporting);done.textContent=exporting?'Back':'Done';
+  handles.hidden=!exporting||!edit.checked||!hasText||page!=='position';
+ }
+ function enter628(){exporting=true;page='layout';sync628();tabs.firstElementChild.focus()}
+ function leave628(){exporting=false;page='layout';edit.checked=false;custom={};palette={};layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;framePlace.value='bottom-center';updateColors();render();exportButton.focus()}
+ exportButton.onclick=enter628;
  layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;
  function updateColors(){
   songColor.value=palette.song||coverStyles624[style.value].colors[0];
@@ -95929,7 +95989,7 @@ function inspect607(n){
  const render=()=>{
   const overlay=layout.value==='overlay',frame=layout.value==='frame';
   box.querySelector('#artText623').hidden=!overlay;
-  box.querySelector('#artDesign624').hidden=!overlay&&!frame;
+
   place.parentElement.hidden=!overlay;framePlace.parentElement.hidden=!frame;
   for(const role of ['song','artist']){
    const hide=overlay&&mode.value!=='both'&&mode.value!==role;
@@ -95940,7 +96000,7 @@ function inspect607(n){
   box.querySelector('[data-color-role="artist"]').hidden=overlay&&mode.value==='song';
   boxes=coverExport623(cn,source,title,performer,layout.value,mode.value,style.value,frame?framePlace.value:place.value,finish.value,custom,palette,artistStyle.value,artistFinish.value);
   cn.setAttribute('aria-label','Preview: '+layout.selectedOptions[0].textContent+(overlay?' · '+mode.selectedOptions[0].textContent:'')+(overlay||frame?' · '+style.selectedOptions[0].textContent:''));
-  handles.hidden=!edit.checked||layout.value==='only';
+  sync628();
   for(const key of ['song','artist']){
    let item=handles.querySelector('[data-part="'+key+'"]'),r=boxes[key];
    if(!r){if(item)item.hidden=true;continue}
@@ -95976,7 +96036,8 @@ function inspect607(n){
    link.href=url;box.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
   },'image/png')
  };
- done.onclick=()=>box.close();
+ done.onclick=()=>exporting?leave628():box.close();
+ box.oncancel=e=>{if(exporting){e.preventDefault();leave628()}};
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
  box.onclose=()=>box.remove();
  box.onkeydown=e=>e.stopPropagation();
@@ -100864,8 +100925,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const d=src.detune;
   // Accents and occasional upward arrivals bend into the centre of
   // the note. Short, hard attacks settle from a slightly sharp pitch.
-  const pull=held&&(accent||len>.61&&code<.36);
-  const slide=linked&&held&&up&&legato<=3&&code>.48;
+  const pull=held&&(accent||!comet603&&len>.61&&code<.36);
+  const slide=linked&&held&&up&&legato<=3&&code>(comet603?.80:.48);
   const depth=slide?legato*100:pull?(accent?120:75)+code*39:0;
   if(depth){
    const span=Math.min(len*.29,slide?.067:.124);
@@ -103036,6 +103097,10 @@ function liveScore(c,out,preview=null,gameOptions=null){
  }
  function cosmicAtmosphere(t,step,bar,state){
   if(!p.spaceFx)return;
+  if(comet603&&active605(bar)&&!baseParams.skyVoice){
+   if(state.extreme&&state.arrival&&state.k===0)astralChime(t,bar,step);
+   return
+  }
   const random=drumRandom(state.measure+0xd7ea),k=state.k;
   if(state.breakdown){if(step%32===0&&!active605(bar))nebulaPad(t,bar);if(k===9&&state.measure%2===1)astralChime(t,bar,step);return}
   if(step%32===0&&!active605(bar))nebulaPad(t,bar);
@@ -104028,6 +104093,96 @@ function liveScore(c,out,preview=null,gameOptions=null){
  // Comet City only: develop a guitar riff around its actual chord grid.
  // Keep the title's attack positions and the pianist's answers intact.
  // Anticipations are short and directional; the phrase's goal stays put.
+ function cometAttack628(bar,events,depth,stage,busy,rest,deep){
+  // Apply to the two-measure guitar planner only. Preserve every melody pitch
+  // and existing attack location, with more space after short picked entrances.
+  const b=bar-first577,cycle=((b%8)+8)%8,rotation=Math.floor(lift576(trackSeed^0x628a)*8);
+  const breath=rest||deep&&depth<2||busy<.18;
+  for(const a of events)if(!a.keys)a.bend=false;
+  if(breath)return;
+  for(let m=0;m<2;m++){
+   const line=events.filter(a=>!a.keys&&a.pos>=m*16&&a.pos<(m+1)*16).sort((a,c)=>a.pos-c.pos);
+   if(!line.length)continue;
+   const f=line[0],shape=(cycle*2+m+rotation)%8;
+   // One sustained entrance in four measures; straight singing tone is
+   // distinct from a full bend. Short openings preserve the title's attack.
+   if(shape!==1&&shape!==5&&f.duration>2.1){
+    const next=line[1],room=next?next.pos-f.pos:f.duration;
+    f.duration=Math.min(f.duration,room*.88,[2.0,5.0,2.7,1.7,3.2,5.5,2.2,3.5][shape]);
+   }
+   if(shape===5&&f.duration>=3.5)f.bend=true;
+   // Deliberate sustained answer at some phrase cadences, never both ends
+   // of the same measure; retain the guitarist's expressive signature.
+   const last=line.at(-1);
+   if(shape===3&&last!==f&&last.duration>=3.4&&last.pos%16>=8)last.bend=true;
+  }
+ }
+ function cometCadence629(bar,events,states,depth,busy,rest,deep,add){
+  if(!busy||rest||deep&&depth<2||!p.lead||p.activity<18)return;
+  const b=bar-first577;
+  const pc=n=>(n%12+12)%12;
+  const valid=q=>q>=0&&q<32&&!states[Math.floor(q)]?.roll&&!states[Math.floor(q)]?.drumSolo&&
+   !states[Math.floor(q)]?.breakdown&&!['handoff','drum','ease'].includes(states[Math.floor(q)]?.kind);
+  const ordered=events.slice().sort((a,c)=>a.pos-c.pos);
+  const g=ordered.filter(a=>!a.keys);
+  if(!g.length)return;
+  function stable(ch,near,rootFirst){
+   const tones=[ch.root,pc(ch.root+3),pc(ch.root+4),pc(ch.root+7)].filter(n=>ch.pcs.includes(n));
+   const candidates=tones.length?tones:ch.pcs;
+   return target605(ch,near,56,87,rootFirst?[ch.root]:candidates)
+  }
+  // A dominant pickup closes the previous question on the downbeat of the
+  // new chord. Never change the written opening head; keys keep their own line.
+  if(b>0&&b%2===0&&g[0]===ordered[0]&&g[0].pos<=3&&valid(g[0].pos)){
+   const f=g[0],ch=ch605(bar,f.q),strong=b%4===0;
+   // Prefer a root at the large return and a nearby third or fifth otherwise.
+   f.n=stable(ch,f.n,strong);
+   f.bend=false;f.v=Math.max(f.v,.92);
+   const next=ordered[1];
+   if(next&&next.pos-f.pos>.35)f.duration=Math.min(next.pos-f.pos-.10,Math.max(f.duration,strong?2.5:1.6));
+  }
+  // Every second group yields a closed answer; larger closing phrases
+  // reserve more silence. Keep the actual harmonic grid exactly as scored.
+  if(b%2!==1)return;
+  const lastH=ch605(bar,31),nextH=ch605(bar+1,0);
+  const dom=pc(lastH.root-nextH.root)===7&&/^7|^9|^13/.test(lastH.quality);
+  const targetAt=b%4===3?27:28;
+  const tail=g.filter(a=>a.pos>=21);
+  // Do not interrupt a keyboard answer or write across a drum spotlight.
+  if(ordered.some(a=>a.keys&&a.pos>=21)||!valid(targetAt)||!valid(targetAt-1)||!tail.length)return;
+  if(depth===0){
+   const f=tail.at(-1),ch=ch605(bar,f.q);
+   if(valid(f.pos)){
+    f.n=stable(ch,f.n,b%4===3&&ch.root===lastH.root);
+    f.duration=Math.min(f.duration,Math.max(.35,30-f.pos));f.bend=false;f.v=Math.max(.91,f.v)
+   }
+   return
+  }
+  const first=tail[0],prior=ordered.filter(a=>a.pos<21).at(-1);
+  const near=tail.at(-1).n,goal=dom?target605(lastH,near,56,87,[pc(lastH.root+4),pc(lastH.root+10)]):
+    stable(lastH,near,b%4===3);
+  // On the turnaround use a guide tone of V, not an unresolved altered
+  // extension. Otherwise land on the sounding chord's root/third/fifth.
+  for(let i=events.length-1;i>=0;i--)if(!events[i].keys&&events[i].pos>=21)events.splice(i,1);
+  if(prior)prior.duration=Math.min(prior.duration,Math.max(.35,21-prior.pos-.10));
+  const start=Math.max(21,Math.min(24,first.pos)),room=targetAt-start;
+  const dir=(prior?.n??first.n)>goal?-1:1;
+  const count=busy>.72&&depth>=2&&room>=3?4:room>=2?2:1,inc=room/count;
+  // Short directional pickups, ending with a true chord tone. The last
+  // pickup is a neighbour of the goal, never a second unresolved flourish.
+  let line=[];
+  for(let i=count-1;i>=0;i--){
+   const t=start+i*inc,ch=ch605(bar,Math.floor(t));
+   let n=walk605(ch,goal,-dir*(count-i));
+   if(i===count-1&&depth>=2&&busy>.75)n=goal-dir;
+   if(n===goal)n=walk605(ch,goal,-dir);
+   line.unshift({t,n})
+  }
+  if(line.every(a=>valid(a.t)&&a.n>=54&&a.n<=93)){
+   for(let i=0;i<line.length;i++)add(line[i].t,line[i].n,inc*.82,.72+i*.045,false,false)
+  }
+  add(targetAt,goal,b%4===3?2.6:2.25,.97,false,false);
+ }
  function cometPhrasing613(bar,events,states,depth,stage,busy,rest,deep,add){
   if(!comet603||!busy||rest||deep&&depth<2||!p.lead||p.activity<18)return;
   const b=bar-first577,head=depth<=1||depth===2&&b%2===0,opening=head&&b%4===0;
@@ -104126,7 +104281,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
  function cometKeys614(group,stage,mood,rest,breath,deep,keyboard){
   const warm=rest||breath||deep||mood<40;
   const pick=lift576(trackSeed^Math.imul(Math.floor(group/2)+1,0x61431));
-  return {lead:!keyboard&&warm&&pick<.68?'piano':'reed',comp:warm||keyboard||pick<.36?'piano':'reed'}
+  return {lead:!keyboard&&warm&&pick<.68?'piano':'reed',comp:warm||keyboard||pick<.84?'piano':'reed'}
  }
  // Keep guide tones and title melody intact; enrich only keyboard voicings.
  function cometVoicing614(ch,melody,group,q,expanded){
@@ -104290,6 +104445,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
    head606(bar,10,depth,add)
   }
   cometPhrasing613(bar,events,states,depth,stage,busy,rest,deep,add);
+  cometAttack628(bar,events,depth,stage,busy,rest,deep);
+  cometCadence629(bar,events,states,depth,busy,rest,deep,add);
   events.sort((a,b)=>a.pos-b.pos);
   for(let i=0;i<events.length;i++){
    const a=events[i],nxt=events[i+1],q=a.q,slot=slots[q];
@@ -104365,18 +104522,19 @@ function liveScore(c,out,preview=null,gameOptions=null){
   }
   const sync=p.ensembleSync>0&&p.activity>0&&hit&&((group+stage)%2||k>7);
   const extra=stage>0&&p.activity>48&&k===(q<16?7:14)&&(group+stage)%3===2;
-  if(p.piano&&!fill&&!muted&&(change||sync||extra)&&(!plan.keyboard||change)){
+  const warmComp628=!baseParams.keysVoice&&p.activity>0&&!plan.keyboard&&k===8&&!slot.lead.some(e=>e[4]);
+  if(p.piano&&!fill&&!muted&&(change||sync||extra||warmComp628)&&(!plan.keyboard||change)){
    const ride=plan.keyboard||slot.lead.some(e=>e[4]);
-   const v=(change?.055:extra?.040:.065)*(p.piano/80)*(ride?.62:1)*(plan.breath?.78:1)*(stage===2?1.18:1);
+   const v=(change?.064:extra?.040:warmComp628?.045:.065)*(p.piano/80)*(ride?.62:1)*(plan.breath?.78:1)*(stage===2?1.18:1);
     const melodic=slot.lead[0]?.[0],risk=stage>0&&p.activity>60&&(plan.keyboard||extra||change&&(group+q)%3===1);
     const voiced=plan.keys614?cometVoicing614(ch,melodic,group,q,risk):null;
-   stab605(now+.006,ch,v,beat*(change?(q===0?.96:.68):extra?.13:.24),sync,plan.keys614?.comp,voiced);
+   stab605(now+.006,ch,v,beat*(change?(q===0?1.65:1.23):warmComp628?.80:extra?.13:.28),sync,plan.keys614?.comp,voiced);
    bandPianoNotes+=3;
    if(sync&&slot.pocket){slot.accent=.76;slot.clear=true}
   }
   // Preserve the independent flying subdivisions, but leave the right
   // hand free to carry a solo. The high line answers only in real gaps.
-  if(!stage&&!slot.clear&&!fill&&p.activity>0&&p.arp&&(k===3||k===9||k===12)&&!slot.lead.length)
+  if(!stage&&!slot.clear&&!fill&&p.activity>0&&p.arp&&baseParams.skyVoice&&(k===3||k===9||k===12)&&!slot.lead.length)
    sparkle(t,ch.arp[(q+group)%5],q,.46)
  }
 
@@ -106236,7 +106394,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const chance=[.08,.02,.50,.74,.24,.63,.48,.76][vocab611.type]??.2,eligible=lift576(trackSeed^0x614987)<chance;
    const established=mounted&&(preview?previewMoving:templeMusic)&&!landing594h&&p.drums>=45&&p.bass>=40&&p.motion>=43&&(p.lead>=35||p.piano>=45)&&!baseParams.washVoice&&!blend589();
    const run=Math.max(0,Math.min(1,(flightStreak-18*beat)/(30*beat))),maturity=run*run*(3-2*run);
-   if(!established)washMix614=1;
+   if(comet603&&mounted&&(preview?previewMoving:templeMusic)&&!landing594h&&!baseParams.washVoice&&!blend589()&&first577>=0){
+    if(!menuPaused){
+     const age=Math.max(0,mixStep-first577*32),r=Math.min(1,age/40),fade=r*r*(3-2*r);
+     const intent=1-.95*fade;
+     washMix614+=(intent-washMix614)*(1-Math.exp(-Math.max(0,dt)/1.5))
+    }
+   }else if(!established)washMix614=1;
    else if(!menuPaused){
     const floor=.05+.40*lift576(trackSeed^0x614988),intent=eligible&&moving&&!mixState?.breakdown&&!crossing594t&&!extremeWanted?1-(1-floor)*maturity:1;
     washMix614+=(intent-washMix614)*(1-Math.exp(-Math.max(0,dt)/(intent<washMix614?5:2.6)))
