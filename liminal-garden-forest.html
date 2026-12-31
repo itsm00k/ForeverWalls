@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 621</title>
+<title>ForeverWalls · Beta 627</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -324,7 +324,7 @@ window.Sleeves607=(()=>{
  }
  function thumb(n){
   if(!cache.has(n)){
-   const cn=document.createElement('canvas');cn.width=cn.height=168;draw(cn,n);
+   const cn=document.createElement('canvas');cn.width=cn.height=168;draw(cn,n);if(window.brandCover625)window.brandCover625(cn,n);
    if(cache.size>=10)cache.delete(cache.keys().next().value);cache.set(n,cn)
   }
   return cache.get(n)
@@ -1434,15 +1434,80 @@ body.bench302 :is(#toggle-ui,#enter-headset,#opts,#full-view,#quick-camera,#quic
 #options #song-tools596 #audio-test{width:100%;justify-content:center!important}
 #start-screen .frontTools603{display:grid;grid-template-columns:minmax(0,1fr)}
 #start-screen .frontTools603 #start-music{position:static!important;width:100%!important;justify-content:center!important}
+</style><style>
+/* Arrival is a scenic resting state, not a full-screen configuration menu. */
+#cosmic-end:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);gap:7px!important;bottom:max(12px,env(safe-area-inset-bottom));width:min(92vw,390px);padding:10px 12px!important;max-height:min(76dvh,500px);background:#08131acb;border:1px solid #a7d8ca40;box-shadow:0 8px 26px #0004;border-radius:16px;align-items:center;overflow:auto}
+#cosmic-end .arrival622 h2{margin:0;color:#fff0d0;font:normal clamp(21px,5vw,28px)/1.13 Georgia,serif;letter-spacing:.015em}
+#cosmic-end .arrival-actions622,#cosmic-end .arrival-links622{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cosmic-end .arrival-actions622 button{grid-row:auto;grid-column:auto;min-width:0;width:100%;min-height:44px;box-sizing:border-box;border-radius:10px;padding:7px;font:650 14px system-ui}
+#cosmic-end #shareFinal614{background:#153039;color:#f4e4c4;border:1px solid #77958d}
+#cosmic-end #nextRun622{background:#b3efde;color:#0d2029;border:1px solid #c5f2e7}
+#cosmic-end details{min-width:0;grid-column:1/-1}
+#cosmic-end summary{cursor:pointer;color:#bcd6d3;font:600 12px/1.3 system-ui;min-height:32px;display:flex;align-items:center;justify-content:center;gap:6px}
+#cosmic-end summary::after{content:'⌄';font-size:16px}
+#cosmic-end details[open] summary::after{transform:rotate(180deg)}
+#cosmic-end .arrival-seeds622{display:grid;gap:12px;padding:8px 0;border-top:1px solid #a7d8ca30}
+#cosmic-end .arrival-seeds622 strong{font:500 13px/1.4 ui-monospace,monospace}
+#cosmic-end .arrival-links622 a{margin:0;min-height:42px;display:flex;align-items:center;justify-content:center}
+#cosmic-end aside{display:flex;justify-content:center;gap:2px 12px;padding-top:8px;grid-row:auto;grid-column:auto}
+#cosmic-end aside label{min-height:34px;font:12px system-ui}
+body:has(#cosmic-end:not([hidden])) :is(#opts,#full-view,#toggle-ui,#enter-headset,#quick-camera,#quick-tilt,#court-title){visibility:hidden!important}
+@media(max-height:460px) and (min-width:540px){
+ #cosmic-end:not([hidden]){width:min(86vw,520px);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 12px!important;padding:8px 12px!important}
+ #cosmic-end details:not([open]){grid-column:1/-1}
+}
+</style><style> .air-id :is(.air-title,.air-by){display:flex!important;align-items:center;gap:5px;justify-content:flex-start!important}
+ .air-id .air-name622{min-width:0;overflow-wrap:anywhere;text-align:left}
+ .air-id .air-kind622{flex:0 0 17px;width:17px;height:17px;opacity:.84}
+ .air-id :is(.air-title,.air-by)::after{flex:none;margin-left:0}
+
+/* Beta 627: readable speaker identity, fixed top alignment and full-face reply fill. */
+#hud :is(#counsel,#invite,#orb-line,#eye-caption,#film-text) small,#hud #speaker595{display:none!important}
+#hud :is(#counsel,#invite,#orb-line,#eye-caption)[data-turn599]:not([hidden]){
+ justify-content:flex-start!important;align-items:center
+}
+#hud :is(#counsel,#invite):not([hidden]){border:2px solid #e3a16b!important;min-height:0;box-shadow:0 5px 23px #0006}
+#hud #counsel.temple-line:not([hidden]),#hud #counsel[data-turn599="temple"]:not([hidden]){border-color:#f1a8a2!important}
+#hud :is(#invite,#orb-line):not([hidden]){border:2px solid #d5b6ee!important;box-shadow:0 5px 23px #0006}
+#hud :is(#counsel,#invite) :is(#speech,#question){align-content:start!important;text-align:center;flex-shrink:0;min-height:2.56em;margin:0!important}
+#hud #counsel.temple-line #speech{min-height:2.56em}
+#hud :is(#counsel,#invite) :is(#agree,#accept):not([hidden]){
+ background:linear-gradient(90deg,#cbb7ff 0 var(--reply-fill,0%),#fff9e7 var(--reply-fill,0%) 100%)!important;
+ color:#231934!important;border:2px solid #cbb7ff!important;border-radius:14px;min-height:64px;
+ margin-top:auto!important;position:relative;overflow:hidden;box-shadow:0 2px 7px #0004
+}
+#hud :is(#agree,#accept):disabled:not([hidden]){color:#231934!important}
+#hud :is(#counsel,#invite) :is(#agree,#accept).confirmed420:not([hidden]){
+ animation:replyShine626 var(--shine-duration626,.38s) ease-out both;
+ background:#cbb7ff!important;pointer-events:none
+}
+#hud :is(#agree,#accept).confirmed420:not([hidden])::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 22%,#fffdf7bc 46%,transparent 68%);
+ animation:replyGlint626 var(--shine-duration626,.38s) ease-out both
+}
+@keyframes replyShine626{0%{filter:brightness(1);opacity:1}35%{filter:brightness(1.18);opacity:1;box-shadow:0 0 16px #e3d4ff7a}100%{filter:brightness(1.02);opacity:0}}
+@keyframes replyGlint626{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+#hud #counsel.wizard594j:not([hidden]),#hud #eye-caption:not([hidden]){
+ background:linear-gradient(90deg,#cbb7ff 0 var(--voice-fill599,0%),#fff9e7 var(--voice-fill599,0%) 100%)!important;
+ color:#231934!important;border:2px solid #cbb7ff!important;text-shadow:none!important;box-shadow:0 5px 20px #0004
+}
+#hud #counsel.wizard594j #speech{color:#231934!important}
+#hud #eye-caption:not([hidden]){opacity:var(--eye-fade626,1);filter:brightness(var(--eye-shine626,1))}
+#hud #counsel.answer-tail594j #agree{animation:none!important;opacity:1!important}
+@media(max-height:480px){#hud :is(#counsel,#invite) :is(#agree,#accept):not([hidden]){min-height:48px}}
+@media(prefers-reduced-motion:reduce){#hud :is(#agree,#accept).confirmed420:not([hidden]){animation:none}#hud :is(#agree,#accept).confirmed420:not([hidden])::after{animation:none;display:none}}
 </style></head>
 <body><section id="cosmic-end" aria-label="Journey complete" hidden>
-<div><small>Temple seed</small><strong id="temple-phrase"></strong><a id="space-builder" href="#builder">Open Builder</a></div>
-<div class="endMusic593"><div class="pair593">
- <div><small>Song Seed</small><strong id="song-phrase"></strong></div>
- <div><small>Band Seed</small><strong id="band-phrase"></strong></div>
- </div><a id="space-music" href="#music">Open Music Lab</a></div>
-<aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
-<button type="button">New Run</button></section>
+ <div class="arrival622"><h2>Meadow Run</h2></div>
+ <div class="arrival-actions622"><button type="button" id="shareFinal614">Share</button><button type="button" id="nextRun622">New run</button></div>
+ <details id="arrivalDetails622"><summary>Journey details &amp; options</summary>
+  <div class="arrival-seeds622"><div><small>World seed</small><strong id="temple-phrase"></strong></div>
+   <div class="endMusic593"><div class="pair593"><div><small>Song seed</small><strong id="song-phrase"></strong></div><div><small>Artist seed</small><strong id="band-phrase"></strong></div></div></div></div>
+  <div class="arrival-links622"><a id="space-builder" href="#builder">Builder</a><a id="space-music" href="#music">Music Lab</a></div>
+  <aside><label><input type="checkbox">Cinematic mode</label><label><input type="checkbox">Endless mode</label><label><input type="checkbox">Skip straight to flight</label></aside>
+ </details>
+</section>
 
 <style>
 #start-screen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff9ea;background:transparent;overflow:auto}
@@ -1760,17 +1825,33 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 :is(#options,#start-screen) .song607[open]#gameSong607>summary,#start-screen #frontSong607[open]>summary{min-height:42px;grid-template-columns:1fr 18px;padding:7px 12px;background:#173034;border-color:#436a6a}
 .song607 .dock603,#frontSong607 #frontDock603{margin-top:8px}
 #start-screen #frontSong607 #entry603{width:100%;height:auto;margin:0;min-width:0;cursor:text}
-#art607{margin:auto;inset:0;border:1px solid #849997;border-radius:16px;padding:12px;background:#0b1c24;max-height:96dvh;width:min(90vw,614px,calc(100dvh - 138px));min-width:min(245px,90vw);color:#e6f1ed;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 54px #0009}
+#art607{box-sizing:border-box;margin:auto;inset:0;border:1px solid #849997;border-radius:16px;padding:12px;background:#0b1c24;max-height:94dvh;width:min(94vw,500px);color:#e6f1ed;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 54px #0009}
 #art607::backdrop{background:#030a13d9}
-#art607 canvas{width:100%;height:auto;display:block;border-radius:5px;touch-action:pan-y;cursor:auto;pointer-events:none}
-#art607 .artFooter{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 3px 2px;flex-wrap:wrap}
+#art607 .artStage625{position:relative;width:min(100%,42dvh);aspect-ratio:1;justify-self:center;margin:auto}
+#art607 canvas{width:100%;height:100%;display:block;border-radius:5px;pointer-events:none}
+#art607 .artHandles625{position:absolute;inset:0;touch-action:none;pointer-events:none}
+#art607 .artHandle625{position:absolute;box-sizing:border-box;border:1px dashed #fff;box-shadow:0 0 0 1px #122633;cursor:move;touch-action:none;pointer-events:auto;min-height:12px}
+#art607 .artGrip625{position:absolute;right:-10px;bottom:-10px;width:24px;height:24px;border:2px solid #19333b;background:#d3f4df;border-radius:50%;cursor:nwse-resize;touch-action:none}
+#art607 .artEdit625{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#art607 .artEdit625 label{display:flex;gap:5px;align-items:center;min-height:36px}
+#art607 .artColors625 input{width:100%;height:34px;padding:2px;background:#1d3941;border:1px solid #729b9b;border-radius:7px}
+#art607 #artReset625{min-height:36px;font-size:12px;padding:6px 10px}
+#art607 .artFooter{display:grid;gap:12px;min-width:0;padding:12px 2px 2px}
 #art607 strong{font:24px/1.15 Georgia,serif;color:#ffdfae;display:block;overflow-wrap:anywhere}
-#art607 small{font:500 15px/1.35 system-ui;color:#c4dedb;display:block;margin-top:3px}
-#art607 .commands{display:flex;gap:7px}
-#art607 button{font:600 14px system-ui;color:#edfff6;border:1px solid #729b9b;border-radius:9px;background:#1d3941;padding:8px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
-#art607 button:last-child{background:#b4e4d2;color:#123136}
-#art607 button:focus-visible{outline:2px solid #ffdeb4;outline-offset:2px}
-@media(max-height:470px) and (orientation:landscape){#art607[open]{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:15px;align-items:center;width:min(94vw,calc(90dvh + 166px))}#art607 .commands{flex-wrap:wrap}}
+#art607 small{font:500 14px/1.35 system-ui;color:#c4dedb;display:block;margin-top:3px}
+#art607 .artControls623,#art607 #artText623:not([hidden]){display:grid;gap:6px}
+#art607 [hidden]{display:none!important}
+#art607 #artDesign624:not([hidden]){display:grid;gap:6px}
+#art607 .artPair624{display:flex;flex-wrap:wrap;gap:8px}
+#art607 .artPair624>div{display:grid;gap:5px;flex:1 1 120px;min-width:0}
+#art607 .artPair624 select{min-width:0;font-size:14px}
+#art607 label{font:600 13px system-ui;color:#c4dedb}
+#art607 select{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid #729b9b;border-radius:9px;background:#1d3941;color:#edfff6;font:600 15px system-ui}
+#art607 .commands{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+#art607 button{font:600 14px system-ui;color:#edfff6;border:1px solid #729b9b;border-radius:9px;background:#1d3941;padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#art607 button[data-save]{background:#b4e4d2;color:#123136}
+#art607 :is(button,select):focus-visible{outline:2px solid #ffdeb4;outline-offset:2px}
+@media(orientation:landscape) and (min-width:600px){#art607[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px);gap:15px;align-items:center;width:min(94vw,calc(88dvh + 250px),850px)}#art607 .artStage625{width:min(100%,86dvh)}#art607 .artFooter{padding:0}}
 #splash499 #audioSong607{display:block;width:100%;color:#ffdfa7;background:#233d45;border-color:#ae9d73;margin-top:5px}
 #options #gameSong607{scroll-margin-top:90px}
 
@@ -2131,10 +2212,10 @@ Includes recent frames, seeds, settings and available hardware details even with
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
  <small id="menu-seed-status" role="status"></small><div class="fw-credits" style="margin-top:12px;text-align:center;color:#c1d8d4;font:13px/1.55 system-ui;text-shadow:0 1px 4px #05181b">Created by <a href="https://github.com/itsm00k" target="_blank" rel="noopener noreferrer" style="display:inline;min-height:0;padding:3px 0;border:0;background:none;color:#acead6;font:600 13px system-ui;text-decoration:underline;text-underline-offset:3px">@itsm00k on GitHub</a><br>Inspired by Glumlot’s <em style="color:#ffdbab">The Fold</em> series</div></section></dialog>
 <div id="hud"><div id="walk-cue" role="status" aria-live="polite" hidden><span class="cue-icon" aria-hidden="true"></span><span class="cue-copy"><span class="cue-context"></span><span class="cue-direction"></span></span></div><button id="quick-tilt" hidden aria-label="Tilt control" aria-pressed="false" aria-controls="tilt-control"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(27 12 12)"><rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M11 17.8h2"/></g><path d="M2 10a10 10 0 0 1 6-7M4.6 2.6 8 3 7 6.3M22 14a10 10 0 0 1-6 7m3.4.4L16 21l1-3.3"/></svg></button><label id="quick-camera" hidden title="Flight camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h2"/></svg><select id="quick-lens" aria-label="Flight camera">
-<option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option><option value="director">Director · Scenic</option><option value="still">Director · Stillness</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><small><strong>GHOULITH</strong></small><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit" title="Leave Cinematic mode and take control of this run" aria-label="Exit Cinematic mode and take control"><span>Exit<br>Cinematic</span></button></div><button id="auto-accept372" type="button" role="switch" aria-checked="true" aria-label="Auto-advance dialogue"><span>Auto-advance</span><span class="accept-track372" aria-hidden="true"><i></i></span></button><div id="film-text" hidden><span></span></div>
+<option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option><option value="director">Director · Scenic</option><option value="still">Director · Stillness</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit" title="Leave Cinematic mode and take control of this run" aria-label="Exit Cinematic mode and take control"><span>Exit<br>Cinematic</span></button></div><button id="auto-accept372" type="button" role="switch" aria-checked="true" aria-label="Auto-advance dialogue"><span>Auto-advance</span><span class="accept-track372" aria-hidden="true"><i></i></span></button><div id="film-text" hidden><span></span></div>
 <header><div id="name"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 30V15a12 12 0 0 1 24 0v15ZM7 30V15a8 8 0 0 1 16 0v15M15 29v-8m-5 0q5 0 5 5-5 0-5-5Zm10-4q-5 0-5 5 5 0 5-5Z"/><circle cx="15" cy="13" r="2"/></svg><div>ForeverWalls<small id="location">Forest sanctuary</small></div></div><div id="top-actions"><input type="checkbox" role="switch" id="film-start" autocomplete="off"><button id="new-world" title="Generate or revisit a world">✧ World</button><button id="sound" aria-pressed="false" title="Toggle water, splash and ambient sound">♫ Sound</button><button id="fly" aria-pressed="false" title="Toggle flight (F). VR: right stick up/down, right upper face button toggles flight; right lower face button switches Path / Free; left lower face button switches Auto / Manual.">✦ Fly</button><button id="vr" disabled><svg width="18" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/></svg><span>Checking VR</span></button></div></header>
 <div id="reticle" aria-hidden="true"></div><div id="speed-panel"><label for="flight-speed">Flight speed <output id="speed-value" for="flight-speed">16 m/s</output></label><input type="range" id="flight-speed" min="3" max="65" step="1" value="16" aria-label="Flight speed in meters per second"><label for="boost-speed">Boost speed <output id="boost-value" for="boost-speed">32 m/s</output></label><input type="range" id="boost-speed" min="17" max="100" step="1" value="32"><small>Hold B, Circle or Shift to accelerate.</small><small id="actual-speed">0.0 m/s actual</small><div id="guide-actions"><button id="guide-toggle" aria-pressed="true" title="G · Path / Free">Path</button><button id="cruise-toggle" aria-pressed="false" disabled title="Manual / Auto / Cinematic">Manual</button></div><small id="guide-note">Indoors: follow the route freely looking around.</small></div><div id="notice">Growing the garden…</div>
-<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><span id="speaker595" class="speaker595">You</span><p id="speech" aria-live="polite"></p><button id="agree">I cannot. They are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><small><strong>GHOULITH</strong></small><p id="question">Where is your home?</p><button id="accept">Meadow Run.</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span></div></footer>
+<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree">I cannot. They are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><p id="question">Where is your home?</p><button id="accept">Meadow Run.</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span></div></footer>
 <div id="hand-controls" hidden><div id="hand-hint" hidden></div><div class="hand-row hand-selectors"><button id="free-right" aria-pressed="false" title="Toggle right hand; hold X or controller D-pad right">R hand</button><button id="free-left" aria-pressed="false" title="Toggle left hand; hold Z or controller D-pad left">L hand</button></div></div>
 <div class="touch" id="stick"><div id="nub"></div></div><div id="flight-touch"><button id="rise">↑ Up</button><button id="sink">↓ Down</button><button id="beam-touch" title="Cast magical white light">✧ Light</button></div><button id="beam-standalone" class="touch" title="Cast magical white light">✧ Light</button>
 </div>
@@ -71143,7 +71224,7 @@ function catFlight418(dt,demand){
  }
  const t=trip418;
  if(t.distance<=.001&&demand<0&&!spaceEntered){trip418=null;return false}
- const speed=movie?mix(18,22,smooth(t.distance,0,52)):travelSpeed();
+ const speed=movie?mix(18,22,smooth(t.distance,0,52)):spaceEntered?clamp(travelSpeed(),14,22):travelSpeed();
  t.speed=mix(t.speed,speed*clamp(demand,-1,1),1-exp(-dt*5.7));
  if(t.join){
   const gap=t.join.distanceTo(player),amount=abs(t.speed)*dt;
@@ -71192,7 +71273,7 @@ function catFlight418(dt,demand){
  if(!spaceEntered&&p.y>=lip523+.38&&hatchAt(p.x,p.z)){
   enterCosmos();if(movie)cutTo('orbit')
  }
- if(t.distance>length-.01)t.distance=length;
+ if(t.distance>length-.01){t.distance=length;if(spaceEntered){player.copy(catPoint418(length));t.last.copy(player)}}
  return true
 }
 
@@ -73366,7 +73447,7 @@ function wizardGreeting594j(speaker){
   }
   counsel.classList.remove('gate-caption','upper-caption','temple-line','answer-tail594j');
   counsel.classList.add('wizard594j');
-  counsel.setAttribute('aria-labelledby','speaker595 speech')
+  counsel.setAttribute('aria-labelledby','speech')
  }
  if(!plea594j)return;
  const age=time-plea594j.start,span=plea594j.span;
@@ -74456,7 +74537,9 @@ function blocked(x,z,y=0,air=false){
 }
 function canFlyTo(x,z){if(spaceEntered&&player.y<lip523+.45&&!hatchAt(x,z))return false;return !blocked(x,z,player.y,true)&&player.y>=floorHeight(x,z)-.18}
 const card=document.getElementById('cosmic-end'),choices=[...card.querySelectorAll('input')];
-const nextRun=card.querySelector('button');
+const nextRun=card.querySelector('#nextRun622');
+const shareFinal622=card.querySelector('#shareFinal614');
+shareFinal622.onclick=()=>sharePopup614(shareFinal622,{n:songSeed,world:worldSeed,context:'pause'});
 nextRun.onclick=()=>{endless.checked=choices[1].checked;freshRun(choices[0].checked)};
 function enterCosmos(){
  spaceEntered=true;templeMusic=true;runPhase=null;
@@ -74496,7 +74579,7 @@ function checkEnding(){
  if(time-finale.reveal425<3)return;
  // The final arc decelerates. At minimum speed it lasts longer than the score.
  // Time out only a stalled path, never a rider who is still advancing.
- if((movie||autoGlide)&&trip418){
+ if(trip418&&finalRoom.cat418){
   const remaining=finalRoom.cat418.length-trip418.distance;
   if(remaining>.01){
    if(finale.left427==null||remaining<finale.left427-.001){
@@ -74515,9 +74598,9 @@ function checkEnding(){
  clearKeys();releaseMouse();setCruise(false);director420=false;autoCamera=false;angleMode=0;
  if(settings.open)settings.close();
  card.querySelector('#temple-phrase').textContent=seedWords(worldSeed);
- if(!card.querySelector('#shareFinal614')){const share=document.createElement('button');share.type='button';share.id='shareFinal614';share.textContent='Share journey';card.querySelector('#space-builder').after(share);share.onclick=()=>sharePopup614(share,{n:songSeed,world:worldSeed,context:'pause'})}
+
  finishSeeds593();card.querySelector('#space-builder').href='#builder-'+seedWords((roomSnapshot(roomByZ(player.z))||lastVisitedRoom)?.raw?.detailSeed??worldSeed);
- card.scrollTop=0;card.hidden=xrActive;hud.style.display='none';
+ card.querySelector('#arrivalDetails622').open=false;card.scrollTop=0;card.hidden=xrActive;hud.style.display='none';
  if(xrActive){toggleVRMenu(true);drawVRMenu()}
 }
 function finishSeeds593(){
@@ -76840,7 +76923,7 @@ function splash(t){
  rings.forEach((o,i)=>{let u=clamp((t-i*.19)/1.7);o.visible=u>0&&u<1;o.scale.set(.28+(washing361?1.25:surfacing?1.55:3.5)*u,.22+(washing361?.98:surfacing?1.17:2.44)*u,1);o.material.opacity=(washing361?.27:surfacing?.56:.78)*(1-u)**2});
  spray.forEach((o,i)=>{if(washing361){o.visible=false;return}let u=clamp((t-(surfacing?.64:0))/(.4+.53*(i%9)/9)),a=i*2.4,r=stage==='dive'?.26+u*(.89+.21*sin(i*4)):.16+u*(.64+.32*sin(i*4));o.visible=u>0&&u<1;o.position.set(r*cos(a),4*u*(1-u)*(stage==='dive'?.36+.52*(i%7)/7:.15+.49*(i%7)/7),r*sin(a))})
 }
-const askVR=mesh(scene,new T.PlaneGeometry(2.65,.62),new T.MeshBasicMaterial({map:texture((c,w,h)=>{c.fillStyle='rgba(9,25,39,.92)';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffe7bd';c.font='bold 24px sans-serif';c.fillText('GHOULITH',w/2,37);c.font='italic 46px Georgia';c.fillText('Where is your home?',w/2,98);c.font='30px sans-serif';c.fillStyle='#fff';c.fillText('Trigger · Meadow Run.',w/2,170)},1024,240),transparent:true,depthTest:false,depthWrite:false}),0,0,0,false);
+const askVR=mesh(scene,new T.PlaneGeometry(2.65,.62),new T.MeshBasicMaterial({map:texture((c,w,h)=>{c.fillStyle='rgba(9,25,39,.92)';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffe7bd';c.font='bold 24px sans-serif';c.font='italic 46px Georgia';c.fillText('Where is your home?',w/2,98);c.font='30px sans-serif';c.fillStyle='#fff';c.fillText('Trigger · Meadow Run.',w/2,170)},1024,240),transparent:true,depthTest:false,depthWrite:false}),0,0,0,false);
 askVR.renderOrder=500;askVR.visible=false;
 const counsel=document.getElementById('counsel'),agree=document.getElementById('agree'),blessing=agree.textContent;
 let talkStep=0,seedReply=null;
@@ -77631,15 +77714,14 @@ function eyeHit594k(second){
  }
  eyeQueue.push(second?1:0)
 }
-function wizardFace599(c,left,right,amount){return '#0c202be8'}
+function wizardFace599(c,left,right,amount){const g=c.createLinearGradient(left,0,right,0),u=Math.max(0,Math.min(1,amount));g.addColorStop(0,'#cbb7ff');g.addColorStop(u,'#cbb7ff');g.addColorStop(u,'#fff9e7');g.addColorStop(1,'#fff9e7');return g}
 function voiceStripe615(c,left,y,width,amount){
  c.fillStyle='#cbb7ff';c.fillRect(left,y,width*Math.max(0,Math.min(1,amount)),4)
 }
 function eyeCard599(c,line,count,amount){
- c.clearRect(0,0,640,150);c.fillStyle='#0c202be8';
+ c.clearRect(0,0,640,150);c.fillStyle=wizardFace599(c,4,636,amount);
  c.strokeStyle='#cbb7ff9c';c.lineWidth=3;c.beginPath();c.roundRect(4,4,632,142,36);c.fill();c.stroke();
- c.textAlign='center';c.font='italic 52px Georgia';c.fillStyle='#fff4df';rich(c,line,320,92,count,574);
- voiceStripe615(c,34,135,572,amount)
+ c.textAlign='center';c.font='italic 52px Georgia';c.fillStyle='#231934';rich(c,line,320,92,count,574);
 }
 const eyeCards=eyeLines.map(line=>texture(c=>eyeCard599(c,line,line.length,1),640,150));
 const eyeVR=mesh(scene,new T.PlaneGeometry(1.46,.342),askVR.material.clone(),0,0,0,false);eyeVR.visible=false;eyeVR.renderOrder=501;eyeVR.material.toneMapped=false;eyeVR.material.fog=false;
@@ -77656,7 +77738,7 @@ function eyeSpeech(dt){
  if(eyeTime>0){
   const full=eyeLines[activeEyeLine],shown=letters(full,eyeSpan594k-eyeTime,eyeRead594k);
   typeLine(eyeCaption.querySelector('span'),full,eyeSpan594k-eyeTime,eyeRead594k);
-  if(!xrActive)paintWizard599(eyeCaption,(eyeSpan594k-eyeTime)/eyeRead594k);
+  if(!xrActive){paintWizard599(eyeCaption,(eyeSpan594k-eyeTime)/eyeRead594k);eyeCaption.style.setProperty('--eye-fade626',String(clamp(eyeTime/.24)));eyeCaption.style.setProperty('--eye-shine626',String(1+.15*smooth(eyeTime,.02,.15)*(1-smooth(eyeTime,.15,.30))))}
   const map=eyeCards[activeEyeLine];
   if(xrActive){
    const progress=Math.floor(clamp((eyeSpan594k-eyeTime)/eyeRead594k)*32);
@@ -77826,13 +77908,13 @@ function speechBubble(test530=false){
  const alpha=wizard?(response?1:0):response?replyOpacity(visitor?stageTime-homeTime:dialogueAge()-replyStart594s()):0;
  // Reserve two lines plus the trigger row for every turn. Quantize the
  // fill separately so a stationary caption does not upload at headset FPS.
- const progress599=wizard?Math.floor(clamp((time-plea594j.start)/plea594j.span)*96):0;
+ const progress599=wizard?Math.floor(clamp((time-plea594j.start)/plea594j.span)*96):response?Math.floor(replyProgress420(visitor?stageTime-homeTime:dialogueAge()-replyStart594s())*96):0;
  if(vrBubble.userData.progress599!==progress599||bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha||vrBubble.userData.confirmed420!==!!confirmed420){
   vrBubble.userData.progress599=progress599;vrBubble.userData.confirmed420=!!confirmed420;
   vrBubble.userData.alpha=alpha;
   bubbleText=full;vrBubble.userData.shown=text;
   const map=vrBubble.material.map,c=map.image.getContext('2d');
-  c.clearRect(0,0,1200,438);c.strokeStyle='#cbb7ff';c.lineWidth=6;c.lineJoin='round';
+  c.clearRect(0,0,1200,438);c.strokeStyle=wizard?'#cbb7ff':visitor?'#d5b6ee':talkStep===4?'#f1a8a2':'#e3a16b';c.lineWidth=6;c.lineJoin='round';
   c.fillStyle=wizard?wizardFace599(c,6,1194,progress599/96):'#10232df7';
   const robeTalk=!visitor&&!wizard&&talkStep!==4&&!waitingForTurn;
   if(robeTalk)c.translate(0,63);
@@ -77842,17 +77924,15 @@ function speechBubble(test530=false){
   }else{c.moveTo(548,365);c.lineTo(600,432);c.lineTo(652,365)}
   c.fill();c.stroke();
   c.textAlign='center';c.fillStyle='#ffd18d';c.font='bold 38px sans-serif';
-  if(visitor)c.fillText('GHOULITH',600,75);
-  if(wizard){c.fillStyle='#cbb7ff';c.font='bold 34px sans-serif';c.fillText('YOU',600,65);voiceStripe615(c,45,350,1110,progress599/96)}
-  c.fillStyle='#fff4df';c.font=wizard?'italic 50px Georgia':'54px Georgia';
+  c.fillStyle=wizard?'#231934':'#fff4df';c.font=wizard?'italic 50px Georgia':'54px Georgia';
   if(full.length>36){
-   const split=full.lastIndexOf(' ',33);rich(c,full.slice(0,split),600,123,text.length,1092);rich(c,full.slice(split+1),600,196,text.length-split-1,1092)
-  }else rich(c,full,600,visitor?177:155,text.length,1092);
+   const split=full.lastIndexOf(' ',33);rich(c,full.slice(0,split),600,91,text.length,1092);rich(c,full.slice(split+1),600,164,text.length-split-1,1092)
+  }else rich(c,full,600,91,text.length,1092);
   if(response&&alpha>0){
    c.globalAlpha=alpha;
-   c.beginPath();c.roundRect(53,231,1094,104,28);c.fillStyle=confirmed420?'#302944':alpha>=1?'#e2d6fa':'#1b2f39';c.fill();
+   c.beginPath();c.roundRect(53,231,1094,104,28);c.fillStyle=wizardFace599(c,53,1147,progress599/96);c.fill();
    c.strokeStyle='#cbb7ff';c.lineWidth=5;c.stroke();
-   c.fillStyle=alpha>=1&&!confirmed420?'#231934':'#fff4df';
+   c.fillStyle='#231934';
    c.font='600 38px system-ui';c.fillText(response,600,297,1040);c.globalAlpha=1
   }
   if(robeTalk)c.translate(0,-63);
@@ -78969,7 +79049,7 @@ function dressWizard(force524=false){
 }
 
 const linePanel=document.getElementById('orb-line'),lineVR=mesh(scene,new T.PlaneGeometry(2.22,.42),askVR.material.clone(),0,0,0,false);
-lineVR.material.map=texture((c,w,h)=>{c.fillStyle='#0c202bee';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffcf8f';c.font='24px sans-serif';rich(c,'GHOULITH',w/2,53);c.fillStyle='#fff4df';c.font='italic 47px Georgia';c.fillText(orbLine,w/2,133)},1024,192);lineVR.renderOrder=502;
+lineVR.material.map=texture((c,w,h)=>{c.fillStyle='#0c202bee';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffcf8f';c.font='24px sans-serif';c.fillStyle='#fff4df';c.font='italic 47px Georgia';c.fillText(orbLine,w/2,133)},1024,192);lineVR.renderOrder=502;
 linePanel.lastElementChild.textContent=orbLine;
 function clearOffering(){
  nightOrb.visible=lineVR.visible=false;linePanel.hidden=true;hud.classList.remove('exchange');sleeves[0].arm.rotation.y=0;sleeves[0].wristJoint.quaternion.identity();sleeves[0].wristJoint.scale.y=1
@@ -79845,7 +79925,9 @@ function acceptDialogue372(source){
   if(cue)confirmed420.hold594h=clamp(cue.approach594q-cue.now-minimum-.08,.14,replyHold420);
   score.lateUnfold596?.(confirmed420.hold594h??replyHold420)
  }
- showReply(kind==='home'?homeReply:agree,replyPause+replyFade);
+ const confirmedButton626=kind==='home'?homeReply:agree;
+ confirmedButton626.style.setProperty('--shine-duration626',(confirmed420.hold594h??replyHold420)+'s');
+ showReply(confirmedButton626,replyPause+replyFade);
  return true
 }
 function finishAnswer420(){
@@ -84761,21 +84843,21 @@ function approach418(){
 // Only the Cinematic shot pulls back. Headset and manual modes continue
 // using their own cameras and the rider keeps travelling along the arc.
 function meadowShot595(){
- return !!(movie&&spaceEntered&&ghMounted&&flying&&!xrActive&&stage==='ride'&&
+ return !!((movie||finale.active)&&spaceEntered&&ghMounted&&flying&&!xrActive&&stage==='ride'&&
   (!trip418||finalRoom.cat418.length-trip418.distance<14))
 }
 function frameMeadow595(){
- const fill=min(.949,.505/max(.48,camera.aspect)),tan=.323/(fill*camera.aspect);
+ const fill=min(.83,.505/max(.48,camera.aspect)),tan=.323/(fill*camera.aspect);
  const lens=2*Math.atan(tan)*180/PI;
  if(abs(camera.fov-lens)>.025){camera.fov=lens;camera.updateProjectionMatrix()}
  zoomActual=mix(zoomActual,zoomTarget,.2);
- const u=smooth(time-(finale.reveal425??0),.64,4.25),distance=max(2.38,mix(2.50,7.65,u)*zoomActual);
+ const u=smooth(time-(finale.reveal425??0),.64,4.25),distance=clamp(mix(2.50,7.65,u)*zoomActual,2.38,12);
  const to=meadow595.position.clone().sub(player),angle=Math.atan2(-to.x,-to.z)+orbitOffset-.095*(1-u);
  const rise=clamp(.407+orbitLift,-.62,.92)+.074*(1-u);
  const focus=player.clone();focus.y+=.36;
  camera.position.set(sin(angle)*distance,rise*distance+.35,cos(angle)*distance);
  const eye=camera.position.clone().add(player);
- const towards=focus.sub(eye).normalize().lerp(meadow595.position.clone().sub(eye).normalize(),.47);
+ const towards=focus.sub(eye).normalize().lerp(meadow595.position.clone().sub(eye).normalize(),camera.aspect<.85?.60:.53);
  camera.lookAt(eye.addScaledVector(towards,30))
 }
 
@@ -86131,7 +86213,7 @@ for(const axis of ['x','y']){
 function panView(dx,dy,limit=1.48){
  if((movie&&talkStep===2)||xrActive)return;
  dx*=viewSign.x;dy*=viewSign.y;viewDirty=true;
- if(third()){orbitOffset+=dx;orbitLift=clamp(orbitLift-dy,-1,1)}
+ if(third()){orbitOffset+=dx;orbitLift=clamp(orbitLift-dy,-1,1);if(abs(dx)+abs(dy)>.005)lastManualLook=performance.now()}
  else if(movie){
   if(stage==='summon'||stage==='boarding'||stage==='dive'||stage==='rise'&&washReady414){
    panX=clamp(panX+dx,min(-.065,panX),max(.065,panX));panY=clamp(panY+dy,min(-.09,panY),max(.09,panY))
@@ -88050,7 +88132,7 @@ function animate(stamp571){
  time+=dt;frame++;priorPosition.copy(player);
  if(xrActive&&needsHeight)fitWizard();
  if(xrActive&&vrOptionsFrame()){diag301.last=0;time-=dt;return}updateDoors(dt);process(dt);
- updateBoost(dt);if(finale.locked){if(xrActive)updateVR(dt)}else if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
+ updateBoost(dt);if(finale.locked){if(xrActive)updateVR(dt)}else if(finale.active&&spaceEntered&&!movie){if(!settings.open&&!dlg.open&&!menuVR&&!paused)automaticAscent(dt)}else if(templeRide)flyTemple(dt);else if(movie)direct(dt);else if(xrActive)updateVR(dt);else moveDesktop(dt);
  if(!finale.locked){advanceRoute();prepareLeg()}
  if(stage==='ride'&&player.z<-20.7&&!indoorFlight){indoorFlight=true;if(!flying){setFlight(true);toast('Path · Arrows follow route · T for Auto')}}else if(player.z>-19.4)indoorFlight=false;
  const floor=floorHeight(player.x,player.z);if(flying){player.y=max(floor,player.y);vertical=0}else if(onGround||xrActive){player.y=floor;vertical=0}else{vertical-=14.7*dt;player.y+=vertical*dt;if(player.y<=floor){onGround=true;vertical=0;player.y=floor}}
@@ -95735,19 +95817,165 @@ function plan586(st,n,act,id,mix){
  const seed=next586(st,n);
  return {n:seed,mix:songMix(seed)}
 }
+// Native font stacks only; all effects are painted into the export canvas.
+const coverStyles624={
+ classic:{name:'Gilded serif',title:'700 italic Georgia, serif',colors:['#fff8dc','#e9c17b','#c58147'],scale:1.09,shadow:'#5d351d',tracking:0},
+ editorial:{name:'Editorial italic',title:'italic 700 Georgia, serif',colors:['#fffdf5','#d4c4e9'],scale:1.04,shadow:'#332344',tracking:0},
+ neon:{name:'Chrome & neon',title:'italic 900 Arial, sans-serif',colors:['#fff9f5','#9fdbff','#b38ced'],scale:1.13,shadow:'#522a83',tracking:0},
+ modern:{name:'Modern bold',title:'900 Arial, sans-serif',colors:['#fffbed','#e9cba0'],scale:1.14,shadow:'#3a293d',caps:true,tracking:.035},
+ retro:{name:'Retro cinema',title:'700 italic Georgia, serif',colors:['#fff2c2','#f7b68b','#d77b8a'],scale:1.08,shadow:'#71354d',tracking:0},
+ minimal:{name:'Quiet spaced serif',title:'400 Georgia, serif',colors:['#fffdf7','#e3ede8'],scale:.97,shadow:'#202e3c',caps:true,tracking:.095},
+ marquee:{name:'Night marquee',title:'700 Courier New, monospace',colors:['#fff8ca','#edac5d','#e5798c'],scale:1.02,shadow:'#6c2435',caps:true,tracking:.045},
+ horizon:{name:'Horizon lettering',title:'italic 900 Arial, sans-serif',colors:['#f4fff8','#92edd9','#6aa4d4'],scale:1.1,shadow:'#15424d',tracking:.045}
+};
+function albumDesign625(n){
+ const id=n&65535,roll=salt=>{let x=(n^salt)>>>0;x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296};
+ const band=artist586(id),tag=band.tag.toLowerCase();
+ const styles=id===glum589?['minimal','editorial']:id===26046?['neon','modern']: /jazz|soul|sax/.test(tag)?['editorial','classic','retro']:/synth|arcade|orbital|electronic/.test(tag)?['neon','modern','retro']:/rock|funk|pulse/.test(tag)?['modern','retro','neon']:['classic','editorial','minimal'];
+ const style=styles[id%styles.length],r=roll(0x625a),mode=r<.18?'only':r<.37?'song':r<.55?'artist':'both';
+ const spots=style==='neon'?['top-right','bottom-left','top-center']:style==='minimal'?['bottom-center','top-left','top-center']:style==='editorial'?['top-left','bottom-right','bottom-center']:['bottom-center','top-center','bottom-left','top-right'];
+ const partners={classic:['editorial','minimal'],editorial:['classic','marquee'],neon:['horizon','modern'],modern:['neon','marquee'],retro:['marquee','classic'],minimal:['editorial','classic']};
+ const artistStyle=partners[style][id%2];
+ return {layout:mode==='only'?'only':'overlay',mode:mode==='only'?'both':mode,style,artistStyle,place:spots[Math.floor(roll(0x625b)*spots.length)],finish:style==='neon'||style==='modern'?'dramatic':'soft'}
+}
+function coverExport623(canvas,source,title,performer,layout,textMode,styleKey='classic',placement='bottom-center',finish='soft',custom={},palette={},artistStyleKey=styleKey,artistFinish=finish){
+ canvas.width=canvas.height=1200;
+ const c=canvas.getContext('2d'),W=1200,H=1200,p=coverStyles624[styleKey]||coverStyles624.classic,ap=coverStyles624[artistStyleKey]||p,boxes={};
+ const [vertical,horizontal='center']=placement.split('-'),align=horizontal==='left'?'left':horizontal==='right'?'right':'center',x=align==='left'?82:align==='right'?1118:600;
+ const both=textMode==='both'||layout==='frame';
+ const paintLine=(key,str,y,size,design,at=x,how=align,max=1036)=>{
+  const edit=custom[key],scale=edit?.scale??1,fx=key==='song'?finish:artistFinish,font=design.title;
+  let colors=design.colors;
+  if(design.caps)str=str.toUpperCase();
+  let f=Math.round(size*design.scale*scale);
+  const match=font.match(/^(.*?)(Georgia|Arial|Courier New|system-ui)(.*)$/);
+  const fontAt=v=>match[1]+v+'px '+match[2]+match[3];
+  c.save();
+  const fontSet=()=>{c.font=fontAt(f);if('letterSpacing' in c)c.letterSpacing=(f*design.tracking)+'px'};
+  fontSet();
+  while(c.measureText(str).width>max&&f>18){f-=2;fontSet()}
+  const metrics=c.measureText(str),w=Math.min(max,Math.max(1,metrics.width)),h=f*1.24;
+  let cx=edit?.x??(how==='left'?at+w/2:how==='right'?at-w/2:at),cy=edit?.y??y;
+  cx=Math.max(w/2+16,Math.min(W-w/2-16,cx));cy=Math.max(h/2+16,Math.min(H-h/2-16,cy));
+  c.textAlign='center';c.textBaseline='middle';
+  if(palette[key])colors=[palette[key]];
+  let ink=colors[0];
+  if(colors.length>1&&fx!=='clean'){
+   ink=c.createLinearGradient(0,cy-f*.56,0,cy+f*.56);
+   colors.forEach((v,i)=>ink.addColorStop(i/(colors.length-1),v))
+  }
+  const dramatic=fx==='dramatic',out=fx==='outline';
+  if(fx!=='clean'){
+   // All contrast effects follow glyphs, never a strip or wash on the art.
+   const dark='#101326',edge=out?Math.max(3,f*.065):Math.max(1.5,f*.026);
+   c.lineJoin='round';c.lineWidth=edge;c.strokeStyle=dark;
+   if(dramatic){c.fillStyle=design.shadow;for(let i=5;i>=1;i--)c.fillText(str,cx+i*1.2,cy+i*1.5,max)}
+   c.shadowColor='rgba(0,0,12,.88)';c.shadowBlur=dramatic?16:8;c.shadowOffsetX=dramatic?5:2;c.shadowOffsetY=dramatic?7:3;
+   c.strokeText(str,cx,cy,max);c.shadowColor='transparent';
+  }
+  c.fillStyle=ink;c.fillText(str,cx,cy,max);c.restore();
+  boxes[key]={x:cx,y:cy,w,h,scale};
+ };
+ const drawWords=(mid,at=x,how=align,size=90)=>{
+  if(both){
+   paintLine('song',title,mid-43,size,p,at,how);
+   paintLine('artist',performer,mid+55,layout==='frame'?43:53,ap,at,how)
+  }else if(textMode==='song')paintLine('song',title,mid,size*1.26,p,at,how);
+  else paintLine('artist',performer,mid,size*1.19,ap,at,how)
+ };
+ if(layout==='frame'){
+  const top=vertical==='top',artY=top?236:48,mid=top?128:1071;
+  const base=c.createLinearGradient(0,0,W,H);base.addColorStop(0,'#192a36');base.addColorStop(1,'#08151d');
+  c.fillStyle=base;c.fillRect(0,0,W,H);
+  c.strokeStyle='#708f91';c.lineWidth=3;c.strokeRect(23,23,1154,1154);
+  c.save();c.shadowBlur=24;c.shadowOffsetY=8;c.shadowColor='#0009';c.drawImage(source,142,artY,916,916);c.restore();
+  c.strokeStyle='#b9b6a0';c.lineWidth=2;c.strokeRect(141,artY-1,918,918);
+  drawWords(mid,600,'center',62);
+ }else{
+  c.drawImage(source,0,0,W,H);
+  if(layout==='overlay')drawWords(vertical==='top'?158:vertical==='middle'?600:1042)
+ }
+ return boxes
+}
+// Stamp the artist's canonical cover, including optional lettering, in all shared players.
+window.brandCover625=(canvas,n)=>{
+ const d=albumDesign625(n);
+ if(d.layout==='only')return;
+ const source=document.createElement('canvas');source.width=source.height=canvas.width;source.getContext('2d').drawImage(canvas,0,0);
+ const out=document.createElement('canvas');coverExport623(out,source,title586(n),actName586(n),d.layout,d.mode,d.style,d.place,d.finish,{},{},d.artistStyle,d.finish);
+ canvas.getContext('2d').drawImage(out,0,0,canvas.width,canvas.height)
+};
 function inspect607(n){
  const box=document.createElement('dialog'),title=title586(n),performer=actName586(n);
- box.id='art607';box.setAttribute('aria-label','Album cover for '+title+' by '+performer);
- box.innerHTML='<canvas width="1200" height="1200"></canvas><div class="artFooter"><div><strong></strong><small></small></div><div class="commands"><button type="button">Save PNG</button><button type="button" autofocus>Done</button></div></div>';
+ box.id='art607';box.setAttribute('aria-label','Album art export for '+title+' by '+performer);
+ const opt=(v,label)=>'<option value="'+v+'">'+label+'</option>';
+ const positions=['top','middle','bottom'].flatMap(v=>['left','center','right'].map(h=>opt(v+'-'+h,(v==='middle'?'Middle':v[0].toUpperCase()+v.slice(1))+' '+h))).join('');
+ box.innerHTML='<div class="artStage625"><canvas width="1200" height="1200" role="img" aria-label="Export preview"></canvas><div class="artHandles625"></div></div><div class="artFooter"><div class="artMeta623"><strong></strong><small></small></div><div class="artControls623"><label for="artLayout623">Export layout</label><select id="artLayout623"><option value="only">Album only</option><option value="frame">Album in frame</option><option value="overlay">Text on album</option></select><div id="artText623" hidden><label for="artTextMode623">Text on artwork</label><select id="artTextMode623"><option value="both">Song &amp; artist</option><option value="song">Song only</option><option value="artist">Artist only</option></select></div><div id="artDesign624" hidden><div class="artPair624"><div data-style-role="song"><label for="artStyle624">Song style</label><select id="artStyle624">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div><div data-style-role="artist"><label for="artArtistStyle627">Artist style</label><select id="artArtistStyle627">'+Object.entries(coverStyles624).map(([key,p])=>opt(key,p.name)).join('')+'</select></div></div><div class="artPair624"><div><label for="artPlace624">Placement</label><select id="artPlace624">'+positions+'</select></div><div id="artFramePlace624" hidden><label for="artFrame624">Caption</label><select id="artFrame624">'+opt('bottom-center','Below art')+opt('top-center','Above art')+'</select></div><div data-finish-role="song"><label for="artFinish624">Song finish</label><select id="artFinish624">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div><div data-finish-role="artist"><label for="artArtistFinish627">Artist finish</label><select id="artArtistFinish627">'+opt('soft','Letter shadow')+opt('dramatic','Dimensional')+opt('outline','Outlined')+opt('clean','Clean')+'</select></div></div><div class="artPair624 artColors625"><div data-color-role="song"><label for="artSongColor625">Song color</label><input type="color" id="artSongColor625"></div><div data-color-role="artist"><label for="artArtistColor625">Artist color</label><input type="color" id="artArtistColor625"></div></div><div class="artEdit625"><label><input id="artMove625" type="checkbox"> Move &amp; resize text</label><button type="button" id="artReset625">Reset text</button></div></div><small class="artSize623">Preview · 1200 × 1200 PNG</small><div class="commands"><button type="button" data-save>Export PNG</button><button type="button" data-done autofocus>Done</button></div></div></div>';
+
  box.querySelector('strong').textContent=title;
- box.querySelector('small').textContent=performer;
- const cn=box.querySelector('canvas'),[save,done]=box.querySelectorAll('button');
- window.Sleeves607.draw(cn,n);
- save.onclick=()=>cn.toBlob(blob=>{
-  if(!blob)return;
-  const link=document.createElement('a');link.download=title+' - '+performer+'.png';
-  link.href=URL.createObjectURL(blob);box.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ box.querySelector('.artMeta623 small').textContent=performer;
+ const cn=box.querySelector('canvas'),save=box.querySelector('[data-save]'),done=box.querySelector('[data-done]'),layout=box.querySelector('#artLayout623'),mode=box.querySelector('#artTextMode623');
+ const source=document.createElement('canvas');source.width=source.height=1200;
+ window.Sleeves607.draw(source,n);
+ const style=box.querySelector('#artStyle624'),place=box.querySelector('#artPlace624'),framePlace=box.querySelector('#artFrame624'),finish=box.querySelector('#artFinish624');
+ const artistStyle=box.querySelector('#artArtistStyle627'),artistFinish=box.querySelector('#artArtistFinish627');
+ const d=albumDesign625(n),handles=box.querySelector('.artHandles625'),edit=box.querySelector('#artMove625'),songColor=box.querySelector('#artSongColor625'),artistColor=box.querySelector('#artArtistColor625');
+ let custom={},palette={},boxes={},active=null;
+ layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;
+ function updateColors(){
+  songColor.value=palette.song||coverStyles624[style.value].colors[0];
+  artistColor.value=palette.artist||coverStyles624[artistStyle.value].colors[0]
+ }
+ const render=()=>{
+  const overlay=layout.value==='overlay',frame=layout.value==='frame';
+  box.querySelector('#artText623').hidden=!overlay;
+  box.querySelector('#artDesign624').hidden=!overlay&&!frame;
+  place.parentElement.hidden=!overlay;framePlace.parentElement.hidden=!frame;
+  for(const role of ['song','artist']){
+   const hide=overlay&&mode.value!=='both'&&mode.value!==role;
+   box.querySelector('[data-style-role="'+role+'"]').hidden=hide;
+   box.querySelector('[data-finish-role="'+role+'"]').hidden=hide
+  }
+  box.querySelector('[data-color-role="song"]').hidden=overlay&&mode.value==='artist';
+  box.querySelector('[data-color-role="artist"]').hidden=overlay&&mode.value==='song';
+  boxes=coverExport623(cn,source,title,performer,layout.value,mode.value,style.value,frame?framePlace.value:place.value,finish.value,custom,palette,artistStyle.value,artistFinish.value);
+  cn.setAttribute('aria-label','Preview: '+layout.selectedOptions[0].textContent+(overlay?' · '+mode.selectedOptions[0].textContent:'')+(overlay||frame?' · '+style.selectedOptions[0].textContent:''));
+  handles.hidden=!edit.checked||layout.value==='only';
+  for(const key of ['song','artist']){
+   let item=handles.querySelector('[data-part="'+key+'"]'),r=boxes[key];
+   if(!r){if(item)item.hidden=true;continue}
+   if(!item){item=document.createElement('div');item.dataset.part=key;item.className='artHandle625';item.setAttribute('aria-label',key==='song'?'Move song title':'Move artist');item.innerHTML='<i class="artGrip625" title="Resize text"></i>';handles.append(item)}
+   item.hidden=false;Object.assign(item.style,{left:(r.x-r.w/2)/12+'%',top:(r.y-r.h/2)/12+'%',width:r.w/12+'%',height:r.h/12+'%'})
+  }
+ };
+ handles.addEventListener('pointerdown',e=>{
+  const item=e.target.closest('[data-part]');if(!item||!edit.checked)return;
+  const r=boxes[item.dataset.part],stage=cn.getBoundingClientRect();if(!r||!stage.width)return;
+  e.preventDefault();active={key:item.dataset.part,r:{...r},sx:e.clientX,sy:e.clientY,k:1200/stage.width,resize:e.target.classList.contains('artGrip625'),id:e.pointerId};handles.setPointerCapture(e.pointerId)
  });
+ handles.addEventListener('pointermove',e=>{
+  if(!active||e.pointerId!==active.id)return;
+  const {key,r,sx,sy,k,resize}=active,dx=(e.clientX-sx)*k,dy=(e.clientY-sy)*k;
+  custom[key]=resize?{x:r.x,y:r.y,scale:Math.max(.35,Math.min(2.8,r.scale*(1+(dx+dy)/Math.max(80,r.w+r.h)*2)))}:{x:r.x+dx,y:r.y+dy,scale:r.scale};
+  render()
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])handles.addEventListener(event,()=>{active=null});
+ for(const field of [layout,mode,place,framePlace])field.onchange=()=>{custom={};render()};
+ style.onchange=()=>{delete palette.song;updateColors();render()};
+ artistStyle.onchange=()=>{delete palette.artist;updateColors();render()};
+ finish.onchange=artistFinish.onchange=edit.onchange=render;
+ songColor.oninput=()=>{palette.song=songColor.value;render()};artistColor.oninput=()=>{palette.artist=artistColor.value;render()};
+ box.querySelector('#artReset625').onclick=()=>{custom={};palette={};updateColors();render()};
+ updateColors();render();
+ save.onclick=()=>{
+  const suffix=layout.value==='only'?'artwork':layout.value==='frame'?'framed-'+style.value:'text-'+mode.value+'-'+style.value+'-'+artistStyle.value+'-'+place.value;
+  const name=(title+' - '+performer+' - '+suffix+'.png').replace(/[\\/:*?"<>|]/g,'-');
+  cn.toBlob(blob=>{
+   if(!blob)return;
+   const url=URL.createObjectURL(blob),link=document.createElement('a');link.download=name;
+   link.href=url;box.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+  },'image/png')
+ };
  done.onclick=()=>box.close();
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
  box.onclose=()=>box.remove();
@@ -95763,7 +95991,7 @@ function transportLabel614(button,playing){
 function mount586(slot,{station:st,now,params,choose,stationChanged=()=>{},commitStation=()=>{},canPlay=()=>true,playing=()=>false,togglePlay=()=>{},world=null,editSeeds=null}){
  const root=document.createElement('div');root.className='air586';
  const button=(act,label)=>'<button type="button" data-act="'+act+'">'+label+'</button>';
- root.innerHTML='<div class="air-head"><button type="button" class="air-disc"><canvas aria-hidden="true"></canvas></button><div class="air-id"><span class="air-cap"></span><button type="button" class="air-title" aria-label="Choose song and artist"></button><button type="button" class="air-by" aria-label="Choose artist and song"></button></div></div>'+
+ root.innerHTML='<div class="air-head"><button type="button" class="air-disc"><canvas aria-hidden="true"></canvas></button><div class="air-id"><span class="air-cap"></span><button type="button" class="air-title" aria-label="Choose song and artist"><svg class="air-kind622" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg><span class="air-name622"></span></button><button type="button" class="air-by" aria-label="Choose artist and song"><svg class="air-kind622" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg><span class="air-name622"></span></button></div></div>'+
   '<div class="transport614">'+button('play','Play')+button('next','Next')+'</div><div class="air-ctrl">'+button('radio','Radio off')+button('tune','Tune in')+button('browse','Explore')+'</div>'+
  '<div class="air-stars">'+button('fav-artist','Favorite artist')+button('fav-song','Favorite song')+'</div>'+
  '<div class="air-note" role="status"></div>'+
@@ -95834,8 +96062,8 @@ function mount586(slot,{station:st,now,params,choose,stationChanged=()=>{},commi
  function update(msg){
   const n=now();current=n;note586(st,n);
   const id=n&65535,who=actName586(id),on=st.mode==='artist',air=st.mode==='radio';
-  $('.air-title').textContent=title586(n);
-  $('.air-by').textContent=who;$('.air-by').title=vocabFor611(n).name+' · '+vocabFor611(n).language;
+  $('.air-title .air-name622').textContent=title586(n);
+  $('.air-by .air-name622').textContent=who;$('.air-by').title=vocabFor611(n).name+' · '+vocabFor611(n).language;
   transportLabel614(btn('play'),playing());
   $('.air-cap').textContent=(playing()?'Playing · ':'Paused · ')+(air?actName586(st.anchor)+' radio':on?'Artist locked':st.mode==='song'?'Song locked':'Soundtrack')+(isRemix589(n,params())?' · Remix':'');
   const art=$('.air-disc');
@@ -98095,6 +98323,11 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false,entryVol
   #studio .player614 .air-id .air-by{font-size:14px}
  }
  @media(max-height:550px){#studio .player614{position:relative;top:auto}}
+ .air-id :is(.air-title,.air-by){display:flex!important;align-items:center;gap:5px;justify-content:flex-start!important}
+ .air-id .air-name622{min-width:0;overflow-wrap:anywhere;text-align:left}
+ .air-id .air-kind622{flex:0 0 17px;width:17px;height:17px;opacity:.84}
+ .air-id :is(.air-title,.air-by)::after{flex:none;margin-left:0}
+
    </style><div id="studio"><main><header>FOREVERWALLS　 /　 ${buildVersion} <a href="#" id="returnGame">${radioPage609&&!holder?'Main menu':'Back to world'}</a></header>
  <div class="lab-title589"><h1>Music Lab</h1><div id="links589"><button id="patchJump589" type="button">Instruments ↓</button></div></div>
  <div id="air-studio" data-dock></div>
