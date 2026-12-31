@@ -23,7 +23,7 @@ SOFTWARE.
 -->
 <head><script>window.defaultPortal507=false;</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ForeverWalls · Beta 634</title>
+<title>ForeverWalls · Beta 640</title>
 <meta name="theme-color" content="#05030b">
 <meta name="apple-mobile-web-app-title" content="ForeverWalls">
 <script>
@@ -2706,10 +2706,10 @@ body.bench302 :is(#toggle-ui,#enter-headset,#opts,#full-view,#quick-camera,#quic
 }
 #hud :is(#counsel,#invite) :is(#agree,#accept):disabled:not([hidden]){
  background-color:#1b2f39;background-image:linear-gradient(90deg,#cbb7ff var(--reply-fill,0%),#53606d var(--reply-fill,0%));color:#eee2ff;border-color:#9f8cb9;
- opacity:1!important;visibility:visible!important;box-shadow:none;
+ pointer-events:none;box-shadow:none;
 }
 #hud :is(#counsel,#invite) :is(#agree,#accept):disabled:not([hidden])::before{color:#cdb8ec}
-#hud :is(#agree,#accept)[data-pending618="true"]>span{visibility:hidden}
+#hud :is(#agree,#accept)[data-pending618="true"]{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #hud :is(#counsel,#invite) :is(#agree,#accept).confirmed420:not([hidden]){
  background-color:#463956;color:#fff4df;border-color:#d8c5ff;box-shadow:none
 }
@@ -2826,11 +2826,30 @@ body:has(#cosmic-end:not([hidden])) :is(#opts,#full-view,#toggle-ui,#enter-heads
 }
 @keyframes replyShine626{0%{filter:brightness(1);opacity:1}35%{filter:brightness(1.18);opacity:1;box-shadow:0 0 16px #e3d4ff7a}100%{filter:brightness(1.02);opacity:0}}
 @keyframes replyGlint626{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+/* Player narration shares the speaker panel. Ivory marks an answer. */
 #hud #counsel.wizard594j:not([hidden]),#hud #eye-caption:not([hidden]){
- background:linear-gradient(90deg,#cbb7ff 0 var(--voice-fill599,0%),#fff9e7 var(--voice-fill599,0%) 100%)!important;
- color:#231934!important;border:2px solid #cbb7ff!important;text-shadow:none!important;box-shadow:0 5px 20px #0004
+ background:#0c202bf2!important;color:#fff4df!important;border:2px solid #cbb7ff!important;
+ border-radius:20px;text-shadow:none;box-shadow:0 5px 23px #0006
 }
-#hud #counsel.wizard594j #speech{color:#231934!important}
+#hud #counsel.wizard594j #speech{color:#fff4df}
+#hud #eye-caption:not([hidden]),#hud #counsel.wizard594j #speech{
+ font:italic clamp(17px,2.1vw,21px)/1.28 Georgia,serif
+}
+#hud :is(#counsel,#invite) :is(#agree,#accept):not([hidden]){
+ font:italic clamp(16px,2vw,20px)/1.28 Georgia,serif
+}
+#hud #counsel.wizard594j #agree:not([hidden]){background:#252137!important;color:#fff4df!important}
+#hud .replyLine636{width:100%;text-wrap:balance;white-space:normal;overflow-wrap:anywhere}
+#hud .replyLine636 .letter636{opacity:0;transition:opacity .08s linear}
+#hud .replyLine636.complete636 .letter636{transition:none}
+#hud .replyDots636{position:absolute;inset:0;display:grid;place-items:center}
+#hud .replyDots636::before{content:'…'}
+#hud .replyDots636[hidden]{display:none}
+@media(max-height:480px){
+ #hud #eye-caption:not([hidden]),#hud #counsel.wizard594j #speech{font-size:16px}
+ #hud :is(#counsel,#invite) :is(#agree,#accept):not([hidden]){font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#hud .replyLine636 .letter636{transition:none}}
 #hud #eye-caption:not([hidden]){opacity:var(--eye-fade626,1);filter:brightness(var(--eye-shine626,1))}
 #hud #counsel.answer-tail594j #agree{animation:none!important;opacity:1!important}
 @media(max-height:480px){#hud :is(#counsel,#invite) :is(#agree,#accept):not([hidden]){min-height:48px}}
@@ -2985,6 +3004,8 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 #replay594n .rcaption::before{content:attr(data-size599);visibility:hidden}
 #replay594n .wizard-reply599{border-radius:.25em;box-shadow:0 0 0 1px var(--lavender599);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #replay594n .rcaption:empty,#replay594n .rstatus:empty{display:none}
+#replay594n .rcaption.wizard599{background:#0c202bf2;color:#fff4df;border:2px solid #cbb7ff;border-radius:20px;box-shadow:none}
+#replay594n .rcaption .wizard-reply599{font:inherit;color:#231934;background:linear-gradient(90deg,#cbb7ff var(--voice-fill599,0%),#fff9e7 var(--voice-fill599,0%));padding:0 .28em}
 #replay594n .rcontrols{align-self:center;display:grid;gap:14px;align-content:safe center;overflow:auto;overscroll-behavior:contain;max-height:100%;min-width:0;padding:20px 18px;touch-action:pan-y}
 #replay594n :is(button,select){min-height:40px;margin:0;border:1px solid #b5d5c343;border-radius:11px;background:#193439;color:#ecf7ef;padding:7px 10px;font:600 13px/1.12 system-ui;white-space:nowrap;cursor:pointer;box-shadow:none;touch-action:manipulation;min-width:0}
 #replay594n :is(button,select):hover{background:#26514d}
@@ -3204,6 +3225,9 @@ body:has(dialog[open]) #review-chip594n,body:has(#hud:not(.movie) #stick:not([hi
 #art607 .artControls623{gap:7px;min-height:0;overflow:visible}
 #art607 .artTabs628{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 #art607 .framePicker631{display:grid;gap:6px}
+#art607 .artPanel628 .frameLayers635:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#art607 .frameLayers635 button{font-size:13px;padding:6px 3px;min-height:40px}
+#art607 .frameLayers635 button[aria-pressed=true]{background:#c7b4e9;color:#211b30;border-color:#e4d4ff}
 #art607 .frameRow631{display:grid;grid-template-columns:minmax(0,1fr) 48px auto;gap:6px;align-items:center}
 #art607 .frameRow631 input[type=color]{min-height:40px;width:48px}
 #art607 .frameRow631 button{padding:6px 8px;min-height:40px;font-size:12px}
@@ -3588,7 +3612,7 @@ Includes recent frames, seeds, settings and available hardware details even with
 <label class="setting" for="lens">Flight camera<select id="lens">
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option><option value="director">Director · Scenic</option><option value="still">Director · Stillness</option></select></label></section>
 
-<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><a id="open-builder" href="#builder"><span>Room builder</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><div id="mix-picker"><select id="light-preset"><option>Revised Atrium Print</option><option>Skye Twilight</option><option>Dreamglass</option><option>Alpha</option><option>Custom Blend</option></select><button type="button" aria-controls="print-mixer" id="mix-open">Blend</button></div><div id="print-mixer" class="light-folder" role="group" aria-label="Preset blend" hidden><small>Adjust any share. The others rebalance to 100%.</small><div id="mix-band" aria-hidden="true"><i style="background:#a2e2cf" id="mix-band-0"></i><i style="background:#85b5ff" id="mix-band-1"></i><i style="background:#e4bdec" id="mix-band-2"></i><i style="background:#ffb363" id="mix-band-3"></i></div><div style="--ink:#a2e2cf"><label for="mix-part-0">Revised Atrium Print<output id="mix-value-0" for="mix-part-0"></output></label><input id="mix-part-0" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#85b5ff"><label for="mix-part-1">Skye Twilight<output id="mix-value-1" for="mix-part-1"></output></label><input id="mix-part-1" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#e4bdec"><label for="mix-part-2">Dreamglass<output id="mix-value-2" for="mix-part-2"></output></label><input id="mix-part-2" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#ffb363"><label for="mix-part-3">Alpha<output id="mix-value-3" for="mix-part-3"></output></label><input id="mix-part-3" type="range" min="0" max="100" step="1" value="0"></div><div class="mix-actions"><button type="button" id="mix-even">Equal shares</button><button type="button" id="mix-reset">Reset blend</button></div></div><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
+<section id="lighting"><button id="lighting-back">‹ Back to options</button><h2>Lighting, Room, and FX</h2><button type="button" id="restore-light637" class="reset-defaults" title="Reload graphics lighting and the current chamber textures without changing presets">Restore chamber lighting</button><a id="open-builder" href="#builder"><span>Room builder</span><span aria-hidden="true">›</span></a><label for="light-preset">Lighting preset</label><div id="mix-picker"><select id="light-preset"><option>Revised Atrium Print</option><option>Skye Twilight</option><option>Dreamglass</option><option>Alpha</option><option>Custom Blend</option></select><button type="button" aria-controls="print-mixer" id="mix-open">Blend</button></div><div id="print-mixer" class="light-folder" role="group" aria-label="Preset blend" hidden><small>Adjust any share. The others rebalance to 100%.</small><div id="mix-band" aria-hidden="true"><i style="background:#a2e2cf" id="mix-band-0"></i><i style="background:#85b5ff" id="mix-band-1"></i><i style="background:#e4bdec" id="mix-band-2"></i><i style="background:#ffb363" id="mix-band-3"></i></div><div style="--ink:#a2e2cf"><label for="mix-part-0">Revised Atrium Print<output id="mix-value-0" for="mix-part-0"></output></label><input id="mix-part-0" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#85b5ff"><label for="mix-part-1">Skye Twilight<output id="mix-value-1" for="mix-part-1"></output></label><input id="mix-part-1" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#e4bdec"><label for="mix-part-2">Dreamglass<output id="mix-value-2" for="mix-part-2"></output></label><input id="mix-part-2" type="range" min="0" max="100" step="1" value="0"></div><div style="--ink:#ffb363"><label for="mix-part-3">Alpha<output id="mix-value-3" for="mix-part-3"></output></label><input id="mix-part-3" type="range" min="0" max="100" step="1" value="0"></div><div class="mix-actions"><button type="button" id="mix-even">Equal shares</button><button type="button" id="mix-reset">Reset blend</button></div></div><small id="light-location"></small><div class="light-folder"><div class="light-heading"><button type="button" id="global-expand" aria-expanded="false" aria-controls="global-fields">Global</button><input type="checkbox" role="switch" id="global-enabled" aria-label="Enable Global" checked></div><fieldset id="global-fields" aria-label="Global" hidden><label for="chamber-light">Chambers <output id="chamber-percent" for="chamber-light">100%</output></label><input id="chamber-light" type="range" min="0" max="200" step="1" value="100"><label for="hallway-light">Hallways <output id="hallway-percent" for="hallway-light">100%</output></label><input id="hallway-light" type="range" min="0" max="200" step="1" value="100"><label for="saturation-light">Saturation <output id="saturation-percent" for="saturation-light">100%</output></label><input id="saturation-light" type="range" min="0" max="200" step="5" value="100"><label for="gamma-light">Gamma <output id="gamma-percent" for="gamma-light">100%</output></label><input id="gamma-light" type="range" min="0" max="200" step="1" value="100"><label for="grass-light">Grass, shrubs &amp; planters <output id="grass-percent" for="grass-light">100%</output></label><input id="grass-light" type="range" min="0" max="200" step="1" value="100"><label for="leaf-light">Leaf sheen <output id="leaf-percent" for="leaf-light">100%</output></label><input id="leaf-light" type="range" min="0" max="200" step="5" value="100"><label for="trees-light">Tree foliage <output id="trees-percent" for="trees-light">100%</output></label><input id="trees-light" type="range" min="0" max="200" step="1" value="100"><label for="water-light">Water reflections <output id="water-percent" for="water-light">100%</output></label><input id="water-light" type="range" min="0" max="200" step="5" value="100"><label for="hard-light">Tile &amp; hard surface reflections<output id="hard-percent" for="hard-light">100%</output></label><input id="hard-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-lighting" class="reset-defaults" aria-label="Reset to defaults for Global">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="image-expand" aria-expanded="false" aria-controls="image-fields">Flat image adjustments</button><input type="checkbox" role="switch" id="image-enabled" aria-label="Enable Flat image adjustments" checked></div><fieldset id="image-fields" aria-label="Flat image adjustments" hidden><label for="exposure-light">Global brightness<output id="exposure-percent" for="exposure-light">100%</output></label><input id="exposure-light" type="range" min="0" max="200" step="5" value="100"><label for="contrast-light">Contrast<output id="contrast-percent" for="contrast-light">100%</output></label><input id="contrast-light" type="range" min="0" max="200" step="5" value="100"><label for="black-light">Black level<output id="black-percent" for="black-light">100%</output></label><input id="black-light" type="range" min="0" max="200" step="5" value="100"><label for="shadow-light">Shadow fill<output id="shadow-percent" for="shadow-light">100%</output></label><input id="shadow-light" type="range" min="0" max="200" step="5" value="100"><label for="compression-light">Highlight compression<output id="compression-percent" for="compression-light">100%</output></label><input id="compression-light" type="range" min="0" max="200" step="5" value="100"><label for="temperature-light">Color temperature<output id="temperature-percent" for="temperature-light">100%</output></label><input id="temperature-light" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-image" class="reset-defaults" aria-label="Reset flat image adjustments">Reset to defaults</button></fieldset></div><div class="light-folder"><div class="light-heading"><button type="button" id="vintage-expand" aria-expanded="false" aria-controls="vintage-fields">Vintage FX</button><input type="checkbox" role="switch" id="vintage-film" aria-label="Enable Vintage FX" checked></div><fieldset id="vintage-fields" aria-label="Vintage FX" hidden><small class="film-detail">Screen only · VR keeps a clear stereo view</small><label class="film-detail" for="film-grain">Film grain<output id="grain-amount" for="film-grain">100%</output></label><input class="film-detail" id="film-grain" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-grainSize">Grain size<output id="grainSize-amount" for="film-grainSize">100%</output></label><input class="film-detail" id="film-grainSize" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-halation">Highlight glow<output id="halation-amount" for="film-halation">100%</output></label><input class="film-detail" id="film-halation" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-softness">Soft focus<output id="softness-amount" for="film-softness">100%</output></label><input class="film-detail" id="film-softness" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-bleed">Color bleed<output id="bleed-amount" for="film-bleed">100%</output></label><input class="film-detail" id="film-bleed" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-fringe">Chromatic aberration<output id="fringe-amount" for="film-fringe">100%</output></label><input class="film-detail" id="film-fringe" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-vignette">Vignette<output id="vignette-amount" for="film-vignette">100%</output></label><input class="film-detail" id="film-vignette" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-radius">Vignette radius<output id="radius-amount" for="film-radius">100%</output></label><input class="film-detail" id="film-radius" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-feather">Vignette feather<output id="feather-amount" for="film-feather">100%</output></label><input class="film-detail" id="film-feather" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-warmth">Warm fade<output id="warmth-amount" for="film-warmth">100%</output></label><input class="film-detail" id="film-warmth" type="range" min="0" max="200" step="1" value="100"><label class="film-detail" for="film-spread">Halation radius<output id="spread-amount" for="film-spread">100%</output></label><input class="film-detail" id="film-spread" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-diffusion">Diffusion<output id="diffusion-amount" for="film-diffusion">100%</output></label><input class="film-detail" id="film-diffusion" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-mist">Black mist<output id="mist-amount" for="film-mist">100%</output></label><input class="film-detail" id="film-mist" type="range" min="0" max="200" step="5" value="100"><label class="film-detail" for="film-response">Film response<output id="response-amount" for="film-response">100%</output></label><input class="film-detail" id="film-response" type="range" min="0" max="200" step="5" value="100"><button type="button" id="reset-vintage" class="reset-defaults film-detail" aria-label="Reset to defaults for vintage">Reset to defaults</button></fieldset></div></section><section id="pad-help"><button id="controls-back">‹ Back to options</button><h2>Controls</h2><span id="pad-status">Press a controller button to connect</span>
 <table aria-label="Control bindings"><thead><tr><th>Action</th><th>Xbox</th><th>Play<wbr>Station</th><th>Keyboard<br>&amp; mouse</th></tr></thead><tbody><tr tabindex="-1"><th scope="row">Walk / steer</th><td>Left stick</td><td>Left stick</td><td>WASD / arrows</td></tr><tr tabindex="-1"><th scope="row">Look</th><td>Right stick</td><td>Right stick</td><td>Mouse drag</td></tr><tr tabindex="-1"><th scope="row">Jump</th><td>A</td><td>✕</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Reply</th><td>A</td><td>✕</td><td>Enter</td></tr><tr tabindex="-1"><th scope="row">Light / point</th><td>RT</td><td>R2</td><td>E / right click</td></tr><tr tabindex="-1"><th scope="row">Fly / land</th><td>LT</td><td>L2</td><td>F</td></tr><tr tabindex="-1"><th scope="row">Boost (hold)</th><td>B</td><td>○</td><td>Shift</td></tr><tr tabindex="-1"><th scope="row">Rise</th><td>RB</td><td>R1</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Descend</th><td>LB</td><td>L1</td><td>Ctrl / Q</td></tr><tr tabindex="-1"><th scope="row">Path / Free</th><td>LS click</td><td>L3</td><td>G</td></tr><tr tabindex="-1"><th scope="row">Auto / Manual</th><td>X</td><td>□</td><td>T</td></tr><tr tabindex="-1"><th scope="row">Camera</th><td>Y</td><td>△</td><td>C</td></tr><tr tabindex="-1"><th scope="row">Recenter</th><td>RS click</td><td>R3</td><td>Recenter button</td></tr><tr tabindex="-1"><th scope="row">Pause film</th><td>X</td><td>□</td><td>Space</td></tr><tr tabindex="-1"><th scope="row">Options</th><td>Menu</td><td>Options</td><td>Menu button</td></tr><tr tabindex="-1"><th scope="row">Navigate</th><td>D-pad ↑↓</td><td>D-pad ↑↓</td><td>Tab / Shift+Tab</td></tr><tr tabindex="-1"><th scope="row">Adjust</th><td>D-pad ←→</td><td>D-pad ←→</td><td>Arrows</td></tr><tr tabindex="-1"><th scope="row">Select</th><td>A</td><td>✕</td><td>Enter / Space</td></tr><tr tabindex="-1"><th scope="row">Back</th><td>B</td><td>○</td><td>Esc</td></tr></tbody></table>
 <small>Double-click to capture the mouse in the garden. Esc releases it. In Free Flight, WASD and arrows follow the camera. In Path, WASD uses fixed axes and arrows follow the selected navigation mode.</small></section><section id="run-seeds">
  <div class="seed-row"><div><small>Temple seed</small><b id="menu-world"></b></div><button id="copy-menu-world" type="button" aria-label="Copy temple seed">Copy</button></div>
@@ -3597,7 +3621,7 @@ Includes recent frames, seeds, settings and available hardware details even with
 <option value="0">Rider · First person</option><option value="1">Chase · Behind</option><option value="2">Profile · Side</option><option value="3">Facing · Front</option><option value="4">Orbit</option><option value="5">Wizard · Face close-up</option><option value="auto">Auto · Every 5 s</option><option value="director">Director · Scenic</option><option value="still">Director · Stillness</option></select></label><div id="court-title" hidden><span id="chamber-name"></span></div><div id="ride-tools"><button id="route-now" hidden aria-pressed="true" aria-label="Flight path">Path</button><button id="glide-now" hidden aria-pressed="false">Manual</button><button id="recenter" hidden>Recenter</button></div><button id="skip-flight">Skip to Flight ↗</button><div id="orb-line" role="status" hidden><span></span></div><div id="film-bar"><button id="center-view" title="Drag to look around. Restore the cinematic view">Recenter</button><button id="film-pause">Ⅱ Pause</button><button id="film-exit" title="Leave Cinematic mode and take control of this run" aria-label="Exit Cinematic mode and take control"><span>Exit<br>Cinematic</span></button></div><button id="auto-accept372" type="button" role="switch" aria-checked="true" aria-label="Auto-advance dialogue"><span>Auto-advance</span><span class="accept-track372" aria-hidden="true"><i></i></span></button><div id="film-text" hidden><span></span></div>
 <header><div id="name"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 30V15a12 12 0 0 1 24 0v15ZM7 30V15a8 8 0 0 1 16 0v15M15 29v-8m-5 0q5 0 5 5-5 0-5-5Zm10-4q-5 0-5 5 5 0 5-5Z"/><circle cx="15" cy="13" r="2"/></svg><div>ForeverWalls<small id="location">Forest sanctuary</small></div></div><div id="top-actions"><input type="checkbox" role="switch" id="film-start" autocomplete="off"><button id="new-world" title="Generate or revisit a world">✧ World</button><button id="sound" aria-pressed="false" title="Toggle water, splash and ambient sound">♫ Sound</button><button id="fly" aria-pressed="false" title="Toggle flight (F). VR: right stick up/down, right upper face button toggles flight; right lower face button switches Path / Free; left lower face button switches Auto / Manual.">✦ Fly</button><button id="vr" disabled><svg width="18" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/></svg><span>Checking VR</span></button></div></header>
 <div id="reticle" aria-hidden="true"></div><div id="speed-panel"><label for="flight-speed">Flight speed <output id="speed-value" for="flight-speed">16 m/s</output></label><input type="range" id="flight-speed" min="3" max="65" step="1" value="16" aria-label="Flight speed in meters per second"><label for="boost-speed">Boost speed <output id="boost-value" for="boost-speed">32 m/s</output></label><input type="range" id="boost-speed" min="17" max="100" step="1" value="32"><small>Hold B, Circle or Shift to accelerate.</small><small id="actual-speed">0.0 m/s actual</small><div id="guide-actions"><button id="guide-toggle" aria-pressed="true" title="G · Path / Free">Path</button><button id="cruise-toggle" aria-pressed="false" disabled title="Manual / Auto / Cinematic">Manual</button></div><small id="guide-note">Indoors: follow the route freely looking around.</small></div><div id="notice">Growing the garden…</div>
-<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree">I cannot. They are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><p id="question">Where is your home?</p><button id="accept">Meadow Run.</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span></div></footer>
+<div id="eye-caption" role="status" aria-live="polite" hidden><span></span></div><section id="counsel" hidden role="dialog" aria-labelledby="speech"><p id="speech" aria-live="polite"></p><button id="agree" hidden disabled>I cannot. They are the remnants of a blessing.</button></section><section id="invite"  role="dialog" aria-labelledby="question" hidden><p id="question">Where is your home?</p><button id="accept" hidden disabled>Meadow Run.</button></section><footer><div class="keyrow"><span><b>W A S D</b> Move</span><span><b>Drag</b> Look</span><span><b>Speed</b> Slider</span><span><b>F</b> Fly / land</span><span><b>E / RMB</b> Light</span><span id="vertical-key"><b>Space</b> Jump</span></div></footer>
 <div id="hand-controls" hidden><div id="hand-hint" hidden></div><div class="hand-row hand-selectors"><button id="free-right" aria-pressed="false" title="Toggle right hand; hold X or controller D-pad right">R hand</button><button id="free-left" aria-pressed="false" title="Toggle left hand; hold Z or controller D-pad left">L hand</button></div></div>
 <div class="touch" id="stick"><div id="nub"></div></div><div id="flight-touch"><button id="rise">↑ Up</button><button id="sink">↓ Down</button><button id="beam-touch" title="Cast magical white light">✧ Light</button></div><button id="beam-standalone" class="touch" title="Cast magical white light">✧ Light</button>
 </div>
@@ -30537,6 +30561,7 @@ class WebXRManager extends EventDispatcher {
 		let session = null;
 
 		let framebufferScaleFactor = 1.0;
+		let antialias638 = null;
 
 		let referenceSpace = null;
 		let referenceSpaceType = 'local-floor';
@@ -30702,6 +30727,16 @@ class WebXRManager extends EventDispatcher {
 
 		}
 
+		this.setAntialias638 = function ( value ) {
+			if ( scope.isPresenting === false ) antialias638 = typeof value === 'boolean' ? value : null;
+		};
+		this.layerInfo638 = function () {
+			return glProjLayer !== null ? { width: glProjLayer.textureWidth, height: glProjLayer.textureHeight, antialias: !!newRenderTarget?.samples } : glBaseLayer !== null ? { width: glBaseLayer.framebufferWidth, height: glBaseLayer.framebufferHeight, antialias: glBaseLayer.antialias ?? null } : null;
+		};
+		this.supportsFoveation638 = function () {
+			const layer = glProjLayer || glBaseLayer;
+			return !!layer && typeof layer.fixedFoveation === 'number';
+		};
 		this.setFramebufferScaleFactor = function ( value ) {
 
 			framebufferScaleFactor = value;
@@ -30791,7 +30826,7 @@ class WebXRManager extends EventDispatcher {
 				if ( ( session.renderState.layers === undefined ) || ( renderer.capabilities.isWebGL2 === false ) ) {
 
 					const layerInit = {
-						antialias: ( session.renderState.layers === undefined ) ? attributes.antialias : true,
+						antialias: antialias638 ?? ( ( session.renderState.layers === undefined ) ? attributes.antialias : true ),
 						alpha: true,
 						depth: attributes.depth,
 						stencil: attributes.stencil,
@@ -30854,7 +30889,7 @@ class WebXRManager extends EventDispatcher {
 							depthTexture: new DepthTexture( glProjLayer.textureWidth, glProjLayer.textureHeight, depthType, undefined, undefined, undefined, undefined, undefined, undefined, depthFormat ),
 							stencilBuffer: attributes.stencil,
 							colorSpace: renderer.outputColorSpace,
-							samples: attributes.antialias ? 4 : 0
+							samples: ( antialias638 ?? attributes.antialias ) ? Math.min( 4, renderer.capabilities.maxSamples ?? 4 ) : 0
 						} );
 
 					const renderTargetProperties = renderer.properties.get( newRenderTarget );
@@ -31119,6 +31154,9 @@ class WebXRManager extends EventDispatcher {
 			return cameraXR;
 
 		};
+
+		// Cached central reference-space pose from this XR animation frame.
+		this.getViewerPose640 = function () { return session !== null ? pose : null; };
 
 		this.getFoveation = function () {
 
@@ -59760,13 +59798,29 @@ function beginLink599(plan){
 // to replace a random run or a kept Lab mix until the player chooses it.
 // One draft per menu visit. Opening, inspecting or sharing never changes the run.
 let audition603=null,radioResume610=null,pendingWorld610=null;
+// A new world must retire a previous query seed as well as its hash.
+function worldURL636(next=null){
+ const url=new URL(location.href);
+ if(url.searchParams.has('seed')){
+  if(next===null||next.explicit!==undefined)url.searchParams.delete('seed');
+  else url.searchParams.set('seed',seedWords(next.seed))
+ }
+ if(next?.explicit!==undefined)url.hash=next.explicit?'seed='+seedWords(next.seed):'';
+ return url.href
+}
 function showWorldChoice610(button,signal){
  const dlg=document.createElement('dialog');dlg.id='worldChoice610';dlg.setAttribute('aria-labelledby','worldHeading610');
  dlg.innerHTML='<form><h2 id="worldHeading610">World seed</h2><label for="worldEntry610">Four words, seed number or world link</label><input id="worldEntry610" spellcheck="false" autocomplete="off" placeholder="e.g. ash-anchor-tunnel-temple"><output role="status"></output><div class="world-actions610"><button type="button" data-random>Random seed</button><button type="submit">Use seed</button><button type="button" data-clear>Random on launch</button><button type="button" data-share>Share world</button><button type="button" data-cancel>Cancel</button></div></form>';
  document.body.append(dlg);const input=dlg.querySelector('input'),out=dlg.querySelector('output');
  if(pendingWorld610)input.value=seedWords(pendingWorld610);
  input.addEventListener('input',e=>{if(e.inputType==='insertFromPaste'&&looksLikeSeedURL(input.value)){const part=extractSeedLink(input.value,'builder');if(part)input.value=part}});
- function finish(n){pendingWorld610=n;button.textContent=n?'World · '+seedWords(n):'Choose world seed';dlg.close()}
+ function finish(n){
+  pendingWorld610=n;
+  if(new URLSearchParams(location.search).has('seed'))try{
+   replace497(history.state,'',worldURL636(n?{seed:n}:null))
+  }catch{}
+  button.textContent=n?'World · '+seedWords(n):'Choose world seed';dlg.close()
+ }
  dlg.querySelector('[data-random]').onclick=()=>{input.value=seedWords(crypto.getRandomValues(new Uint32Array(1))[0]||1);input.focus()};
  dlg.querySelector('[data-clear]').onclick=()=>finish(null);
  dlg.querySelector('[data-cancel]').onclick=()=>dlg.close();
@@ -59980,6 +60034,7 @@ function front478(){
    pendingTrack586={n,st:station586(),mix:n===feature589?linkedMix591(n):readSongMix(n)}
   }
   frontSeeds601(()=>pendingTrack586,(n,st,mix)=>{pendingTrack586={n,st,mix};radioResume610=null},listen.signal);
+  pendingWorld610??=parsePhrase(new URLSearchParams(location.search).get('seed')||'')||null;
   const world=$('start-world610');world.textContent=pendingWorld610?'World · '+seedWords(pendingWorld610):'Choose world seed';on(world,()=>showWorldChoice610(world,listen.signal));
   function leave(plan){
    if(listen.signal.aborted)return;
@@ -59990,7 +60045,7 @@ function front478(){
   }
   route476=()=>leave({route:true});
   const takeStation586=plan=>{
-   if(pendingWorld610)plan.world610=pendingWorld610;
+   if(pendingWorld610){plan.world610=pendingWorld610;pendingWorld610=null}
    if(pendingTrack586){plan.music586=pendingTrack586;pendingTrack586=null;radioResume610=null}
    return plan
   };
@@ -60207,6 +60262,182 @@ renderer.compact434=desktop;sharedRenderer=renderer;const canvas=renderer.domEle
 const gl302=renderer.getContext(),limit302=Math.min(gl302.getParameter(gl302.MAX_RENDERBUFFER_SIZE),gl302.getParameter(gl302.MAX_TEXTURE_SIZE));
 const nativeSamples331=gl302.getContextAttributes()?.antialias?gl302.getParameter(gl302.SAMPLES):0;
 let samples302=nativeSamples331,aaActual302=samples302>0,activeRequest331=contextAA302;
+// Headset settings are deliberately independent of the flat-window GPU
+// settings. Layer allocation controls apply on the next immersive entry.
+const perfKey638='fw.vr.performance638',vrScales638=[50,60,65,76,85,100,115,125],
+ vrFoveations638=[0,.25,.5,.75,1],vrTiers638=['Off','Economy','Balanced','Full'],
+ vrAAs638=['Auto','Off','MSAA'],vrPresets638=['Balanced','Light','High refresh','Ultra','Custom'];
+function readVRPerformance638(raw){
+ let saved={};
+ if(raw===undefined){try{saved=JSON.parse(read499(perfKey638))||{}}catch{}}
+ else saved=raw||{};
+ const one=(value,items,fallback)=>items.includes(value)?value:fallback;
+ const low=one(saved.foveationMin,vrFoveations638,.5),high=one(saved.foveationMax,vrFoveations638,1);
+ return {preset:one(saved.preset,vrPresets638,'Balanced'),
+  scale:one(saved.scale,vrScales638,76),aa:one(saved.aa,vrAAs638,'Auto'),
+  rate:Number.isFinite(saved.rate)&&saved.rate>=0&&saved.rate<=240?saved.rate:0,
+  foveation:one(saved.foveation,vrFoveations638,1),
+  adaptiveFoveation:saved.adaptiveFoveation===true,foveationMin:min(low,high),foveationMax:max(low,high),
+  shadows:saved.shadows!==false,tier:one(saved.tier,vrTiers638,'Full'),water:saved.water===true,
+  adaptiveReflections:saved.adaptiveReflections===true,stats:saved.stats===true}
+}
+const vrPerf638=readVRPerformance638();
+const xrRun638={scale:76,aa:'Auto',defaultRate:0,activeFoveation:1,tier:vrPerf638.tier,shadows:null,
+ elapsed:0,frames:0,bad:0,good:0,last:0,changes:0,refChanges:0,note:'',busy:false};
+let vrStatsCard638=null,vrStatStamp638=0,vrReportNote638='';
+function cycle638(list,value){return list[(list.indexOf(value)+1)%list.length]}
+function saveVRPerf638(custom=true){
+ if(custom)vrPerf638.preset='Custom';
+ try{localStorage.setItem(perfKey638,JSON.stringify(vrPerf638))}catch{}
+ menuDirty=true;viewDirty=true
+}
+function vrRates638(){
+ const s=renderer.xr.getSession();
+ return s&&typeof s.updateTargetFrameRate==='function'?[...new Set(Array.from(s.supportedFrameRates||[]).filter(n=>Number.isFinite(n)&&n>0))].sort((a,b)=>a-b):[]
+}
+async function setVRRate638(rate,custom=true){
+ const s=renderer.xr.getSession(),rates=vrRates638();
+ if(!s||!rates.length||xrRun638.busy)return;
+ xrRun638.note='';
+ const target=rate||xrRun638.defaultRate;
+ if(!rates.includes(target)){
+  xrRun638.note='Refresh rate unavailable on this headset.';menuDirty=true;return
+ }
+ xrRun638.busy=true;menuDirty=true;
+ try{
+  if(s.frameRate!==target)await s.updateTargetFrameRate(target);
+  if(renderer.xr.getSession()!==s)return;
+  vrPerf638.rate=rate;xrRun638.note='';saveVRPerf638(custom)
+ }catch(e){xrRun638.note='Refresh rate not accepted';console.warn('XR refresh rate',e)}
+ finally{xrRun638.busy=false;menuDirty=true}
+}
+function vrFoveationSupported638(){return !!renderer.xr.supportsFoveation638?.()}
+function setVRFoveation638(value){
+ xrRun638.activeFoveation=clamp(value,0,1);
+ if(!vrFoveationSupported638())return;
+ try{renderer.xr.setFoveation(xrRun638.activeFoveation)}catch(e){xrRun638.note='Foveation unavailable'}
+}
+function resetVRPerfAdapt638(){
+ xrRun638.elapsed=xrRun638.frames=xrRun638.bad=xrRun638.good=0;xrRun638.last=performance.now();
+ xrRun638.tier=vrPerf638.tier;
+ setVRFoveation638(vrPerf638.adaptiveFoveation?clamp(vrPerf638.foveation,vrPerf638.foveationMin,vrPerf638.foveationMax):vrPerf638.foveation);
+ cache306.valid=false
+}
+function prepareVRLayer638(){
+ // Only called before requestSession: changing these on a presenting
+ // renderer does not recreate its compositor-owned framebuffer.
+ xrRun638.scale=vrPerf638.scale;xrRun638.aa=vrPerf638.aa;
+ renderer.xr.setFramebufferScaleFactor(xrRun638.scale/100);
+ renderer.xr.setAntialias638(xrRun638.aa==='Auto'?null:xrRun638.aa==='MSAA')
+}
+function setVRShadows638(value){
+ const enabled=!!value&&!minimalBoot;
+ if(renderer.shadowMap.enabled===enabled)return;
+ renderer.shadowMap.enabled=enabled;renderer.shadowMap.needsUpdate=true;
+ const seen=new Set();
+ scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))if(!seen.has(m)){seen.add(m);m.needsUpdate=true}});
+ viewDirty=true
+}
+function enterVRPerf638(){
+ xrRun638.defaultRate=renderer.xr.getSession()?.frameRate||0;xrRun638.shadows=renderer.shadowMap.enabled;
+ xrRun638.changes=xrRun638.refChanges=0;xrRun638.note='';xrRun638.busy=false;
+ setVRShadows638(vrPerf638.shadows);resetVRPerfAdapt638();
+ if(vrPerf638.rate&&vrRates638().includes(vrPerf638.rate))setVRRate638(vrPerf638.rate,false);
+ if(vrStatsCard638)vrStatsCard638.visible=false
+}
+function leaveVRPerf638(){
+ if(vrStatsCard638)vrStatsCard638.visible=false;
+ if(xrRun638.shadows!==null){setVRShadows638(xrRun638.shadows);xrRun638.shadows=null}
+ cache306.valid=false
+}
+function chooseVRPreset638(preset){
+ if(preset==='Custom'){vrPerf638.preset=preset;saveVRPerf638(false);return}
+ // Balanced matches the original headset configuration. The device-
+ // dependent Auto AA and 76% layer are preserved by default.
+ const plans={
+  Balanced:{scale:76,aa:'Auto',foveation:1,shadows:true,tier:'Full'},
+  Light:{scale:60,aa:'Off',foveation:1,shadows:false,tier:'Economy'},
+  'High refresh':{scale:65,aa:'Auto',foveation:1,shadows:true,tier:'Economy'},
+  Ultra:{scale:100,aa:'MSAA',foveation:.25,shadows:true,tier:'Full'}
+ };
+ if(!plans[preset])return;
+ Object.assign(vrPerf638,plans[preset],{preset,adaptiveFoveation:false,adaptiveReflections:false});
+ setVRShadows638(vrPerf638.shadows);resetVRPerfAdapt638();saveVRPerf638(false);
+ // Higher refresh is explicitly requested only by this named preset.
+ const rates=vrRates638();
+ if(preset==='High refresh'&&rates.length)setVRRate638(rates.at(-1),false);
+ else if(vrPerf638.rate&&rates.includes(xrRun638.defaultRate))setVRRate638(0,false)
+}
+function xrReflectionTier638(){
+ if(!vrLighting.floorMirrors&&!vrPerf638.water||vrPerf638.tier==='Off')return 'Off';
+ return vrPerf638.adaptiveReflections?xrRun638.tier:vrPerf638.tier
+}
+function tuneVRPerf638(elapsed){
+ if(!xrActive||quest501||menuVR||document.hidden||contextPaused||elapsed<=0||elapsed>.22)return;
+ const q=xrRun638,now=performance.now(),target=1/(renderer.xr.getSession()?.frameRate||72);
+ const adaptive=vrPerf638.adaptiveFoveation&&vrFoveationSupported638(),mirrors=vrPerf638.adaptiveReflections&&xrReflectionTier638()!=='Off'&&cache306.valid;
+ if(!adaptive&&!mirrors)return;
+ q.elapsed+=elapsed;q.frames++;
+ if(q.elapsed<1.25)return;
+ const average=q.elapsed/q.frames;q.elapsed=q.frames=0;
+ if(average>target*1.18){q.bad++;q.good=0}
+ else if(average<target*1.07){q.good++;q.bad=0}
+ else q.good=q.bad=0;
+ if(now-q.last<3500)return;
+ const change=q.bad>=2?1:q.good>=5?-1:0;
+ if(!change)return;
+ if(adaptive){
+  const next=clamp(q.activeFoveation+.25*change,vrPerf638.foveationMin,vrPerf638.foveationMax);
+  if(next!==q.activeFoveation){setVRFoveation638(next);q.changes++}
+ }
+ if(mirrors&&vrPerf638.tier!=='Economy'){
+  const i=clamp(vrTiers638.indexOf(q.tier)-change,1,vrTiers638.indexOf(vrPerf638.tier)),tier=vrTiers638[i];
+  if(tier!==q.tier){q.tier=tier;q.refChanges++;cache306.valid=false}
+ }
+ q.last=now;q.good=q.bad=0
+}
+function vrLayerPending638(){return xrRun638.scale!==vrPerf638.scale||xrRun638.aa!==vrPerf638.aa}
+function vrGraphicsLine638(){
+ const info=renderer.xr.layerInfo638?.()||{};
+ const actual=info.width&&info.height?info.width+'×'+info.height:canvas.width+'×'+canvas.height;
+ return 'XR graphics '+vrPerf638.preset+' · '+actual+' · '+xrRun638.scale+'% layer'+
+  ' · AA '+(info.antialias===null||info.antialias===undefined?'unknown':info.antialias?'MSAA':'Off')+
+  ' · '+(renderer.xr.getSession()?.frameRate||'?')+' Hz · foveation '+(vrFoveationSupported638()?Math.round(xrRun638.activeFoveation*100)+'%':'n/a')+
+  ' · mirrors '+xrReflectionTier638()+' · shadows '+(renderer.shadowMap.enabled?'on':'off')+
+  (vrLayerPending638()?' · pending '+vrPerf638.scale+'% / '+vrPerf638.aa:'')
+}
+function vrFrameStats638(){
+ const d=diag301;
+ if(!d.xr||!d.n)return {rate:'—',ms:'—',draw:'—',tri:'—',n:0};
+ const gaps=d.frames.slice(0,d.n).sort();
+ return {rate:(1000*d.n/gaps.reduce((a,b)=>a+b,0)).toFixed(1),ms:gaps[Math.ceil(.95*d.n)-1].toFixed(1),
+  draw:String(d.calls),tri:Math.round(d.tris/1000)+'k',n:d.n}
+}
+function updateVRStats638(now){
+ if(!xrActive||quest501||!vrPerf638.stats||menuVR||vrBubble.visible||vrSpeech638.visible||eyeVR.visible||speakerCue.visible||finale.locked){
+  if(vrStatsCard638)vrStatsCard638.visible=false;return
+ }
+ if(!vrStatsCard638){
+  vrStatsCard638=xrCard(.89,.24,720,195,620);vrStatsCard638.name='VR frame diagnostics';vrStatStamp638=-Infinity
+ }
+ const card=vrStatsCard638,head=xrWorldView(),depth=2.55,b=speechBounds638(depth,renderer.xr.getCamera().projectionMatrix);
+ card.position.set(-max(.25,b.x*.81-.445),max(.16,b.y*.80-.12),-depth).applyQuaternion(head.quaternion).add(head.position);
+ card.quaternion.copy(head.quaternion);card.visible=true;
+ if(now-vrStatStamp638<850)return;
+ vrStatStamp638=now;
+ const d=vrFrameStats638(),map=card.material.map,c=map.image.getContext('2d');
+ c.clearRect(0,0,720,195);c.fillStyle='#0b202bf0';c.beginPath();c.roundRect(3,3,714,189,24);c.fill();
+ c.fillStyle='#c8f3e5';c.font='600 44px sans-serif';c.fillText(d.rate+' FPS   ·   '+d.ms+' ms p95',24,59,665);
+ c.fillStyle='#fff4df';c.font='34px sans-serif';c.fillText(d.draw+' draws  ·  '+d.tri+' tris',24,110,665);
+ c.fillStyle='#c8d5da';c.font='28px sans-serif';c.fillText(xrRun638.scale+'% layer  ·  '+xrReflectionTier638()+' reflections',24,160,665);map.needsUpdate=true
+}
+async function copyVRReport638(full=false){
+ const report=snapshot301(),text=full?report:shortGame308(report);
+ try{await navigator.clipboard.writeText(text);vrReportNote638='Report copied.'}
+ catch{vrReportNote638='Clipboard blocked. Save full report or copy after leaving VR.'}
+ menuDirty=true
+}
+
 let buffer331=null,aaError331='';
 function release331(){
  if(!buffer331)return;
@@ -60547,10 +60778,6 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
  const eyeAt=x=>eye+(little?(x<0?-.009:.006):0);
  const faceY=(y,x=0)=>y*h+(little?.60*smooth(y,.69,1)-.18*smooth(y,.55,1)-.068*gauss((y-.78)/.18,0)*smooth(y,.54,.65)*(1-smooth(y,.94,1))*sin(x*2.1+.65)*(1-smooth(abs(x),.83,1)):2.42*smooth(y,.38,1)+.40*smooth(y,.73,1))
   +(little?.41*smooth(y,.49,1):2.47*smooth(y,.295,1)+(.89+.19*x)*smooth(y,.0,.147)*(1-smooth(y,.51,.98))+.57*x*smooth(y,.10,.46)*(1-smooth(y,.53,.88))+.69*smooth(y,.62,1));const hue=new C(little?0xd093ba:0xd9a59e),lip=new C(little?0xe75b3e:0xb74441),seam=new C(little?0x752c2b:0x3a070c);
- // Carry the lower sides down around the plinth, without translating the mask.
- function apron571(y,x){
-  return smooth(abs(x),.365,.885)*(1-smooth(y,0,.355))
- }
  let releasePose396=false;
  function aperture(x,sign,t){let r=min(1,abs(x)/mw),q=sqrt(max(0,1-r*r));if(little){
  // Both rims share stationary corners. Most of the opening comes from lowering the jaw.
@@ -60638,12 +60865,13 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
   const outer=smooth(a,.34,.82),upper=smooth(y,.565,.775);
   const weight=outer+(1-outer)*upper;
   const mid=w*x*s*(1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25)))*(1-.107*smooth(y,.53,.95))*(1+.19*smooth(a,.12,.55)*smooth(y,.09,.32));
-  // Keep the original spherical cap. Blend out to a broad, nearly
-  // vertical foot below the cheeks, including the matching return edge.
-  const lateral571=smooth(a,.365,.84)*(1-smooth(y,.235,.755));
-  const width571=12.11-.15*(1-smooth(y,0,.18));
-  const half571=mix(mid,x*radius*arc,weight);
-  return [mix(half571,x*width571,lateral571),d*r*s*f+2.15*r*apron571(y,x)]
+  // Restore the full rounded cheek volume from 636, while keeping the
+  // new neck independent. A shallow convex lower arc meets the wall:
+  // the head does not taper to a narrow jaw or extend into a flared apron.
+  const lateral639=smooth(a,.365,.84)*(1-smooth(y,.235,.755));
+  const width639=12.11-1.25*(1-smooth(y,0,.34));
+  const cheekDepth639=2.15*r*smooth(a,.365,.885)*(1-smooth(y,0,.355));
+  return [mix(mix(mid,x*radius*arc,weight),x*width639,lateral639),d*r*s*f+cheekDepth639]
  }
  const twist=little?(1-smooth(y,.17,.52))*(.11*sin(7*y+.3)-.08)*mix(1,smooth(a,.40,.65),t):0;
  const px=w*twist+w*x*s*(little?1+smooth(y,.52,.77)*mix(.045*sin(2.6*x+1.1)+.022*sin(y*9),.065*sin(2.6*x+1.1)+.038*sin(y*12+2*x)-.034*smooth(y,.78,.96),smooth(y,.54,.64)):1+.092*smooth(y,.34,.72)+.061*gauss((y-.31)/.205,0)-.159*(1-smooth(y,-.09,.25)));
@@ -60705,22 +60933,16 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
   shade*=1-age*(.12*max(0,-oldMaskFolds(x,y))+.008*(.5+.5*sin(32*x+11*y)*cos(29*y-6*x)));
  }
  const widen406=!little&&(releasePose396||t===1)?1+.205*(1-smooth(a,.25,.57))*(1-smooth(v,.02,.125)):1;
- if(!little&&y<.36){
-  // Carry the face material to ground level. Below the chin use a vertical
-  // wall in garden space, independent of the head tilt and turn.
-  const drop571=apron571(y,x);
-  const toe571=1-smooth(y,0,.064);
-  const depth571=mix(z,6.64*sqrt(max(.0001,1-x*x)),toe571);
-  const point595=new V(mix(p[0]*widen406,11.96*x,toe571),faceY(y,x)-mix(5.54*drop571,6.52,toe571),depth571);
-  if(y<.36){
-   point595.applyQuaternion(large.quaternion).add(large.position);
-   // A broad level front, with only the two ends returning behind the landscape.
-   const side595=smooth(a,.34,.76);
-   const join595=(1-smooth(point595.y,6.33-1.68*side595,7.72+1.62*side595))*(1-smooth(a,.69,1));
-   point595.z=mix(point595.z,-13.91,join595);
-   point595.sub(large.position).applyQuaternion(rearTransform)
-  }
-  return [point595.x,point595.y,point595.z,col.multiplyScalar(shade)]
+ if(!little&&y<.07){
+  // Match the central chin seam to a vertical plane in garden space.
+  // Only the narrow strip beneath the mouth may join the wall; the
+  // upper lip, sockets, crown and aperture use their original vertices.
+  const point=new V(p[0]*widen406,faceY(y,x),z).applyQuaternion(large.quaternion).add(large.position);
+  const join=(1-smooth(y,0,.045))*(1-smooth(a,.66,.96));
+  const lipGuard=1-fall*(1-smooth(v,.018,.055));
+  point.z=mix(point.z,-13.91,join*mix(1,lipGuard,smooth(y,0,.012)));
+  point.sub(large.position).applyQuaternion(rearTransform);
+  return [point.x,point.y,point.z,col.multiplyScalar(shade)]
  }
  return [p[0]*widen406,faceY(y,x),z,col.multiplyScalar(shade)]}
  function morph(nx,ny,calc,mat,flip,cast=true){const build=t=>grid(nx,ny,(u,v)=>calc(u,v,t),flip);const g=build(0),o=build(1);for(let attr of ['position','normal'])g.morphAttributes[attr]=[o.attributes[attr]];if(!little){
@@ -60795,12 +61017,18 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
   shell.frustumCulled=false;
  }
  if(!little&&sign<0){
-  // Seal the underside at the actual moving jaw edge, including its side returns.
-  const under=std(0x884958,.63);under.side=T.DoubleSide;
-  morph(148,8,(u,v,t)=>{
+  // Beta 520's matte neck finish. A vertical wall follows the chin's
+  // lower seam, not a pink platform, ledge, apron or widening skirt.
+  const under=std(0x895661,.73,{emissive:0x593444,emissiveIntensity:.10,side:T.DoubleSide});
+  const neck=morph(148,8,(u,v,t)=>{
    const x=sin((u-.5)*PI),p=surface(x,0,-1,t);
-   return [p[0]*sqrt(1-.55*v-.18*v*v),p[1]-v*1.45,p[2]-.94*v,new C(0xffffff)]
-  },under,true,false)
+   const q=new V(p[0],p[1],p[2]).applyQuaternion(large.quaternion).add(large.position);
+   q.y=mix(q.y,.02,v);
+   q.x*=1-.034*v;
+   q.sub(large.position).applyQuaternion(rearTransform);
+   return [q.x,q.y,q.z,new C(0xffffff)]
+  },under,true,false);
+  neck.name='Flat vertical neck wall' 
  }
  const inner=little?mouthVoid:new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.37});
  if(!little){
@@ -60926,7 +61154,7 @@ const templeEyes=[],jawParts=[],smallJawParts=[],smallNostrils=[];function face(
    const upper=smooth(v,.08,.48),inset=(.22+.52*upper)*(1-cos(a));
    const x=mix(outer[0],centre,inset);
    const z=outer[1]-(3.2+1.22*upper)*sin(a)/sin(1.26);
-   return [x,faceY(v,s)-mix(5.54*apron571(v,s),6.52,1-smooth(v,0,.064))-u*u*.58*smooth(v,.56,1),z]
+   return [x,faceY(v,s)-u*u*.58*smooth(v,.56,1),z]
   },s<0);
   mesh(parent,back,glaze(0xc98683,.43));continue
  }
@@ -63454,7 +63682,7 @@ function floorFor(r,p){
  if(r.preview)bg=r.floorColor;
  if(r.finish508)return field508(c,w,h,r,r.finish508);
  if(r.kind==='lanternwood'){
-  const reverse=(r.detailSeed>>>4)%3===1,pale=r.preview?bg:'#f9efdc';
+  const reverse=r.preview&&(r.detailSeed>>>4)%3===1,pale=r.preview?bg:'#fff7e9';
   const color=r.preview?accent:['#54a6a0','#d88769','#7995bd','#be829f'][r.detailSeed>>>6&3];
   c.fillStyle=reverse?color:pale;c.fillRect(0,0,w,h);
   // The inlay is in the color map. The single metric grout grid crosses it.
@@ -69929,7 +70157,10 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase'&&r.kin
  const bright453=!r.hatch&&motif322(r)===0&&r.kind!=='lanternwood';
  const ink453=tones.shadow.clone().lerp(new C(r.accent??r.color),.25);
  const course453=bright453?{course:true,row:3,ink:ink453,style:wallMotif?.style}:null;
- const wall=wallTile(r.color,7,max(4,r.h/4.8),false,course453||wallMotif),portalMat=wallTile(r.color,.42,.42,false,course453);
+ const paleCascade637=!r.preview&&(r.kind==='cascade'||r.design?.focus==='cascade');
+ const tileBody637=paleCascade637?new C(r.color).lerp(new C(0xfff6e8),.32).getHex():r.color;
+ const wall=wallTile(tileBody637,7,max(4,r.h/4.8),false,course453||wallMotif),portalMat=wallTile(tileBody637,.42,.42,false,course453);
+ r.wallCheck637=wall.map;
  shell474.delete(r);
  if(course453||wallMotif){
   wall.userData.band474=true;portalMat.userData.band474=!!course453;
@@ -69943,6 +70174,7 @@ function* buildSteps455(r,index,edge){if(!r.sweep253&&r.kind!=='showcase'&&r.kin
   portalMat.color.lerp(tones.tile,r.landmark?.22:.42);
   portalMat.roughness=.32
  }
+ if(paleCascade637){wall.color.lerp(new C(0xfff6e8),.46);portalMat.color.lerp(new C(0xfff6e8),.22)}
  if(r.kind==='showcase'){yield* court529(r,p,wall,edge);return}
  r.featureTile=portalMat;
  if(r.kind==='astral'){court339(r,p);return}
@@ -75728,7 +75960,7 @@ function setBoost(n){
  try{localStorage.setItem('foreverwalls-boost',String(boostTarget))}catch{}
 }
 boostSlider.addEventListener('input',()=>setBoost(boostSlider.value));
-function boostAvailable(){return ghMounted&&flying&&stage==='ride'&&talkStep===5&&!templeRide&&!menuVR&&!settings.open&&!dlg.open&&!movie&&!vrCinematic}
+function boostAvailable(){return ghMounted&&flying&&stage==='ride'&&talkStep===5&&!templeRide&&!menuVR&&!settings.open&&!dlg.open&&!movie}
 function updateBoost(dt){
  if(!boostAvailable()){boostRamp=0;return}
  const held=xrActive?ctrls.some(c=>c.connected&&c.boostHeld):padBoost||keys.ShiftLeft||keys.ShiftRight;
@@ -75754,7 +75986,6 @@ function refreshGuide(){
 }
 function setCruise(value){
  if(value&&!guideActive()){toast(talkStep!==5?'Auto unlocks after you answer the temple.':'Select Path near the temple.');return}
- if(!value)vrCinematic=false;
  stuck517=null;autoGlide=!!value;guideVelocity=0;refreshGuide()
 }
 function toggleGuide(){rail290=null;absoluteFlight=false;guided=!guided;guideWasActive=false;autoGlide=false;guideManualTimer=guideVelocity=0;refreshGuide();if(flying)toast(guided?'Path · move along the route, look freely':'Free · move in the direction you look')}
@@ -76721,6 +76952,68 @@ const vr=document.getElementById('vr'),label=vr.querySelector('span');
 const wizardEyeLevel=2.04;
 let xrLift=0,needsHeight=false,stickCenterHeld=false;
 const xrOrigin=new V(),xrShift=new V();
+// Use the XRViewerPose, not array-camera eye zero. The latter is the
+// left eye before Three updates its combined render camera.
+const xrViewerPos640=new V(),xrViewerQ640=new T.Quaternion(),xrBoardStart640=new V();
+let xrBoardPending640=false;
+function readXRViewer640(pos,q=null){
+ const viewer=renderer.xr.getViewerPose640?.(),transform=viewer?.transform;
+ const p=transform?.position,o=transform?.orientation;
+ if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.z)){
+  pos.set(p.x,p.y,p.z);
+  if(q){
+   if(o&&[o.x,o.y,o.z,o.w].every(Number.isFinite))q.set(o.x,o.y,o.z,o.w).normalize();
+   else q.copy(renderer.xr.getCamera().quaternion)
+  }
+  return true
+ }
+ // Some WebXR implementations supply views without a central transform.
+ // Derive their midpoint in tracking space; never use the first eye alone
+ // when a stereo pair is available.
+ const cam=renderer.xr.getCamera(),eyes=cam.cameras||[];
+ if(eyes.length>=2){
+  pos.copy(eyes[0].position).lerp(eyes[1].position,.5);
+  if(q)q.copy(eyes[0].quaternion).slerp(eyes[1].quaternion,.5)
+ }else{
+  const eye=eyes[0]||cam;pos.copy(eye.position);if(q)q.copy(eye.quaternion)
+ }
+ return viewer!==null&&[pos.x,pos.y,pos.z].every(Number.isFinite)&&pos.y>.2
+}
+function xrEyeHeight640(){
+ const valid=readXRViewer640(xrViewerPos640);
+ return valid?xrViewerPos640.y+xrLift:wizardEyeLevel
+}
+function xrSeatHeight640(){return clamp(xrEyeHeight640()-riderEyeGap,.08,1.60)}
+function beginXRBoard640(){
+ if(!xrActive)return;
+ xrBoardStart640.copy(xrOrigin);xrBoardPending640=true
+}
+function centerXRSeat640(){
+ if(!xrActive)return false;
+ if(!readXRViewer640(xrViewerPos640)){xrBoardPending640=true;return false}
+ xrOrigin.set(xrViewerPos640.x,0,xrViewerPos640.z);xrBoardPending640=false;
+ return true
+}
+function settleXRBoard640(u){
+ if(!xrActive)return;
+ if(!xrBoardPending640)beginXRBoard640();
+ if(!readXRViewer640(xrViewerPos640))return;
+ const f=smooth(u,.18,1);
+ // Ease only the room-scale horizontal offset during the existing boarding
+ // motion. Freeze the origin at the seat; all subsequent leaning remains real.
+ xrOrigin.set(mix(xrBoardStart640.x,xrViewerPos640.x,f),0,mix(xrBoardStart640.z,xrViewerPos640.z,f));
+ if(u>=1)xrBoardPending640=false
+}
+function finishXRBoardPose640(u,heading){
+ settleXRBoard640(u);
+ const f=smooth(u,.32,1),fx=-sin(heading),fz=-cos(heading),bob=.045*sin(ghAnimation*2);
+ ghoulith.position.x=mix(ghoulith.position.x,player.x+fx*riderForward,f);
+ ghoulith.position.y=mix(ghoulith.position.y,player.y+xrSeatHeight640()+bob,f);
+ ghoulith.position.z=mix(ghoulith.position.z,player.z+fz*riderForward,f);
+ ghoulith.rotation.x=mix(boardTilt443,.025*sin(ghAnimation*1.45),f);
+ ghoulith.rotation.z=mix(boardRoll443,0,f)
+}
+
 function placeRig(){
  rig.position.copy(player);
  if(xrActive){
@@ -76732,8 +77025,8 @@ function pollRecenter(){
  const down=Array.from(renderer.xr.getSession()?.inputSources||[]).some(s=>s.handedness==='left'&&s.gamepad?.buttons[3]?.pressed);
  const click=down&&!stickCenterHeld;stickCenterHeld=down;
  if(!click)return;
- const local=renderer.xr.getCamera();
- xrOrigin.copy(local.position);xrOrigin.y=0;
+ if(!readXRViewer640(xrViewerPos640))return;
+ xrOrigin.set(xrViewerPos640.x,0,xrViewerPos640.z);
  let target=ghMounted&&flying?ghHeading:yaw;
  if(!ghMounted){
   const focus=talkStep<2?small.position:new V(0,0,player.z>gateZ?gateZ:-16);
@@ -76744,8 +77037,11 @@ function pollRecenter(){
  if(menuVR)placeVRMenu()
 }
 function fitWizard(){
- const y=renderer.xr.getCamera().position.y;
- if(!Number.isFinite(y)||y<.45)return;
+ if(!readXRViewer640(xrViewerPos640)||xrViewerPos640.y<.45)return;
+ const y=xrViewerPos640.y;
+ // On session entry establish a true central reference at the physical
+ // viewer, including the seated case. An explicit recenter remains manual.
+ if(needsHeight){xrOrigin.set(xrViewerPos640.x,0,xrViewerPos640.z);if(stage==='boarding')beginXRBoard640()}
  xrLift=wizardEyeLevel-y;
  needsHeight=false;seatHeight=null;positionView();rig.updateMatrixWorld(true)
 }
@@ -76799,7 +77095,7 @@ enterHeadset.onclick=()=>{releaseMouse();vr.onclick()};
 setVR('Checking VR…');
 detectHeadset();
 listen(navigator.xr,'devicechange',detectHeadset);
-vr.onclick=async()=>{try{if(xrActive)await renderer.xr.getSession().end();else{let session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});await renderer.xr.setSession(session)}}catch(e){setVR('Retry VR',true);if(startScreen.open){startMessage.hidden=false;startMessage.textContent='Could not enter VR. Check your headset and try again.'}notice.textContent=e.message;notice.hidden=false;setTimeout(()=>notice.hidden=true,4300)}};
+vr.onclick=async()=>{try{if(xrActive)await renderer.xr.getSession().end();else{prepareVRLayer638();let session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});prepareVRLayer638();await renderer.xr.setSession(session)}}catch(e){setVR('Retry VR',true);if(startScreen.open){startMessage.hidden=false;startMessage.textContent='Could not enter VR. Check your headset and try again.'}notice.textContent=e.message;notice.hidden=false;setTimeout(()=>notice.hidden=true,4300)}};
 function resetXRInput424(c){
  if(c.handedness==='right')vrGuidePressed=vrFlightPressed=false;
  else vrGlidePressed=false;
@@ -76808,9 +77104,9 @@ function resetXRInput424(c){
  c.dot.visible=c.line.visible=c.mark.visible=false;
  if(c.cursor)c.cursor.visible=false
 }
-function resumeHeadset(){canvas.classList.remove('fitWindow594g');fit573(0,0,false);vrGlidePressed=vrGuidePressed=vrFlightPressed=false;resetFocus416();dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();vrCinematic=false;clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
+function resumeHeadset(){canvas.classList.remove('fitWindow594g');fit573(0,0,false);vrGlidePressed=vrGuidePressed=vrFlightPressed=false;resetFocus416();dismissStart();if(movie)endMovie();xrActive=true;syncLightingProfile();needsHeight=true;xrLift=0;stickCenterHeld=false;xrBoardPending640=false;xrOrigin.set(0,0,0);wizardScale(true);camera.near=.09;camera.updateProjectionMatrix();enterVRPerf638();clearKeys();setVR('Exit VR',true);camera.position.set(0,0,0);camera.rotation.set(0,0,0)}
 if(!quest501)listen(renderer.xr,'sessionstart',resumeHeadset);
-if(!quest501)listen(renderer.xr,'sessionend',()=>{if(vrCinematic)setCruise(false);seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(allow573)requestAnimationFrame(resize);if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);ctrls.forEach(resetXRInput424);vrGuidePressed=vrGlidePressed=false;resetFocus416();clearLasers()});
+if(!quest501)listen(renderer.xr,'sessionend',()=>{leaveVRPerf638();hideSpeech638();eyeVR.visible=false;seatHeight=null;needsHeight=false;xrLift=0;stickCenterHeld=false;xrBoardPending640=false;xrOrigin.set(0,0,0);wizardScale(false);xrActive=false;if(allow573)requestAnimationFrame(resize);if(finale.locked){card.hidden=false;choices[0].disabled=false}syncLightingProfile();camera.near=.045;camera.updateProjectionMatrix();menuHeld=false;toggleVRMenu(false);vrFlightPressed=false;setVR('Enter VR',true);ctrls.forEach(resetXRInput424);vrGuidePressed=vrGlidePressed=false;resetFocus416();clearLasers()});
 for(let i=0;i<2;i++){
  const c=renderer.xr.getController(i),line=new T.Line(new T.BufferGeometry().setFromPoints([new V(),new V(0,0,-1)]),new T.LineBasicMaterial({color:0xaefde4})),mark=mesh(scene,new T.RingGeometry(.23,.33,28),basic(0xbdf8ea),0,0,0,false);mark.rotation.x=-PI/2;mark.visible=line.visible=false;rig.add(c);c.add(line);
  const dot=mesh(scene,aimForms[aimShape],new T.MeshBasicMaterial({color:0xedffff,transparent:true,opacity:.3,fog:false,toneMapped:false,depthWrite:false,depthTest:false}),0,0,0,false);
@@ -76826,10 +77122,10 @@ for(let i=0;i<2;i++){
 // Compose with locomotion once, independent of the previous render's matrixWorld.
 const worldHead=new T.PerspectiveCamera(),vrForward=new V(),vrUp=new V(0,1,0);
 function xrWorldView(){
- const local=renderer.xr.getCamera();
+ readXRViewer640(xrViewerPos640,xrViewerQ640);
  worldHead.quaternion.setFromAxisAngle(vrUp,yaw);
- worldHead.position.copy(local.position).sub(xrOrigin).applyQuaternion(worldHead.quaternion).add(player);worldHead.position.y+=xrLift;
- worldHead.quaternion.multiply(local.quaternion);
+ worldHead.position.copy(xrViewerPos640).sub(xrOrigin).applyQuaternion(worldHead.quaternion).add(player);worldHead.position.y+=xrLift;
+ worldHead.quaternion.multiply(xrViewerQ640);
  return worldHead
 }
 function headsetHeading(){
@@ -76862,13 +77158,10 @@ function pollTriggers(){
   state.trigger=pressed
  }
 }
-let vrGuidePressed=false,vrGlidePressed=false,vrCinematic=false,vrPace=16;
+let vrGuidePressed=false,vrGlidePressed=false;
 function cycleVRTravel(){
  if(!guideActive())return;
- if(!autoGlide){vrCinematic=false;setCruise(true)}
- else if(!vrCinematic){vrPace=flightSpeed;vrCinematic=true}
- else setCruise(false)
- menuDirty=true
+ setCruise(!autoGlide);menuDirty=true
 }
 // A held stick may point across the path. Start steering immediately,
  // blending the incoming velocity in world space without rotating the head.
@@ -76914,14 +77207,7 @@ function updateVR(dt){
   guideWasActive=false;
   if(flying&&!watching())climb(up*dt*min(22,travelSpeed()*.48));
   walk(mx,my,ang,(flying?travelSpeed():3.75)*dt)
- }else if(flying){
-  // Use the cinematic pace in VR while preserving the headset pose.
-  if(vrCinematic&&guideActive()&&autoGlide){
-   const original=flightSpeed;
-   vrPace=mix(vrPace,cinemaSpeed(player.z),1-exp(-dt*2.2));
-   flightSpeed=vrPace;moveFlight(0,0,up,dt,ang);flightSpeed=original
-  }else moveFlight(0,0,up,dt,ang)
- }
+ }else if(flying)moveFlight(0,0,up,dt,ang)
  placeRig();rig.rotation.y=yaw;rig.updateMatrixWorld(true);
  for(let {c,mark,line,connected,gripping} of ctrls){mark.visible=line.visible=false;if(!connected||!c.visible||spaceEntered||!gripping)continue;
  let p=c.getWorldPosition(new V()),dir=new V(0,0,-1).applyQuaternion(c.getWorldQuaternion(new T.Quaternion()));
@@ -77041,7 +77327,7 @@ async function restartEngine(next){
   }
   return enterWorld(next)
  }
- try{replace497(null,'',location.href.split('#')[0]+(next.explicit?'#seed='+seedWords(next.seed):''))}catch{}
+ try{replace497(null,'',worldURL636({seed:next.seed,explicit:!!next.explicit}))}catch{}
  return enterWorld(next)
 }
 document.getElementById('generate-world').onclick=()=>freshRun();
@@ -78381,14 +78667,15 @@ function splash(t){
  rings.forEach((o,i)=>{let u=clamp((t-i*.19)/1.7);o.visible=u>0&&u<1;o.scale.set(.28+(washing361?1.25:surfacing?1.55:3.5)*u,.22+(washing361?.98:surfacing?1.17:2.44)*u,1);o.material.opacity=(washing361?.27:surfacing?.56:.78)*(1-u)**2});
  spray.forEach((o,i)=>{if(washing361){o.visible=false;return}let u=clamp((t-(surfacing?.64:0))/(.4+.53*(i%9)/9)),a=i*2.4,r=stage==='dive'?.26+u*(.89+.21*sin(i*4)):.16+u*(.64+.32*sin(i*4));o.visible=u>0&&u<1;o.position.set(r*cos(a),4*u*(1-u)*(stage==='dive'?.36+.52*(i%7)/7:.15+.49*(i%7)/7),r*sin(a))})
 }
-const askVR=mesh(scene,new T.PlaneGeometry(2.65,.62),new T.MeshBasicMaterial({map:texture((c,w,h)=>{c.fillStyle='rgba(9,25,39,.92)';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffe7bd';c.font='bold 24px sans-serif';c.font='italic 46px Georgia';c.fillText('Where is your home?',w/2,98);c.font='30px sans-serif';c.fillStyle='#fff';c.fillText('Trigger · Meadow Run.',w/2,170)},1024,240),transparent:true,depthTest:false,depthWrite:false}),0,0,0,false);
+const askVR=mesh(scene,new T.PlaneGeometry(2.65,.62),new T.MeshBasicMaterial({map:texture((c,w,h)=>{c.fillStyle='rgba(9,25,39,.92)';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffe7bd';c.font='bold 24px sans-serif';c.font='54px Georgia,serif';c.fillStyle='#fff4df';c.fillText('Where is your home?',w/2,139)},1024,240),transparent:true,depthTest:false,depthWrite:false}),0,0,0,false);
 askVR.renderOrder=500;askVR.visible=false;
 const counsel=document.getElementById('counsel'),agree=document.getElementById('agree'),blessing=agree.textContent;
 let talkStep=0,seedReply=null;
 function segments(line){return line.split(/\b(Starseed|Ghoulith|The Everhalls|Emerge|Unfold)\b/i)}
 function speak(el,line){
- if(el.tagName==='BUTTON'){delete el.dataset.pending618}
- if(el._veil594j){el._veil594j=null;el.removeAttribute('aria-label')}
+ if(el.tagName==='BUTTON'){
+  delete el.dataset.pending618;el._reply636=null;el.setAttribute('aria-label',line)
+ }
  const text=document.createElement('span');
  text.append(...segments(line).map((v,i)=>i%2?Object.assign(document.createElement('strong'),{textContent:v}):v));
  el.replaceChildren(text)
@@ -78609,7 +78896,7 @@ function startTempleRide(){
  resetPassage449();
  clearKeys();absoluteFlight=false;
  const eyes=templeEyes[0].center.y;
- const height=xrActive?clamp(renderer.xr.getCamera().position.y+xrLift,.7,2.4):flatMountHeight+riderEyeGap;
+ const height=xrActive?clamp(xrEyeHeight640(),.7,2.4):flatMountHeight+riderEyeGap;
  templeRide={cinemaCurve:movie&&!xrActive,age:0,passTime:null,start:player.clone(),top:eyes-height,span:max(3.6,player.distanceTo(new V(0,eyes-height,basins[1][0]))/3.1)};
  const cue=timedDeparture594r()&&score.rideWindow594r?.(departure594r.lead);
  if(cue){
@@ -78728,9 +79015,10 @@ function flyTemple(dt){
 const talkVR=mesh(scene,new T.PlaneGeometry(2.84,.84),askVR.material.clone(),0,0,0,false);talkVR.renderOrder=500;talkVR.visible=false;
 const talkMaps=[1,2,3,4,5,6].map(i=>texture((c,w,h)=>{
  c.fillStyle='#102229';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle='#ffbe79';c.font='28px sans-serif';c.translate(0,-20);
- c.fillStyle='#fff4df';c.font='italic 43px Georgia';if(i===6){c.fillText(saying[6],w/2,145);c.font='30px sans-serif';c.fillText('Trigger · No, you cannot.',w/2,240);return}if(i===4){rich(c,'Emerge.',w/2,145);c.font='30px sans-serif';rich(c,'Unfold.',w/2,240);return}let split=i===1?' to escape':' without',at=saying[i].indexOf(split);
- rich(c,saying[i].slice(0,at),w/2,113);rich(c,saying[i].slice(at+1),w/2,167);
- c.font='27px sans-serif';if(i===1)c.fillText('Trigger · '+blessing,w/2,233)
+ c.fillStyle='#fff4df';c.font='54px Georgia,serif';
+ const line=saying[i],at=i===1?line.indexOf(' to escape'):i===2?line.indexOf(' without'):-1;
+ if(at<0){rich(c,line,w/2,189,line.length,w-64);return}
+ rich(c,line.slice(0,at),w/2,151,at,w-64);rich(c,line.slice(at+1),w/2,218,line.length,w-64)
 },1024,304));
 const lineTimes={1:3.25,2:2.55,4:1.32,6:2.4},homeTime=1.55;
 const homeLine='Where is your home?',homeReply=document.getElementById('accept');
@@ -78781,42 +79069,63 @@ function replyProgress420(elapsed){
  const duration=talkStep===4&&templeRide?unfoldCountdown594h(templeRide,age,delay*1.14):delay*1.14;
  return clamp(age/duration)
 }
-// Hold the final button width from the first frame. The dots and words
-// share a grid cell, so a long reaction never shifts the caption or tap area.
-function revealAnswer594j(button,progress){
- const pace=farewellPace594i;
- if(!pace?.no){
-  if(button._veil594j)speak(button,'No, you cannot.');
-  return
+// Both the DOM and XR use one reveal clock. Lay out the whole answer
+// once, exposing the full label to assistive technology when it appears.
+const quietReply636=matchMedia('(prefers-reduced-motion: reduce)');
+function buildReply636(button){
+ const full=button.textContent,words=document.createElement('span'),glyphs=[];
+ words.className='replyLine636';words.setAttribute('aria-hidden','true');
+ for(const [i,part] of segments(full).entries()){
+  const run=document.createElement(i%2?'strong':'span');
+  for(const ch of part){
+   const glyph=document.createElement('span');glyph.className='letter636';
+   glyph.textContent=ch;glyphs.push(glyph);run.append(glyph)
+  }
+  words.append(run)
  }
- let view=button._veil594j;
- if(!view){
-  const span=text=>Object.assign(document.createElement('span'),{textContent:text});
-  const line=span(''),words=span(''),dots=span('…'),no=span('No,'),you=span(' you'),cannot=span(' cannot.');
-  line.style.cssText='display:inline-grid;place-items:center';
-  words.style.gridArea=dots.style.gridArea='1 / 1';
-  dots.style.cssText+=';font-size:1.08em;letter-spacing:.08em;transform:translateY(-.1em)';
-  words.append(no,you,cannot);line.append(words,dots);button.replaceChildren(line);
-  view=button._veil594j={dots,no,you,cannot}
+ const dots=document.createElement('span');
+ dots.className='replyDots636';dots.hidden=true;dots.setAttribute('aria-hidden','true');
+ button.setAttribute('aria-label',full);button.replaceChildren(words,dots);
+ return button._reply636={full,glyphs,words,dots,count:0,shown:'',skip:false}
+}
+function writeReply636(view,count,waiting=false){
+ const {glyphs,words,dots}=view;
+ const complete=count===glyphs.length;
+ if(count!==view.count){
+  words.classList.toggle('complete636',complete);
+  for(let i=min(view.count,count);i<max(view.count,count);i++)glyphs[i].style.opacity=i<count?'1':'0';
+  view.count=count
  }
- const lead=replyPause+replyFade+(pace.leadIn??.28);
- const u=1-(1-progress)*(pace.no+pace.delivery-lead)/pace.delivery;
- const opacity=(el,value)=>{const v=value.toFixed(3);if(el.style.opacity!==v)el.style.opacity=v};
- opacity(view.dots,1-smooth(u,-.14,.06));
- opacity(view.no,smooth(u,0,.31));
- opacity(view.you,smooth(u,.52,.70));
- opacity(view.cannot,smooth(u,.72,.95));
- const label=u<=0?'Advance':u<=.52?'No,':u<=.72?'No, you':'No, you cannot.';
- if(view.label!==label){button.setAttribute('aria-label',label);view.label=label}
+ if(dots.hidden===waiting)dots.hidden=!waiting;
+ view.shown=waiting?'…':view.full.slice(0,count)
+}
+function flowingReply636(){
+ if(confirmed420||storyPaused416())return null;
+ const button=stage==='ask'?homeReply:talking()&&talkStep!==2&&!waitingForTurn&&!seekingSpeaker()?agree:null;
+ const view=button?._reply636;
+ return view&&!button.hidden&&!button.disabled&&view.count<view.glyphs.length?view:null
 }
 function showReply(button,elapsed){
- const progress=replyProgress420(elapsed);
- if(button===agree&&talkStep===6)revealAnswer594j(button,progress);
+ const progress=replyProgress420(elapsed),alpha=replyOpacity(elapsed);
+ const view=button._reply636||buildReply636(button);
+ const total=view.glyphs.length;
+ let count=0,waiting=false;
+ if(alpha>0){
+  if(view.skip||confirmed420||quietReply636.matches)count=total;
+  else if(button===agree&&talkStep===6&&farewellPace594i?.no){
+   // Keep the pause and the three established delivery beats on a timed departure.
+   const pace=farewellPace594i,lead=replyPause+replyFade+(pace.leadIn??.28);
+   const u=1-(1-progress)*(pace.no+pace.delivery-lead)/pace.delivery;
+   waiting=u<=0;
+   count=Math.ceil(3*clamp(u/.31))+Math.ceil(4*clamp((u-.52)/.18))+Math.ceil((total-7)*clamp((u-.72)/.23))
+  }else count=min(total,1+Math.floor(36*max(0,elapsed-replyPause)))
+ }
+ writeReply636(view,count,waiting);
  const fill=(100*progress).toFixed(1)+'%';
  if(button.style.getPropertyValue('--reply-fill')!==fill)button.style.setProperty('--reply-fill',fill);
  button.classList.toggle('confirmed420',!!confirmed420);
- const alpha=replyOpacity(elapsed);
- button.hidden=false;button.disabled=alpha<1;
+ // During the fade a press can finish the text, never commit the line.
+ button.hidden=false;button.disabled=!alpha||!!confirmed420||(alpha<1&&count===total);
  button.style.visibility=alpha?'visible':'hidden';
  button.style.opacity=String(alpha);
  button.dataset.pending618=String(alpha===0)
@@ -78907,7 +79216,7 @@ function setTalk(n){
  agree.hidden=true;talkStep=n;counsel.hidden=!talking()||xrActive;talkVR.visible=talking()&&xrActive;
  if(!talking())return;
  clearKeys(true);clearLasers();notice.hidden=true;
- advanceDialogue();speak(agree,n===6?'No, you cannot.':n===4?'Unfold.':n===1?blessing:'Continue');
+ speak(agree,n===6?'No, you cannot.':n===4?'Unfold.':n===1?blessing:'Continue');advanceDialogue();
  talkVR.material.map=talkMaps[n-1];talkVR.material.needsUpdate=true
 }
 // Only the player's answer or the enabled, timed auto-answer can release a cinematic prompt.
@@ -78971,8 +79280,10 @@ function boardingFace420(){return mask.localToWorld(face420.set(0,.004,-.19))}
 // Hold the orb position until the whole silhouette clears the viewer's frame.
 const exitBounds420=new T.Box3(),exitPart420=new T.Box3(),exitView420=new T.Frustum(),exitMatrix420=new T.Matrix4();
 const exitDirection420=new V(),exitOffset420=new V();
+const exitEyePos640=new V(),exitEyeQ640=new T.Quaternion(),exitEyeWorld640=new T.Matrix4(),exitEyeScale640=new V(1,1,1);
 let away420=0,drift420=0;
 function clearOfView420(){
+ if(xrActive&&!readXRViewer640(xrViewerPos640))return false;
  const view=xrActive?xrWorldView():camera;
  view.getWorldPosition(boardEye);view.getWorldDirection(exitDirection420);
  exitOffset420.subVectors(origin420,boardEye);
@@ -78981,8 +79292,21 @@ function clearOfView420(){
  const norm=hypot(exitOffset420.x,exitOffset420.z)*hypot(exitDirection420.x,exitDirection420.z);
  if(norm<.01||facing>norm*.50)return false;
  if(xrActive){
-  const head=renderer.xr.getCamera();
-  exitMatrix420.multiplyMatrices(head.projectionMatrix,exitMatrix420.copy(view.matrixWorld).invert())
+  // An actor is out of view only when neither current eye sees its
+  // bounding box. Do not project a stale left-eye frustum from head center.
+  const head=renderer.xr.getCamera(),eyes=head.cameras||[];
+  if(eyes.length){
+   for(const eye of eyes){
+    exitEyePos640.copy(eye.position).sub(xrOrigin).applyAxisAngle(vrUp,yaw).add(player);
+    exitEyePos640.y+=xrLift;
+    exitEyeQ640.setFromAxisAngle(vrUp,yaw).multiply(eye.quaternion);
+    exitEyeWorld640.compose(exitEyePos640,exitEyeQ640,exitEyeScale640).invert();
+    exitMatrix420.multiplyMatrices(eye.projectionMatrix,exitEyeWorld640);
+    if(exitView420.setFromProjectionMatrix(exitMatrix420).intersectsBox(exitBounds420))return false
+   }
+   return true
+  }
+  exitMatrix420.multiplyMatrices(head.projectionMatrix,exitEyeWorld640.copy(view.matrixWorld).invert())
  }else exitMatrix420.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
  return !exitView420.setFromProjectionMatrix(exitMatrix420).intersectsBox(exitBounds420)
 }
@@ -79017,7 +79341,7 @@ function approachBoard420(dt){
  ghoulith.rotation.x=mix(.06,.018,u)
 }
 function ghoulithGaze(){
- if(!ghoulith.visible||menuVR)return {ready:false,hint:'',d:Infinity};
+ if(!ghoulith.visible||menuVR||xrActive&&!readXRViewer640(xrViewerPos640))return {ready:false,hint:'',d:Infinity};
  if(movie&&!xrActive){camera.getWorldPosition(boardEye);camera.getWorldQuaternion(boardQ)}
  else if(xrActive){const head=xrWorldView();boardEye.copy(head.position);boardQ.copy(head.quaternion)}
  else{
@@ -79074,7 +79398,7 @@ function resetFocus416(){
 function changeStage(s){stage=s;stageTime=0;boardFocus=focus416=0}
 const eyesMid416=new V(),sight416=new V(),eye416=new V(),rot416=new T.Quaternion();
 function inView416(point,xLimit=.46,yLimit=.50){
- if(storyPaused416())return false;
+ if(storyPaused416()||xrActive&&!readXRViewer640(xrViewerPos640))return false;
  const head=xrActive?xrWorldView():camera;
  head.getWorldPosition(eye416);head.getWorldQuaternion(rot416);
  sight416.subVectors(point,eye416).applyQuaternion(rot416.invert());
@@ -79176,12 +79500,12 @@ function wizardFace599(c,left,right,amount){const g=c.createLinearGradient(left,
 function voiceStripe615(c,left,y,width,amount){
  c.fillStyle='#cbb7ff';c.fillRect(left,y,width*Math.max(0,Math.min(1,amount)),4)
 }
-function eyeCard599(c,line,count,amount){
- c.clearRect(0,0,640,150);c.fillStyle=wizardFace599(c,4,636,amount);
- c.strokeStyle='#cbb7ff9c';c.lineWidth=3;c.beginPath();c.roundRect(4,4,632,142,36);c.fill();c.stroke();
- c.textAlign='center';c.font='italic 52px Georgia';c.fillStyle='#231934';rich(c,line,320,92,count,574);
+function eyeCard599(c,line,count){
+ c.clearRect(0,0,640,150);c.fillStyle='#10232df7';
+ c.strokeStyle='#cbb7ff';c.lineWidth=4;c.beginPath();c.roundRect(4,4,632,142,36);c.fill();c.stroke();
+ c.textAlign='center';c.font='49px Georgia,serif';c.fillStyle='#fff4df';rich(c,line,320,93,count,574);
 }
-const eyeCards=eyeLines.map(line=>texture(c=>eyeCard599(c,line,line.length,1),640,150));
+const eyeCards=eyeLines.map(line=>texture(c=>eyeCard599(c,line,line.length),640,150));
 const eyeVR=mesh(scene,new T.PlaneGeometry(1.46,.342),askVR.material.clone(),0,0,0,false);eyeVR.visible=false;eyeVR.renderOrder=501;eyeVR.material.toneMapped=false;eyeVR.material.fog=false;
 function eyeSpeech(dt){
  eyeTime-=dt;
@@ -79199,15 +79523,14 @@ function eyeSpeech(dt){
   if(!xrActive){paintWizard599(eyeCaption,(eyeSpan594k-eyeTime)/eyeRead594k);eyeCaption.style.setProperty('--eye-fade626',String(clamp(eyeTime/.24)));eyeCaption.style.setProperty('--eye-shine626',String(1+.15*smooth(eyeTime,.02,.15)*(1-smooth(eyeTime,.15,.30))))}
   const map=eyeCards[activeEyeLine];
   if(xrActive){
-   const progress=Math.floor(clamp((eyeSpan594k-eyeTime)/eyeRead594k)*32);
-   if(map.userData.shown!==shown||map.userData.progress599!==progress){
-    map.userData.shown=shown;map.userData.progress599=progress;
-    eyeCard599(map.image.getContext('2d'),full,shown.length,progress/32);map.needsUpdate=true
+   if(map.userData.shown!==shown){
+    map.userData.shown=shown;
+    eyeCard599(map.image.getContext('2d'),full,shown.length);map.needsUpdate=true
    }
   }
  }
  eyeCaption.hidden=xrActive||eyeTime<=0;eyeVR.visible=xrActive&&eyeTime>0;
- if(eyeVR.visible){let view=xrWorldView();view.getWorldQuaternion(eyeVR.quaternion);eyeVR.position.set(0,-.95,-2.1).applyQuaternion(eyeVR.quaternion).add(view.getWorldPosition(new V()))}
+ if(eyeVR.visible)placePlayerSpeech638(eyeVR,xrWorldView())
 }
 function lightEye(e){
  if(stage!=='eyes'||e.lit||(movie&&!cinematicEyes348()))return;
@@ -79308,12 +79631,12 @@ function farewell(dt){
 // In-headset controls and dialogue use stereo scene geometry, independent of DOM overlays.
 function xrCard(width,height,w,h,order){
  const image=document.createElement('canvas');image.width=w;image.height=h;
- const map=new T.CanvasTexture(image);map.colorSpace=T.SRGBColorSpace;
+ const map=new T.CanvasTexture(image);map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=T.LinearFilter;
  const panel=mesh(scene,new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false,side:T.DoubleSide}),0,0,0,false);
  panel.renderOrder=order;panel.visible=false;panel.frustumCulled=false;
  return panel
 }
-const vrBubble=xrCard(1,.365,1200,438,605),vrPanel=xrCard(1.34,1.43,960,1024,650);
+const vrBubble=xrCard(1.18,.314,1200,320,605),vrPanel=xrCard(1.34,1.43,960,1024,650);
 let restartVR=false;
 let vrSeed596='',vrNote599='',vrPaste599=0,vrWord599=0,vrInitial599='';
 async function pasteMusicVR599(){
@@ -79348,93 +79671,170 @@ function pointToSpeaker(head){
   c.fillStyle='#cbb7ff';c.font='60px sans-serif';c.fillText(arrow,arrow==='→'?768:352,120);
   map.needsUpdate=true;speakerCue.userData.label=arrow
  }
- speakerCue.position.set(0,-.49,-2.25).applyQuaternion(head.quaternion).add(head.position);
- speakerCue.quaternion.copy(head.quaternion);speakerCue.visible=true
+ placePlayerSpeech638(speakerCue,head)
+}
+// Compact, separate NPC and player cards. NPC tails indicate the actual
+// projected owner, and player speech never moves to the actor's position.
+const vrSpeech638=xrCard(1.40,.34,1200,292,613);
+const vrTailGeometry638=new T.BufferGeometry();
+vrTailGeometry638.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));
+const vrTail638=mesh(vrBubble,vrTailGeometry638,new T.MeshBasicMaterial({
+ color:0x10232d,transparent:true,opacity:.97,depthTest:false,depthWrite:false,side:T.DoubleSide,toneMapped:false,fog:false
+}),0,0,.002,false);
+vrTail638.frustumCulled=false;vrTail638.renderOrder=606;
+const vrTailLineGeo638=new T.BufferGeometry();
+vrTailLineGeo638.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));
+const vrTailLine638=new T.Line(vrTailLineGeo638,new T.LineBasicMaterial({
+ color:0xd5b6ee,depthTest:false,depthWrite:false,transparent:true,opacity:.98,toneMapped:false,fog:false
+}));
+vrTailLine638.frustumCulled=false;vrTailLine638.renderOrder=607;vrBubble.add(vrTailLine638);
+const speechLocal638=new V(),speechInverse638=new T.Quaternion(),speechFace638=new V(),speechExtra638=new V();
+let speechSide638=0,speechOwner638='',speechChoice638='';
+function speechBounds638(depth,projection){
+ // Use the central XR camera's actual projection; clamp only for safe
+ // peripheral placement on unusual or asymmetric headset optics.
+ const m=projection?.elements;
+ return {x:depth/clamp(abs(m?.[0]||1.08),.58,2.10),y:depth/clamp(abs(m?.[5]||1.1),.58,2.10)}
+}
+function projectSpeech638(point,head,depth,bounds,radius=0){
+ speechInverse638.copy(head.quaternion).invert();
+ const v=speechLocal638.copy(point).sub(head.position).applyQuaternion(speechInverse638);
+ const z=-v.z,behind=z<.12;
+ const side=abs(v.x)>.04?Math.sign(v.x):(speechSide638||1);
+ const x=behind?side*bounds.x*2:depth*v.x/z,y=behind?clamp(v.y,-bounds.y,bounds.y):depth*v.y/z;
+ return {x,y,r:behind?.18:clamp(depth*radius/max(.2,z),.13,.75),behind}
+}
+function pickSpeech638(target,protectedPoints,bounds,hw,hh,previous=''){
+ const edgeX=max(.12,bounds.x*.86-hw),edgeY=max(.10,bounds.y*.82-hh);
+ const x=clamp(target.x,-edgeX,edgeX),y=clamp(target.y,-edgeY,edgeY);
+ const reach=hw+target.r+.11,rise=hh+target.r+.12;
+ const candidates=[
+  ['left',target.x-reach,y],['right',target.x+reach,y],
+  ['below',x,target.y-rise],['above',x,target.y+rise],
+  ['lower-left',-edgeX,-edgeY],['lower-right',edgeX,-edgeY],
+  ['upper-left',-edgeX,edgeY],['upper-right',edgeX,edgeY]
+ ];
+ let best=null;
+ for(const [id,x0,y0] of candidates){
+  const x=clamp(x0,-edgeX,edgeX),y=clamp(y0,-edgeY,edgeY);
+  let score=.46*hypot(x-clamp(target.x,-bounds.x,bounds.x),y-clamp(target.y,-bounds.y,bounds.y));
+  for(const p of protectedPoints){
+   if(p.behind)continue;
+   const dx=max(0,abs(p.x-x)-hw-.035),dy=max(0,abs(p.y-y)-hh-.035);
+   const overlap=max(0,p.r-hypot(dx,dy));
+   score+=overlap*(p.weight||1)*14
+  }
+  // Do not put a floating panel directly in the story's central sightline.
+  score+=max(0,.42-abs(x))*.65+max(0,.32-abs(y))*.24;
+  if(previous===id)score-=.20;
+  if(!best||score<best.score)best={id,x,y,score}
+ }
+ return best
+}
+function updateTail638(target,center,color){
+ const dx=target.x-center.x,dy=target.y-center.y,dist=hypot(dx,dy);
+ const hw=.59,hh=.157;
+ if(dist<.05){vrTail638.visible=vrTailLine638.visible=false;return}
+ const xEdge=hw/max(.0001,abs(dx)),yEdge=hh/max(.0001,abs(dy)),edge=min(xEdge,yEdge);
+ if(edge>=1){vrTail638.visible=vrTailLine638.visible=false;return}
+ const horizontal=xEdge<yEdge;
+ const px=horizontal?Math.sign(dx)*hw:clamp(dx*edge,-hw+.09,hw-.09);
+ const py=horizontal?clamp(dy*edge,-hh+.073,hh-.073):Math.sign(dy)*hh;
+ const tipX=px+dx/dist*min(.205,dist*(1-edge)),tipY=py+dy/dist*min(.205,dist*(1-edge));
+ const b=.065,points=horizontal?[[px,py-b],[tipX,tipY],[px,py+b]]:[[px-b,py],[tipX,tipY],[px+b,py]];
+ for(const [i,p] of points.entries()){
+  vrTailGeometry638.attributes.position.setXYZ(i,p[0],p[1],.002);
+  vrTailLineGeo638.attributes.position.setXYZ(i,p[0],p[1],.006)
+ }
+ vrTailGeometry638.attributes.position.needsUpdate=vrTailLineGeo638.attributes.position.needsUpdate=true;
+ vrTailLine638.material.color.set(color);vrTail638.visible=vrTailLine638.visible=true
+}
+function placePlayerSpeech638(card,head){
+ const depth=2.36,b=speechBounds638(depth,renderer.xr.getCamera().projectionMatrix);
+ card.position.set(0,-min(1.26,b.y*.74),-depth).applyQuaternion(head.quaternion).add(head.position);
+ card.quaternion.copy(head.quaternion);card.scale.setScalar(1);card.visible=true
+}
+function placeNPCSpeech638(owner,head,color,visitor,temple){
+ const depth=2.46,b=speechBounds638(depth,renderer.xr.getCamera().projectionMatrix);
+ const target=projectSpeech638(owner,head,depth,b,visitor?.72:temple?1.24:.27);
+ target.weight=2;const protectedPoints=[target];
+ if(temple){
+  for(const eye of templeEyes){const p=projectSpeech638(eye.center,head,depth,b,.75);p.weight=2;protectedPoints.push(p)}
+  const mouth=projectSpeech638(lip404,head,depth,b,.95);mouth.weight=2;protectedPoints.push(mouth)
+ }
+ if(visitor&&nightOrb.visible){
+  const p=projectSpeech638(nightOrb.getWorldPosition(speechExtra638),head,depth,b,.34);p.weight=3;protectedPoints.push(p)
+ }
+ const id=visitor?'visitor':temple?'temple':currentSpeakerBody().uuid;
+ if(id!==speechOwner638){speechOwner638=id;speechChoice638='';speechSide638=0}
+ if(abs(target.x)>.12)speechSide638=Math.sign(target.x);
+ const center=pickSpeech638(target,protectedPoints,b,.59,.157,speechChoice638);speechChoice638=center.id;
+ vrBubble.position.set(center.x,center.y,-depth).applyQuaternion(head.quaternion).add(head.position);
+ vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1);
+ updateTail638(target,center,color);vrBubble.visible=true
+}
+function speechLines638(c,full){
+ // Keep final word breaks stationary while individual letters arrive.
+ const words=full.split(' '),out=[];let part='',start=0;
+ for(const word of words){
+  const next=part?part+' '+word:word;
+  if(part&&c.measureText(next).width>1070){out.push({line:part,start});start+=part.length+1;part=word}
+  else part=next
+ }
+ if(part)out.push({line:part,start});
+ return out
+}
+function paintSpeech638(card,full,count,wizard,answer=false,progress=0,alpha=1,color='#cbb7ff',hint=''){
+ const map=card.material.map,canvas=map.image,c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const key=[full,count,wizard,answer,progress,color,hint].join('|');
+ card.material.opacity=alpha;
+ if(card.userData.speech638===key)return;
+ card.userData.speech638=key;
+ c.clearRect(0,0,w,h);c.strokeStyle=color;c.lineWidth=5;
+ c.fillStyle=answer?wizardFace599(c,5,w-5,progress):'#10232df7';
+ c.beginPath();c.roundRect(5,5,w-10,h-10,44);c.fill();c.stroke();
+ c.font=(wizard||answer?'44px':'54px')+' Georgia,serif';
+ c.textAlign='center';c.fillStyle=answer?'#231934':'#fff4df';
+ const lines=speechLines638(c,full),center=hint?h*.43:h*.5,lh=wizard||answer?62:67;
+ for(const [i,line] of lines.entries())
+  rich(c,line.line,w/2,center+(i-(lines.length-1)/2)*lh+17,max(0,count-line.start),w-88);
+ if(hint){c.fillStyle='#d8c7ff';c.font='500 29px sans-serif';c.fillText(hint,w/2,h*.84,w-80)}
+ map.needsUpdate=true
+}
+function hideSpeech638(){
+ speakerCue.userData.active=speakerCue.visible;
+ speakerCue.visible=talkVR.visible=askVR.visible=lineVR.visible=vrBubble.visible=vrSpeech638.visible=false
 }
 function speechBubble(test530=false){
- speakerCue.userData.active=speakerCue.visible;speakerCue.visible=false;
- talkVR.visible=askVR.visible=lineVR.visible=vrBubble.visible=false;
+ hideSpeech638();
  if((!xrActive&&!test530)||menuVR)return;
  const visitor=stage==='ask'||(stage==='summon'&&stageTime>=offeringCue.start&&stageTime<6.58);
  const wizard=!visitor&&talkStep===0&&stage==='eyes'&&plea594j&&time-plea594j.start<plea594j.span;
  if(!visitor&&!talking()&&!wizard)return;
- if(!visitor&&talkStep===6&&waitingForTurn){if(test530)return;pointToSpeaker(xrWorldView());return}
+ if(!visitor&&talkStep===6&&waitingForTurn){if(!test530)pointToSpeaker(xrWorldView());return}
  if(talkStep===2&&gateCeremonyTime>=gateAfterPoint415&&dialogueAge()>=lineTimes[2])return;
  const full=wizard?pleaLine594j:visitor?(stage==='ask'?homeLine:orbLine):saying[talkStep];
  const text=test530?full:wizard?(plea594j.late?full:letters(full,time-plea594j.start,plea594j.span)):visitor?(stage==='ask'?letters(full,stageTime,homeTime):letters(full,stageTime-offeringCue.start,offeringCue.palm-offeringCue.start)):letters(full,dialogueAge(),lineTimes[talkStep]);
- const response=wizard&&canSkipPlea594j()?'Continue':visitor?(stage==='ask'?'Meadow Run.':''):talkStep===1?blessing:talkStep===4?'Unfold.':talkStep===6?'No, you cannot.':'';
- const alpha=wizard?(response?1:0):response?replyOpacity(visitor?stageTime-homeTime:dialogueAge()-replyStart594s()):0;
- // Reserve two lines plus the trigger row for every turn. Quantize the
- // fill separately so a stationary caption does not upload at headset FPS.
- const progress599=wizard?Math.floor(clamp((time-plea594j.start)/plea594j.span)*96):response?Math.floor(replyProgress420(visitor?stageTime-homeTime:dialogueAge()-replyStart594s())*96):0;
- if(vrBubble.userData.progress599!==progress599||bubbleText!==full||vrBubble.userData.shown!==text||vrBubble.userData.alpha!==alpha||vrBubble.userData.confirmed420!==!!confirmed420){
-  vrBubble.userData.progress599=progress599;vrBubble.userData.confirmed420=!!confirmed420;
-  vrBubble.userData.alpha=alpha;
-  bubbleText=full;vrBubble.userData.shown=text;
-  const map=vrBubble.material.map,c=map.image.getContext('2d');
-  c.clearRect(0,0,1200,438);c.strokeStyle=wizard?'#cbb7ff':visitor?'#d5b6ee':talkStep===4?'#f1a8a2':'#e3a16b';c.lineWidth=6;c.lineJoin='round';
-  c.fillStyle=wizard?wizardFace599(c,6,1194,progress599/96):'#10232df7';
-  const robeTalk=!visitor&&!wizard&&talkStep!==4&&!waitingForTurn;
-  if(robeTalk)c.translate(0,63);
-  c.beginPath();c.roundRect(6,6,1188,365,49);c.fill();c.stroke();
-  c.beginPath();if(robeTalk){
-   c.moveTo(546,9);c.quadraticCurveTo(604,-12,587,-58);c.quadraticCurveTo(635,-12,674,9)
-  }else{c.moveTo(548,365);c.lineTo(600,432);c.lineTo(652,365)}
-  c.fill();c.stroke();
-  c.textAlign='center';c.fillStyle='#ffd18d';c.font='bold 38px sans-serif';
-  c.fillStyle=wizard?'#231934':'#fff4df';c.font=wizard?'italic 50px Georgia':'54px Georgia';
-  if(full.length>36){
-   const split=full.lastIndexOf(' ',33);rich(c,full.slice(0,split),600,91,text.length,1092);rich(c,full.slice(split+1),600,164,text.length-split-1,1092)
-  }else rich(c,full,600,91,text.length,1092);
-  if(response&&alpha>0){
-   c.globalAlpha=alpha;
-   c.beginPath();c.roundRect(53,231,1094,104,28);c.fillStyle=wizardFace599(c,53,1147,progress599/96);c.fill();
-   c.strokeStyle='#cbb7ff';c.lineWidth=5;c.stroke();
-   c.fillStyle='#231934';
-   c.font='600 38px system-ui';c.fillText(response,600,297,1040);c.globalAlpha=1
-  }
-  if(robeTalk)c.translate(0,-63);
-  map.needsUpdate=true
+ const response=wizard?'':visitor?(stage==='ask'?'Meadow Run.':''):talkStep===1?blessing:talkStep===4?'Unfold.':talkStep===6?'No, you cannot.':'';
+ const elapsed=wizard||!response?0:visitor?stageTime-homeTime:dialogueAge()-replyStart594s();
+ const alpha=!response||text!==full||elapsed<0?0:replyOpacity(elapsed);
+ const head=test530?null:xrWorldView();
+ if(wizard||alpha>0){
+  if(!test530&&eyeVR.visible)return;
+  const count=wizard?text.length:(visitor?homeReply:agree)._reply636?.count??0;
+  const progress=wizard?0:Math.floor(replyProgress420(elapsed)*96)/96;
+  paintSpeech638(vrSpeech638,wizard?full:response,count,wizard,!wizard,progress,wizard?1:alpha,'#cbb7ff',
+   wizard&&canSkipPlea594j()&&text===full?'Continue':'');
+  if(test530)vrSpeech638.visible=true;else placePlayerSpeech638(vrSpeech638,head);
+  return
  }
- if(test530){vrBubble.visible=true;return}
- const head=xrWorldView(),p=vrBubble.position;
- if(wizard){
-  p.set(0,-.87,-2.25).applyQuaternion(head.quaternion).add(head.position);
-  vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.44);vrBubble.visible=true;return
- }
- if(!visitor&&talkStep===6)pointToSpeaker(head);
- const speakerBody=currentSpeakerBody();
- const offscreen=!visitor&&speakerBody.localToWorld(new V(0,1.65,0)).sub(head.position).normalize().dot(new V(0,0,-1).applyQuaternion(head.quaternion))<.8;
- // The gate instruction has no reply, so it can stay with the speaker.
- if(offscreen&&talkStep===2){
-  p.set(0,-.88,-2.25).applyQuaternion(head.quaternion).add(head.position);vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.48);vrBubble.visible=true;return
- }
- const greetingOffscreen=offscreen&&talkStep===1;
- // After selection the answer remains reachable even when the player
- // looks at either of the other companions, without another gaze gate.
- const farewellOffscreen=offscreen&&talkStep===6&&!waitingForTurn;
- if(waitingForTurn||greetingOffscreen||farewellOffscreen){
-  p.set(0,greetingOffscreen||farewellOffscreen?-1.02:.88,-2.26).applyQuaternion(head.quaternion).add(head.position);
-  vrBubble.quaternion.copy(head.quaternion);vrBubble.scale.setScalar(1.48)
- }else{
-  if(talkStep===4||visitor){
-   // Keep the temple and the visitor clear of dialogue. Anchor the
-   // caption in the speaker's direction, below the face, in world space.
-   if(visitor)visage.getWorldPosition(p);
-   else p.copy(templeEyes[0].center).setX(0);
-   const dy=p.y-head.position.y;
-   p.sub(head.position);p.y=0;
-   const range=max(.1,p.length());
-   p.multiplyScalar(2.25/range);
-   p.y=visitor?clamp(dy*2.25/range-.80,-1.30,-.87):-1.32;
-   p.add(head.position);vrBubble.scale.setScalar(1.44);vrBubble.lookAt(head.position)
-  }else{
-   speakerBody.localToWorld(p.set(0,1.29,.24));
-   const size=clamp(p.distanceTo(head.position)*.72,1.08,6);
-   p.y-=size*.18;vrBubble.scale.setScalar(size);vrBubble.lookAt(head.position)
-  }
- }
- vrBubble.visible=true
+ const color=visitor?'#d5b6ee':talkStep===4?'#f1a8a2':'#e3a16b';
+ paintSpeech638(vrBubble,full,text.length,false,false,0,1,color);
+ if(test530){vrBubble.visible=true;vrTail638.visible=vrTailLine638.visible=false;return}
+ if(visitor)visage.getWorldPosition(speechFace638);
+ else if(talkStep===4)speechFace638.copy(templeEyes[0].center).lerp(templeEyes[1].center,.5);
+ else currentSpeakerBody().localToWorld(speechFace638.set(0,1.66,.29));
+ placeNPCSpeech638(speechFace638,head,color,visitor,talkStep===4&&!visitor)
 }
 const menuRay=new T.Raycaster(),menuDir=new V();
 for(const state of ctrls){
@@ -79446,7 +79846,7 @@ function showQuestGuide(){
  if(questGuide)return;
  const card=xrCard(1.10,1.43,800,1040,650);
  questGuide=card;vrPanel.add(card);
- card.position.set(1.14,0,.37);card.rotation.y=-.73;card.visible=true;
+ card.position.set(1.14,0,.37);card.rotation.y=-.73;card.visible=false;
  const map=card.material.map,c=map.image.getContext('2d');
  c.fillStyle='#0c222bf5';c.beginPath();c.roundRect(0,0,800,1040,48);c.fill();
  c.textAlign='left';c.fillStyle='#ffdfa5';c.font='52px Georgia';c.fillText('Quest 3 controls',42,74);
@@ -79461,7 +79861,7 @@ function showQuestGuide(){
   }
  }
  block(184,'LEFT HAND',[
-  ['Stick','Walk or steer'],['Stick click','Recenter view'],['X','Manual / Auto / Cinematic'],['Y','Open or close settings']
+  ['Stick','Walk or steer'],['Stick click','Recenter view'],['X','Manual / Auto flight'],['Y','Open or close settings']
  ]);
  block(497,'RIGHT HAND',[
   ['Stick  ← →','Turn'],['Stick  ↑ ↓','Rise or descend in flight'],['Stick click','Fly or land'],['A','Path / Free'],['B  ·  Hold','Boost speed']
@@ -79486,7 +79886,7 @@ function placeVRMenu(){
  const head=xrWorldView();
  vrPanel.position.set(0,-.045,-1.68).applyQuaternion(head.quaternion).add(head.position);
  vrPanel.quaternion.copy(head.quaternion);vrPanel.updateMatrixWorld(true);
- speakerCue.visible=vrBubble.visible=eyeVR.visible=false;
+ hideSpeech638();eyeVR.visible=false;if(vrStatsCard638)vrStatsCard638.visible=false;
 }
 let seedParent603=12;
 function drawVRMenu(){
@@ -79508,10 +79908,9 @@ function drawVRMenu(){
  resume=action('Resume','Y',()=>toggleVRMenu(false),{kind:'resume'});
  const labels=['Chambers','Hallways','Grass & planters','Tree foliage','Water reflections','Tile reflections','Leaf sheen','Saturation','Gamma'];
  const lightRows=sharedZones.map((k,i)=>vrLightRow(k,labels[i]));
- const cinematic=vrCinematic&&autoGlide;
  let body=[];
  vrRows=[];
- const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color','Preset blend','Artists & favorites','Saved artists','Saved songs','Song Seeds','Enter seed','Choose a word','Journey'];
+ const titles=['Options','Lighting, Room, and FX','Crosshairs','Audio','Surface & color','Preset blend','Artists & favorites','Saved artists','Saved songs','Song Seeds','Enter seed','Choose a word','Journey','Featured bands','Performance & Graphics','Resolution & AA','Reflections & surfaces','Frame diagnostics','Controls'];
  const subtitles=[(roomNameSwitch.checked&&activeTitle)?activeTitle+' · Y to close':'Aim and pull trigger · Y to close','VR lighting is saved separately','Adjust the pointer and crosshair',prettyMusic589(songSeed),'VR material and color settings','VR color and lighting · no screen effects',prettyMusic589(songSeed)+'   ·   '+artist586(songSeed).tag,'Choose a band to hear another song','Choose a recording to replay its saved mix',prettyMusic589(songSeed),
   vrNote599||'Type a song and artist, an artist or a number.','','Current track · '+prettyMusic589(songSeed)];
  function place(row,x,y,w,h){vrRows.push({...row,rect:{x,y,w,h}})}
@@ -79530,15 +79929,71 @@ function drawVRMenu(){
    action('New seed','',()=>freshRun(false),{kind:'header'})
   ]:headerActions,128,58);
   if(restartVR)subtitles[0]='Restart with the same world and opening song, or a new pair?';
-  columns([action('Lighting, Room,\nand FX','›',()=>{copiedLighting=false;vrPage=1},{kind:'shortcut'}),
-   action('Audio','›',()=>vrPage=3,{kind:'shortcut'})],198,72);
-  columns([action(builderLaunching?'Opening Builder…':'Builder · Exit VR','',openBuilderFromVR,{kind:'shortcut',disabled:builderLaunching}),
-   action(questGuide?.visible?'Controls · Hide guide':'Controls · Show guide','',()=>{if(questGuide)questGuide.visible=!questGuide.visible},{kind:'shortcut'})],278,66);
-  body=[{...seeds603(),kind:'record603'},{...slider('Flight speed','flight-speed',' m/s'),disabled:cinematic},{...slider('Boost speed · B','boost-speed',' m/s'),disabled:cinematic},
-   action('Movement',guideActive()?(vrCinematic&&autoGlide?'Cinematic':autoGlide?'Auto':'Manual'):'Locked',cycleVRTravel),
-   action('Navigation',guided?'Path':'Free',toggleGuide,{disabled:cinematic}),
-   action('Flight · R stick',locked()?'Locked':flag(flying),()=>{if(!locked())setFlight(!flying)},{disabled:cinematic||locked()}),
-   action('Journey','›',()=>vrPage=12),
+  columns([action('Performance &\nGraphics','›',()=>vrPage=14,{kind:'shortcut'}),
+   action('Lighting, Room,\nand FX','›',()=>{copiedLighting=false;vrPage=1},{kind:'shortcut'})],198,72);
+  columns([action('Audio','›',()=>vrPage=3,{kind:'shortcut'}),
+   action('Journey','›',()=>vrPage=12,{kind:'shortcut'})],278,66);
+  body=[{...seeds603(),kind:'record603'},slider('Flight speed','flight-speed',' m/s'),slider('Boost speed · B','boost-speed',' m/s'),
+   action('Movement · X',guideActive()?(autoGlide?'Auto':'Manual'):'Manual',cycleVRTravel,{disabled:!guideActive()}),
+   action('Navigation · A',guided?'Path':'Free',toggleGuide),
+   action('Flight · R stick',locked()?'Locked':flag(flying),()=>{if(!locked())setFlight(!flying)},{disabled:locked()}),
+   action('Controls','›',()=>vrPage=18)];
+ }else if(vrPage===14){
+  const pending=vrLayerPending638(),stats=vrFrameStats638();
+  subtitles[14]=pending?'Re-enter VR to apply the selected resolution and AA.':stats.n?stats.rate+' FPS · '+stats.ms+' ms p95 · '+(renderer.xr.getSession()?.frameRate||'—')+' Hz headset':'Headset performance settings · independent of flat mode';
+  body=[back(0),action('Graphics preset',vrPerf638.preset+' ›',()=>chooseVRPreset638(cycle638(vrPresets638.filter(p=>p!=='Custom'),vrPerf638.preset))),
+   action('Render resolution & AA','›',()=>vrPage=15),
+   action('Reflections & surfaces','›',()=>vrPage=16),
+   action('Frame diagnostics','›',()=>vrPage=17),
+   action('Restore default performance','Reset',()=>{const defaults=readVRPerformance638({});Object.assign(vrPerf638,defaults);vrLighting.tiles=true;vrLighting.floorMirrors=false;saveVRLighting();chooseVRPreset638('Balanced');if(vrRates638().includes(xrRun638.defaultRate))setVRRate638(0,false)}),
+   action('Apply layer changes',pending?'Exit VR':'Up to date',()=>{toggleVRMenu(false);renderer.xr.getSession()?.end()},{disabled:!pending})];
+ }else if(vrPage===15){
+  const rates=vrRates638(),rate=renderer.xr.getSession()?.frameRate,canFoveate=vrFoveationSupported638(),info=renderer.xr.layerInfo638?.()||{};
+  const pending=vrLayerPending638();
+  subtitles[15]=xrRun638.note|| (pending?'Resolution and AA take effect on next VR entry.':(info.width?info.width+' × '+info.height+' · ':'')+(rate?rate+' Hz':'Current headset rate'));
+  const changeFov=()=>{vrPerf638.foveation=cycle638(vrFoveations638,vrPerf638.foveation);resetVRPerfAdapt638();saveVRPerf638()};
+  const changeLimit=key=>{
+   vrPerf638[key]=cycle638(vrFoveations638,vrPerf638[key]);
+   if(vrPerf638.foveationMin>vrPerf638.foveationMax){if(key==='foveationMin')vrPerf638.foveationMax=vrPerf638.foveationMin;else vrPerf638.foveationMin=vrPerf638.foveationMax}
+   resetVRPerfAdapt638();saveVRPerf638()
+  };
+  const rateText=vrPerf638.rate?vrPerf638.rate+' Hz':'Default'+(rate?' · '+rate+' Hz':'');
+  body=[back(14),
+   action('Render scale · next entry',vrPerf638.scale+'%'+(xrRun638.scale!==vrPerf638.scale?' · now '+xrRun638.scale+'%':''),()=>{
+    vrPerf638.scale=cycle638(vrScales638,vrPerf638.scale);saveVRPerf638()}),
+   action('Antialiasing · next entry',vrPerf638.aa+(xrRun638.aa!==vrPerf638.aa?' · pending':''),()=>{
+    vrPerf638.aa=cycle638(vrAAs638,vrPerf638.aa);saveVRPerf638()}),
+   action('Headset refresh rate',rates.length?rateText:'Device controlled',()=>setVRRate638(cycle638([0,...rates],vrPerf638.rate)),{disabled:!rates.length||xrRun638.busy}),
+   action('Fixed foveation',canFoveate?Math.round(vrPerf638.foveation*100)+'%':'Unavailable',changeFov,{disabled:!canFoveate}),
+   action('Adaptive foveation',canFoveate?flag(vrPerf638.adaptiveFoveation):'Unavailable',()=>{
+    vrPerf638.adaptiveFoveation=!vrPerf638.adaptiveFoveation;resetVRPerfAdapt638();saveVRPerf638()},{disabled:!canFoveate}),
+   action('Adaptive minimum',Math.round(vrPerf638.foveationMin*100)+'%',()=>changeLimit('foveationMin'),{disabled:!canFoveate||!vrPerf638.adaptiveFoveation}),
+   action('Adaptive maximum',Math.round(vrPerf638.foveationMax*100)+'%',()=>changeLimit('foveationMax'),{disabled:!canFoveate||!vrPerf638.adaptiveFoveation}),
+   action('Apply layer changes',pending?'Exit VR':'Up to date',()=>{toggleVRMenu(false);renderer.xr.getSession()?.end()},{disabled:!pending})];
+ }else if(vrPage===16){
+  subtitles[16]='Current live reflection tier · '+xrReflectionTier638();
+  const adjust=()=>{resetVRPerfAdapt638();saveVRPerf638()};
+  body=[back(14),
+   action('Reflection quality',vrPerf638.tier+' ›',()=>{vrPerf638.tier=cycle638(vrTiers638,vrPerf638.tier);adjust()}),
+   action('Adaptive reflections',flag(vrPerf638.adaptiveReflections),()=>{vrPerf638.adaptiveReflections=!vrPerf638.adaptiveReflections;adjust()},{disabled:!['Balanced','Full'].includes(vrPerf638.tier)}),
+   action('Water mirrors',flag(vrPerf638.water),()=>{vrPerf638.water=!vrPerf638.water;if(vrPerf638.water&&vrPerf638.tier==='Off')vrPerf638.tier='Balanced';adjust()}),
+   action('Polished floors',flag(vrLighting.floorMirrors),()=>{vrLighting.floorMirrors=!vrLighting.floorMirrors;if(vrLighting.floorMirrors&&vrPerf638.tier==='Off')vrPerf638.tier='Balanced';saveVRLighting();adjust()}),
+   action('Dynamic shadows',flag(vrPerf638.shadows),()=>{vrPerf638.shadows=!vrPerf638.shadows;setVRShadows638(vrPerf638.shadows);saveVRPerf638()},{disabled:minimalBoot}),
+   action('Tile detail',flag(vrLighting.tiles),()=>{vrLighting.tiles=!vrLighting.tiles;saveVRLighting();saveVRPerf638()}),
+   action('Lighting & color','›',()=>vrPage=1)];
+ }else if(vrPage===17){
+  const stats=vrFrameStats638(),info=renderer.xr.layerInfo638?.()||{};
+  subtitles[17]=vrReportNote638||(stats.n?'Last '+stats.n+' gameplay intervals · menus excluded':'Play briefly to collect frame diagnostics.');
+  body=[back(14),action('Show diagnostics in VR',flag(vrPerf638.stats),()=>{vrPerf638.stats=!vrPerf638.stats;saveVRPerf638(false)}),
+   action('Measured frames / s',stats.rate+' FPS',()=>{},{disabled:true}),
+   action('95th percentile frame',stats.ms+' ms',()=>{},{disabled:true}),
+   action('Draw calls / triangles',stats.draw+' / '+stats.tri,()=>{},{disabled:true}),
+   action('Actual layer / AA',(info.width?info.width+'×'+info.height:'—')+' · '+(info.antialias==null?'Unknown':info.antialias?'MSAA':'Off'),()=>{},{disabled:true}),
+   action('Copy for chat','Copy',()=>copyVRReport638(false)),action('Copy full report','Copy',()=>copyVRReport638(true)),
+   action('Save full report','TXT',()=>{download435(snapshot301(),'vr-gameplay');vrReportNote638='Report requested. Check browser Downloads.'})];
+ }else if(vrPage===18){
+  subtitles[18]='Controller and in-headset display settings';
+  body=[back(0),action('Controls guide',questGuide?.visible?'Hide':'Show',()=>{if(questGuide)questGuide.visible=!questGuide.visible}),
    action('Room name',flag(roomNameSwitch.checked),()=>{roomNameSwitch.checked=!roomNameSwitch.checked;roomNameSwitch.onchange()}),
    action('Crosshairs','›',()=>vrPage=2),
    action('Invert stick turning',flag(viewSign.x<0),()=>{const input=document.getElementById('invert-x');input.checked=!input.checked;input.onchange()})];
@@ -79556,15 +80011,15 @@ function drawVRMenu(){
  }else if(vrPage===4){
   body=[back(1),...lightRows.slice(4),
    action('Tile geometry lighting',flag(vrLighting.tiles),()=>{vrLighting.tiles=!vrLighting.tiles;saveVRLighting()}),
-   action('Live floor reflections',flag(vrLighting.floorMirrors),()=>{vrLighting.floorMirrors=!vrLighting.floorMirrors;saveVRLighting()})];
+   action('Live floor reflections',flag(vrLighting.floorMirrors),()=>{vrLighting.floorMirrors=!vrLighting.floorMirrors;if(vrLighting.floorMirrors&&vrPerf638.tier==='Off')vrPerf638.tier='Balanced';saveVRLighting();resetVRPerfAdapt638();saveVRPerf638()})];
  }else if(vrPage===2){
-  body=[back(0),action('Visibility',aimModes[aimMode],()=>{aimMode=(aimMode+1)%3;saveAimDots()}),
+  body=[back(18),action('Visibility',aimModes[aimMode],()=>{aimMode=(aimMode+1)%3;saveAimDots()}),
    action('Shape',aimShapes[aimShape],()=>{aimShape=(aimShape+1)%3;saveAimDots()}),
    {label:'Size',value:aimSize+'%',fraction:(aimSize-25)/225,run:u=>{aimSize=25+5*Math.round(45*clamp((u-390)/395));saveAimDots()}},
    {label:'Opacity',value:dotPercent+'%',fraction:dotPercent/100,run:u=>{dotPercent=5*Math.round(20*clamp((u-390)/395));saveAimDots()}},
    action('Reset to defaults','↺',()=>{aimMode=2;aimShape=0;aimSize=100;dotPercent=30;saveAimDots()})];
  }else if(vrPage===12){
-  body=[back(0),seeds603(),lab602(),
+  body=[back(0),seeds603(),lab602(),action(builderLaunching?'Opening Builder…':'Builder · Exit VR','›',openBuilderFromVR,{disabled:builderLaunching}),
    action('Endless mode',flag(endless.checked),()=>{endless.checked=!endless.checked;endless.onchange()},{disabled:endless.disabled})];
  }else if(vrPage===3){
   body=[back(0),seeds603(),lab602(),
@@ -79754,6 +80209,11 @@ function vrOptionsFrame(){
  if(menuVR&&menuDirty)drawVRMenu();
  pollTriggers();
  if(!menuVR)return false;
+ for(const source of renderer.xr.getSession()?.inputSources||[]){
+  const b=source.gamepad?.buttons;
+  if(source.handedness==='left')vrGlidePressed=!!b?.[4]?.pressed;
+  else if(source.handedness==='right'){vrGuidePressed=!!b?.[4]?.pressed;vrFlightPressed=!!b?.[3]?.pressed}
+ }
  if(finale.locked)placeVRMenu();
  for(const l of trackedLimbs)l.root.visible=false;
  for(const s of ctrls)menuHit(s,false);
@@ -80633,6 +81093,7 @@ function mount487(preparing){
  const z=chambers[0].front-2.4;
  player.copy(line290(z));advanceRoute();prepareLeg();
  priorPosition.copy(player);ghPreviousPlayer.copy(player);yaw=ghHeading=sightline(player.z);pitch=.018;
+ if(xrActive){centerXRSeat640();positionView()}
  ghoulith.visible=true;ghBank=0;stageTime=2;guideAltitude=player.y;setCruise(true);
  guideWasActive=true;guideVelocity=0;
  inside.visible=true;out.visible=sculpt.visible=spaceGroup.visible=false;
@@ -80661,7 +81122,7 @@ function beginBoarding(){
  clearKeys();boardingStart.copy(ghoulith.position);boardYaw=ghoulith.rotation.y;
  boardTilt443=ghoulith.rotation.x;boardRoll443=ghoulith.rotation.z;
  score?.seat596?.();
- gardenCue=6;changeStage('boarding');ghMounted=true;setFlight(true);ghHeading=yaw;score?.handoff?.()
+ gardenCue=6;changeStage('boarding');ghMounted=true;setFlight(true);ghHeading=yaw;beginXRBoard640();score?.handoff?.()
 }
 document.getElementById('accept').onclick=()=>board(playerAnswer419);
 // Follow the release morph from the dark lining to the actual lip opening.
@@ -80892,7 +81353,7 @@ function encounter(dt){
   ghoulith.visible=surfaceManual364&&rising?(movie||surfaceReady364)&&t>=.65:u>.01;
   ghoulith.position.set(x,mix(surfaceManual364?-2.44:-1.94,.30,u)+.14*surf546+1.61*floatUp+.12*lift546+(.008+.082*floatUp+.024*breath547)*sin(ghAnimation*2),z);
   ghoulith.rotation.set(.19*(1-u)+.055-.055*surf546-.075*lift546,Math.atan2(x-player.x,z-player.z),(.01+.035*floatUp)*sin(ghAnimation),'YXZ');
-  if(stage==='rise'){if(gardenCue>=4&&t>=hoverLift+questionDelay594k){changeStage('ask');markGardenCue(5);
+  if(stage==='rise'){if(gardenCue>=4&&t>=hoverLift+questionDelay594k){changeStage('ask');speak(homeReply,'Meadow Run.');homeReply.disabled=homeReply.hidden=true;markGardenCue(5);
    homePace594r=movie&&autoAccept372&&!xrActive&&unfoldAvailable594h()?score.homePace594r?.()||0:0;
    flightLabel();clearKeys(true);invite.hidden=xrActive}}
  }else if(stage==='boarding'){
@@ -80917,6 +81378,7 @@ function encounter(dt){
    yaw=mountYaw420+Math.atan2(sin(heading-mountYaw420),cos(heading-mountYaw420))*u420;
    pitch=mix(mountPitch420,.078,u420)-.023*sin(PI*u420)**2
   }
+  if(xrActive)finishXRBoardPose640(u,heading);
   ghHeading=heading;
   if(u===1){changeStage('ride');if(talkStep===5){if(!movie)setCruise(true)}else startTempleRide()}
  }
@@ -80945,7 +81407,7 @@ function rinse(t,lean){
  // Aim through the whole wash, with only a small nod on the scoop.
  if(stage==='rise'){
   const focus386=smooth(stageTime,.70,1.53)*(1-smooth(stageTime,hoverLift-.26,hoverLift+.84));
-  const elev386=Math.atan2(player.y+(xrActive?xrLift+renderer.xr.getCamera().position.y:1.68)-ghoulith.position.y-1.07,max(.4,hypot(player.x-ghoulith.position.x,player.z-ghoulith.position.z)));
+  const elev386=Math.atan2(player.y+(xrActive?xrEyeHeight640():1.68)-ghoulith.position.y-1.07,max(.4,hypot(player.x-ghoulith.position.x,player.z-ghoulith.position.z)));
   visage.rotation.x=mix(visage.rotation.x,clamp(elev386+.065,-.09,.44)-ghoulith.rotation.x-.022*gather*(1-flick),focus386)
  }
  let count=0;
@@ -81095,7 +81557,8 @@ function updateGhoulith(dt){
      ghBank*=float594s;
      let fx=-sin(ghHeading),fz=-cos(ghHeading),bob=.045*sin(ghAnimation*2.0)*float594s;
      if(xrActive){
-      if(seatHeight===null)seatHeight=clamp(renderer.xr.getCamera().position.y+xrLift-riderEyeGap,.08,1.60);
+      if(xrBoardPending640&&centerXRSeat640())positionView();
+      if(seatHeight===null)seatHeight=xrSeatHeight640();
       ghoulith.position.set(player.x+fx*riderForward,player.y+seatHeight+bob,player.z+fz*riderForward)
      }else ghoulith.position.set(player.x+fx*flatMountForward,player.y+flatMountHeight+bob,player.z+fz*flatMountForward);ghoulith.rotation.set(.025*sin(ghAnimation*1.45)*float594s,ghHeading,ghBank,'YXZ');
      if(templeRide?.descent594j&&templeRide.passTime!==null&&!xrActive&&movie){
@@ -81325,7 +81788,7 @@ addEventListener('keydown',e=>{
  if(!movie||settings.open||dlg.open||startScreen.open)return;
  if(e.code==='KeyP'&&photo557)return;
  const button=e.target instanceof HTMLButtonElement;
- const answerKey=!button&&!e.repeat&&(e.code==='Enter'||e.code==='Digit1')&&(dialogueReady372()||canSkipPlea594j());
+ const answerKey=!button&&!e.repeat&&(e.code==='Enter'||e.code==='Digit1')&&(dialogueReady372()||canSkipPlea594j()||flowingReply636());
  // Accepting a dialogue reply is not scene exploration or HUD activity.
  if(answerKey){e.preventDefault();e.stopImmediatePropagation();acceptDialogue372(playerAnswer419);return}
  if(!dialogueInteraction372(e))revealControls(e);
@@ -81370,6 +81833,10 @@ function dialogueReady372(){
 function acceptDialogue372(source){
  if(!canAnswer419(source))return false;
  if(source!==timedAnswer419&&canSkipPlea594j()){setTalk(1);return true}
+ if(source!==timedAnswer419){
+  const view=flowingReply636();
+  if(view){view.skip=true;writeReply636(view,view.glyphs.length);return true}
+ }
  const kind=dialogueReady372();
  if(!kind)return false;
  confirmed420={kind,at:time};
@@ -86113,9 +86580,9 @@ function updatePoolReflections(scan311=null){
  const mt=trace571&&flight308.trace&&!scan311&&!xrActive?trace571.mark:null;
  if(mt)mt.start=performance.now();
  rendered306=false;skipped306=0;
- let tier=xrActive?'Full':active308(),policy=tiers306[tier];
+ let tier=xrActive?xrReflectionTier638():active308(),policy=tiers306[tier];
  water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=floorMirrorStrength.value=0;
- const allowFloor=xrActive?vrLighting.floorMirrors:liveFloorMirrors,allowWater=!xrActive&&liveMirrors&&brightness.water>0;
+ const allowFloor=xrActive?vrLighting.floorMirrors:liveFloorMirrors,allowWater=(xrActive?vrPerf638.water:liveMirrors)&&brightness.water>0;
  if(!policy||(pcMode==="light"&&!xrActive)||(!xrActive&&!lightFolders.global.control.checked)||(!allowFloor&&!allowWater)||spaceEntered||closeScene())return;
  let view=camera;
  if(quest501&&renderer.xr.isPresenting){
@@ -86223,7 +86690,7 @@ function updatePoolReflections(scan311=null){
    abs(cache.eye.y-eye.y)<.17&&abs(cache.eye.x-eye.x)<.4&&abs(cache.q.dot(worldView528))>.99985&&
    abs(eye.z-fieldUniforms.gate303.value.y)>12&&abs(cache.eye.z-fieldUniforms.gate303.value.y)>12;
  const travel458=coast458?2.6:policy.move;
- if(policy.skip&&adjacent528&&!scan311&&cache.valid&&cache.tier===tier&&cache.id===visible&&cache.leg===routeNumber&&abs(cache.h-height)<.002&&
+ if(!xrActive&&policy.skip&&adjacent528&&!scan311&&cache.valid&&cache.tier===tier&&cache.id===visible&&cache.leg===routeNumber&&abs(cache.h-height)<.002&&
     cache.age<policy.skip&&now306-cache.time<(coast458?68:90)&&cache.eye.distanceToSquared(eye)<travel458**2&&
     abs(cache.q.dot(worldView528))>policy.cos&&abs(cache.aspect-view.aspect)<.001&&abs(cache.fov-view.fov)<.01){
    if(mt)mt.mode="reuse";cache.age++;strength();return
@@ -86253,6 +86720,7 @@ function updatePoolReflections(scan311=null){
  const target=renderer.getRenderTarget(),hidden=tmp342.hidden,xrEnabled=renderer.xr.enabled;
  // Avoid any feedback from materials sampling a reflection target during its render.
  hide342(waterGroup);hide342(walkingBody);hide342(desktopHand);hide342(leftGrip);hide342(rideArms);
+ if(xrActive){hide342(vrBubble);hide342(vrSpeech638);hide342(eyeVR);hide342(speakerCue);if(vrStatsCard638)hide342(vrStatsCard638)}
  for(const o of indoorWater)hide342(o);
  for(const o of indoorFloors)if(glossySlab423(o))hide342(o);
  try{
@@ -86261,7 +86729,7 @@ function updatePoolReflections(scan311=null){
   if(mt){mt.mode=isFloor?'floor':'water';mt.phase=performance.now();mt.bind=mt.phase-mt.start}
   const hidden280=xrActive?[]:maskDoorways(mirror);
   skipped306+=hidden280.length;
-  mirror.filter306=xrActive||!interior?null:filter306;
+  mirror.filter306=!interior||xrActive&&tier==='Full'?null:filter306;
   activePolicy306=policy;
 
   // One copy of the reflected finish per material per pass, never across frames.
@@ -88790,6 +89258,193 @@ function verifyWorld(){
   if(!found)throw Error('Missing model group')
  }
 }
+// Beta 637: asynchronous atlas integrity checks during ordinary Mac Chrome
+// gameplay. Sample CPU-retained light data without a synchronous GPU wait.
+function atlasSamples637(t,lo,hi,near){
+ const {data,width}=t.image,out=[];
+ const add=(a,b)=>{
+  let pos=-1,best=-1;
+  // Fixed sparse lattice, including the alpha channel of the diffuse map.
+  for(let y=a;y<b;y++)for(let x=0;x<width;x+=3){
+   const k=(y*width+x)*4,energy=data[k]+data[k+1]+(width===768?data[k+2]:0);
+   if(energy>best){best=energy;pos=k}
+  }
+  if(pos>=0&&!out.some(s=>s.pos===pos))out.push({pos,x:(pos/4)%width,y:Math.floor(pos/(width*4)),rgba:data.slice(pos,pos+4)})
+ };
+ const mid=(lo+hi)>>1;
+ add(lo,mid);add(mid,hi);
+ add(Math.max(lo,near-2),Math.min(hi,near+3));
+ return out
+}
+function releaseAtlas637(gl,q){
+ if(!q||gl.isContextLost())return;
+ if(q.sync)gl.deleteSync(q.sync);
+ if(q.buffer)gl.deleteBuffer(q.buffer)
+}
+function issueAtlas637(gl,entries){
+ const count=entries.reduce((n,e)=>n+e.samples.length,0);
+ if(!count||gl.isContextLost())return null;
+ const prior=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),pack=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
+ const params=[gl.PACK_ALIGNMENT,gl.PACK_ROW_LENGTH,gl.PACK_SKIP_PIXELS,gl.PACK_SKIP_ROWS],values=params.map(p=>gl.getParameter(p));
+ const fb=gl.createFramebuffer(),buffer=gl.createBuffer(),expected=new Uint8Array(count*4),colorTest=new Uint8Array(count);
+ let sync=null,ok=false,k=0;
+ try{
+  if(!fb||!buffer)return null;
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,fb);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER,buffer);gl.bufferData(gl.PIXEL_PACK_BUFFER,expected.length,gl.STREAM_READ);
+  params.forEach((p,i)=>gl.pixelStorei(p,i?0:1));
+  for(const e of entries){
+   if(!e.samples.length)continue;
+   if(!e.texture||!gl.isTexture(e.texture))return {fault:e.name+' missing'};
+   gl.framebufferTexture2D(gl.READ_FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,e.texture,0);
+   if(gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){if(e.color)continue;return {fault:e.name+' incomplete'}};
+   for(const s of e.samples){
+    gl.readPixels(s.x,s.y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,k);
+    expected.set(s.rgba,k);colorTest[k/4]=e.color?1:0;k+=4
+   }
+  }
+  if(!k)return null;
+  sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  if(!sync)return null;
+  gl.flush();ok=true;return {sync,buffer,expected:expected.slice(0,k),colorTest:colorTest.slice(0,k/4),issued:performance.now()}
+ }finally{
+  if(!gl.isContextLost()){
+   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,prior);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pack);
+   params.forEach((p,i)=>gl.pixelStorei(p,values[i]));
+   if(fb)gl.deleteFramebuffer(fb);
+   if(!ok)releaseAtlas637(gl,{sync,buffer})
+  }
+ }
+}
+function pollAtlas637(gl,q,now){
+ if(gl.isContextLost())return 'unavailable';
+ const status=gl.clientWaitSync(q.sync,0,0);
+ if(status===gl.TIMEOUT_EXPIRED)return now-q.issued>2500?'timeout':'pending';
+ if(status!==gl.ALREADY_SIGNALED&&status!==gl.CONDITION_SATISFIED)return 'unavailable';
+ const prior=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING),actual=new Uint8Array(q.expected.length);
+ try{
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER,q.buffer);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,actual)
+ }finally{gl.bindBuffer(gl.PIXEL_PACK_BUFFER,prior)}
+ for(let i=0;i<q.expected.length;i+=4){
+  if(q.colorTest[i/4]){
+   if(actual[i+3]<8||Math.max(actual[i],actual[i+1],actual[i+2])<8)return 'missing color map';
+  }else for(let j=0;j<4;j++)if(actual[i+j]!==q.expected[i+j])return 'mismatch';
+ }
+ return 'ok'
+}
+const fieldCompile637=T.Material.prototype.onBeforeCompile;
+const mapSamples637=new WeakMap();
+function chamberMaps637(room){
+ return [...new Set([room?.mallFloor?.material?.map,room?.wallCheck637,room?.featureTile?.map].filter(t=>t?.isCanvasTexture))]
+}
+function colorSamples637(t){
+ const old=mapSamples637.get(t);
+ if(old?.version===t.version)return old.samples;
+ const canvas=t.image,c=canvas?.getContext('2d'),samples=[];
+ if(!c||c.isContextLost?.())return samples;
+ const {width:w,height:h}=canvas;
+ for(const [u,v] of [[.23,.22],[.67,.53],[.46,.77]]){
+  const x=Math.floor(u*w),y=Math.floor(v*h),rgba=c.getImageData(x,y,1,1).data;
+  if(rgba[3]>240&&Math.max(rgba[0],rgba[1],rgba[2])>140)samples.push({x,y:t.flipY?h-1-y:y,rgba})
+ }
+ mapSamples637.set(t,{version:t.version,samples});return samples
+}
+const lighting637={pending:null,section:null,next:0,checks:0,failed:0,repaired:0,timeouts:0,streak:0,request:'',last:'',shader:'',faults:0};
+function cancelLighting637(){
+ releaseAtlas637(gl302,lighting637.pending);lighting637.pending=null;
+ lighting637.next=0;lighting637.section=null;lighting637.streak=0;lighting637.request='';lighting637.requestMaps=null
+}
+cleanups.push(cancelLighting637);
+listen(canvas,'webglcontextlost',cancelLighting637);
+function lightReport637(){
+ const q=lighting637;
+ return 'Lighting atlas '+q.checks+' checks / '+q.failed+' faults / '+q.repaired+' repairs / '+q.timeouts+' deferred · field '+(fieldEnabled?'on':'fallback')+' · shaders '+errors457+(q.last?' · '+q.last:'')+(q.shader?' · '+q.shader:'')
+}
+function noteLight637(reason,z=player.z){
+ lighting637.last=reason+' @ route '+routeNumber+' z '+Math.round(z)
+}
+function recoverLighting637(){
+ const q=lighting637;
+ if(!q.request||document.hidden||contextPaused||restarting||launchFailed||restoring597()||xrActive)return;
+ const reason=q.request,maps=q.requestMaps||chamberMaps637(roomByZ(player.z)||linkByZ(player.z));q.request='';q.requestMaps=null;
+ if(q.pending){releaseAtlas637(gl302,q.pending);q.pending=null}
+ try{
+  // Do not alter the selected exposure, room seed, or adaptive quality.
+  // The full CPU atlas is authoritative even if only one upload was lost.
+  cache306.valid=false;plane458.owner=null;plane458.frame=-5;
+  floorMirrorStrength.value=water.uniforms.useMirror.value=indoorWaterMat.uniforms.useMirror.value=0;
+  if(!fieldEnabled&&(reason==='manual'||reason==='field shader fallback')){
+   fieldEnabled=true;T.Material.prototype.onBeforeCompile=fieldCompile637;
+   scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))m.needsUpdate=true})
+  }
+  for(const t of maps){if(t.image?.getContext('2d')?.isContextLost?.())continue;t.needsUpdate=true;renderer.initTexture(t)}
+  restoreMaps597();q.repaired++;noteLight637('restored '+reason);
+  q.next=performance.now()+900;viewDirty=true;
+  if(reason==='manual')toast('Chamber lighting restored')
+ }catch(error){noteLight637('restore failed');console.warn('Chamber lighting restore',error);q.next=performance.now()+5000}
+}
+function watchLighting637(now){
+ const q=lighting637,gl=gl302;
+ if(!metal569||xrActive||firstDraw||contextPaused||launchFailed||restoring597()||document.hidden||restarting||spaceEntered||player.z>=-34||!gl.fenceSync||!gl.getBufferSubData)return;
+ const room=roomByZ(player.z)||linkByZ(player.z),changed=room!==q.section;
+ if(!room||room.pending251)return;
+ if(q.pending){
+  let state;
+  try{state=pollAtlas637(gl,q.pending,now)}catch{state='unavailable'}
+  if(state==='pending')return;
+  const maps=q.pending.maps;releaseAtlas637(gl,q.pending);q.pending=null;
+  if(state==='ok'){q.checks++;q.streak=0}
+  else if(state==='mismatch'||state==='missing color map'){
+   q.checks++;q.failed++;q.streak++;noteLight637(state);
+   if(q.streak<=2){q.request=state;q.requestMaps=maps}
+   q.next=now+(q.streak<=2?900:10000);return
+  }else{q.timeouts++;q.next=now+5000;return}
+ }
+ if(q.request||!changed&&now<q.next)return;
+ q.section=room;q.next=now+5500;
+ if(!fieldEnabled)return;
+ // Reassert only shared lighting uniforms, not geometry, draw lists or
+ // entire shader programs. This also covers a lost driver-side value
+ // when the underlying atlas is intact.
+ function forget(u){if(Array.isArray(u.cache))u.cache.length=0;if(u.seq)for(const v of u.seq)forget(v)}
+ for(const p of renderer.info.programs||[])if(p.program&&p.use433!=null){
+  for(const uniform of p.getUniforms().seq)if(Object.hasOwn(fieldUniforms,uniform.id))forget(uniform)
+ }
+ // The original room coordinates index retained atlas rows. Rebased
+ // preview chambers use their source rows, never the displayed offset.
+ const lo=max(0,Math.ceil(-room.front/fieldStep-.5)),hi=min(fieldRows,Math.ceil(-room.back/fieldStep-.5)),near=Math.floor(-player.z/fieldStep);
+ if(lo>=hi)return;
+ const entries=[];
+ for(const [name,t] of [['diffuse',fieldMap],['foliage',glade283]]){
+  const p=renderer.properties.get(t);
+  // The foliage map need not be sampled by every chamber. An unused
+  // texture or a queued upload is not evidence of corruption.
+  if(t.rows455||p.__version!==t.version)continue;
+  const samples=atlasSamples637(t,lo,hi,near);
+  if(samples.length)entries.push({name,texture:p.__webglTexture,samples})
+ }
+ const maps=chamberMaps637(room);
+ for(const t of maps){
+  const p=renderer.properties.get(t);if(p.__version!==t.version)continue;
+  let samples;try{samples=colorSamples637(t)}catch{continue}
+  if(samples.length)entries.push({name:'color map',texture:p.__webglTexture,samples,color:true})
+ }
+ if(!entries.length){q.next=now+1000;return}
+ try{
+  const check=issueAtlas637(gl,entries);
+  if(check?.fault){
+   q.failed++;q.streak++;noteLight637(check.fault);
+   if(q.streak<=2){q.request=check.fault;q.requestMaps=maps}
+  }else if(check){q.pending=check;check.maps=maps}
+  else q.timeouts++
+ }catch(error){q.timeouts++;q.next=now+5000;console.warn('Lighting atlas check deferred',error)}
+}
+const manualLight637=document.getElementById('restore-light637');
+manualLight637.onclick=()=>{
+ if(!routeNumber||player.z>=-20){toast('Enter a chamber to restore its lighting.');return}
+ lighting637.streak=0;lighting637.request='manual';viewDirty=true;
+};
+
 function checkedDraw(){
  if(contextPaused||launchFailed||renderer.getContext().isContextLost())return;
  for(let attempt=0;attempt<4;attempt++){
@@ -88799,12 +89454,15 @@ function checkedDraw(){
   }
   if(contextPaused||renderer.getContext().isContextLost())return;
   if(shaderFailed){
+   lighting637.shader='shader error @ route '+routeNumber;
    if(!postDisabled&&!xrActive){postDisabled=true;shaderFailed=false;continue}
    if(slots.length<=6&&fieldEnabled&&restoring597()){
     logReturn597(return597,'shader failed');
     stopLaunch('The chamber lighting shader could not be restored. Please retry.');return
    }
    if(slots.length<=6&&fieldEnabled){
+    lighting637.shader='field fallback @ route '+routeNumber;
+    if(metal569&&routeNumber>0&&!lighting637.shaderRetry&&!firstDraw){lighting637.shaderRetry=true;lighting637.request='field shader fallback'}
     fieldEnabled=false;shaderFailed=false;
     T.Material.prototype.onBeforeCompile=function(shader,gl){baseCompile.call(this,shader,gl);gradeOutput(shader)};
     scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))m.needsUpdate=true});
@@ -89226,8 +89884,8 @@ function shaderLoad474(){
 }
 function flightLines308(){
  const g=flight308;
- return [...(metal569||game569?['Audio clips at release '+meter569.initialClips+'/10 · observed main-thread tasks ≥50 ms '+(meter569.started?meter569.tasks+' · longest '+meter569.longest.toFixed(1)+' ms':'unavailable'),'Idle prep peak '+meter569.peak.toFixed(2)+' ms · deferred slices '+meter569.skips+' · Mac Chrome pacing '+(metal569?'on':'off')]:[]),'Journey · '+(mode302?'benchmark':moods487[personality487]),'Reflections '+quality306+' · adaptive '+(adaptive308.checked?'on':'off')+' · active '+(xrActive?'XR':active308())+
-   ' · changes '+changes308+' · refresh/reuse '+g.draws+'/'+g.reuse,
+ return [...(metal569||game569?['Audio clips at release '+meter569.initialClips+'/10 · observed main-thread tasks ≥50 ms '+(meter569.started?meter569.tasks+' · longest '+meter569.longest.toFixed(1)+' ms':'unavailable'),'Idle prep peak '+meter569.peak.toFixed(2)+' ms · deferred slices '+meter569.skips+' · Mac Chrome pacing '+(metal569?'on':'off')]:[]),'Journey · '+(mode302?'benchmark':moods487[personality487]),'Reflections '+(xrActive?vrPerf638.tier:quality306)+' · adaptive '+((xrActive?vrPerf638.adaptiveReflections:adaptive308.checked)?'on':'off')+' · active '+(xrActive?xrReflectionTier638():active308())+
+   ' · changes '+(xrActive?xrRun638.refChanges:changes308)+' · refresh/reuse '+g.draws+'/'+g.reuse,
    'Startup ms from engine start · built '+startup432.built+' · first draw began '+startup432.draw+' · next frame '+startup432.visible+' · GPU ready '+(startup432.gpu||'n/a')+'\nStartup batches main/mirror '+boot342.main+'/'+boot342.mirror+' ms · main keys '+boot342.keys+' · reduced preload slices '+boot342.late+'\nGameplay session '+(g.age/1000).toFixed(1)+' s · handoffs '+g.legs+' · over 50 ms '+g.count+' · new render programs '+g.created+' · parallel compile '+(parallel306?'yes':'no')+' · GL restores '+context279+' · recovery '+restoreMs457+' ms · shader errors '+errors457,
    'Engine start to release '+Math.round(study453.release487||0)+' ms · gameplay excess above 50 ms '+Math.round(g.excess487)+' ms · combined '+Math.round((study453.release487||0)+g.excess487)+' ms · worst gap '+Math.round(g.worst487)+' ms',
    ...(run?.new546&&renderer.reuse546?[(study453.take575?'RETAKE':'NEW')+' · retained shader hits '+renderer.reuse546.hits+' of '+renderer.reuse546.held+' released · capacity '+renderer.reuse546.limit]:[]),
@@ -89256,7 +89914,7 @@ function shortGame308(report,recent=false){
   const val=k=>detail.split(' '+k+' ')[1]?.split(' ')[0]||'-';
   events.push({at:+at,gap:+gap,text:'+'+(at/1000).toFixed(2)+'s '+gap+'ms '+place.slice(0,48)+' '+view+' '+(focus==='focused'?'focused':focus==='return'?'return':'away/change')+' CPU '+val('CPU')+' maxCB '+val('maxCB')+' busy '+val('busy')+' task '+val('long task')+' idle '+val('idle')+' new '+val('programs')+(detail.includes(' fade ')?' fade '+val('fade'):'')+(detail.includes(' bind594 ')?' bind '+val('bind594'):'')+(detail.includes(' shader594 ')?' shader '+val('shader594'):'')+(detail.includes(' ticks ')?' ticks '+val('ticks')+' pending '+val('pending')+' ready '+val('ready')+' rt '+val('targets')+(detail.includes(' parade ')?' parade '+val('parade')+' steps '+val('steps'):''):'')})
  }
- const keys=['ForeverWalls','M3 display test','Test ID ','World ','Location ','Platform ','GPU ','Viewport ','Desktop |','Mobile |','AA request','Reflections ','Gameplay session','Engine start to release','Run peak gap','Last 180 intervals','Focus >50','Visible returns','HITCH TRACE'];
+ const keys=['ForeverWalls','M3 display test','Test ID ','World ','Location ','Platform ','GPU ','Viewport ','Desktop |','Mobile |','WebXR ','XR graphics ','AA request','Reflections ','Gameplay session','Engine start to release','Run peak gap','Lighting atlas ','Last 180 intervals','Focus >50','Visible returns','HITCH TRACE'];
  const data=keys.map(k=>get(k).replace(/ · parallel compile.*$/,'').replace(/ · Adaptive range.*$/i,'').slice(0,136));
  const prep=get('Material preparation').match(/([0-9]+\/[0-9]+) checked/);
  data.push([get('Browser ').match(/(?:Chrome|Firefox|Version)\/[\d.]+/)?.[0],get('Audio ').split(' · ')[0],prep?'Checks '+prep[1]+(typeof study453!=='undefined'&&study453.buffers574!=null?' · buffers '+study453.buffers574+(study453.targets574?' · mirror '+study453.mirrors574:''):''):''].filter(Boolean).join(' · '));
@@ -89264,7 +89922,7 @@ function shortGame308(report,recent=false){
   const end=trace571?.elapsed()||0,latest=events.filter(e=>e.at+e.gap>=end-15000).reverse();
   const worst=latest.reduce((a,b)=>!a||b.gap>a.gap?b:a,null);
   if(worst)latest.unshift(...latest.splice(latest.indexOf(worst),1));
-  return fit571c([get('ForeverWalls'),get('M3 display test'),get('World '),get('Location '),get('Lighting restore '),'Last 15 s ending at '+(end/1000).toFixed(1)+'s · '+latest.length+' retained gaps ≥25 ms · worst first, then latest',get('Last 180 intervals'),get('Focus >50'),...latest.map(e=>e.text)])
+  return fit571c([get('ForeverWalls'),get('M3 display test'),get('World '),get('Location '),get('Lighting restore '),get('Lighting atlas '),'Last 15 s ending at '+(end/1000).toFixed(1)+'s · '+latest.length+' retained gaps ≥25 ms · worst first, then latest',get('Last 180 intervals'),get('Focus >50'),...latest.map(e=>e.text)])
  }
  const worst=events.sort((a,b)=>b.gap-a.gap).slice(0,6).map(e=>e.text);
  return fit571c([...data,...(worst.length?worst:lines.filter(x=>/^\d+(\.\d+)? ms · /.test(x)).map(x=>x.slice(0,136))),get('ms median'),get('Music timing'),get('Last frame flat'),get('Run maxima')])
@@ -89280,7 +89938,7 @@ function record301(now,end){
  if(d.xr!==xrActive){
   if(d.xr&&d.n){
    const g=d.frames.slice(0,d.n).sort();
-   d.lastXR='Last XR window '+d.n+' intervals | '+(1000*d.n/g.reduce((a,b)=>a+b,0)).toFixed(1)+' FPS | p95 '+g[Math.ceil(.95*d.n)-1].toFixed(1)+' ms | '+d.calls+' calls, '+d.tris+' triangles | '+JSON.stringify(vrLighting)
+   d.lastXR='Last XR window '+d.n+' intervals | '+(1000*d.n/g.reduce((a,b)=>a+b,0)).toFixed(1)+' FPS | p95 '+g[Math.ceil(.95*d.n)-1].toFixed(1)+' ms | '+d.calls+' calls, '+d.tris+' triangles | '+JSON.stringify(vrLighting)+' | XR profile '+JSON.stringify(vrPerf638)
   }
   d.n=d.i=d.last=0
  }
@@ -89293,7 +89951,7 @@ function record301(now,end){
   if(gap>d.peak){d.peak=gap;d.peakXR=xrActive;const hall=linkByZ(player.z);d.room=hall?'Hall '+(links.indexOf(hall)+1)+' '+hall.mode:activeTitle||'Garden / '+stage;d.route=routeNumber;d.z=player.z}
  }
  d.last=now;d.xr=xrActive;d.calls=mainCalls;d.tris=mainTriangles;d.culled=portalOmitted;
- d.w=canvas.width;d.h=canvas.height;d.scale=resolutionScale;
+ d.w=canvas.width;d.h=canvas.height;d.scale=xrActive?xrRun638.scale/100:resolutionScale;
  d.warm=max(d.warm,warmMax);d.rebase=max(d.rebase,rebasePeak);
  d.build=max(d.build,perf296.build);d.leg=max(d.leg,perf296.leg)
 }
@@ -89338,6 +89996,7 @@ function snapshot301(){
  'Location '+(l?'Hall '+(links.indexOf(l)+1)+' '+l.mode:r?r.name:activeTitle||'Garden / '+stage)+(r&&r.motif322>=0?' | '+['Day','Twilight','Night'][r.motif322]+' '+Math.round(r.level324*100)+'/100':'')+(r&&!l&&night567(r)?' | Lighting '+['','Moonlight amber','Moonlight ivory','Coral accents','Ruby globes'][night567(r)]:'')+' | Route '+routeNumber+' | XYZ '+player.toArray().map(fmt).join(', '),
  ...(movie||cinemaFallback371||cinemaRecoveries371?[('Cinema '+(movie?(paused?'paused':'active'):'off')+' · '+(shot||stage)+' · '+shotAge.toFixed(1)+' s · repairs '+cinemaRecoveries371+(cinemaFallback371?' · manual fallback':'')+' · accept '+(autoAccept372?'on':'off')+' · immersive '+(immersive372?'on':'off'))]:[]),
  ...(lastReturn597?[lastReturn597]:[]),
+ lightReport637(),
  'Elevation '+altitude338().toFixed(1)+' m relative to first atrium | Local deck '+(levels338.get(routeNumber)||0)+' m',
  'Travel '+(movie?'Cinematic':autoGlide?'Auto':'Manual')+' / '+(guided?'Path':'Free')+' / '+(third()?'third person':'first person')+' | Speed '+flightSpeed+' boost '+boostTarget+' | Endless '+yn(document.getElementById('endless').checked),
  '', 'DEVICE',
@@ -89348,8 +90007,8 @@ function snapshot301(){
  'GPU '+gpu,'API '+api+' | Antialias '+aa,
  'Viewport '+width315()+'x'+height315()+' CSS | DPR '+dpr315()+' | Fullscreen '+yn(document.fullscreenElement)+(emulated573?' | Mac Metal pacing · mobile layout':'')+(filmActive573?' | Portrait 9:16':''),
  '', 'SETTINGS AT COPY',
- (xrActive?'WebXR '+(rate?rate+' Hz':'')+(layer?' '+layer.framebufferWidth+'x'+layer.framebufferHeight:''):desktop?'Desktop':'Mobile')+' | Preset '+pcMode+' | Flat target '+(unlocked501()?'Unlocked':flatFrameLimit()+' FPS')+' | Adaptive '+yn(adaptiveQuality)+' | Safe mode '+yn(minimalBoot),
- graphics302(),
+ xrActive?'WebXR '+(rate?rate+' Hz':'')+' | Preset '+vrPerf638.preset+' | Adaptive foveation '+yn(vrPerf638.adaptiveFoveation)+' | Safe mode '+yn(minimalBoot):(desktop?'Desktop':'Mobile')+' | Preset '+pcMode+' | Flat target '+(unlocked501()?'Unlocked':flatFrameLimit()+' FPS')+' | Adaptive '+yn(adaptiveQuality)+' | Safe mode '+yn(minimalBoot),
+ xrActive?vrGraphicsLine638():graphics302(),
  'FX '+activeGrade+' | Weights '+printWeights.value.toArray().map(v=>Math.round(v*100)).join('/')+' | Post processing '+yn(!postDisabled&&!minimalBoot&&!xrActive),
  'Graphics controls '+Array.from(document.querySelectorAll('#surface569 input')).map(e=>e.id+'='+yn(e.checked)).join(' '),
  'Lighting controls '+Array.from(document.querySelectorAll('#lighting input[type=checkbox],#lighting input[type=range]')).filter(e=>!e.id.startsWith('mix-part-')).map(e=>e.id+'='+ (e.type==='checkbox'?yn(e.checked):e.value)).join(' '),
@@ -89361,7 +90020,7 @@ function snapshot301(){
  if(comparison571)a.push('M3 display test · '+displayCase571+' · screen '+screen.width+'×'+screen.height+' CSS');
  if(trace571)a.push(...trace571.report());
  if(d.lastXR&&!xrActive)a.push(d.lastXR);
- if(xrActive)a.push('XR lighting '+JSON.stringify(vrLighting));
+ if(xrActive)a.push('XR performance '+JSON.stringify(vrPerf638),'XR adaptive changes '+xrRun638.changes+' foveation / '+xrRun638.refChanges+' reflection','XR lighting '+JSON.stringify(vrLighting));
  if(d.n){
   const g=d.frames.slice(0,d.n).sort(),pct=(v,p)=>fmt(v[Math.ceil(v.length*p)-1]);
   const line=v=>{const b=v.slice(0,d.n).sort();return pct(b,.5)+' / '+pct(b,.95)+' / '+pct(b,1)};
@@ -89396,7 +90055,7 @@ async function copyGameplay308(short){
    download435(text,comparison571?'m3-'+displayCase571:'gameplay');
    status301.textContent='Full report requested. Check Downloads.';return
   }
-  text=short==='scene'&&trace571?fit571c([...text.split('\n').filter(l=>/^(ForeverWalls|World |GPU |Viewport |AA request |Reflections |Focus >50)/.test(l)).map(l=>l.slice(0,112)),...trace571.sceneLines()]):shortGame308(text,short==="recent")
+  text=short==='scene'&&trace571?fit571c([...text.split('\n').filter(l=>/^(ForeverWalls|World |GPU |Viewport |AA request |Reflections |Focus >50|Lighting atlas )/.test(l)).map(l=>l.slice(0,112)),...trace571.sceneLines()]):shortGame308(text,short==="recent")
  }catch(e){status301.textContent='Could not prepare report. '+e.message;return}
  try{await navigator.clipboard.writeText(text)}
  catch{
@@ -89568,6 +90227,7 @@ function animate(stamp571){
   else if(!pcReady(now,cap))return
  }
  if(document.hidden&&!xrActive){clock.getDelta();return}
+ recoverLighting637();
  renderer.garden446=gardenFirst432&&!routeNumber&&!templeRide;
  if(gardenTest433)mark440(now,'Garden '+(templeMusic?'First atrium':templeRide||stage==='ride'?'Mouth and handoff':shot||stage));
  let elapsed=clock.getDelta(),dt=(flying||ghMounted||track574&&movie&&!xrActive)&&elapsed>.08?min(elapsed,1/30):min(elapsed,.16);if((gardenTest433||live438)&&!templeMusic)dt=Math.min(.1,dt*2);
@@ -89606,7 +90266,7 @@ function animate(stamp571){
  if(frame%8===0)refreshGuide();if(frame%8===0)actualSpeed.textContent=(flying&&dt>0?(player.distanceTo(priorPosition)/dt).toFixed(1):'0.0')+' m/s actual';
  // Boarding advances the rig in encounter(). Sample it after that update so
  // the final frame never combines a previous eye height with the ride offset.
- const boardingView443=movie&&!xrActive&&stage==='boarding'&&talkStep===3;
+ const boardingView443=stage==='boarding'&&(xrActive||movie&&talkStep===3);
  if(gardenTest433&&current440&&(templeRide||stage==='boarding'))current440.phase479=talkStep===5?'approach':'ascent';
  if(gardenTest433&&current440&&passage449.end!==null&&!routeNumber&&stage==='ride'&&!templeMusic)current440.phase479='return';
  if(!boardingView443)positionView();
@@ -89620,11 +90280,12 @@ function animate(stamp571){
  if(soundOn&&frame%2===0)updateAudio();updateLasers(dt);inside.visible=spaceEntered||player.z< -5&&!(!xrActive&&stage==='ride'&&talkStep===5&&jaw>0&&!templeMusic&&passage449.start===null&&player.z> -19);out.visible=!spaceEntered&&player.z> -31;sculpt.visible=!spaceEntered&&player.z> -34;updateInterior();animateDecorations(time);
  water.uniforms.time.value=time;indoorWaterMat.uniforms.time.value=time;
  // Apply the adaptive framebuffer size BEFORE drawing, never after the frame.
- consider308(elapsed*1000);tuneResolution(elapsed);drawStart=performance.now();if(player.z>-20){const moving=[smallJaw,lipReach,jaw].some(v=>v>0&&v<1),pose=[smallJaw,lipReach,jaw].map(v=>v===0?'0':v===1?'1':'m').join('');if(pose!==lastShadowPose||(!pc||emulated573)&&moving&&frame%30===0){lastShadowPose=pose;renderer.shadowMap.needsUpdate=true}}flight308.trace=true;flight308.programs.length=0;created306=flight308.programs;renderer.waitMs594=0;renderer.waitId594=null;renderer.trace306=note306;phase306='main';
+ consider308(elapsed*1000);tuneResolution(elapsed);tuneVRPerf638(elapsed);updateVRStats638(now);drawStart=performance.now();if(player.z>-20){const moving=[smallJaw,lipReach,jaw].some(v=>v>0&&v<1),pose=[smallJaw,lipReach,jaw].map(v=>v===0?'0':v===1?'1':'m').join('');if(pose!==lastShadowPose||(!pc||emulated573)&&moving&&frame%30===0){lastShadowPose=pose;renderer.shadowMap.needsUpdate=true}}flight308.trace=true;flight308.programs.length=0;created306=flight308.programs;renderer.waitMs594=0;renderer.waitId594=null;renderer.trace306=note306;phase306='main';
  timing308.priorQueue=score?.queue308?.()||0;
  const sm=trace571&&!xrActive?trace571.mark:null;
  if(sm){sm.begin();renderer.mainWorld574=scene;if(movie&&shot==='procession')renderer.sceneTouch574=sm}
  try{checkedDraw();if(photo557?.pending)photo557.capture();replay594n?.frame()}finally{renderer.sceneTouch574=null;renderer.trace306=null;flight308.trace=false}
+ watchLighting637(performance.now());
  if(hold575e&&visibleHold575e<0&&bootPanel.hidden&&!firstDraw&&!settings.open&&!startScreen.open&&!document.hidden){
   visibleHold575e=0;visibleStamp598=performance.now()
  }
@@ -96215,7 +96876,7 @@ function testCard530(q,stereo){
  const card=q.card530??=xrCard(1.52,.24,1024,162,660);
  const n=run302&&previous302?previous302.i+1:0;
  const line=n?(roomByZ(player.z)?.name||'Passage'):'';
- if(!n)speechBubble(true);else vrBubble.visible=false;
+ if(!n)speechBubble(true);else vrBubble.visible=vrSpeech638.visible=false;
  const label=buildVersion+'   ·   Quest test   ·   '+(n?'Chamber '+n+' / 20':current440?.name||'Garden');
  const key=label+'|'+line;
  if(q.cardText530!==key){
@@ -96227,15 +96888,16 @@ function testCard530(q,stereo){
  }
  // Use the tracked eye midpoint, independent of scene rig and IPD.
  const eyes=stereo.cameras;
- if(eyes.length<2){vrBubble.visible=card.visible=false;return}
+ if(eyes.length<2){vrBubble.visible=vrSpeech638.visible=card.visible=false;return}
  card.visible=true;
  card.quaternion.setFromRotationMatrix(eyes[0].matrixWorld);
  card.position.setFromMatrixPosition(eyes[0].matrixWorld).lerp(q.dir.setFromMatrixPosition(eyes[1].matrixWorld),.5);
- if(vrBubble.visible){
+ const caption=vrSpeech638.visible?vrSpeech638:vrBubble;
+ if(caption.visible){
   card.visible=false;
-  vrBubble.position.copy(card.position);vrBubble.quaternion.copy(card.quaternion);
-  vrBubble.translateY(-.72);vrBubble.translateZ(-2.08);vrBubble.scale.setScalar(1.53);
-  vrBubble.updateMatrixWorld(true)
+  caption.position.copy(card.position);caption.quaternion.copy(card.quaternion);
+  caption.translateY(vrSpeech638.visible?-1.18:-.72);caption.translateZ(-2.36);caption.scale.setScalar(1);
+  caption.updateMatrixWorld(true)
  }else{
   card.translateY(-.72);card.translateZ(-2.08);card.updateMatrixWorld(true)
  }
@@ -96359,7 +97021,7 @@ function stats501(rows){
   p95:pct(.95),p99:pct(.99),max:n?f(ordered[0]):'-',late:known?late:'?',gaps:known?gaps:'?',over}
 }
 function show501(){
- if(q501?.card530)vrBubble.visible=q501.card530.visible=false;
+ if(q501?.card530)vrBubble.visible=vrSpeech638.visible=q501.card530.visible=false;
  const q=q501;if(q.done||!q.session)return;
  q.done=true;renderer.xr.setReferenceSpaceType('local-floor');running302=false;engineFrame=null;syncScreenLock();stop284();
  bootPanel.hidden=true;notice.hidden=true;E302('bar302').hidden=true;
@@ -96595,8 +97257,7 @@ function setupReview594n(auto){
  const line=el=>el._typed??el.textContent;
  const response=el=>{
   if(el.hidden||el.style.visibility==='hidden'||(el.style.opacity!==''&&+el.style.opacity<=0))return '';
-  const label=el._veil594j?.label||el.textContent;
-  return label==='Advance'?'…':label
+  return el._reply636?.shown??el.textContent
  };
  function sample(){
   const t=origin();
@@ -97319,7 +97980,7 @@ function frameDefaults631(source,rim,layout){
  if(layout==='frame')return ['#192a36','#08151d'];
  return {ivory:['#fff3db','#fff3db'],black:['#07090b','#07090b'],paper:[tint(.14,207),tint(.55,76)],ink:['#101013','#101013'],prism:[tint(.47,112),tint(.55,76)],window:[tint(.185,10),tint(.55,76)],bleed:['#ffffff','#101013']}[rim]||['#ffffff','#101013'];
 }
-function coverExport623(canvas,source,title,performer,layout,textMode,styleKey='classic',placement='bottom-center',finish='soft',custom={},palette={},artistStyleKey=styleKey,artistFinish=finish,rim='bleed',frameColors={}){
+function coverExport623(canvas,source,title,performer,layout,textMode,styleKey='classic',placement='bottom-center',finish='soft',custom={},palette={},artistStyleKey=styleKey,artistFinish=finish,rim='bleed',frameColors={},sleeveColors={}){
  canvas.width=canvas.height=1200;
  const c=canvas.getContext('2d'),W=1200,H=1200,p=coverStyles624[styleKey]||coverStyles624.classic,ap=coverStyles624[artistStyleKey]||p,boxes={};
  const [vertical,horizontal='center']=placement.split('-'),align=horizontal==='left'?'left':horizontal==='right'?'right':'center',x=align==='left'?82:align==='right'?1118:600;
@@ -97364,30 +98025,42 @@ function coverExport623(canvas,source,title,performer,layout,textMode,styleKey='
   }else if(textMode==='song')paintLine('song',title,mid,size*1.26,p,at,how);
   else paintLine('artist',performer,mid,size*1.19,ap,at,how)
  };
- if(layout==='frame'){
-  const top=vertical==='top',artY=top?236:48,mid=top?128:1071;
-  const base=c.createLinearGradient(0,0,W,H);base.addColorStop(0,frameColors.a||'#192a36');base.addColorStop(1,frameColors.b||'#08151d');
-  c.fillStyle=base;c.fillRect(0,0,W,H);
-  c.strokeStyle='#708f91';c.lineWidth=3;c.strokeRect(23,23,1154,1154);
-  c.save();c.shadowBlur=24;c.shadowOffsetY=8;c.shadowColor='#0009';c.drawImage(source,142,artY,916,916);c.restore();
-  c.strokeStyle='#b9b6a0';c.lineWidth=2;c.strokeRect(141,artY-1,918,918);
-  drawWords(mid,600,'center',62);
- }else{
+ // Lay out the sleeve in its own 1200-pixel space. Captions belong to
+ // the enclosing frame and are drawn once, after restoring its transform.
+ function paintSleeve635(colors635){
   const inset={paper:69,ink:80,window:172,prism:50}[rim]||0;
   if(inset){
    const colors=source.getContext('2d').getImageData(Math.floor(source.width*.54),Math.floor(source.height*.29),1,1).data;
    const tint=(k,b)=>'rgb('+Array.from(colors.slice(0,3),v=>Math.round(v*k+b)).join(',')+')';
    const gradient=c.createLinearGradient(0,0,W,H);
-   gradient.addColorStop(0,frameColors.a||tint(.47,112));
-   if(!frameColors.a&&!frameColors.b){gradient.addColorStop(.37,tint(.56,25));gradient.addColorStop(.72,tint(.25,13))}
-   gradient.addColorStop(1,frameColors.b||tint(.55,76));
-   c.fillStyle=rim==='prism'?gradient:frameColors.a||(rim==='paper'?tint(.14,207):rim==='window'?tint(.185,10):'#101013');
+   gradient.addColorStop(0,colors635.a||tint(.47,112));
+   if(!colors635.a&&!colors635.b){gradient.addColorStop(.37,tint(.56,25));gradient.addColorStop(.72,tint(.25,13))}
+   gradient.addColorStop(1,colors635.b||tint(.55,76));
+   c.fillStyle=rim==='prism'?gradient:colors635.a||(rim==='paper'?tint(.14,207):rim==='window'?tint(.185,10):'#101013');
    c.fillRect(0,0,W,H)
   }
   c.drawImage(source,inset,inset,W-2*inset,H-2*inset);
   if(rim==='ivory'||rim==='black'){
-   c.strokeStyle=frameColors.a||(rim==='black'?'#07090bed':'#fff3dbb8');c.lineWidth=rim==='black'?4:3;c.strokeRect(32,32,1136,1136)
+   c.strokeStyle=colors635.a||(rim==='black'?'#07090bed':'#fff3dbb8');c.lineWidth=rim==='black'?4:3;c.strokeRect(32,32,1136,1136)
   }
+  return inset
+ }
+ if(layout==='frame'){
+  const top=vertical==='top',artY=top?236:48,mid=top?128:1071;
+  const base=c.createLinearGradient(0,0,W,H);base.addColorStop(0,frameColors.a||'#192a36');base.addColorStop(1,frameColors.b||'#08151d');
+  c.fillStyle=base;c.fillRect(0,0,W,H);
+  c.strokeStyle='#708f91';c.lineWidth=3;c.strokeRect(23,23,1154,1154);
+  c.save();c.shadowBlur=24;c.shadowOffsetY=8;c.shadowColor='#0009';
+  if(rim==='bleed')c.drawImage(source,142,artY,916,916);
+  else{
+   c.fillStyle='#101013';c.fillRect(142,artY,916,916);c.shadowColor='transparent';
+   c.translate(142,artY);c.scale(916/W,916/H);paintSleeve635(sleeveColors)
+  }
+  c.restore();
+  c.strokeStyle='#b9b6a0';c.lineWidth=2;c.strokeRect(141,artY-1,918,918);
+  drawWords(mid,600,'center',62);
+ }else{
+  const inset=paintSleeve635(frameColors);
   if(layout==='overlay'){
    if(rim==='window'){
     if(both||textMode==='song')paintLine('song',title,88,82,p,600,'center');
@@ -97440,7 +98113,17 @@ function inspect607(n){
  for(const [id,label] of Object.entries({auto:'Artist choice · '+rimNames631[rimKinds631[d.rim]],...rimNames631}))rim630.add(new Option(label,id));
  const rimLabel630=document.createElement('label');rimLabel630.htmlFor=rim630.id;rimLabel630.textContent='Border style';
  group.frame.append(rimLabel630,rim630);
- let frameColors631={},sample631=null;
+ let frameColors631={},outerColors635={},sample631=null;
+ const layer635=document.createElement('div');layer635.className='frameLayers635';
+ layer635.setAttribute('role','group');layer635.setAttribute('aria-label','Edit frame layer');
+ const album635=document.createElement('button'),outer635=document.createElement('button');
+ album635.type=outer635.type='button';album635.textContent='Album border';outer635.textContent='Outer frame';
+ layer635.append(album635,outer635);group.frame.prepend(layer635);
+ let editOuter635=true;
+ const editingOuter635=()=>layout.value==='frame'&&editOuter635;
+ const activeColors635=()=>editingOuter635()?outerColors635:frameColors631;
+ function chooseLayer635(outer){stopSample631();editOuter635=outer;syncFrame631()}
+ album635.onclick=()=>chooseLayer635(false);outer635.onclick=()=>chooseLayer635(true);
  const pickPanel631=document.createElement('div');pickPanel631.className='framePicker631';
  const frameInputs631={},frameButtons631={};
  for(const [key,label] of [['a','Frame color'],['b','Gradient end']]){
@@ -97450,7 +98133,7 @@ function inspect607(n){
   const button=document.createElement('button');button.type='button';button.textContent='Pick from art';button.setAttribute('aria-label','Pick '+label.toLowerCase()+' from album art');button.setAttribute('aria-pressed','false');
   frameInputs631[key]={color,row};frameButtons631[key]=button;
   row.append(caption,color,button);pickPanel631.append(row);
-  color.oninput=()=>{stopSample631();frameColors631[key]=color.value;render()};
+  color.oninput=()=>{stopSample631();activeColors635()[key]=color.value;render()};
   button.onclick=()=>{if(sample631===key){stopSample631();return}sample631=key;showSample631()};
  }
  const hint631=document.createElement('small');hint631.className='frameHint631';hint631.setAttribute('role','status');
@@ -97470,21 +98153,25 @@ function inspect607(n){
   return {none:'bleed',thin:'ivory',wide:'paper',gradient:'prism',inset:'window'}[rim630.value]||d.rim
  }
  function syncFrame631(){
-  const rim=actualRim631(),fixed=layout.value==='frame',defaults=frameDefaults631(source,rim,layout.value);
+  const rim=actualRim631(),fixed=editingOuter635(),colors=activeColors635();
+  const defaults=frameDefaults631(source,rim,fixed?'frame':'only');
+  layer635.hidden=layout.value!=='frame';
+  album635.setAttribute('aria-pressed',String(!fixed));outer635.setAttribute('aria-pressed',String(fixed));
   rimLabel630.hidden=rim630.hidden=fixed;
   pickPanel631.hidden=!fixed&&rim==='bleed';
   frameInputs631.b.row.hidden=!fixed&&rim!=='prism';
-  frameInputs631.a.color.value=frameColors631.a||defaults[0];
-  frameInputs631.b.color.value=frameColors631.b||defaults[1];
-  reset631.disabled=!Object.keys(frameColors631).length;
+  frameInputs631.a.color.value=colors.a||defaults[0];
+  frameInputs631.b.color.value=colors.b||defaults[1];
+  reset631.textContent=fixed?'Reset outer frame colors':'Reset border colors';
+  reset631.disabled=!Object.keys(colors).length;
  }
- rim630.onchange=()=>{stopSample631();custom={};render()};
- reset631.onclick=()=>{stopSample631();frameColors631={};render()};
+ rim630.onchange=()=>{stopSample631();if(layout.value!=='frame')custom={};render()};
+ reset631.onclick=()=>{stopSample631();if(editingOuter635())outerColors635={};else frameColors631={};render()};
  cn.addEventListener('click',e=>{
   if(!sample631)return;
   const r=cn.getBoundingClientRect(),x=Math.max(0,Math.min(cn.width-1,Math.floor((e.clientX-r.left)/r.width*cn.width))),y=Math.max(0,Math.min(cn.height-1,Math.floor((e.clientY-r.top)/r.height*cn.height)));
   const rgba=cn.getContext('2d').getImageData(x,y,1,1).data;
-  frameColors631[sample631]='#'+Array.from(rgba.slice(0,3),v=>v.toString(16).padStart(2,'0')).join('');
+  activeColors635()[sample631]='#'+Array.from(rgba.slice(0,3),v=>v.toString(16).padStart(2,'0')).join('');
   stopSample631();render()
  });
  for(const role of ['song','artist']){
@@ -97503,7 +98190,7 @@ function inspect607(n){
   handles.hidden=!exporting||!edit.checked||!hasText||page!=='position';
  }
  function enter628(){exporting=true;page='layout';sync628();tabs.firstElementChild.focus()}
- function leave628(){stopSample631();frameColors631={};rim630.value='auto';exporting=false;page='layout';edit.checked=false;custom={};palette={};layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;framePlace.value='bottom-center';updateColors();render();exportButton.focus()}
+ function leave628(){stopSample631();frameColors631={};outerColors635={};editOuter635=true;rim630.value='auto';exporting=false;page='layout';edit.checked=false;custom={};palette={};layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;framePlace.value='bottom-center';updateColors();render();exportButton.focus()}
  exportButton.onclick=enter628;
  layout.value=d.layout;mode.value=d.mode;style.value=d.style;artistStyle.value=d.artistStyle;place.value=d.place;finish.value=d.finish;artistFinish.value=d.finish;
  function updateColors(){
@@ -97522,7 +98209,7 @@ function inspect607(n){
   }
   box.querySelector('[data-color-role="song"]').hidden=overlay&&mode.value==='artist';
   box.querySelector('[data-color-role="artist"]').hidden=overlay&&mode.value==='song';
-  boxes=coverExport623(cn,source,title,performer,layout.value,mode.value,style.value,frame?framePlace.value:place.value,finish.value,custom,palette,artistStyle.value,artistFinish.value,actualRim631(),frameColors631);
+  boxes=coverExport623(cn,source,title,performer,layout.value,mode.value,style.value,frame?framePlace.value:place.value,finish.value,custom,palette,artistStyle.value,artistFinish.value,actualRim631(),frame?outerColors635:frameColors631,frameColors631);
   cn.setAttribute('aria-label','Preview: '+layout.selectedOptions[0].textContent+(overlay?' · '+mode.selectedOptions[0].textContent:'')+(overlay||frame?' · '+style.selectedOptions[0].textContent:''));
   sync628();
   for(const key of ['song','artist']){
@@ -99124,6 +99811,18 @@ const mixDurations={landed:9,still:30,crescendo:45,extreme:48};
 // Most tracks open at the groove; others use one introductory phrase or a full opening.
 function radioBucket608(n){return (Math.imul((n^(n>>>16))>>>0,0x9e3779b1)>>>29)&7}
 function radioPhase608(n){const k=radioBucket608(n);return k<2?'landed':k<4?'still':'fly'}
+function outroForm636(seed,v){
+ const options=[
+  [0,0,1,2,6],[1,1,0,6],[2,2,0,3,7],[3,7,3,2,7],
+  [0,1,6,0],[4,4,3,5,7],[6,6,1,2,3],[5,5,4,3,6]
+ ][v.type];
+ const form=options[Math.floor(lift576(seed^0x636a1)*options.length)];
+ const variant=Math.floor(4*lift576(seed^0x636c3));
+ const span=form===0||form!==1&&lift576(seed^0x636b2)<.46?96:64;
+ return {form,span,variant,
+  title:['Garden reprise','Suspended chords','Final refrain','Stop time','Piano turnaround','Trading phrases','Relative major','Fading vamp'][form],
+  cut:[12,0,28,13,20,22,18,29][form],fade:[41,36,47,48,46,48,43,10][form]}
+}
 function cycle630(tempo){
  const unit=15/tempo,grid=s=>32*Math.round(s/(32*unit));
  const rise=grid(98),sky=grid(138),end=grid(180);
@@ -99165,7 +99864,7 @@ function checkExportAbort(signal){if(signal.aborted)throw new DOMException('Expo
 function journeyPhases(params){
  const bar=8*60/params.tempo,snap=t=>Math.round(t/bar)*bar+.03;
  const marks=[snap(9),snap(24),snap(146),snap(197),snap(285)];
- return {marks,phaseAt:t=>t<marks[0]?'landed':t<marks[1]?'still':t<marks[2]?'fly':t<marks[3]?'crescendo':t<marks[4]?'extreme':'landed'}
+ return {marks,phaseAt:t=>t<marks[0]?'landed':t<marks[1]?'still':t<marks[2]?'fly':t<marks[3]?'crescendo':'extreme'}
 }
 async function renderJourney(seed,params,update,signal,phase=null){
  checkExportAbort(signal);
@@ -99175,8 +99874,9 @@ async function renderJourney(seed,params,update,signal,phase=null){
  if(typeof c.suspend!=='function'||typeof c.resume!=='function')throw Error('This browser cannot render a dynamic score offline.');
  const p={...params,baseTime:Math.min(params.baseTime??55,52),buildTime:Math.min(params.buildTime??65,65)};
  const phaseAt=phase?()=>phase:song590(seed)?t=>section590((t+.37)*p.tempo/15):journeyPhases(p).phaseAt,out=c.createGain();out.connect(c.destination);
- out.gain.setValueAtTime(.75,0);out.gain.setValueAtTime(.75,duration-(phase?2:10));out.gain.linearRampToValueAtTime(0,duration-.02);
- const score=liveScore(c,out,{seed,params:p,mode:phase||'landed',offline:true,phaseAt,holdFlying:()=>!!phase});
+ const endCell636=phase||song590(seed)?null:Math.floor((duration-.03)*p.tempo/15);
+ out.gain.setValueAtTime(.75,0);out.gain.setValueAtTime(.75,duration-(phase?2:endCell636!=null ? .16 : 10));out.gain.linearRampToValueAtTime(0,duration-.02);
+ const score=liveScore(c,out,{seed,params:p,mode:phase||'landed',offline:true,phaseAt,endCell636,holdFlying:()=>!!phase});
  let pending=c.suspend(.20),completion=c.startRendering(),last=-1;
  // Attach a rejection observer during the suspended rendering sequence.
  completion.catch(()=>{});
@@ -101168,6 +101868,11 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false,entryVol
  for(const type of ['pointercancel','lostpointercapture'])seek614.addEventListener(type,e=>{if(seekPointer616===e.pointerId){seekPointer616=null;scrub614=false;paintSeek614()}});
  seek614.oninput=()=>{time614[0].textContent=fmt614(+seek614.value);if(seekPointer616===null)commitSeek616(+seek614.value)};
  seek614.onchange=()=>{if(seekPointer616===null&&!scrub614)paintSeek614()};
+  if(!holder&&musicLab&&!radioPage609&&linkedSeed&&new URLSearchParams(location.search).has('outro')){
+   const form=outroForm636(previewSeed,vocabFor611(previewSeed));
+   const cells=(song590(previewSeed)?64:form.span)+16;
+   seekMix('extreme',Math.max(0,1-cells*15/p.tempo/phaseLength('extreme')))
+  }
   setStudioTab614('now');paintSeek614();
  const meterTimer=setInterval(()=>{
   paintSeek614();
@@ -101194,7 +101899,7 @@ function mountMusic(host,holder,leave,initialPhase='fly',musicLab=false,entryVol
   if(mixSeek)descriptor=scorePhaseNames[studioMode]+' → '+scorePhaseNames[mixSeek.id]+' '+Math.round(mixSeek.fraction*100)+'% · after phrase';
   else if(studioRequested)descriptor+=' · Next: '+scorePhaseNames[studioRequested]+' after phrase';
   else if(active&&timed)descriptor+=' · next phase in '+Math.max(0,Math.ceil(phaseLength(studioMode)-mixElapsed))+' s';
-  if(active&&info?.closing630)descriptor='Galactic · Closing phrase';
+  if(active&&info?.closing630)descriptor='Outro · '+info.outro636;
   else if(active&&info?.shift630)descriptor+=' · '+(info.shift630>0?'+':'')+info.shift630+' semitones';
   if(blendActive589)descriptor=active?'Instrument blend · two chords':'Instrument blend · paused';
   drawMixTimeline();
@@ -107785,6 +108490,172 @@ function liveScore(c,out,preview=null,gameOptions=null){
  const jazz630=vocab611.type===5||vocab611.type===7;
  const soft630=vocab611.type===0||vocab611.type===1||vocab611.type===4;
  const shiftFor630=i=>shiftAt630!==null&&i>=shiftAt630&&i<returnAt630?change630:0;
+ // A band's vocabulary selects a small repertoire. The song chooses between
+ // those forms without consuming any of the live arrangement's randomness.
+ const coda636=outroForm636(trackSeed,vocab611);
+ let notes636=null;
+ function writeOutro636(){
+  // Sixteenth-note positions relative to the last four bars. Longer forms
+  // have a two-bar pickup. Pitch is in the song's native, untransposed key.
+  const cells=new Map(),chords636=[];
+  const {form,span,variant}=coda636,alt=variant&1,high=variant&2;
+  const add=(q,fn)=>{if(!cells.has(q))cells.set(q,[]);cells.get(q).push(fn)};
+  const root=tonic630===9?45:52,top=root+24;
+  const second=mode==='Phrygian'?1:2,sixth=mode==='Dorian'?9:8;
+  const i=[0,7,12,15,19],open=[0,7,12,19,24],minor9=[0,7,10,15,second===1?19:26];
+  const iv=[-7,0,5,sixth,12],v=[-5,2,7,12,14],vi=[sixth-12,3,7,sixth,15],flat7=[-2,5,10,second+12,17];
+  const ii=[-10,-4,0,5,12],dom=[-5,2,5,11,20],relative=[-9,-2,3,7,14];
+  const voicing=shape=>shape.map(x=>root+x).sort((a,b)=>a-b);
+  const pitch=x=>top+x;
+  const bass=x=>bandNote(tonic630+x,37,29,46);
+  const line=(q,n,d,amp=.76)=>add(q,t=>phraseLead(t,n,d*beat/4,amp,.13,false,d>=6));
+  const lead=(...rows)=>rows.forEach(([q,x,d,a])=>line(q,pitch(x),d,a));
+  const bell=(q,n,side,a=.008)=>add(q,t=>{if(p.arp)glint(t,n,side,a*Math.min(1.2,p.arp/70))});
+  const key=(q,tones,d,v=.037)=>add(q,t=>stab605(t,{keys:tones},v*(p.piano??62)/80,d*beat/4,true,comet603&&!baseParams.keysVoice?'piano':null));
+  const keys=(q,shape,d,v)=>key(q,voicing(shape).slice(-3),d,v);
+  const walk=(q,x,d,a=.069)=>add(q,t=>low(t,bass(x),d/4,a,bassBus,.55));
+  function chord(q,shape,d,base=shape[0],strength=1,held=d){
+   harmony(q,voicing(shape),d,bass(base),strength,held)
+  }
+  function harmony(q,notes,d,bottom,strength=1,held=d){
+   const sound=(t,lost=0)=>{
+    const left=d-lost;
+    if(left<1)return;
+    if(!comet603||!p.piano||players589===3||left>6)
+     pad(t,notes.slice(),left/32,Math.floor(step/32),0);
+    if(held>lost)low(t,bottom,Math.max(.12,(held-lost)/4-.06),.081*strength,bassBus,.46);
+    if(p.piano&&players589!==3&&(!soft630||lost===0&&d>=12))
+     stab605(t,{keys:notes.slice(-3)},.041*strength*p.piano/80,beat*Math.max(.09,(left-.4)/4),false,comet603&&!baseParams.keysVoice?'piano':null)
+   };
+   chords636.push({q,d,sound});add(q,t=>sound(t))
+  }
+  function hit(q,v=.079,crash=0){
+   add(q,t=>{if(percussionAllowed){shell(t,62,v,0);if(crash)cymbal(t,crash,true)}})
+  }
+  function roll(q,n=4){
+   for(let k=0;k<n;k++)add(q+k,t=>{if(percussionAllowed)shell(t,170-86*k/(n-1),.044+.009*k,-.21+.13*k,k===0)})
+  }
+  function beat636(from,to,level){
+   for(let q=from;q<to;q+=2)add(q,t=>{
+    if(!percussionAllowed)return;
+    const v=level*(1-.32*(q-from)/(to-from));
+    if(!(q%8))shell(t,63,.074*v,0);
+    if(q%8===4)shell(t+.01,181,.061*v,-.14,true);
+    if(p.density)acousticHat(t,.014*v*p.density/85,q%8===6,-.37)
+   })
+  }
+  const start=64-span,first=chordAt(0),other=chordAt(Math.max(1,reply588));
+  const answer=soloReply588[0]??motifPitch(0,true),call=soloCall588[0]??motifPitch(0);
+  const pick=(ch,n)=>ch.flightNotes.slice().sort((a,b)=>Math.abs(a-n)-Math.abs(b-n))[0];
+  const exchange=form===5||form===4;
+  if(start<0){
+   // Restate this track's own garden and flight tones before the final turn.
+   harmony(-32,first.pad,16,first.bass[0],1,13);
+   harmony(-16,other.pad,16,other.bass[0],.91,14);
+   beat636(-32,-2,soft630?.64:1);
+   line(-32+hookStart%5,call,alt?7:5,.83);
+   line(-23,pick(first,answer),5,.71);
+   if(exchange&&players589!==3){
+    key(-16,other.pad.slice(2),5,.048);
+    key(-10,[pick(other,call),pick(other,answer+5)+12],4,.038)
+   }else{
+    line(-16,pick(other,answer),7,.79);
+    line(-7,pick(other,call),5,.60)
+   }
+   if(!soft630)roll(-3,3)
+  }
+  switch(form){
+   case 0: // The opening comes back with its melody handed down to bells.
+    harmony(0,first.pad,16,first.bass[0],.94);
+    line(alt?2:0,call,8,.82);line(10,pick(first,answer),5,.69);
+    chord(16,iv,16,alt?0:5,.84);chord(32,minor9,19,0,.91,15);
+    lead([16,high?5:-4,6],[24,3,4],[29,second,3,.63],[32,0,11,.70]);
+    beat636(0,14,.78);
+    bell(36,pitch(7),-.44);bell(42,pitch(high?12:3),.47,.006);bell(49,pitch(0),-.12,.004);
+    break;
+   case 1: // The bass holds still as upper voices resolve one at a time.
+    chord(0,iv,20,0,.84,19);chord(20,open,12,0,.67,6);chord(32,alt?minor9:i,22,0,.66,11);
+    lead([0,high?5:-7,13,.71],[19,high?7:0,9,.59],[34,3,13,.48]);
+    bell(7,pitch(12),-.38);bell(16,pitch(5),.39);bell(28,pitch(7),-.28);
+    keys(39,[12,15,19],8,.026);bell(45,pitch(alt?12:7),.36,.005);
+    break;
+   case 2: // A final sung hook, a tom pickup, then a delayed band entrance.
+    beat636(0,28,1);chord(0,relative,16);chord(16,flat7,12);chord(28,iv,6,5,.87);
+    line(0,pick({flightNotes:[top-9,top-5,top-2,top+3,top+7]},call),6,.84);
+    lead([6,high?7:3,4],[12,3,4],[16,second,7],[24,-2,3],[28,0,5]);
+    roll(32);hit(36,.094,.038);chord(36,alt?open:i,16,0,1.1,15);
+    lead([36,alt?7:0,12,.92]);if(high)bell(44,pitch(12),.3,.006);
+    break;
+   case 3: // Leave space between the syncopated hits. Bass answers alone.
+    beat636(0,14,1);chord(0,i,7,0,1,4);walk(6,7,2);chord(9,iv,5,5,.83);
+    lead([0,3,4],[6,0,2],[9,5,4],[16,3,4],[22,0,3],[27,-2,3]);
+    for(const q of [16,22,27]){hit(q);chord(q,q===27?flat7:i,q===16?4:3,q===27?-2:0,.98)}
+    walk(32,-5,3);walk(36,alt?-2:3,2);hit(40,.091,.024);
+    chord(40,minor9,12,0,1.02,9);keys(alt?45:46,[10,15,19],4,.032);
+    break;
+   case 4: // A walking turnaround, leaving the ninth to the keyboard.
+    beat636(0,25,.84);chord(0,iv,12,5,.93,6);walk(6,3,5);chord(12,ii,12,2,.89,7);
+    walk(20,-4,4);chord(24,dom,14,7,1,9);walk(34,-1,3);
+    lead([1,5,5],[7,alt?3:0,4],[12,2,8],[22,0,2],[25,-1,6],[32,2,3,.63],[38,3,7,.83]);
+    keys(18,[0,5,8],3);hit(38,.068,.021);chord(38,[0,7,10,15,26],14,0,.94,11);
+    key(46,[top-5,top+2],6,.031);if(high)bell(49,top+7,.25,.004);
+    break;
+   case 5: // Short lead/keys trade, two clipped unisons and the held chord.
+    beat636(0,24,.96);chord(0,minor9,10,0,1,7);chord(10,iv,6,5,.92);
+    lead([0,7,3],[3,high?10:5,2],[5,7,2],[8,3,2]);
+    keys(11,[5,sixth,12,19],3,.048);keys(15,[3,7,10],2,.042);
+    chord(16,ii,8,2,.91);chord(24,dom,5,7,.9);
+    lead([16,5,3],[19,2,2],[21,0,2],[24,-1,4],[30,2,2],[34,-1,2],[40,alt?3:0,10,.91]);
+    for(const q of [30,34]){hit(q,.072);keys(q,dom,2,.052);walk(q,7,2)}
+    roll(37,3);hit(40,.092,.039);chord(40,[0,7,10,15,26],15,0,1.07,12);
+    break;
+   case 6: // Climb over a descending bass and open into the relative major.
+    beat636(0,20,.89);chord(0,i,12);chord(12,flat7,12);chord(24,vi,8);chord(32,relative,20,3,.99,17);
+    lead([0,-5,7],[8,-2,3],[12,second,6],[20,5,4],[24,7,6],[32,high?10:7,14,.77]);
+    add(32,t=>{if(percussionAllowed)cymbal(t,.029,true)});
+    bell(39,top+3,-.35);bell(alt?46:48,top+10,.27,.005);
+    break;
+   case 7: // A repeating pocket falls away player by player.
+    beat636(0,40,.95);
+    for(let j=0;j<3;j++){
+     const q=j*16,x=alt?5:7,amount=1-j*.22;
+     chord(q,i,10,0,amount,5);walk(q+6,7,3,.064*amount);
+     if(j<2){chord(q+10,alt?iv:v,6,x,amount);lead([q+2,3,5,.73*amount],[q+10,alt?5:2,4,.69*amount])}
+     keys(q+7,[0,3,7],3,.033*amount)
+    }
+    chord(48,open,8,0,.52,6);break
+  }
+  return {cells,chords:chords636}
+ }
+ function close636(t){
+  shift630=0;
+  if(step>=end630)return true;
+  const q=64+step-end630,u=beat/4;
+  const {form,cut,fade}=coda636;
+  const score=notes636??=writeOutro636();
+  if(!tailSet630){
+   tailSet630=true;leadSlur=bandBassSlur=null;
+   const end=t+(64-q)*u;
+   // Thin the independent drum loop first, then let the acoustic strikes,
+   // sustained voices and their delay returns decay on the same audio clock.
+   const gate=beatGate630.gain;
+   gate.setValueAtTime(1,t);
+   gate.setTargetAtTime(.58,t,u*(form===1?1:5));
+   gate.setTargetAtTime(0,Math.max(t,t+(cut-q)*u),u*(form===7?3.2:1.1));
+   const gain=tail630.gain,tail=Math.min((64-q)*u,(64-fade)*u);
+   gain.setValueAtTime(1,end-tail);
+   for(const [part,value] of [[.30,.81],[.60,.43],[.82,.13],[.95,.014],[1,.0001]])
+    gain.linearRampToValueAtTime(value,end-tail*(1-part));
+   // Seeking into a sustain restores just its remaining length. Never
+   // retrigger a full-band accent or introduce a note in the silent tail.
+   const sounding=score.chords.find(ch=>ch.q<q&&ch.q+ch.d>q+1);
+   if(sounding&&q<52)sounding.sound(t,q-sounding.q)
+  }
+  if(percussionAllowed&&preview&&q<cut+6)drumStepAt(step,t);
+  const cell=score.cells.get(q);
+  if(cell)for(const play of cell)play(t+(step%2?swingOffset(p)*beat:0));
+  return true
+ }
  function cancelEnd630(now){
   end630=null;
   if(tailSet630){
@@ -107807,6 +108678,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
     returnAt630=start+32*(vocab611.type===5?3:5)
    }else{sky630=shiftAt630=returnAt630=null}
   }
+  if(preview?.offline&&preview.endCell636!=null&&stage==='extreme'&&!arranged590)end630=preview.endCell636;
   if(preview&&!arranged590&&!preview.offline){
    if(preview.radio630?.()&&preview.progress630?.()&&!blend589()&&['fly','crescendo'].includes(previewMode)){
     const cycle=cycle630(p.tempo);
@@ -107820,14 +108692,13 @@ function liveScore(c,out,preview=null,gameOptions=null){
    if(stage==='extreme'&&preview.progress630?.()){
     if(end630===null){
      const span=Math.round(preview.span630()/ (beat/4));
-     end630=step>=sky630+span?Math.ceil(step/16)*16+32:sky630+span;
-     if(step<sky630+span-32)end630=sky630+16*Math.round(span/16);
+     end630=step>=sky630+span?Math.ceil(step/16)*16+coda636.span:sky630+span;
     }
    }else if(end630!==null)cancelEnd630(now)
   }
   shift630=shiftFor630(step)
  }
- function bridge630(t,q,dest,ending){
+ function bridge630(t,q,dest){
   // q=0..15 is the approach, q=16..31 the release. Notes are in
   // absolute song space here, so a return never double-transposes.
   shift630=0;
@@ -107837,7 +108708,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   const bass=bandNote(stepRoot,37,30,43);
   const shade=last?(jazz630?[0,7,10,15,26]:soft630?[0,7,14,15,19]:[0,7,12,15,19]):
    dom?(soft630?[0,7,12,17,19]:[0,7,10,16,19]):jazz630?[0,6,10,15,24]:[0,7,12,15,19];
-  if(q===0||q===8||q===16||ending&&q>16&&!tailSet630){
+  if(q===0||q===8||q===16){
    leadSlur=bandBassSlur=null;
    const duration=last?(soft630?2.65:2.10):1.88;
    const notes=shade.map((x,i)=>bandNote(stepRoot+x,[49,55,60,64,70][i],42,78)).sort((a,b)=>a-b);
@@ -107851,31 +108722,24 @@ function liveScore(c,out,preview=null,gameOptions=null){
   if(q===13&&jazz630)phraseLead(t,top+2,beat*.28,.60,.10,false);
   if(q===15&&jazz630)phraseLead(t,top-1,beat*.19,.63,.10,false);
   if(q===16)phraseLead(t,top,beat*(soft630?1.75:1.38),.86,.09,false);
-  if(!ending&&q===24){
+  if(q===24){
    low(t,bandNote(root+7,40,31,46),1.64,.072,bassBus,.45);
    if(jazz630)phraseLead(t,top+3,beat*.86,.63,.09,false)
   }
-  if(percussionAllowed&&preview&&(!ending||q<=16))drumStepAt(step,t);
-  if(ending&&last&&!tailSet630){
-   tailSet630=true;
-   const end=t+(32-q)*beat/4,fade=Math.max(t,end-beat*1.92);
-   beatGate630.gain.setTargetAtTime(0,t+.065,.038);
-   tail630.gain.setValueAtTime(1,fade);
-   tail630.gain.linearRampToValueAtTime(.0001,end)
-  }
+  if(percussionAllowed&&preview)drumStepAt(step,t);
  }
  function turn630(t){
   if(arranged590||!scene587||blend589())return false;
   shift630=shiftFor630(step);
-  const closing=end630!==null&&step>=end630-32;
-  const target=closing?end630-16:shiftAt630!==null&&step>=shiftAt630-16&&step<shiftAt630+16?shiftAt630:
+  if(end630!==null&&step>=end630-coda636.span)return close636(t);
+  const target=shiftAt630!==null&&step>=shiftAt630-16&&step<shiftAt630+16?shiftAt630:
    shiftAt630!==null&&step>=returnAt630-16&&step<returnAt630+16?returnAt630:null;
   if(target===null)return false;
-  if(closing&&step>=end630)return true;
+  if(end630!==null&&target+16>end630-coda636.span)return false;
   const q=step-target+16;
-  const dest=!closing&&target===shiftAt630?change630:0;
-  bridge630(t,q,dest,closing);
-  if(q>=16&&!closing)shift630=dest;
+  const dest=target===shiftAt630?change630:0;
+  bridge630(t,q,dest);
+  if(q>=16)shift630=dest;
   return true
  }
  function scheduleCore(){
@@ -107931,11 +108795,11 @@ function liveScore(c,out,preview=null,gameOptions=null){
    const age=step-inkBeat590;
    chosen=age>=640?'extreme':age>=384?'crescendo':'fly'
   }
-  const natural630=arranged590?elapsed524+Math.max(0,at-now)>=888*beat/4:elapsed524+Math.max(0,at-now)>=180-12*beat;
+  const natural630=arranged590?elapsed524+Math.max(0,at-now)>=888*beat/4:elapsed524+Math.max(0,at-now)>=180-(coda636.span+16)*beat/4;
   if(endless524&&nextGrid612===null&&(manual525||natural630&&(finale.locked||scoreFlight()&&scoreHover()<.2&&scoreVelocity()>.035))&&!menuPaused&&!scoreMuted){
    const origin593=arranged590&&inkStage590>=3&&!blend589()?inkBeat590:0;
    nextGrid612=origin593+Math.ceil((step-origin593)/32)*32;
-   if(!manual525&&!arranged590){nextGrid612+=32;end630=nextGrid612}
+   if(!manual525&&!arranged590){nextGrid612+=coda636.span;end630=nextGrid612}
    if(!manual525&&arranged590){
     nextGrid612=Math.max(nextGrid612,origin593+896);
     const edge=at+(nextGrid612-step)*beat/4;
@@ -108216,7 +109080,7 @@ function liveScore(c,out,preview=null,gameOptions=null){
   // Warm buffers normally, but leave the written kit parked during boarding.
   if((!writtenBeat591(p)&&!follow594m)||templeEntered&&mounted&&(entryPlayed||forceCrescendo||extremeWanted))queueGroove(now);
   map630(templeEntered&&mounted,now);
-  if(arranged590||end630!==null&&step>=end630-32||shiftAt630!==null&&[shiftAt630,returnAt630].some(i=>Math.abs(step-i)<16))resumePad=false;
+  if(arranged590||end630!==null&&step>=end630-coda636.span||shiftAt630!==null&&[shiftAt630,returnAt630].some(i=>Math.abs(step-i)<16))resumePad=false;
   if(resumePad&&!scoreMuted){
    resumePad=false;
    const audible=Math.max(0,step-Math.ceil((at-now)/(beat/4))),bar=Math.floor(audible/32);
@@ -108536,7 +109400,8 @@ function liveScore(c,out,preview=null,gameOptions=null){
     phase=state.breakdown?'breakdown':drumSolo?'drumSolo':roll?'fill':arrival?'peak':age<32?'rising':kind==='peak'?'peak':kind==='rise'?'rise':kind==='theme'?'theme':kind==='ease'?'easing':kind==='rebuild'?'rebuild':'full';
     sectionProgress=introFill?(age-40)/8:drumSolo?drumAge/Math.max(1,drumLength*16):roll?(k-(major?8:12))/(major?8:4):arrival?arrivalPos/Math.max(1,arrivalLimit):kind==='intro'?age/Math.max(1,Math.ceil((crescendoStart+48)/32)*32-crescendoStart):state.sectionProgress
    }
-   return {end630,closing630:end630!==null&&audible>=end630-32,shift630:shiftFor630(audible),audibleStep:Math.max(0,step-Math.ceil((at-c.currentTime)/(beat/4))),audibleMode:preview?.offline?previewMode:audiblePreviewMode,audibleModeSince,pendingMode:(queuedPreviewPhase?.auto630?null:queuedPreviewPhase?.mode)??modeEvents.at(-1)?.mode??null,pendingStep:queuedPreviewPhase?.step??modeEvents.at(-1)?.step??null,phaseSwitchCount,lastPhaseSwitchStep,blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase,sectionProgress:Math.max(0,Math.min(1,sectionProgress)),phraseProgress:(audible%32)/32,richLead:richLeadActive,groove:grooveMaturity,flightAge:flightStreak,baseRemaining:Math.max(0,(p.baseTime??55)-flightStreak),ensembleRole:suiteMode==='extreme'?bandRole:null}
+   const closing630=end630!==null&&audible>=end630-coda636.span;
+   return {end630,closing630,outro636:coda636.title,shift630:closing630?0:shiftFor630(audible),audibleStep:Math.max(0,step-Math.ceil((at-c.currentTime)/(beat/4))),audibleMode:preview?.offline?previewMode:audiblePreviewMode,audibleModeSince,pendingMode:(queuedPreviewPhase?.auto630?null:queuedPreviewPhase?.mode)??modeEvents.at(-1)?.mode??null,pendingStep:queuedPreviewPhase?.step??modeEvents.at(-1)?.step??null,phaseSwitchCount,lastPhaseSwitchStep,blend:flowRichness*flowRichness*(3-2*flowRichness),suite:suiteMode,phase,sectionProgress:Math.max(0,Math.min(1,sectionProgress)),phraseProgress:(audible%32)/32,richLead:richLeadActive,groove:grooveMaturity,flightAge:flightStreak,baseRemaining:Math.max(0,(p.baseTime??55)-flightStreak),ensembleRole:suiteMode==='extreme'?bandRole:null}
   }
  }
  return stop
